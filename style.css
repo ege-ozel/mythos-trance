@@ -132,3 +132,48 @@ img { max-width: 100%; display: block; }
   .site-header__nav a { margin-left: 14px; font-size: 0.8rem; }
   .hero { min-height: 100vh; }
 }
+
+/* Story */
+.story { padding: 80px 24px; max-width: var(--max-width); margin: 0 auto; }
+
+.story__intro { text-align: center; max-width: 640px; margin: 0 auto 48px; }
+
+.story__intro p { color: var(--color-text-muted); }
+
+.story__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 28px;
+}
+
+.story-card {
+  background: var(--color-bg-alt);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.story-card img { aspect-ratio: 16 / 9; object-fit: cover; }
+
+.story-card__body { padding: 20px; }
+
+.story-card__body h3 { font-size: 1.05rem; }
+
+.story-card__epithet {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--color-accent-2);
+  margin-top: 4px;
+}
+
+.story-card__track {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-gold);
+  margin: 8px 0 12px;
+}
+
+.story-card__text { font-size: 0.9rem; color: var(--color-text-muted); }
