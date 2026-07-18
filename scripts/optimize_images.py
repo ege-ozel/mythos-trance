@@ -1,9 +1,13 @@
 """One-time asset prep: converts source thumbnail PNGs in docs/thumbnails-feeling/
 into optimized WebP files under assets/img/. Run with: python scripts/optimize_images.py
 """
+import sys
 from pathlib import Path
 
 from PIL import Image
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 SOURCE_DIR = Path(__file__).parent.parent / "docs" / "thumbnails-feeling"
 TRACKS_OUT_DIR = Path(__file__).parent.parent / "assets" / "img" / "tracks"
