@@ -40,3 +40,95 @@ img { max-width: 100%; display: block; }
   margin: 0 auto;
   padding: 0 24px;
 }
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(5, 6, 13, 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.site-header__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.site-header__logo {
+  font-family: var(--font-display);
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: 1.1rem;
+  letter-spacing: 0.15em;
+}
+
+.site-header__nav a {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  margin-left: 24px;
+  font-size: 0.9rem;
+}
+
+.site-header__nav a:hover { color: var(--color-accent-2); }
+
+/* Hero */
+.hero {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-image: url('assets/img/hero-tengri.webp');
+  background-size: cover;
+  background-position: center;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5,6,13,0.55) 0%, rgba(5,6,13,0.85) 75%, rgba(5,6,13,1) 100%);
+}
+
+.hero__content {
+  position: relative;
+  max-width: 760px;
+  padding: 0 24px;
+}
+
+.hero__content h1 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  margin-bottom: 0.4em;
+}
+
+.hero__content h1 span { color: var(--color-accent-2); }
+
+.hero__subtitle {
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+  margin-bottom: 2em;
+}
+
+.hero__cta {
+  display: inline-block;
+  color: var(--color-gold);
+  text-decoration: none;
+  border: 1px solid var(--color-gold);
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+}
+
+.hero__cta:hover { background: var(--color-gold); color: var(--color-bg); }
+
+@media (max-width: 640px) {
+  .site-header__nav a { margin-left: 14px; font-size: 0.8rem; }
+  .hero { min-height: 100vh; }
+}
