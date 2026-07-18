@@ -188,7 +188,20 @@
     </article>
   </div>
 </section>
-<!-- MODAL -->
+<div id="smoke-test-modal" class="modal" aria-hidden="true">
+  <div class="modal__dialog">
+    <button type="button" class="modal__close" onclick="closeModal()" aria-label="Kapat">×</button>
+    <h2>🏛️ Mythos Sığınağına Hoş Geldiniz!</h2>
+    <p><em>Tengri, Kayra Han ve Umay Ana temalı özel basım tişört ve yüksek çözünürlüklü duvar kağıdı koleksiyonumuza gösterdiğiniz yoğun ilgi için teşekkür ederiz.</em></p>
+    <p>Bu seri şu an <strong>üretim ve kalite kontrol</strong> (baskı testleri) aşamasındadır. Yapay zeka estetiği ile kadim kültürümüzü birleştiren bu ürünleri ilk siz giymek veya ekranınıza taşımak isterseniz, aşağıya e-posta adresinizi bırakabilirsiniz.</p>
+    <p><strong>Abonelere Özel:</strong> Koleksiyon çıktığı an e-posta adresinize <strong>%20 indirim kodu</strong> ve ücretsiz dijital duvar kağıdı paketi gönderilecektir.</p>
+    <form id="smoke-test-form">
+      <input type="email" id="smoke-test-email" name="email" placeholder="E-posta Adresiniz" required>
+      <button type="submit">Kadim Dünyaya Katıl</button>
+    </form>
+    <p id="smoke-test-message" class="smoke-test-message" role="status"></p>
+  </div>
+</div>
 <!-- FOOTER -->
 <script src="script.js"></script>
 </body>
