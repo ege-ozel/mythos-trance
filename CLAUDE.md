@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-This repository is currently empty (greenfield). The only source of truth for what to build is the project guide at [docs/site-rehberi.md](docs/site-rehberi.md) — read it in full before implementing anything, especially exact copy text, which must be reproduced verbatim (it's Turkish marketing copy, not paraphrasable content).
+The landing page is implemented (index.html + style.css + script.js + assets/img/); docs/site-rehberi.md remains the copy source of truth for any future content edits.
 
 ## What this is
 
@@ -41,3 +41,4 @@ Before publishing to GitHub Pages, replace these placeholders (never guess real 
 - `index.html` head: Microsoft Clarity Project ID (currently `YOUR_CLARITY_PROJECT_ID`)
 - `script.js`: Formspree endpoint (currently `https://formspree.io/f/XXXXXXXX`)
 - GitHub repo settings → Pages: set source to the `main` branch, root folder
+- Footer has no YouTube channel link by design (no real URL was available) — add yours in `index.html`'s `<footer>` before publishing if you want one.
