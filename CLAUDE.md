@@ -33,3 +33,11 @@ Key implementation points:
 
 - All user-facing copy is in Turkish and must match [docs/site-rehberi.md](docs/site-rehberi.md) exactly (hero headline/subhead, mythology story blocks, modal text) — this is marketing copy under test, not placeholder text to improve on.
 - Analytics IDs (GA4, Clarity) are placeholders in the guide — treat any hardcoded placeholder ID found in code as a signal to check with the user before deploy, not a bug to silently "fix."
+
+## Deploy checklist
+
+Before publishing to GitHub Pages, replace these placeholders (never guess real values for these):
+- `index.html` head: GA4 Measurement ID (currently `G-XXXXXXXXXX`, appears twice)
+- `index.html` head: Microsoft Clarity Project ID (currently `YOUR_CLARITY_PROJECT_ID`)
+- `script.js`: Formspree endpoint (currently `https://formspree.io/f/XXXXXXXX`)
+- GitHub repo settings → Pages: set source to the `main` branch, root folder

@@ -291,3 +291,12 @@ img { max-width: 100%; display: block; }
 
 .smoke-test-message--success { color: #6fe08a; }
 .smoke-test-message--error { color: #ff6b6b; }
+
+/* Footer */
+.site-footer {
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
