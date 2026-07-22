@@ -36,11 +36,10 @@ Key implementation points:
 
 ## Deploy checklist
 
-Before publishing to GitHub Pages, replace these placeholders (never guess real values for these):
-- `index.html` head: GA4 Measurement ID (currently `G-XXXXXXXXXX`, appears twice)
-- `index.html` head: Microsoft Clarity Project ID (currently `YOUR_CLARITY_PROJECT_ID`)
-- `script.js`: Supabase Project (API) URL (currently `https://YOUR_PROJECT_REF.supabase.co`)
-- `script.js`: Supabase Publishable (anon) key (currently `YOUR_SUPABASE_ANON_KEY`)
+Live at https://psymore.github.io/mythos-trance/ (repo: github.com/psymore/mythos-trance, GitHub Pages deploying from the `master` branch, root folder). Remaining placeholders (never guess real values for these):
+- ~~`index.html` head: GA4 Measurement ID~~ — done (`G-6JFXYJS6KR`).
+- `index.html` head: Microsoft Clarity Project ID (currently `YOUR_CLARITY_PROJECT_ID`, still a placeholder).
+- ~~`script.js`: Supabase Project (API) URL~~ — done.
+- ~~`script.js`: Supabase Publishable (anon) key~~ — done.
 - Supabase `signups` table: do not add SELECT/UPDATE/DELETE policies for the `anon` role — the anon key is safely embedded in client JS only because RLS restricts it to INSERT-only (see `docs/supabase-schema.sql`); adding a read policy would make every captured email publicly readable via that key.
-- GitHub repo settings → Pages: set source to the `main` branch, root folder
 - Footer has no YouTube channel link by design (no real URL was available) — add yours in `index.html`'s `<footer>` before publishing if you want one.
