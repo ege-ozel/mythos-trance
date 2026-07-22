@@ -1,7 +1,8 @@
 (function () {
   'use strict';
 
-  var FORMSPREE_ENDPOINT = 'https://formspree.io/f/XXXXXXXX'; // TODO: replace with your real Formspree form ID
+  var SUPABASE_URL = 'https://YOUR_PROJECT_REF.supabase.co'; // TODO: replace with your real Supabase Project (API) URL
+  var SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY'; // TODO: replace with your real Supabase Publishable (anon) key
 
   var modal = document.getElementById('smoke-test-modal');
   var form = document.getElementById('smoke-test-form');
@@ -47,13 +48,18 @@
     formMessage.textContent = 'Gönderiliyor...';
     formMessage.className = 'smoke-test-message';
 
-    fetch(FORMSPREE_ENDPOINT, {
+    fetch(SUPABASE_URL + '/rest/v1/signups', {
       method: 'POST',
-      headers: { 'Accept': 'application/json' },
-      body: new FormData(form)
+      headers: {
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({ email: email })
     })
       .then(function (response) {
-        if (response.ok) {
+        if (response.status === 201) {
           formMessage.textContent = 'Teşekkürler! Kadim dünyaya katıldınız — indirim kodunuz koleksiyon çıktığında e-postanıza gelecek.';
           formMessage.className = 'smoke-test-message smoke-test-message--success';
           form.reset();
@@ -63,8 +69,12 @@
               event_label: 'Mythos_Sığınağı_Email'
             });
           }
+        } else if (response.status === 409) {
+          formMessage.textContent = 'Bu e-posta zaten listede — merak etmeyin, sıradasınız!';
+          formMessage.className = 'smoke-test-message smoke-test-message--success';
+          form.reset();
         } else {
-          throw new Error('Formspree responded with ' + response.status);
+          throw new Error('Supabase responded with ' + response.status);
         }
       })
       .catch(function () {

@@ -39,6 +39,7 @@ Key implementation points:
 Before publishing to GitHub Pages, replace these placeholders (never guess real values for these):
 - `index.html` head: GA4 Measurement ID (currently `G-XXXXXXXXXX`, appears twice)
 - `index.html` head: Microsoft Clarity Project ID (currently `YOUR_CLARITY_PROJECT_ID`)
-- `script.js`: Formspree endpoint (currently `https://formspree.io/f/XXXXXXXX`)
+- `script.js`: Supabase Project (API) URL (currently `https://YOUR_PROJECT_REF.supabase.co`)
+- `script.js`: Supabase Publishable (anon) key (currently `YOUR_SUPABASE_ANON_KEY`)
 - GitHub repo settings → Pages: set source to the `main` branch, root folder
 - Footer has no YouTube channel link by design (no real URL was available) — add yours in `index.html`'s `<footer>` before publishing if you want one.
