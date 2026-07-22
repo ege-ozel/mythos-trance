@@ -38,7 +38,7 @@ Key implementation points:
 
 Live at https://psymore.github.io/mythos-trance/ (repo: github.com/psymore/mythos-trance, GitHub Pages deploying from the `master` branch, root folder). Remaining placeholders (never guess real values for these):
 - ~~`index.html` head: GA4 Measurement ID~~ — done (`G-6JFXYJS6KR`).
-- `index.html` head: Microsoft Clarity Project ID (currently `YOUR_CLARITY_PROJECT_ID`, still a placeholder).
+- ~~`index.html` head: Microsoft Clarity Project ID~~ — done (`xqinombeoo`).
 - ~~`script.js`: Supabase Project (API) URL~~ — done.
 - ~~`script.js`: Supabase Publishable (anon) key~~ — done.
 - Supabase `signups` table: do not add SELECT/UPDATE/DELETE policies for the `anon` role — the anon key is safely embedded in client JS only because RLS restricts it to INSERT-only (see `docs/supabase-schema.sql`); adding a read policy would make every captured email publicly readable via that key.
