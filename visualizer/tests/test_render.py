@@ -1,6 +1,7 @@
 import contextlib
 import io
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -120,6 +121,18 @@ class RenderTests(unittest.TestCase):
             code = main(["report", "--audio", str(self.audio)])
         self.assertEqual(code, 0)
         self.assertRegex(output.getvalue(), r"0:00\s+kick=\s*12\s+bass=\d\.\d\d\s+energy=\d\.\d\d")
+
+    @unittest.skipUnless(sys.platform == "win32", "only Windows refuses to replace an open file")
+    def test_open_destination_keeps_the_new_video(self):
+        self.run_main("preview", "--start", "0", "--seconds", "1")
+        with open(self.out, "rb"):  # a player showing the previous preview
+            code, output = self.run_main("preview", "--start", "0", "--seconds", "2")
+        self.assertEqual(code, 0)
+        saved = self.out.with_name("çıktı_2.mp4")
+        self.assertIn(f"Hazır: {saved}", output)
+        self.assertIn("Duration: 00:00:02.0", probe(saved))
+        self.assertIn("Duration: 00:00:01.0", probe(self.out))
+        self.assertEqual(list(self.folder.glob("*.partial.mp4")), [])
 
     def test_failed_encode_leaves_nothing(self):
         out = self.folder / "bozuk.mp4"

@@ -36,7 +36,7 @@ def iter_frames(engine, features: AudioFeatures, start: int, count: int) -> Iter
 def encode(frames: Iterable[np.ndarray], out_path: Path, audio_path: Path,
            start_seconds: float, duration: float,
            size: tuple[int, int] = (1920, 1080), fps: int = 30) -> Path:
-    """Pipe frames and the matching stretch of audio into an MP4."""
+    """Pipe frames and the matching stretch of audio into an MP4; return where it landed."""
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     partial = out_path.with_name(out_path.stem + ".partial.mp4")
@@ -75,7 +75,6 @@ def encode(frames: Iterable[np.ndarray], out_path: Path, audio_path: Path,
                 errors.seek(0)
                 message = errors.read().decode("utf-8", "replace").strip()
                 raise RuntimeError(f"ffmpeg failed (exit code {code}):\n{message}")
-            os.replace(partial, out_path)
         except BaseException:
             process.kill()
             process.wait()
@@ -83,7 +82,21 @@ def encode(frames: Iterable[np.ndarray], out_path: Path, audio_path: Path,
                 process.stdin.close()
             partial.unlink(missing_ok=True)
             raise
-    return out_path
+    return _publish(partial, out_path)
+
+
+def _publish(partial: Path, out_path: Path) -> Path:
+    """Give a finished video its name; never lose it because that name is in use."""
+    try:
+        os.replace(partial, out_path)
+        return out_path
+    except PermissionError:  # Windows: the old file is open, e.g. in a player
+        number = 2
+        while (spare := out_path.with_name(f"{out_path.stem}_{number}{out_path.suffix}")).exists():
+            number += 1
+        os.rename(partial, spare)
+        print(f"{out_path.name} açık olduğu için video {spare.name} adıyla kaydedildi.")
+        return spare
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -122,8 +135,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.mode == "still":
             _save_still(next(frames), scene, out_path, args.debug_masks)
         else:
-            encode(_with_progress(frames, count), out_path, args.audio,
-                   start / features.fps, count / features.fps, fps=features.fps)
+            out_path = encode(_with_progress(frames, count), out_path, args.audio,
+                              start / features.fps, count / features.fps, fps=features.fps)
     print(f"Hazır: {out_path}")
     return 0
 

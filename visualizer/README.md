@@ -41,7 +41,7 @@ Tüm parça:
 python -m visualizer.render full --audio "C:\yol\parca.wav"
 ```
 
-Çıktılar `visualizer/out/` altına yazılır; `--out` ile başka yer seçilir. Yarıda kalan render dosya bırakmaz.
+Çıktılar `visualizer/out/` altına yazılır; `--out` ile başka yer seçilir. Hata veya Ctrl+C ile yarıda kalan render dosya bırakmaz; konsolu kapatmak gibi zorla durdurmalarda `.partial.mp4` kalabilir. Hedef video bir oynatıcıda açıksa yenisi `_2` gibi numaralı bir adla kaydedilir.
 
 ## Başka bir tanrı eklemek
 
