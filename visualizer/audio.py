@@ -1,0 +1,144 @@
+"""Whole-track analysis: one set of reactive values per video frame."""
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+from scipy import signal
+from scipy.ndimage import uniform_filter1d
+
+SPECTRUM_BANDS = 48
+
+_NO_KICK_AGE = 1000.0
+_KICK_DECAY = 0.12
+_FFT_SIZE = 4096
+_SPECTRUM_RANGE_DB = 48.0
+_SPECTRUM_FALL = 0.82
+_FLOOR = 1e-6
+
+
+@dataclass(frozen=True)
+class FrameFeatures:
+    kick: float
+    kick_age: float
+    bass: float
+    energy: float
+    spectrum: np.ndarray
+
+
+@dataclass(frozen=True)
+class AudioFeatures:
+    fps: int
+    kick: np.ndarray
+    kick_age: np.ndarray
+    bass: np.ndarray
+    energy: np.ndarray
+    spectrum: np.ndarray
+    kick_times: np.ndarray
+
+    @property
+    def frames(self) -> int:
+        return len(self.kick)
+
+    def at(self, index: int) -> FrameFeatures:
+        return FrameFeatures(float(self.kick[index]), float(self.kick_age[index]),
+                             float(self.bass[index]), float(self.energy[index]),
+                             self.spectrum[index])
+
+
+def analyze(samples: np.ndarray, sample_rate: int, fps: int = 30) -> AudioFeatures:
+    mono = np.asarray(samples, dtype=np.float64)
+    if mono.ndim == 2:
+        mono = mono.mean(axis=1)
+    frames = -(-len(mono) * fps // sample_rate)
+
+    kick_times = _detect_kicks(mono, sample_rate)
+    kick_age = _kick_ages(kick_times, frames, fps)
+    rms = _frame_rms(_bandpass(mono, sample_rate, 110, 300), sample_rate, fps, frames)
+
+    return AudioFeatures(
+        fps=fps,
+        kick=np.exp(-kick_age / _KICK_DECAY),
+        kick_age=kick_age,
+        bass=_normalise(_follow(rms, fps, attack=0.03, release=0.2), 98),
+        energy=_normalise(uniform_filter1d(rms, int(round(1.5 * fps)), mode="nearest"), 90),
+        spectrum=_spectrum(mono, sample_rate, fps, frames),
+        kick_times=kick_times,
+    )
+
+
+def analyze_file(path: Path, fps: int = 30) -> AudioFeatures:
+    samples, sample_rate = sf.read(path, dtype="float64", always_2d=True)
+    return analyze(samples, sample_rate, fps)
+
+
+def _bandpass(mono: np.ndarray, sample_rate: int, low: float, high: float) -> np.ndarray:
+    sos = signal.butter(4, [low, high], "bandpass", fs=sample_rate, output="sos")
+    return signal.sosfiltfilt(sos, mono)
+
+
+def _detect_kicks(mono: np.ndarray, sample_rate: int) -> np.ndarray:
+    hop = sample_rate // 200  # 5 ms
+    band = _bandpass(mono, sample_rate, 35, 70)
+    power = uniform_filter1d(band * band, int(sample_rate * 0.01), mode="constant")
+    envelope = np.sqrt(np.maximum(power[::hop], 0.0))
+    onset = np.maximum(0.0, np.diff(envelope, prepend=0.0))
+    threshold = max(0.3 * np.percentile(onset, 99),
+                    0.10 * np.percentile(envelope, 98), 1e-4)
+    spacing = int(np.ceil(0.34 * sample_rate / hop))
+    peaks, _ = signal.find_peaks(onset, height=threshold, distance=spacing)
+    return peaks * hop / sample_rate
+
+
+def _kick_ages(kick_times: np.ndarray, frames: int, fps: int) -> np.ndarray:
+    times = np.arange(frames) / fps
+    latest = np.searchsorted(kick_times, times + 0.5 / fps, side="right") - 1
+    ages = np.full(frames, _NO_KICK_AGE)
+    started = latest >= 0
+    ages[started] = np.maximum(times[started] - kick_times[latest[started]], 0.0)
+    return ages
+
+
+def _frame_rms(band: np.ndarray, sample_rate: int, fps: int, frames: int) -> np.ndarray:
+    edges = np.minimum(np.arange(frames + 1) * sample_rate // fps, len(band))
+    total = np.concatenate([[0.0], np.cumsum(band * band)])
+    counts = np.maximum(np.diff(edges), 1)
+    return np.sqrt(np.maximum(np.diff(total[edges]), 0.0) / counts)
+
+
+def _follow(values: np.ndarray, fps: int, attack: float, release: float) -> np.ndarray:
+    rise, fall = np.exp(-1.0 / (fps * attack)), np.exp(-1.0 / (fps * release))
+    out = np.empty_like(values)
+    level = 0.0
+    for i, value in enumerate(values):
+        keep = rise if value > level else fall
+        level = value + (level - value) * keep
+        out[i] = level
+    return out
+
+
+def _normalise(values: np.ndarray, percentile: float) -> np.ndarray:
+    return np.clip(values / max(np.percentile(values, percentile), _FLOOR), 0.0, 1.0)
+
+
+def _spectrum(mono: np.ndarray, sample_rate: int, fps: int, frames: int) -> np.ndarray:
+    edges = np.geomspace(40.0, 14000.0, SPECTRUM_BANDS + 1) * _FFT_SIZE / sample_rate
+    bins = _FFT_SIZE // 2 + 1
+    first = np.minimum(np.floor(edges[:-1]).astype(int), bins - 1)
+    last = np.minimum(np.maximum(np.ceil(edges[1:]).astype(int), first + 1), bins)
+    window = np.hanning(_FFT_SIZE)
+    padded = np.pad(mono, _FFT_SIZE)
+
+    levels = np.empty((frames, SPECTRUM_BANDS))
+    for i in range(frames):
+        start = i * sample_rate // fps + _FFT_SIZE // 2  # window centred on the frame
+        power = np.abs(np.fft.rfft(padded[start:start + _FFT_SIZE] * window)) ** 2
+        total = np.concatenate([[0.0], np.cumsum(power)])
+        levels[i] = np.sqrt(np.maximum(total[last] - total[first], 0.0) / (last - first))
+
+    reference = max(np.percentile(levels, 99.5), _FLOOR)
+    decibels = 20.0 * np.log10(np.maximum(levels, 1e-12) / reference)
+    values = np.clip(1.0 + decibels / _SPECTRUM_RANGE_DB, 0.0, 1.0)
+    for i in range(1, frames):
+        values[i] = np.maximum(values[i], values[i - 1] * _SPECTRUM_FALL)
+    return values.astype(np.float32)
