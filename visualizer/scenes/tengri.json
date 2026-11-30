@@ -1,0 +1,37 @@
+{
+  "image": "../../docs/thumbnails-feeling/1.1.1Tengri.png",
+  "source_size": [1672, 941],
+  "points": {
+    "eye": [836, 333],
+    "iris_radius": 88,
+    "staff": [863, 523],
+    "bead": [838, 886]
+  },
+  "masks": {
+    "title_boxes": [[150, 8, 1525, 108], [495, 715, 1190, 848]],
+    "title_threshold": 0.35,
+    "nebula": [
+      [[120, 110], [640, 110], [700, 300], [780, 520], [600, 600], [250, 600], [120, 420]],
+      [[1550, 110], [1030, 110], [975, 300], [900, 520], [1080, 620], [1420, 620], [1550, 420]]
+    ],
+    "sky": [[0, 0], [1672, 0], [1672, 590], [0, 590]],
+    "fog": [[0, 610], [1672, 610], [1672, 770], [0, 770]],
+    "keep_eye": {"center": [836, 335], "radius": [270, 115]},
+    "keep_figure": [[780, 515], [885, 505], [890, 660], [960, 720], [720, 720], [790, 650]]
+  },
+  "spectrum": {"inner": 52, "outer": 520, "half_height": 30},
+  "effects": {
+    "flow_px": 3.0,
+    "bass_flow_px": 6.0,
+    "bass_glow": 0.22,
+    "star_twinkle": 0.35,
+    "eye_breath": 0.08,
+    "breath_period": 7.0,
+    "fog_opacity": 0.18,
+    "kick_glow": 0.45,
+    "ring_speed": 900,
+    "ring_reach": 520,
+    "ring_opacity": 0.35,
+    "staff_glow": 0.3
+  }
+}
