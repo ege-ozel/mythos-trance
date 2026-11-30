@@ -8,6 +8,7 @@ const float TAU = 6.28318530718;
 
 uniform sampler2D u_image;
 uniform sampler2D u_masks;  // r nebula, g sky, b fog, a title lock
+uniform sampler2D u_stars;  // r star pixel, g random value per star
 uniform vec2 u_resolution;
 
 uniform float u_time;
@@ -85,29 +86,21 @@ void main() {
     float bass = u_bass * gate;
 
     // 1. Nebula flow
-    vec2 drift = vec2(fbm(vec3(p / 150.0, u_time * 0.11)),
-                      fbm(vec3(p / 150.0 + 37.0, u_time * 0.11))) - 0.5;
+    vec2 drift = vec2(fbm(vec3(p / 150.0, u_time * 0.2)),
+                      fbm(vec3(p / 150.0 + 37.0, u_time * 0.2))) - 0.5;
     vec2 offset = clamp(drift * 2.6, -1.0, 1.0)
                   * (u_flow_px + u_bass_flow_px * bass) * nebula;
     vec2 q = p + offset;
     vec3 colour = texture(u_image, q / u_resolution).rgb;
 
-    // 3. Star detection happens on the picture before any light is added
-    float around = 0.0;
-    for (int i = 0; i < 8; i++) {
-        float angle = TAU * float(i) / 8.0;
-        around += luminance(texture(u_image, (q + 4.0 * vec2(cos(angle), sin(angle)))
-                                             / u_resolution).rgb);
-    }
-    float star = smoothstep(0.08, 0.25, luminance(colour) - around / 8.0);
+    // 2. Nebula brightness (screened, so bright colours do not clip and change hue)
+    colour = screen(colour, colour * u_bass_glow * bass * nebula);
 
-    // 2. Nebula brightness
-    colour *= 1.0 + u_bass_glow * bass * nebula;
-
-    // 3. Star twinkle, each star with its own phase and speed
-    float phase = noise(vec3(q / 11.0, 3.0)) * TAU * 3.0;
-    float speed = 1.2 + 2.0 * noise(vec3(q / 23.0, 9.0));
-    colour *= 1.0 + u_star_twinkle * star * masks.g * sin(u_time * speed + phase);
+    // 3. Star twinkle, each star as a whole with its own phase and speed
+    vec2 star = texture(u_stars, q / u_resolution).rg;
+    float speed = 1.2 + 2.0 * fract(star.g * 7.31);
+    float twinkle = u_star_twinkle * star.r * masks.g * sin(u_time * speed + star.g * TAU);
+    colour += colour * twinkle * (twinkle > 0.0 ? 1.0 - colour : vec3(1.0));
 
     float eye_distance = distance(p, u_eye);
 
@@ -124,7 +117,9 @@ void main() {
 
     // 6. Kick light at the eye and the staff
     float iris_light = exp(-square(eye_distance / (1.4 * u_iris)));
-    colour = screen(colour, vec3(0.72, 0.80, 1.0) * u_kick_glow * u_kick * gate * iris_light);
+    // Mostly lifts what is already painted there, so the dark pupil stays dark.
+    vec3 iris_tone = colour * 1.1 + vec3(0.72, 0.80, 1.0) * 0.12;
+    colour = screen(colour, iris_tone * u_kick_glow * u_kick * gate * iris_light);
     float staff_distance = distance(p, u_staff);
     float staff_light = exp(-square(staff_distance / 40.0))
                         * (1.0 - smoothstep(60.0, 80.0, staff_distance));
@@ -135,7 +130,7 @@ void main() {
     float ring = exp(-square((eye_distance - radius) / 5.0))
                  * u_ring_opacity * exp(-3.5 * u_kick_age) * gate
                  * (1.0 - smoothstep(0.75 * u_ring_reach, u_ring_reach, eye_distance));
-    colour = screen(colour, vec3(0.70, 0.80, 1.0) * ring);
+    colour = screen(colour, vec3(0.50, 0.68, 1.0) * ring);
 
     // 8. Frequency lines mirrored from the bead, low bands nearest
     float along = abs(p.x - u_bead.x);

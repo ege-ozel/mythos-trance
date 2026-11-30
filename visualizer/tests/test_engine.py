@@ -4,6 +4,7 @@ from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
+from PIL import Image, ImageDraw
 
 from visualizer.audio import SPECTRUM_BANDS, FrameFeatures
 from visualizer.engine import Engine
@@ -138,6 +139,48 @@ class EngineTests(unittest.TestCase):
         self.assertGreater(len(columns), 0)
         distance = np.abs(columns + 0.5 - 320)
         self.assertTrue(np.all((distance >= 19) & (distance <= 25)))
+
+    def test_twinkle_picks_points_not_filaments(self):
+        picture = Image.new("RGB", (640, 360))
+        draw = ImageDraw.Draw(picture)
+        draw.rectangle((304, 208, 307, 211), fill=(150, 150, 150))  # one star
+        for angle, y in ((0.0, 60), (22.5, 90), (67.5, 60)):  # filaments
+            x = 60 if angle < 45 else 480
+            run, rise = 120 * np.cos(np.radians(angle)), 120 * np.sin(np.radians(angle))
+            draw.line((x, y, x + run, y + rise), fill=(200, 200, 200), width=3)
+        image = np.asarray(picture)
+        engine = self.engine(small_scene({**STILL, "star_twinkle": 0.35}, image=image))
+
+        frames = np.stack([engine.render(t, QUIET)[:, :, 0] for t in np.arange(0, 6, 0.4)])
+        change = np.abs(frames.astype(int) - image[:, :, 0].astype(int))
+        lines = image[:, :, 0] == 200
+        for x, y in ((60, 60), (60, 90), (480, 60), (180, 60), (171, 136), (526, 171)):
+            lines[max(y - 10, 0):y + 11, x - 10:x + 11] = False  # line ends are points
+        self.assertLess(change[:, lines].mean(), 1.0)
+
+        star = frames[:, 208:212, 304:308].astype(int)
+        self.assertGreater(np.ptp(star.mean(axis=(1, 2))), 30)  # it twinkles
+        self.assertLessEqual(np.ptp(star, axis=(1, 2)).max(), 2)  # as one point
+
+    def test_twinkle_leaves_no_dark_patches(self):
+        image = np.full((360, 640, 3), 100, np.uint8)
+        image[208:212, 304:308] = 150
+        engine = self.engine(small_scene({**STILL, "star_twinkle": 0.35}, image=image))
+        frames = np.stack([engine.render(t, QUIET)[200:220, 296:316, 0]
+                           for t in np.arange(0, 6, 0.4)]).astype(int)
+        self.assertGreaterEqual(frames.min(), 98)  # never darker than the sky around it
+        self.assertGreater(np.ptp(frames[:, 8:12, 8:12].mean(axis=(1, 2))), 10)
+
+    def test_kick_light_keeps_dark_detail_dark(self):
+        image = np.zeros((360, 640, 3), np.uint8)
+        image[:, 320:] = 100
+        engine = self.engine(small_scene({**STILL, "kick_glow": 0.45}, image=image))
+        calm = engine.render(1.0, features(0.0, energy=1.0))
+        hit = engine.render(1.0, features(0.0, energy=1.0, kick=1.0, kick_age=0.0))
+        changed = difference(hit, calm)
+        dark, lit = changed[150, 315], changed[150, 325]
+        self.assertTrue(5 < dark < 30, f"dark pixel changed by {dark}")
+        self.assertGreater(lit, 1.5 * dark)
 
     def test_tengri_kick_is_not_a_flash(self):
         config = json.loads(TENGRI.read_text(encoding="utf-8"))

@@ -6,6 +6,7 @@ import numpy as np
 
 from visualizer.audio import FrameFeatures
 from visualizer.scene import Scene
+from visualizer.stars import star_map
 
 _SHADERS = Path(__file__).parent / "shaders"
 
@@ -22,11 +23,13 @@ class Engine:
             corners = np.array([-1, -1, 1, -1, -1, 1, 1, 1], dtype="f4")
             self._quad = self._ctx.buffer(corners.tobytes())
             self._vao = self._ctx.vertex_array(self._program, [(self._quad, "2f", "in_position")])
-            self._textures = [self._texture(scene.image), self._texture(scene.masks)]
+            stars = self._texture(star_map(scene.image))
+            stars.filter = (moderngl.NEAREST, moderngl.NEAREST)  # one value per star
+            self._textures = [self._texture(scene.image), self._texture(scene.masks), stars]
             self._colour = self._ctx.renderbuffer(self._size, components=3)
             self._target = self._ctx.framebuffer(color_attachments=[self._colour])
 
-            self._set(u_image=0, u_masks=1, u_resolution=self._size,
+            self._set(u_image=0, u_masks=1, u_stars=2, u_resolution=self._size,
                       u_eye=scene.eye, u_staff=scene.staff, u_bead=scene.bead,
                       u_iris=scene.iris_radius,
                       u_lines=(scene.spectrum["inner"], scene.spectrum["outer"],

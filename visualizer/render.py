@@ -46,10 +46,10 @@ def encode(frames: Iterable[np.ndarray], out_path: Path, audio_path: Path,
         "-r", str(fps), "-i", "-",
         "-ss", f"{start_seconds:.6f}", "-t", f"{duration:.6f}", "-i", str(audio_path),
         "-map", "0:v:0", "-map", "1:a:0",
-        "-vf", "scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p",
+        # Convert with the BT.709 matrix and say so on every colour tag.
+        "-vf", "scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p,"
+               "setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709",
         "-c:v", "libx264", "-preset", "medium", "-crf", "17",
-        "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
-        "-color_range", "tv",
         "-c:a", "aac", "-b:a", "320k", "-t", f"{duration:.6f}",
         "-movflags", "+faststart", str(partial),
     ]

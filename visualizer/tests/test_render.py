@@ -51,7 +51,8 @@ class RenderTests(unittest.TestCase):
         code, _ = self.run_main("preview", "--start", "2", "--seconds", "1")
         self.assertEqual(code, 0)
         info = probe(self.out)
-        for expected in ("1920x1080", "30 fps", "bt709", "yuv420p", "Audio: aac",
+        # One "bt709" in the brackets means matrix, primaries and transfer all agree.
+        for expected in ("1920x1080", "30 fps", "yuv420p(tv, bt709, progressive)", "Audio: aac",
                          "Duration: 00:00:01.0"):
             self.assertIn(expected, info)
 

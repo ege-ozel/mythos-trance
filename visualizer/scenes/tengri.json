@@ -8,7 +8,7 @@
     "bead": [838, 886]
   },
   "masks": {
-    "title_boxes": [[150, 8, 1525, 108], [495, 715, 1190, 848]],
+    "title_boxes": [[150, 8, 1525, 108], [495, 724, 1190, 848]],
     "title_threshold": 0.35,
     "nebula": [
       [[120, 110], [640, 110], [700, 300], [780, 520], [600, 600], [250, 600], [120, 420]],
@@ -21,17 +21,17 @@
   },
   "spectrum": {"inner": 52, "outer": 520, "half_height": 30},
   "effects": {
-    "flow_px": 3.0,
-    "bass_flow_px": 6.0,
-    "bass_glow": 0.22,
+    "flow_px": 6.0,
+    "bass_flow_px": 9.0,
+    "bass_glow": 0.35,
     "star_twinkle": 0.35,
     "eye_breath": 0.08,
     "breath_period": 7.0,
     "fog_opacity": 0.18,
-    "kick_glow": 0.45,
+    "kick_glow": 0.6,
     "ring_speed": 900,
     "ring_reach": 520,
-    "ring_opacity": 0.35,
-    "staff_glow": 0.3
+    "ring_opacity": 0.5,
+    "staff_glow": 0.45
   }
 }
