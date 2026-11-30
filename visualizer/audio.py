@@ -11,6 +11,7 @@ SPECTRUM_BANDS = 48
 
 _NO_KICK_AGE = 1000.0
 _KICK_DECAY = 0.12
+_KICK_RISE = 2.0  # level just after a hit, against the quietest moment just before it
 _FFT_SIZE = 4096
 _SPECTRUM_RANGE_DB = 48.0
 _SPECTRUM_FALL = 0.82
@@ -85,9 +86,24 @@ def _detect_kicks(mono: np.ndarray, sample_rate: int) -> np.ndarray:
     onset = np.maximum(0.0, np.diff(envelope, prepend=0.0))
     threshold = max(0.3 * np.percentile(onset, 99),
                     0.10 * np.percentile(envelope, 98), 1e-4)
-    spacing = int(np.ceil(0.34 * sample_rate / hop))
-    peaks, _ = signal.find_peaks(onset, height=threshold, distance=spacing)
+    rate = sample_rate / hop
+    struck = _struck(onset, envelope, threshold, rate)
+    peaks, _ = signal.find_peaks(struck, height=threshold, distance=int(np.ceil(0.34 * rate)))
     return peaks * hop / sample_rate
+
+
+def _struck(onset: np.ndarray, envelope: np.ndarray, threshold: float,
+            rate: float) -> np.ndarray:
+    """Onsets where the level jumps, not the ripple of a sustained bass note."""
+    after, before = int(round(0.1 * rate)), int(round(0.2 * rate))
+    candidates, _ = signal.find_peaks(onset, height=threshold)
+    kept = np.zeros_like(onset)
+    for i in candidates:
+        loudest = envelope[i:i + after].max()
+        quietest = envelope[max(i - before, 0):i + 1].min()
+        if loudest >= _KICK_RISE * quietest:
+            kept[i] = onset[i]
+    return kept
 
 
 def _kick_ages(kick_times: np.ndarray, frames: int, fps: int) -> np.ndarray:

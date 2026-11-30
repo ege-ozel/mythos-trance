@@ -51,6 +51,23 @@ class AnalyzeTests(unittest.TestCase):
         f = analyze(0.5 * np.sin(2 * np.pi * 55 * t) * fade, 48000)
         self.assertEqual(len(f.kick_times), 0)
 
+    def test_rippling_sub_bass_is_not_a_kick(self):
+        # Two sustained notes beating against each other: the level ripples quickly
+        # (about 1.7x from trough to peak) but nothing strikes.
+        t = np.arange(48000 * 10) / 48000
+        notes = 0.3 * np.sin(2 * np.pi * 42 * t) + 0.08 * np.sin(2 * np.pi * 62 * t)
+        fade = np.clip(np.minimum(t / 2, (10 - t) / 2), 0, 1)
+        f = analyze(notes * fade, 48000)
+        steady = (f.kick_times > 2.5) & (f.kick_times < 7.5)  # the ramps do change level
+        self.assertEqual(int(steady.sum()), 0)
+
+    def test_kicks_found_over_sustained_bass(self):
+        samples, times = kick_track()
+        t = np.arange(len(samples)) / 48000
+        f = analyze(samples + 0.2 * np.sin(2 * np.pi * 48 * t), 48000)
+        self.assertEqual(len(f.kick_times), len(times))
+        self.assertLess(np.max(np.abs(f.kick_times - times)), 0.03)
+
     def test_energy_follows_loudness(self):
         t = np.arange(48000 * 20) / 48000
         gain = np.where(t < 10, 0.05, 0.5)
