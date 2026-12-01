@@ -1,0 +1,80 @@
+{
+  "common": "Use the attached image as the exact reference for art style, color palette, lighting and level of detail. Create ONE separate animation layer from this artwork. Landscape 16:9, same framing as the reference. No text, no letters, no numbers, no logo, no frame, no border, no watermark. Show only what is described below and nothing else.",
+  "roles": {
+    "gok": {
+      "key": "opaque",
+      "background": "",
+      "layer": {"tint": 1.0, "scale": 1.12, "anchor": "centre",
+                "motions": [{"kind": "sway", "degrees": 2, "period": 120},
+                            {"kind": "energy_glow", "amount": 0.1}],
+                "effects": {"twinkle": 0.35}}
+    },
+    "isik": {
+      "key": "black",
+      "background": "Pure black (#000000) background everywhere else, with no stars, no haze and no gradient on the black.",
+      "layer": {"tint": 1.0, "blend": "screen", "scale": 1.0, "anchor": "centre",
+                "motions": [{"kind": "breathe", "amount": 0.012, "period": 11}],
+                "effects": {"bass_glow": 0.25}}
+    },
+    "bulut": {
+      "key": "black",
+      "background": "Pure black (#000000) background everywhere else, with no stars and no gradient on the black.",
+      "layer": {"tint": 0.7, "blend": "screen", "opacity": 0.85, "scale": 1.08, "anchor": "bottom",
+                "motions": [{"kind": "drift", "x": 28, "period": 53}],
+                "effects": {"ripple": 3.0}}
+    },
+    "uzak": {
+      "key": "green",
+      "background": "Everything else must be a perfectly flat, solid pure green (#00FF00) background, with no sky, no clouds, no glow and no gradient on the green. Crisp edges, no green colors inside the objects.",
+      "layer": {"tint": 0.4, "scale": 1.03, "anchor": "centre",
+                "motions": [{"kind": "drift", "y": 7, "period": 19},
+                            {"kind": "drift", "x": 6, "period": 47},
+                            {"kind": "bass_lift", "px": 3}]}
+    },
+    "ana": {
+      "key": "green",
+      "background": "Everything else must be a perfectly flat, solid pure green (#00FF00) background, with no sky, no glow and no gradient on the green. Crisp edges, no green colors on the figure.",
+      "layer": {"tint": 0.0, "scale": 1.0, "anchor": "bottom",
+                "motions": [{"kind": "breathe", "amount": 0.006, "period": 13}]}
+    },
+    "on": {
+      "key": "green",
+      "background": "Everything else must be a perfectly flat, solid pure green (#00FF00) background, with no sky, no glow and no gradient on the green. Crisp edges, no green colors inside the objects.",
+      "layer": {"tint": 0.3, "scale": 1.08, "anchor": "bottom",
+                "motions": [{"kind": "drift", "x": 16, "period": 31},
+                            {"kind": "breathe", "amount": 0.015, "period": 43},
+                            {"kind": "bass_lift", "px": 5}]}
+    }
+  },
+  "scene": {
+    "spectrum": {"inner": 0, "outer": 0, "half_height": 30},
+    "accents": {"kick_glow": 0.6, "ring_speed": 900, "ring_reach": 520, "ring_opacity": 0.0,
+                "staff_glow": 0.35, "sparks": 1.0},
+    "motif": ["ram_horn", "eye", "tree", "wolf_mouth", "ram_horn"],
+    "colours": {
+      "calm": [[110, 88, 220], [72, 70, 175]],
+      "ice": [110, 150, 255],
+      "violet": [175, 105, 250],
+      "flash": [[40, 240, 220], [80, 150, 255], [205, 90, 255], [80, 150, 255]],
+      "flash_bars": 4,
+      "hue": {"calm": 12, "ice": 0, "violet": 25},
+      "fade": 0.9,
+      "hue_fade_bars": 1,
+      "release_bars": 1
+    },
+    "symbols": {
+      "scale": 1.1,
+      "opacity": 0.72,
+      "items": [
+        {"at": [0.31, 0.16], "radius": 0.024, "shape": "ram_horn"},
+        {"at": [0.69, 0.16], "radius": 0.024, "shape": "swirl"},
+        {"at": [0.19, 0.33], "radius": 0.019, "shape": "drum"},
+        {"at": [0.81, 0.33], "radius": 0.019, "shape": "spiral"},
+        {"at": [0.34, 0.50], "radius": 0.017, "shape": "tree"},
+        {"at": [0.66, 0.50], "radius": 0.017, "shape": "wolf_mouth"},
+        {"at": [0.13, 0.20], "radius": 0.015, "shape": "star"},
+        {"at": [0.87, 0.20], "radius": 0.015, "shape": "sun"}
+      ]
+    }
+  }
+}

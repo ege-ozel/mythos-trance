@@ -9,8 +9,8 @@ Bir tanrının kapak görselini, parçasına tepki veren 1920×1080, 30 fps bir 
 | `art/kapaklar/` | Tanrı kapakları (git dışında; site görselleri de buradan üretilir) |
 | `art/katmanlar/<tanrı>/` | Sahne katmanları (git dışında) |
 | `art/denemeler/` | Kullanılmayan deneme görselleri (git dışında) |
-| `visualizer/` | Kod; `scenes/` sahne ayarları, `shaders/` GPU kodu, `tests/` testler |
-| `visualizer/notlar/` | [v1 önizleme notları](notlar/v1-onizleme.md), [v2 notları](notlar/v2-deneme.md) ve [katman talimatları](notlar/katman-talimatlari.md) |
+| `visualizer/` | Kod; `scenes/` sahne ayarları, `shaders/` GPU kodu, `series/` yeni tanrı hazırlama araçları (`python -m visualizer.series`), `tests/` testler |
+| `visualizer/notlar/` | [v1 önizleme notları](notlar/v1-onizleme.md), [v2 notları](notlar/v2-deneme.md), [seri otomasyonu](notlar/seri-otomasyonu.md) ve [katman talimatları](notlar/katman-talimatlari.md) |
 | `visualizer/out/` | Render çıktıları (git dışında); `v1-onizleme/` ilk deneme, `v2-deneme/` ikinci sürüm denemeleri, `arsiv/` ara kareler |
 
 ## Gerekenler
@@ -77,9 +77,10 @@ Semboller kodla çizilir: `draw: symbols` listesinde her öğeye bir `shape` ver
 
 İkisi de isteğe bağlıdır; yazılmazsa sahne tek renkte ve motifsiz çizilir.
 
-- `colours`: ara bölüm için boncuktaki ve uçtaki renk (`calm`), ana bölümlerin iki rengi buz mavisi (`ice`) ve mor (`violet`); kick ışığının neon renk döngüsü (`flash` renk listesi, döngü `flash_bars` bar sürer ve her bölümde baştan başlar); arka plan ton kayması derecesi (`hue`); bölüme giriş süreleri (`fade` saniye, arka plan için `hue_fade_bars` bar) ve çıkış süresi (`release_bars`). Bölümler kick'lerden bulunur; bölüm içinde alt motifte boncuktan uca bir buz mavisi–mor gradyan durmadan kayar ve her 8 barda iki uç yer değiştirir. Çizilen semboller aynı gradyanı gözden dışa doğru alır (en yakın sembol boncuktaki, en uzak olan uçtaki renk).
+- `colours`: ara bölüm için boncuktaki ve uçtaki renk (`calm`), ana bölümlerin iki rengi buz mavisi (`ice`) ve mor (`violet`); kick ışığının neon renk döngüsü (`flash` renk listesi, döngü `flash_bars` bar sürer ve her bölümde baştan başlar); arka plan ton kayması derecesi (`hue`); bölüme giriş süreleri (`fade` saniye, arka plan için `hue_fade_bars` bar) ve çıkış süresi (`release_bars`). İsteğe bağlı `gap_beats` (varsayılan 3), kaç vuruştan uzun kick arasının bölümü bitireceğini söyler. Bölümler kick'lerden bulunur; bölüm içinde alt motifte boncuktan uca bir buz mavisi–mor gradyan durmadan kayar ve her 8 barda iki uç yer değiştirir. Çizilen semboller aynı gradyanı gözden dışa doğru alır (en yakın sembol boncuktaki, en uzak olan uçtaki renk).
 - Katmandaki `tint` (0–1): ton kaymasından ne kadar pay alacağı.
-- `motif`: boncuktan dışa doğru en çok 5 motif (`ram_horn`, `eye`, `tree`, `wolf_mouth`). `colours` gerektirir.
+- `motif`: boncuktan dışa doğru en çok 5 motif (`ram_horn`, `eye`, `tree`, `wolf_mouth`). `colours` gerektirir. Başlığı aşağıda duran kapaklarda `motif_height` (örn. 0.7) bandı basıklaştırır.
+- `titles.boxes` içinde kutu yerine daire de yazılabilir: `{"circle": [x, y, yarıçap]}`.
 
 ## Testler
 
