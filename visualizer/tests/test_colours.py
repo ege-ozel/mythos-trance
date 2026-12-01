@@ -15,6 +15,14 @@ class SectionTests(unittest.TestCase):
         self.assertAlmostEqual(sections[0].end, 10 + 79 * BEAT)
         self.assertAlmostEqual(sections[0].beat, BEAT, places=4)
 
+    def test_a_scene_may_let_short_gaps_pass(self):
+        features = song(80, [(10, 64), (10 + 69 * BEAT, 64)])  # five beats of silence
+        self.assertEqual(len(find_sections(features)), 2)
+        (section,) = find_sections(features, gap_beats=8)
+        self.assertAlmostEqual(section.beat, BEAT, places=4)
+        config = dict(colour_config(), gap_beats=8)
+        self.assertEqual(ColourClock(features, config).sections, [section])
+
     def test_quiet_kicks_make_no_section(self):
         features = song(60, [(10, 80)], loudness=0.2)
         self.assertEqual(find_sections(features), [])

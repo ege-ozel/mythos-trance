@@ -116,7 +116,9 @@ class SceneTests(unittest.TestCase):
         self.edit(lambda c: c["layers"][0].update(tint=0.5))
         scene, _ = self.load()
         self.assertEqual(scene.colours["hue"]["violet"], 25)
-        self.assertEqual(scene.motif, ("eye", "tree"))
+        self.assertEqual((scene.motif, scene.motif_height), (("eye", "tree"), 1.0))
+        self.edit(lambda c: c.update(motif_height=0.7))
+        self.assertEqual(self.load()[0].motif_height, 0.7)
         self.assertEqual(self.layer(scene, "sky").tint, 0.5)
 
     def test_missing_colour_is_named(self):

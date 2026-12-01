@@ -35,14 +35,15 @@ def iter_frames(engine, features: AudioFeatures, start: int, count: int) -> Iter
     duration = features.frames / features.fps
     # Events are planned over the whole track, so any stretch of it looks the same.
     closure, passes = blink_closure(features), flights(features)
-    surge = surges(find_sections(features), features.frames, features.fps)
     scene = engine.scene
     clock = motif = None
     if scene and scene.colours:
         clock = ColourClock(features, scene.colours)
         if scene.motif:
             motif = Motif(features, clock, scene.motif, scene.bead, scene.canvas, engine.size,
-                          scene.titles)
+                          scene.titles, scene.motif_height)
+    sections = clock.sections if clock else find_sections(features)
+    surge = surges(sections, features.frames, features.fps)
     for index in range(start, start + count):
         at = index / features.fps
         outro = min(max((at - (duration - _OUTRO_SECONDS)) / _OUTRO_SECONDS, 0.0), 1.0)

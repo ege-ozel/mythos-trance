@@ -123,9 +123,14 @@ class Motif:
     """Lays the band over finished frames."""
 
     def __init__(self, features: AudioFeatures, clock: ColourClock, names: tuple,
-                 bead: tuple, canvas: tuple, size: tuple, titles: np.ndarray | None = None):
-        """`titles`: canvas-sized RGBA lettering the band must leave untouched."""
+                 bead: tuple, canvas: tuple, size: tuple, titles: np.ndarray | None = None,
+                 height: float = 1.0):
+        """`titles`: canvas-sized RGBA lettering the band must leave untouched.
+
+        `height` flattens the band, for a cover whose title sits low.
+        """
         self._features, self._clock = features, clock
+        self._half = _HALF * height
         self._cells = len(names)
         width, height = size
         self._unit = width / 1920
@@ -231,13 +236,13 @@ class Motif:
         for x, value, shade in zip(places, now.spectrum, shades.tolist()):
             if x > reach:
                 break
-            height = 3 + _HALF * 0.95 * float(value)
+            height = 3 + self._half * 0.95 * float(value)
             for side in (-1, 1):
                 cv2.line(layer, point(side * x, -height), point(side * x, height), shade,
                          thick(1), cv2.LINE_AA, 4)
 
         shown = s[:, 4] <= progress
-        grow = lift[cell] * (1 + 0.1 * pulse) * _HALF
+        grow = lift[cell] * (1 + 0.1 * pulse) * self._half
         shades = np.clip(colour // _SHADE * _SHADE + _SHADE // 2, 0, 255)
         shades = np.column_stack([shades, np.where((pulse > 0.45) | (tip > 0.3), 3, 2)])[shown]
         x = s[shown][:, (0, 2)]
@@ -252,7 +257,7 @@ class Motif:
                           thick(width), cv2.LINE_AA, 4)
         for i in np.nonzero(shown & (tip > 0.88))[0]:
             for side in (-1, 1):
-                cv2.circle(layer, point(side * s[i, 2], -s[i, 3] * _HALF * lift[cell[i]]),
+                cv2.circle(layer, point(side * s[i, 2], -s[i, 3] * self._half * lift[cell[i]]),
                            thick(2) * 16, (255, 255, 255), -1, cv2.LINE_AA, 4)
 
         # The bead's own ring answers each kick.

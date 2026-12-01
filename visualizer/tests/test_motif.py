@@ -121,6 +121,17 @@ class MotifTests(unittest.TestCase):
         radius = 70 - int(np.argmax(above))
         self.assertTrue(52 <= radius <= 57, radius)
 
+    def test_a_lower_band_leaves_room_under_a_title(self):
+        low = Motif(self.features, self.clock, NAMES, (960, 1017), (1920, 1080), (1920, 1080),
+                    height=0.6)
+
+        def extent(motif):
+            out, _ = self.frame(25.0, level=0, motif=motif)
+            rows = np.nonzero(out[:, 1150:1800].max(axis=(1, 2)) > 150)[0]
+            return rows.max() - rows.min()
+
+        self.assertLess(extent(low), 0.75 * extent(self.motif))
+
     def test_the_scene_chooses_the_motifs(self):
         other = Motif(self.features, self.clock, ("eye", "eye"), (960, 1017), (1920, 1080),
                       (1920, 1080))

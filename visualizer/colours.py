@@ -59,14 +59,15 @@ def loud_kicks(features: AudioFeatures) -> list[tuple[float, float]]:
     return out
 
 
-def find_sections(features: AudioFeatures) -> list[Section]:
+def find_sections(features: AudioFeatures, gap_beats: float = _GAP_BEATS) -> list[Section]:
+    """Runs of loud kicks; a silence longer than `gap_beats` ends one."""
     times = np.array([time for time, _ in loud_kicks(features)])
     if len(times) < _MIN_KICKS:
         return []
     gaps = np.diff(times)
     usual = np.median(gaps)
     out = []
-    for run in np.split(times, np.nonzero(gaps > _GAP_BEATS * usual + 1e-6)[0] + 1):
+    for run in np.split(times, np.nonzero(gaps > gap_beats * usual + 1e-6)[0] + 1):
         if len(run) < _MIN_KICKS:
             continue
         steps = np.diff(run)
@@ -80,7 +81,7 @@ class ColourClock:
     """The colours of every frame, planned over the whole track."""
 
     def __init__(self, features: AudioFeatures, config: dict):
-        self.sections = find_sections(features)
+        self.sections = find_sections(features, config.get("gap_beats", _GAP_BEATS))
         times = np.arange(features.frames) / features.fps
         colour = np.zeros((features.frames, len(STATES)))
         colour[:, _CALM] = 1.0

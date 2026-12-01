@@ -48,6 +48,18 @@ class LayerKeyTests(unittest.TestCase):
         straight = a[visible][:, :3] * 255.0 / a[visible][:, 3:]
         self.assertLess(np.abs(straight - (60, 110, 190)).max(), 25)
 
+    def test_thin_gold_stays_gold_instead_of_turning_pink(self):
+        image = Image.new("RGB", (100, 100), SCREEN)
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((30, 40, 70, 80), fill=(210, 180, 80))
+        for x in range(32, 70, 8):  # tips too thin to borrow a colour from inside
+            draw.rectangle((x, 15, x + 2, 40), fill=(210, 180, 80))
+        a = load_layer(self.save("altin.png", image.filter(ImageFilter.GaussianBlur(0.8))), "green")
+        visible = a[a[..., 3] > 80].astype(float)
+        red, green, blue = visible[:, 0], visible[:, 1], visible[:, 2]
+        self.assertGreater((green / red).min(), 0.75)
+        self.assertTrue(np.all(green <= np.maximum(red, blue) + 1))
+
     def test_thin_shapes_survive(self):
         image = Image.new("RGB", (100, 100), SCREEN)
         ImageDraw.Draw(image).rectangle((20, 48, 80, 53), fill=(70, 40, 140))  # a thin fringe

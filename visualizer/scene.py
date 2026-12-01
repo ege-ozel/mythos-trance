@@ -45,6 +45,7 @@ class Scene:
     accents: dict
     colours: dict | None = None  # see colours.ColourClock
     motif: tuple = ()  # motif names of the drawn band, from the bead outwards
+    motif_height: float = 1.0
 
 
 def load_scene(config_path: Path, layers_dir: Path | None = None) -> Scene:
@@ -101,7 +102,7 @@ def load_scene(config_path: Path, layers_dir: Path | None = None) -> Scene:
                  anchors=anchors, iris_radius=float(config["iris_radius"]),
                  bead=tuple(config["bead"]), spectrum=config["spectrum"],
                  accents=config["accents"], colours=colours,
-                 motif=motif)
+                 motif=motif, motif_height=float(config.get("motif_height", 1.0)))
 
 
 def _layers(entry: dict, folder: Path, cover: np.ndarray, config_name: str) -> list:

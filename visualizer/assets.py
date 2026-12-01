@@ -43,15 +43,27 @@ def _key_green(rgb: np.ndarray, name: str) -> np.ndarray:
     alpha = np.clip(1.0 - excess / np.median(excess[screen]), 0.0, 1.0).astype(np.float32)
     alpha[alpha < 0.06] = 0.0
     alpha[alpha > 0.94] = 1.0
+    # Gold and warm stone carry green of their own: the treatment below made for blue
+    # and violet art would turn their edges pink.
+    solid = alpha > 0.5
+    warm = bool(solid.any()) and rgb[solid][:, 0].mean() > 1.2 * rgb[solid][:, 2].mean()
+    painted = alpha
     # Pull the matte in by a hair so no screen-coloured rim survives.
     choked = cv2.GaussianBlur(cv2.erode(alpha, np.ones((3, 3))), (3, 3), 0)
     alpha = np.minimum(alpha, choked)
     # What is left after removing the screen's share is the premultiplied colour.
-    colour = np.clip(rgb - (1.0 - alpha)[..., None] * background, 0, 255)
+    if warm:  # remove only the screen that is really there, then fade with the matte
+        colour = np.clip(rgb - (1.0 - painted)[..., None] * background, 0, 255)
+        colour *= (alpha / np.maximum(painted, 1e-3))[..., None]
+    else:
+        colour = np.clip(rgb - (1.0 - alpha)[..., None] * background, 0, 255)
     red, green, blue = colour[..., 0], colour[..., 1], colour[..., 2]
     near_edge = cv2.erode(alpha, np.ones((5, 5))) < 0.99
-    colour[..., 1] = np.where(near_edge, np.minimum(green, 0.45 * (red + blue)),
-                              np.minimum(green, np.maximum(red, blue)))
+    strongest = np.maximum(red, blue)
+    edge_cap = 0.8 * strongest if warm else 0.45 * (red + blue)
+    inner_cap = 0.92 * strongest if warm else strongest
+    colour[..., 1] = np.where(near_edge, np.minimum(green, edge_cap),
+                              np.minimum(green, inner_cap))
     # Along the rim the painted colour is unreliable, so borrow it from just inside.
     inside = (cv2.erode(alpha, np.ones((5, 5))) >= 0.99).astype(np.float32)
     weight = cv2.boxFilter(inside, -1, (9, 9), normalize=True)
