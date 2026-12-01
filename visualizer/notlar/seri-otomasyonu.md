@@ -11,7 +11,7 @@ Tarih: 1 Aralık 2026. Türk mitolojisi serisinde her tanrı için aynı yol izl
 | Katman ayıklama kontrolü | Yapıldı; altın kenarlardaki pembe saçak motorda düzeltildi |
 | Sahne ayarı `scenes/kayra-han.json` | Gerçek görsellerle kontrol edildi; taht ölçeği oturuyor |
 | Önizleme | `visualizer/out/kayra-han/kayra-han_onizleme.mp4` (1:10'dan 38 sn). Kullanıcının izlemesi bekleniyor |
-| Tam video | Çizilmedi |
+| Tam video | `visualizer/out/kayra-han/kayra-han_tam.mp4` (5:36, 1080p, sesli; çözme hatası yok, karelerden kontrol edildi). Önizleme onayı beklenmeden, kullanıcının "her şeyi yap" talimatıyla çizildi |
 
 ## Tengri'de yapılanlar (özet)
 
