@@ -1,6 +1,7 @@
 """Command line: report, still, preview or full render of a scene driven by a track."""
 import argparse
 import contextlib
+import json
 import os
 import subprocess
 import sys
@@ -11,26 +12,31 @@ from pathlib import Path
 
 import imageio_ffmpeg
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image
 
+from visualizer.assets import load_layer
 from visualizer.audio import AudioFeatures, analyze_file
 from visualizer.engine import Engine
-from visualizer.scene import FOG, LOCK, NEBULA, SKY, Scene, load_scene
+from visualizer.motion import blink_closure, flight_at, flights
+from visualizer.scene import load_scene
 
 _HERE = Path(__file__).parent
 _DEFAULT_SCENE = _HERE / "scenes" / "tengri.json"
 _OUT = _HERE / "out"
 _OUTRO_SECONDS = 8.0
 _PROGRESS_EVERY = 300
-_TINTS = {NEBULA: (255, 0, 255), SKY: (0, 90, 255), FOG: (0, 255, 90), LOCK: (255, 40, 0)}
+_CHECK_SIZE = (480, 270)
 
 
 def iter_frames(engine, features: AudioFeatures, start: int, count: int) -> Iterator[np.ndarray]:
     duration = features.frames / features.fps
+    # Events are planned over the whole track, so any stretch of it looks the same.
+    closure, passes = blink_closure(features), flights(features)
     for index in range(start, start + count):
         at = index / features.fps
         outro = min(max((at - (duration - _OUTRO_SECONDS)) / _OUTRO_SECONDS, 0.0), 1.0)
-        yield engine.render(at, features.at(index), outro)
+        yield engine.render(at, features.at(index), outro, blink=float(closure[index]),
+                            flight=flight_at(passes, at))
 
 
 def encode(frames: Iterable[np.ndarray], out_path: Path, audio_path: Path,
@@ -103,6 +109,10 @@ def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     args = _parser().parse_args(argv)
+    if args.mode == "layers":
+        _check_layers(Path(args.scene), args.layers,
+                      Path(args.out) if args.out else _OUT / "layers_check.png")
+        return 0
     features = analyze_file(args.audio)
 
     if args.mode == "report":
@@ -129,11 +139,12 @@ def main(argv: list[str] | None = None) -> int:
     else:
         start, count = 0, features.frames
 
-    scene = load_scene(scene_path, args.image)
+    scene = load_scene(scene_path, args.layers)
     with Engine(scene) as engine:
         frames = iter_frames(engine, features, start, count)
         if args.mode == "still":
-            _save_still(next(frames), scene, out_path, args.debug_masks)
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            Image.fromarray(next(frames)).save(out_path)
         else:
             out_path = encode(_with_progress(frames, count), out_path, args.audio,
                               start / features.fps, count / features.fps, fps=features.fps)
@@ -144,21 +155,22 @@ def main(argv: list[str] | None = None) -> int:
 def _parser() -> argparse.ArgumentParser:
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--audio", required=True, type=Path, help="parça (WAV)")
-    drawing = argparse.ArgumentParser(add_help=False, parents=[common])
-    drawing.add_argument("--scene", default=_DEFAULT_SCENE, type=Path, help="sahne ayarı (JSON)")
-    drawing.add_argument("--image", type=Path, help="sahnedeki görselin yerine")
-    drawing.add_argument("--out", type=Path, help="çıktı dosyası")
+    files = argparse.ArgumentParser(add_help=False)
+    files.add_argument("--scene", default=_DEFAULT_SCENE, type=Path, help="sahne ayarı (JSON)")
+    files.add_argument("--layers", type=Path, help="katman görsellerinin klasörü")
+    files.add_argument("--out", type=Path, help="çıktı dosyası")
+    drawing = argparse.ArgumentParser(add_help=False, parents=[common, files])
 
     parser = argparse.ArgumentParser(prog="python -m visualizer.render")
     modes = parser.add_subparsers(dest="mode", required=True)
     modes.add_parser("report", parents=[common], help="10 saniyelik ses özeti")
     still = modes.add_parser("still", parents=[drawing], help="tek kare (PNG)")
     still.add_argument("--at", required=True, type=float, help="saniye")
-    still.add_argument("--debug-masks", action="store_true", help="maskeleri ve noktaları göster")
     preview = modes.add_parser("preview", parents=[drawing], help="kısa deneme videosu")
     preview.add_argument("--start", required=True, type=float, help="başlangıç saniyesi")
     preview.add_argument("--seconds", default=20.0, type=float, help="uzunluk")
     modes.add_parser("full", parents=[drawing], help="tüm parça")
+    modes.add_parser("layers", parents=[files], help="katmanları ayıklayıp kontrol sayfası çıkar")
     return parser
 
 
@@ -173,23 +185,48 @@ def _report(features: AudioFeatures) -> None:
               f"energy={features.energy[part].mean():.2f}")
 
 
-def _save_still(frame: np.ndarray, scene: Scene, out_path: Path, debug_masks: bool) -> None:
-    if debug_masks:
-        tinted = frame.astype(np.float32)
-        for channel, tint in _TINTS.items():
-            alpha = scene.masks[:, :, channel:channel + 1] / 255.0 * 0.45
-            tinted = tinted * (1 - alpha) + np.array(tint, np.float32) * alpha
-        picture = Image.fromarray(np.round(tinted).astype(np.uint8))
-        draw = ImageDraw.Draw(picture)
-        for (x, y), radius in ((scene.eye, scene.iris_radius), (scene.staff, 12), (scene.bead, 12)):
-            draw.ellipse((x - radius, y - radius, x + radius, y + radius),
-                         outline=(255, 255, 0), width=2)
-            draw.line((x - 8, y, x + 8, y), fill=(255, 255, 0), width=2)
-            draw.line((x, y - 8, x, y + 8), fill=(255, 255, 0), width=2)
-    else:
-        picture = Image.fromarray(frame)
+def _check_layers(scene_path: Path, folder: Path | None, out_path: Path) -> None:
+    """One row per layer: keyed over magenta, and one of its edges enlarged."""
+    config = json.loads(scene_path.read_text(encoding="utf-8"))
+    folder = folder or scene_path.parent / config["layers_dir"]
+    files = []
+    for entry in config["layers"]:
+        if "file" in entry:
+            files.append((entry["file"], entry["key"]))
+        if "closed" in entry:
+            files.append((entry["closed"]["file"], entry["key"]))
+
+    rows = []
+    for name, key in files:
+        if not (folder / name).is_file():
+            print(f"eksik: {name}")
+            continue
+        try:
+            rgba = load_layer(folder / name, key).astype(np.float32)
+        except ValueError as error:
+            print(error)
+            continue
+        flat = rgba[..., :3] + np.array((255, 0, 255), np.float32) * (1 - rgba[..., 3:] / 255)
+        picture = Image.fromarray(np.clip(np.round(flat), 0, 255).astype(np.uint8))
+        edge = np.argwhere((rgba[..., 3] > 0) & (rgba[..., 3] < 255))
+        y, x = edge[len(edge) // 2] if len(edge) else (picture.height // 2, picture.width // 2)
+        crop = picture.crop((x - 60, y - 34, x + 60, y + 34))
+        row = Image.new("RGB", (2 * _CHECK_SIZE[0] + 6, _CHECK_SIZE[1]), (255, 255, 255))
+        whole = picture.copy()
+        whole.thumbnail(_CHECK_SIZE)
+        row.paste(whole, (0, 0))
+        row.paste(crop.resize(_CHECK_SIZE, Image.NEAREST), (_CHECK_SIZE[0] + 6, 0))
+        rows.append(row)
+        covered = (rgba[..., 3] > 127).mean()
+        print(f"{name}: {picture.width}x{picture.height}, doluluk %{100 * covered:.1f}")
+
+    sheet = Image.new("RGB", (2 * _CHECK_SIZE[0] + 6, max(len(rows), 1) * (_CHECK_SIZE[1] + 6)),
+                      (255, 255, 255))
+    for number, row in enumerate(rows):
+        sheet.paste(row, (0, number * (_CHECK_SIZE[1] + 6)))
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    picture.save(out_path)
+    sheet.save(out_path)
+    print(f"Hazır: {out_path}")
 
 
 def _with_progress(frames: Iterable[np.ndarray], total: int) -> Iterator[np.ndarray]:

@@ -11,7 +11,7 @@ Bir tanrının kapak görselini, parçasına tepki veren 1920×1080, 30 fps bir 
 pip install -r visualizer/requirements.txt
 ```
 
-Kapak görseli git'te tutulmaz; `scenes/tengri.json` onu `docs/thumbnails-feeling/` altında arar.
+Kapak ve katman görselleri git'te tutulmaz; `scenes/tengri.json` onları `docs/thumbnails-feeling/` altında arar. Katmanların nasıl üretildiği [katman talimatlarında](katman-talimatlari.md).
 
 ## Komutlar
 
@@ -23,7 +23,7 @@ Sesin 10 saniyelik özeti (kick sayısı, bass, enerji):
 python -m visualizer.render report --audio "C:\yol\parca.wav"
 ```
 
-190. saniyeden tek kare (`--debug-masks` maskeleri ve noktaları gösterir):
+190. saniyeden tek kare:
 
 ```powershell
 python -m visualizer.render still --audio "C:\yol\parca.wav" --at 190
@@ -43,16 +43,22 @@ python -m visualizer.render full --audio "C:\yol\parca.wav"
 
 Çıktılar `visualizer/out/` altına yazılır; `--out` ile başka yer seçilir. Hata veya Ctrl+C ile yarıda kalan render dosya bırakmaz; konsolu kapatmak gibi zorla durdurmalarda `.partial.mp4` kalabilir. Hedef video bir oynatıcıda açıksa yenisi `_2` gibi numaralı bir adla kaydedilir.
 
+Katmanların ayıklanışını kontrol etmek (parça gerekmez; `visualizer/out/layers_check.png`):
+
+```powershell
+python -m visualizer.render layers
+```
+
 ## Başka bir tanrı eklemek
 
-1. `scenes/tengri.json` dosyasını yeni adla kopyala.
-2. `image` ve `source_size` değerlerini yeni görsele göre değiştir (`image`, JSON dosyasının klasörüne göredir).
-3. Tüm koordinatlar kaynak görselin pikselleriyle yazılır: `points`, `masks` ve `spectrum`.
-4. `still --debug-masks --scene visualizer/scenes/yeni.json` ile maskeleri kontrol et.
+1. Katmanları üret ve ayrı bir klasöre koy.
+2. `scenes/tengri.json` dosyasını yeni adla kopyala; `layers_dir`, `cover` ve `canvas` (kapağın boyutu) değerlerini değiştir.
+3. `layers` listesi arkadan öne sıralıdır. Her katmanda `origin` (katmanın pikseli) tuvaldeki `target` noktasına `scale` ölçeğiyle oturur.
+4. `key`: katı nesneler için `green`, ışıklar için `black`, gökyüzü için `opaque`.
+5. `motions`: `drift`, `breathe`, `sway`, `spin`, `flip`, `bass_lift`, `kick_flare`, `energy_glow`. `follow` bir katmanı diğerine bağlar.
+6. `layers` komutuyla kenarları, `still` ile yerleşimi kontrol et.
 
-Maskeler: `title_boxes` içindeki parlak pikseller (yazılar) hiç değişmez; `nebula` akar, `sky` yıldız kırpıştırır, `fog` sis alır; `keep_eye` ve `keep_figure` bükülmeye karşı korunur.
-
-`effects` içindeki `flow_px`, `bass_flow_px`, `ring_speed` ve `ring_reach` çıktı pikselidir.
+Başlıklar kapaktaki `titles.boxes` kutularından, semboller `extract: symbols` listesinden sökülür. `accents` içindeki ölçüler 1920 genişliğe göredir.
 
 ## Testler
 

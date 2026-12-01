@@ -25,6 +25,16 @@ def probe(path):
     return result.stderr
 
 
+class Recorder:
+    """Stands in for the engine and notes what it was asked to draw."""
+
+    def __init__(self):
+        self.calls = []
+
+    def render(self, time, features, outro=0.0, **events):
+        self.calls.append((time, outro, events))
+
+
 def black_frames(count, size=(64, 36)):
     for _ in range(count):
         yield np.zeros((size[1], size[0], 3), np.uint8)
@@ -58,27 +68,31 @@ class RenderTests(unittest.TestCase):
             self.assertIn(expected, info)
 
     def test_preview_frames_match_full(self):
-        features = analyze(kick_track(seconds=6.0)[0], 48000)
-        with Engine(load_scene(self.scene)) as engine:
-            part = list(iter_frames(engine, features, start=60, count=3))
-            whole = list(iter_frames(engine, features, start=0, count=63))
-        self.assertEqual(len(part), 3)
-        for a, b in zip(part, whole[60:63]):
-            np.testing.assert_array_equal(a, b)
+        # A quiet half minute, so it holds a blink (from 6 s) and an eagle pass (from 8 s).
+        features = analyze(np.zeros(48000 * 30), 48000)
+        with Engine(load_scene(self.scene), (320, 180)) as engine:
+            for start in (182, 300):  # inside the first blink, inside the pass
+                part = list(iter_frames(engine, features, start=start, count=3))
+                whole = list(iter_frames(engine, features, start=0, count=start + 3))
+                for a, b in zip(part, whole[start:]):
+                    np.testing.assert_array_equal(a, b)
+
+    def test_events_reach_the_engine(self):
+        features = analyze(np.zeros(48000 * 30), 48000)
+        recorder = Recorder()
+        list(iter_frames(recorder, features, start=0, count=features.frames))
+        blinks = [kwargs["blink"] for _, _, kwargs in recorder.calls]
+        passes = [kwargs["flight"] for _, _, kwargs in recorder.calls]
+        self.assertAlmostEqual(max(blinks), 1.0)
+        self.assertIsNone(passes[0])
+        self.assertIsNotNone(passes[300])
 
     def test_outro_ramps_over_last_eight_seconds(self):
-        class Recorder:
-            def __init__(self):
-                self.calls = []
-
-            def render(self, time, features, outro=0.0):
-                self.calls.append((time, outro))
-
         features = analyze(np.zeros(48000 * 20), 48000)
         recorder = Recorder()
         for start in (0, 360, 480, 599):
             list(iter_frames(recorder, features, start=start, count=1))
-        times, outros = zip(*recorder.calls)
+        times, outros, _ = zip(*recorder.calls)
         np.testing.assert_allclose(times, [0.0, 12.0, 16.0, 599 / 30])
         np.testing.assert_allclose(outros, [0.0, 0.0, 0.5, (599 / 30 - 12) / 8])
 
@@ -99,16 +113,33 @@ class RenderTests(unittest.TestCase):
         self.assertIn("Duration: 00:00:06.0", probe(self.out))
         self.assertIn("180/180", output)
 
-    def test_still_and_debug_masks(self):
+    def test_still_writes_a_png(self):
         code, _ = self.run_main("still", "--at", "2", out="kare.png")
         self.assertEqual(code, 0)
-        plain = np.asarray(Image.open(self.out))
-        self.assertEqual(plain.shape, (1080, 1920, 3))
-        code, _ = self.run_main("still", "--at", "2", "--debug-masks", out="maske.png")
+        self.assertEqual(np.asarray(Image.open(self.out)).shape, (1080, 1920, 3))
+
+    def test_layers_check_lists_missing_files(self):
+        (self.folder / "ground.png").unlink()
+        (self.folder / "bird.png").unlink()
+        self.out = self.folder / "katmanlar.png"
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            code = main(["layers", "--scene", str(self.scene), "--out", str(self.out)])
         self.assertEqual(code, 0)
-        tinted = np.asarray(Image.open(self.out))
-        changed = np.abs(tinted.astype(int) - plain.astype(int)).max(axis=2) > 20
-        self.assertGreater(changed.mean(), 0.3)
+        self.assertIn("eksik: ground.png", output.getvalue())
+        self.assertIn("eksik: bird.png", output.getvalue())
+        sheet = np.asarray(Image.open(self.out)).astype(int)
+        magenta = np.abs(sheet - (255, 0, 255)).max(axis=2) < 3
+        self.assertGreater(magenta.mean(), 0.02)
+
+    def test_layers_check_reports_a_wrong_background(self):
+        Image.new("RGB", (40, 60), (255, 255, 255)).save(self.folder / "figure.png")
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            code = main(["layers", "--scene", str(self.scene),
+                         "--out", str(self.folder / "k.png")])
+        self.assertEqual(code, 0)
+        self.assertIn("figure.png: no green background", output.getvalue())
 
     def test_still_past_end(self):
         code, _ = self.run_main("still", "--at", "60", out="kare.png")
