@@ -1,127 +1,134 @@
-"""Turn a per-god JSON file into the image, masks and points the engine draws with."""
+"""A scene is a stack of layers described in JSON, plus titles and accent anchors."""
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image
 
-NEBULA, SKY, FOG, LOCK = 0, 1, 2, 3
+from visualizer.assets import extract_symbols, extract_titles, load_layer, split_sprites
 
-_FEATHER_RADIUS = 9  # Gaussian sigma in output pixels, about a 24 px soft edge
-_LOCK_DILATE = 3
-_LOCK_FEATHER_RADIUS = 1
-_EFFECTS = ("flow_px", "bass_flow_px", "bass_glow", "star_twinkle", "eye_breath",
-            "breath_period", "fog_opacity", "kick_glow", "ring_speed", "ring_reach",
-            "ring_opacity", "staff_glow")
+_TOP_KEYS = ("canvas", "layers_dir", "cover", "layers", "titles", "anchors", "iris_radius",
+             "bead", "spectrum", "accents")
+_ACCENTS = ("kick_glow", "ring_speed", "ring_reach", "ring_opacity", "staff_glow", "sparks")
+
+
+@dataclass(frozen=True)
+class Layer:
+    name: str
+    kind: str  # image, mist or flyer
+    images: list  # premultiplied RGBA; image layers may add a closed variant
+    scale: float = 1.0
+    origin: tuple = (0, 0)  # this point of the layer, in its own pixels ...
+    target: tuple = (0, 0)  # ... sits here on the canvas
+    pivot: tuple = (0, 0)  # motions turn and grow about this layer point
+    blend: str = "normal"
+    opacity: float = 1.0
+    motions: list = field(default_factory=list)
+    follow: str | None = None
+    effects: dict = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
 class Scene:
-    image: np.ndarray  # (H, W, 3) uint8
-    masks: np.ndarray  # (H, W, 4) uint8, indexed by NEBULA, SKY, FOG, LOCK
-    eye: tuple[float, float]
+    canvas: tuple  # (width, height) all placements are written in
+    layers: list  # back to front
+    titles: np.ndarray  # canvas-sized premultiplied RGBA
+    anchors: dict  # name -> (layer name, point in that layer)
     iris_radius: float
-    staff: tuple[float, float]
-    bead: tuple[float, float]
+    bead: tuple
     spectrum: dict
-    effects: dict
+    accents: dict
 
 
-def load_scene(config_path: Path, image_path: Path | None = None,
-               size: tuple[int, int] = (1920, 1080)) -> Scene:
+def load_scene(config_path: Path, layers_dir: Path | None = None) -> Scene:
     config_path = Path(config_path)
     config = json.loads(config_path.read_text(encoding="utf-8"))
+    for key in _TOP_KEYS:
+        if key not in config:
+            raise ValueError(f"{config_path.name}: missing key '{key}'")
+    for key in _ACCENTS:
+        if key not in config["accents"]:
+            raise ValueError(f"{config_path.name}: missing key 'accents.{key}'")
+    folder = Path(layers_dir) if layers_dir else config_path.parent / config["layers_dir"]
+    canvas = tuple(config["canvas"])
 
-    def get(key: str):
-        node = config
-        for part in key.split("."):
-            if not isinstance(node, dict) or part not in node:
-                raise ValueError(f"{config_path}: missing key '{key}'")
-            node = node[part]
-        return node
+    cover_path = config_path.parent / config["cover"]
+    if not cover_path.is_file():
+        raise FileNotFoundError(f"cover image not found: {cover_path.resolve()}")
+    with Image.open(cover_path) as source:
+        if source.size != canvas:
+            raise ValueError(f"cover {cover_path.name} is {source.width}x{source.height}, "
+                             f"but the canvas is {canvas[0]}x{canvas[1]}")
+        cover = np.asarray(source.convert("RGB"))
 
-    source_width, source_height = get("source_size")
-    if image_path is None:
-        image_path = config_path.parent / get("image")
-    image_path = Path(image_path)
-    if not image_path.is_file():
-        raise FileNotFoundError(f"scene image not found: {image_path.resolve()}")
-    with Image.open(image_path) as source:
-        if source.size != (source_width, source_height):
-            raise ValueError(
-                f"image {image_path} is {source.width}x{source.height}, but "
-                f"{config_path.name} expects {source_width}x{source_height}")
-        resized = source.convert("RGB").resize(size, Image.LANCZOS)
-    image = np.asarray(resized, dtype=np.uint8)
+    layers = []
+    for entry in config["layers"]:
+        layers.extend(_layers(entry, folder, cover, config_path.name))
 
-    sx, sy = size[0] / source_width, size[1] / source_height
+    names = {layer.name for layer in layers}
+    for layer in layers:
+        if layer.follow and layer.follow not in names:
+            raise ValueError(f"layer '{layer.name}' follows unknown layer '{layer.follow}'")
+    anchors = {}
+    for name, anchor in config["anchors"].items():
+        if anchor["layer"] not in names:
+            raise ValueError(f"anchor '{name}' is on unknown layer '{anchor['layer']}'")
+        anchors[name] = (anchor["layer"], tuple(anchor["at"]))
 
-    def point(key: str) -> tuple[float, float]:
-        x, y = get(key)
-        return x * sx, y * sy
-
-    def scaled(points) -> list[tuple[float, float]]:
-        return [(x * sx, y * sy) for x, y in points]
-
-    def region(draw_shape) -> np.ndarray:
-        canvas = Image.new("L", size, 0)
-        draw_shape(ImageDraw.Draw(canvas))
-        return _soft(canvas, _FEATHER_RADIUS)
-
-    def polygon(points) -> np.ndarray:
-        return region(lambda d: d.polygon(scaled(points), fill=255))
-
-    def keep(draw_shape) -> np.ndarray:
-        """A protected shape: full strength inside, soft edge only outwards."""
-        canvas = Image.new("L", size, 0)
-        draw_shape(ImageDraw.Draw(canvas))
-        return np.clip(2.0 * _soft(canvas, _FEATHER_RADIUS), 0.0, 1.0)
-
-    boxes = [(x0 * sx, y0 * sy, x1 * sx, y1 * sy)
-             for x0, y0, x1, y1 in get("masks.title_boxes")]
-    (cx, cy), (rx, ry) = get("masks.keep_eye.center"), get("masks.keep_eye.radius")
-    ellipse = ((cx - rx) * sx, (cy - ry) * sy, (cx + rx) * sx, (cy + ry) * sy)
-
-    titles = keep(lambda d: [d.rectangle(box, fill=255) for box in boxes])
-    eye_area = keep(lambda d: d.ellipse(ellipse, fill=255))
-    figure = keep(lambda d: d.polygon(scaled(get("masks.keep_figure")), fill=255))
-    nebula = np.maximum.reduce([polygon(p) for p in get("masks.nebula")])
-
-    masks = np.zeros((size[1], size[0], 4), dtype=np.uint8)
-    for channel, values in (
-        (NEBULA, nebula * (1 - eye_area) * (1 - figure) * (1 - titles)),
-        (SKY, polygon(get("masks.sky")) * (1 - titles)),
-        (FOG, polygon(get("masks.fog")) * (1 - figure)),
-    ):
-        masks[:, :, channel] = np.round(values * 255)
-    masks[:, :, LOCK] = _lock(image, boxes, get("masks.title_threshold"))
-
-    spectrum = {"inner": get("spectrum.inner") * sx, "outer": get("spectrum.outer") * sx,
-                "half_height": get("spectrum.half_height") * sy}
-    return Scene(
-        image=image, masks=masks,
-        eye=point("points.eye"), iris_radius=get("points.iris_radius") * sx,
-        staff=point("points.staff"), bead=point("points.bead"),
-        spectrum=spectrum,
-        effects={name: float(get(f"effects.{name}")) for name in _EFFECTS},
-    )
+    return Scene(canvas=canvas, layers=layers,
+                 titles=extract_titles(cover, config["titles"]["boxes"]),
+                 anchors=anchors, iris_radius=float(config["iris_radius"]),
+                 bead=tuple(config["bead"]), spectrum=config["spectrum"],
+                 accents=config["accents"])
 
 
-def _soft(canvas: Image.Image, radius: float) -> np.ndarray:
-    blurred = canvas.filter(ImageFilter.GaussianBlur(radius))
-    return np.asarray(blurred, dtype=np.float32) / 255.0
+def _layers(entry: dict, folder: Path, cover: np.ndarray, config_name: str) -> list:
+    """The layer (or, for the symbol group, layers) one JSON entry stands for."""
+    name = entry.get("name", "?")
 
+    def need(key: str):
+        if key not in entry:
+            raise ValueError(f"{config_name}: layer '{name}' missing key '{key}'")
+        return entry[key]
 
-def _lock(image: np.ndarray, boxes, threshold: float) -> np.ndarray:
-    """Bright pixels inside the title boxes: the letters that must never change."""
-    luminance = image.astype(np.float32) @ np.array([0.2126, 0.7152, 0.0722], np.float32) / 255.0
-    inside = Image.new("L", (image.shape[1], image.shape[0]), 0)
-    draw = ImageDraw.Draw(inside)
-    for box in boxes:
-        draw.rectangle(box, fill=255)
-    letters = (luminance >= threshold) & (np.asarray(inside) > 0)
-    core = Image.fromarray(letters.astype(np.uint8) * 255).filter(
-        ImageFilter.MaxFilter(2 * _LOCK_DILATE + 1))
-    soft = core.filter(ImageFilter.GaussianBlur(_LOCK_FEATHER_RADIUS))
-    return np.maximum(np.asarray(core), np.asarray(soft))
+    if entry.get("extract") == "symbols":
+        items = need("items")
+        out = []
+        for number, (item, sprite) in enumerate(zip(items, extract_symbols(cover, items)), 1):
+            half = (sprite.shape[1] // 2, sprite.shape[0] // 2)
+            out.append(Layer(f"{name}-{number}", "image", [sprite], origin=half, pivot=half,
+                             target=tuple(item["at"]), blend="add",
+                             motions=item.get("motions", [])))
+        return out
+
+    kind = entry.get("kind", "image")
+    if kind == "mist":
+        return [Layer(name, "mist", [], blend="screen", opacity=float(need("opacity")),
+                      effects={"band": need("band")})]
+
+    path = folder / need("file")
+    if not path.is_file() and entry.get("optional"):
+        print(f"isteğe bağlı katman yok, atlanıyor: {path.name}")
+        return []
+    image = load_layer(path, need("key"))
+    common = dict(blend=entry.get("blend", "normal"), opacity=float(entry.get("opacity", 1.0)),
+                  motions=entry.get("motions", []), follow=entry.get("follow"))
+
+    if kind == "flyer":
+        sprites = split_sprites(image, need("sprites"), path.name, entry.get("heads"))
+        centre = (sprites[0].shape[1] // 2, sprites[0].shape[0] // 2)
+        return [Layer(name, "flyer", sprites, scale=float(need("scale")), origin=centre,
+                      pivot=centre, effects={"path": need("path")}, **common)]
+
+    images = [image]
+    if "closed" in entry:
+        closed = folder / entry["closed"]["file"]
+        if closed.is_file() or not entry["closed"].get("optional"):
+            images.append(load_layer(closed, entry["key"]))
+        else:
+            print(f"isteğe bağlı katman yok, atlanıyor: {closed.name}")
+    origin = tuple(need("origin"))
+    return [Layer(name, kind, images, scale=float(need("scale")), origin=origin,
+                  target=tuple(need("target")), pivot=tuple(entry.get("pivot", origin)),
+                  effects=entry.get("effects", {}), **common)]

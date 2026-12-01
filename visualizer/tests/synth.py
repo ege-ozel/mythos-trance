@@ -3,7 +3,9 @@ import json
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
+
+SCREEN = (0, 255, 0)
 
 
 def kick_track(seconds=10.0, sr=48000, period=0.4375, first=0.5):
@@ -19,35 +21,83 @@ def kick_track(seconds=10.0, sr=48000, period=0.4375, first=0.5):
 
 
 def scene_config():
-    """Config for the synthetic 836x470 scene, in source pixels."""
+    """A small layered scene on a 320x180 canvas."""
     return {
-        "image": "art.png",
-        "source_size": [836, 470],
-        "points": {"eye": [418, 180], "iris_radius": 40, "staff": [430, 300], "bead": [418, 430]},
-        "masks": {
-            "title_boxes": [[100, 10, 736, 70], [250, 390, 590, 455]],
-            "title_threshold": 0.35,
-            "nebula": [[[60, 80], [776, 80], [776, 420], [60, 420]]],
-            "sky": [[0, 0], [836, 0], [836, 300], [0, 300]],
-            "fog": [[0, 310], [836, 310], [836, 380], [0, 380]],
-            "keep_eye": {"center": [418, 180], "radius": [100, 50]},
-            "keep_figure": [[390, 270], [470, 270], [480, 380], [380, 380]],
-        },
-        "spectrum": {"inner": 26, "outer": 260, "half_height": 15},
-        "effects": {
-            "flow_px": 3.0, "bass_flow_px": 6.0, "bass_glow": 0.22, "star_twinkle": 0.35,
-            "eye_breath": 0.08, "breath_period": 7.0, "fog_opacity": 0.18, "kick_glow": 0.45,
-            "ring_speed": 900, "ring_reach": 520, "ring_opacity": 0.35, "staff_glow": 0.3,
-        },
+        "canvas": [320, 180],
+        "layers_dir": ".",
+        "cover": "cover.png",
+        "layers": [
+            {"name": "sky", "file": "sky.png", "key": "opaque", "scale": 1.1,
+             "origin": [160, 90], "target": [160, 90],
+             "motions": [{"kind": "sway", "degrees": 2, "period": 40}],
+             "effects": {"twinkle": 0.35}},
+            {"name": "symbols", "extract": "symbols",
+             "items": [{"at": [60, 60], "radius": 16,
+                        "motions": [{"kind": "spin", "turn": 24}]}]},
+            {"name": "glow", "file": "glow.png", "key": "black", "blend": "screen", "scale": 1.0,
+             "origin": [50, 50], "target": [160, 70],
+             "closed": {"file": "closed.png", "optional": True},
+             "effects": {"blink": {"center": [50, 50], "radius": [30, 20]}}},
+            {"name": "haze", "kind": "mist", "band": [110, 130], "opacity": 0.2},
+            {"name": "bird", "kind": "flyer", "file": "bird.png", "key": "green",
+             "optional": True, "scale": 0.5, "sprites": 4,
+             "path": {"from": [-30, 90], "to": [350, 90], "bob": 5}},
+            {"name": "ground", "file": "ground.png", "key": "green", "scale": 1.0,
+             "origin": [160, 180], "target": [160, 180],
+             "motions": [{"kind": "drift", "x": 6, "period": 8}]},
+            {"name": "figure", "file": "figure.png", "key": "green", "scale": 1.0,
+             "origin": [20, 60], "target": [250, 140], "follow": "ground"},
+        ],
+        "titles": {"boxes": [[90, 5, 230, 35]]},
+        "anchors": {"eye": {"layer": "glow", "at": [50, 50]},
+                    "staff": {"layer": "figure", "at": [20, 5]}},
+        "iris_radius": 12,
+        "bead": [160, 165],
+        "spectrum": {"inner": 10, "outer": 100, "half_height": 8},
+        "accents": {"kick_glow": 0.6, "ring_speed": 900, "ring_reach": 520,
+                    "ring_opacity": 0.5, "staff_glow": 0.45, "sparks": 1.0},
     }
 
 
 def write_scene(directory) -> Path:
-    """Write a dark picture with one bright block in the top title box, plus its JSON."""
+    """Write the layer images, the cover and the JSON; return the JSON path."""
     directory = Path(directory)
-    image = np.full((470, 836, 3), 20, dtype=np.uint8)
-    image[25:55, 300:360] = 230
-    Image.fromarray(image).save(directory / "art.png")
+    rng = np.random.default_rng(5)
+
+    sky = np.full((180, 320, 3), (20, 30, 70), np.uint8)
+    for x, y in rng.integers((4, 4), (316, 100), (40, 2)):
+        sky[y:y + 2, x:x + 2] = 200
+    Image.fromarray(sky).save(directory / "sky.png")
+
+    for name, colour in (("glow.png", (60, 90, 220)), ("closed.png", (200, 60, 60))):
+        image = Image.new("RGB", (100, 100))
+        draw = ImageDraw.Draw(image)
+        draw.ellipse((22, 32, 78, 68), fill=colour)
+        draw.rectangle((44, 38, 48, 50), fill=(250, 250, 250))
+        image.save(directory / name)
+
+    image = Image.new("RGB", (320, 180), SCREEN)
+    ImageDraw.Draw(image).polygon([(0, 140), (100, 120), (200, 150), (320, 125),
+                                   (320, 180), (0, 180)], fill=(30, 40, 60))
+    image.save(directory / "ground.png")
+
+    image = Image.new("RGB", (40, 60), SCREEN)
+    ImageDraw.Draw(image).rectangle((12, 4, 28, 59), fill=(70, 40, 140))
+    image.save(directory / "figure.png")
+
+    image = Image.new("RGB", (240, 60), SCREEN)
+    draw = ImageDraw.Draw(image)
+    for i in range(4):
+        draw.polygon([(10 + i * 60, 40), (45 + i * 60, 40), (25 + i * 60, 4 + i * 7)],
+                     fill=(90, 90, 200))
+    image.save(directory / "bird.png")
+
+    cover = np.full((180, 320, 3), 12, np.uint8)
+    cover[59:62, 48:73] = 235
+    cover[48:73, 59:62] = 235
+    cover[10:30, 100:220] = (230, 225, 240)
+    Image.fromarray(cover).save(directory / "cover.png")
+
     path = directory / "scene.json"
     path.write_text(json.dumps(scene_config()), encoding="utf-8")
     return path
