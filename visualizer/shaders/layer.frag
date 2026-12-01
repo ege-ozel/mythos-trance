@@ -14,6 +14,7 @@ uniform float u_opacity;
 uniform float u_time;
 uniform float u_gate;
 uniform bool u_mist;
+uniform bool u_light;          // screen or add: the layer is light, not paint
 
 uniform float u_twinkle;
 uniform vec4 u_iris;         // centre x, y, radius, seconds per turn
@@ -121,5 +122,7 @@ void main() {
         light *= 1.0 + u_wave.z * sin(distance(v_pixel, u_wave.xy) * 0.025 - u_time * 1.6);
     }
 
-    out_colour = vec4(min(light * u_brightness, vec3(colour.a)), colour.a) * u_opacity;
+    // Paint stays premultiplied; light may brighten past its own coverage.
+    vec3 ceiling = u_light ? vec3(1.0) : vec3(colour.a);
+    out_colour = vec4(min(light * u_brightness, ceiling), colour.a) * u_opacity;
 }

@@ -11,7 +11,7 @@ from visualizer.stars import star_map
 
 _SHADERS = Path(__file__).parent / "shaders"
 _SPARK_TOP = 750 / 941  # sparks stay below this share of the height
-_PLAIN = dict(u_mist=False, u_twinkle=0.0, u_iris=(0, 0, 0, 1), u_blink=0.0,
+_PLAIN = dict(u_mist=False, u_light=False, u_twinkle=0.0, u_iris=(0, 0, 0, 1), u_blink=0.0,
               u_blink_shape=(0, 0, 1, 1), u_cloth=(0, 0, 0, 1), u_cloth_speed=0.0,
               u_shimmer=(0, 0), u_wave=(0, 0, 0), u_ripple=0.0)
 _BLEND = {
@@ -180,7 +180,7 @@ class Engine:
     def _paint(self, blend: str, matrix: np.ndarray, uniforms: dict) -> None:
         program = self._layer_program
         program["u_matrix"].write(matrix.T.astype("f4").tobytes())
-        self._set(program, **uniforms)
+        self._set(program, **dict(uniforms, u_light=blend != "normal"))
         self._ctx.blend_func = _BLEND[blend]
         self._layer_quad.render(moderngl.TRIANGLE_STRIP)
 

@@ -82,15 +82,17 @@ def blink_closure(features: AudioFeatures, min_gap: float = 12.0) -> np.ndarray:
 
 def flights(features: AudioFeatures, every: float = 45.0,
             duration: float = 14.0) -> list[tuple[float, float]]:
-    """(start, end) seconds of the eagle's passes; each begins in a calm moment."""
+    """(start, end) seconds of the eagle's passes; each falls in a break."""
     fps = features.fps
     total = features.frames / fps
+    length = int(round(duration * fps))
     passes, next_allowed = [], 8.0
     for i in range(features.frames):
         start = i / fps
         if start + duration > total:
             break
-        if start >= next_allowed and features.energy[i] < 0.5:
+        if (start >= next_allowed and features.energy[i] < 0.5
+                and features.energy[i:i + length].mean() < 0.5):
             passes.append((start, start + duration))
             next_allowed = start + every
     return passes

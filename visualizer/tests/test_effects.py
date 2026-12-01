@@ -106,6 +106,15 @@ class EffectTests(unittest.TestCase):
             engine.render(0.0, features(0.0, bass=1.0, energy=0.1)),
             engine.render(0.0, features(0.0, energy=0.1)))
 
+    def test_flare_lifts_light_layers(self):
+        # Black-keyed art has alpha equal to its brightest channel; a flare must still lift it.
+        flare = features(1.0, energy=1.0, bass=0.0)
+        for blend in ("add", "screen"):
+            glow = layer("glow", solid(320, 180, (100, 100, 100), alpha=100), (0, 0),
+                         blend=blend, motions=[{"kind": "kick_flare", "amount": 0.5}])
+            engine = self.engine(backdrop(solid(320, 180, (0, 0, 0))), glow)
+            np.testing.assert_allclose(engine.render(0.0, flare)[90, 160], (150, 150, 150), atol=1)
+
     def test_ripple_moves(self):
         engine = self.engine(grey({"ripple": 3.0}, image=stripes()))
         self.assertGreater(difference(engine.render(0.0, QUIET),

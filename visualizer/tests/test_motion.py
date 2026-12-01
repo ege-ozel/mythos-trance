@@ -85,6 +85,15 @@ class EventTests(unittest.TestCase):
         self.assertGreaterEqual(np.diff([s for s, _ in passes]).min(), 45.0)
         self.assertEqual(flights(track(200, 0.9)), [])
 
+    def test_flights_stay_in_breaks(self):
+        loud = track(200, 0.9)
+        loud.energy[20 * 30:22 * 30] = 0.1  # a short dip is not a break
+        loud.energy[100 * 30:120 * 30] = 0.1
+        passes = flights(loud)
+        self.assertEqual(len(passes), 1)
+        self.assertGreaterEqual(passes[0][0], 100.0)
+        self.assertLessEqual(passes[0][1], 128.0)
+
     def test_flight_at(self):
         passes = [(10.0, 24.0)]
         self.assertIsNone(flight_at(passes, 9.9))
