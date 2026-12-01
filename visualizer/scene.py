@@ -99,6 +99,8 @@ def _layers(entry: dict, folder: Path, cover: np.ndarray, config_name: str) -> l
             half = (sprite.shape[1] // 2, sprite.shape[0] // 2)
             out.append(Layer(f"{name}-{number}", "image", [sprite], origin=half, pivot=half,
                              target=tuple(item["at"]), blend="add",
+                             scale=float(entry.get("scale", 1.0)),
+                             opacity=float(entry.get("opacity", 1.0)),
                              motions=item.get("motions", [])))
         return out
 

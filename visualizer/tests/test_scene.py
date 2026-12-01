@@ -54,6 +54,12 @@ class SceneTests(unittest.TestCase):
         self.assertEqual(self.layer(scene, "sky").pivot, (160, 90))
         self.assertEqual(scene.anchors["staff"], ("figure", (20, 5)))
 
+    def test_symbol_group_scale_and_strength(self):
+        self.edit(lambda c: c["layers"][1].update(scale=1.5, opacity=1.7))
+        scene, _ = self.load()
+        symbol = self.layer(scene, "symbols-1")
+        self.assertEqual((symbol.scale, symbol.opacity), (1.5, 1.7))
+
     def test_optional_layers_are_skipped(self):
         (self.folder / "bird.png").unlink()
         (self.folder / "closed.png").unlink()

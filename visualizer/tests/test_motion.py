@@ -43,6 +43,9 @@ class PoseTests(unittest.TestCase):
         flip = [{"kind": "flip", "period": 8}]
         self.assertAlmostEqual(pose(flip, 4.0, frame()).squeeze, -1)
         self.assertAlmostEqual(abs(pose(flip, 2.0, frame()).squeeze), 0.04)
+        # Edge-on it fades out instead of showing as a stray vertical line.
+        self.assertAlmostEqual(pose(flip, 2.0, frame()).brightness, 0.0)
+        self.assertAlmostEqual(pose(flip, 4.0, frame()).brightness, 1.0)
 
     def test_music_motions_are_gated(self):
         motions = [{"kind": "bass_lift", "px": 6}, {"kind": "kick_flare", "amount": 0.5},

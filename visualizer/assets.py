@@ -52,6 +52,12 @@ def _key_green(rgb: np.ndarray, name: str) -> np.ndarray:
     near_edge = cv2.erode(alpha, np.ones((5, 5))) < 0.99
     colour[..., 1] = np.where(near_edge, np.minimum(green, 0.45 * (red + blue)),
                               np.minimum(green, np.maximum(red, blue)))
+    # Along the rim the painted colour is unreliable, so borrow it from just inside.
+    inside = (cv2.erode(alpha, np.ones((5, 5))) >= 0.99).astype(np.float32)
+    weight = cv2.boxFilter(inside, -1, (9, 9), normalize=True)
+    borrowed = cv2.boxFilter(colour * inside[..., None], -1, (9, 9), normalize=True)
+    rim = (inside == 0) & (alpha > 0) & (weight > 0.003)
+    colour[rim] = (borrowed[rim] / weight[rim][:, None]) * alpha[rim][:, None]
     return _pack(colour, alpha * 255.0)
 
 

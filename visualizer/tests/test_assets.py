@@ -38,6 +38,23 @@ class LayerKeyTests(unittest.TestCase):
         self.assertTrue(np.all(green <= np.maximum(red, blue) + 1))
         self.assertTrue(np.all(a[..., :3].max(axis=2).astype(int) <= a[..., 3].astype(int) + 1))
 
+    def test_rim_takes_the_colour_from_inside(self):
+        image = Image.new("RGB", (100, 100), SCREEN)
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((25, 25, 74, 74), fill=(120, 40, 170))  # off-colour two pixel rim
+        draw.rectangle((27, 27, 72, 72), fill=(60, 110, 190))
+        a = load_layer(self.save("sirt.png", image.filter(ImageFilter.GaussianBlur(0.8))), "green")
+        visible = a[..., 3] > 60
+        straight = a[visible][:, :3] * 255.0 / a[visible][:, 3:]
+        self.assertLess(np.abs(straight - (60, 110, 190)).max(), 25)
+
+    def test_thin_shapes_survive(self):
+        image = Image.new("RGB", (100, 100), SCREEN)
+        ImageDraw.Draw(image).rectangle((20, 48, 80, 53), fill=(70, 40, 140))  # a thin fringe
+        a = load_layer(self.save("ince.png", image), "green")
+        self.assertEqual(a[50, 50, 3], 255)
+        np.testing.assert_allclose(a[50, 50, :3], (70, 40, 140), atol=3)
+
     def test_wrong_background_names_file(self):
         path = self.save("beyaz.png", Image.new("RGB", (40, 40), (255, 255, 255)))
         with self.assertRaisesRegex(ValueError, "beyaz.png: no green background"):

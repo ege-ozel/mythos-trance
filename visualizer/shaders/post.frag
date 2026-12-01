@@ -83,7 +83,7 @@ void main() {
     float staff_distance = distance(p, u_staff) / u_unit;
     float staff_light = exp(-square(staff_distance / 40.0))
                         * (1.0 - smoothstep(60.0, 80.0, staff_distance));
-    colour = screen(colour, vec3(0.75, 0.85, 1.0) * u_staff_glow * u_kick * gate * staff_light);
+    colour = screen(colour, vec3(0.70, 0.55, 1.0) * u_staff_glow * u_kick * gate * staff_light);
 
     // Ring spreading from the eye
     float radius = u_iris + u_ring_speed * u_unit * u_kick_age;

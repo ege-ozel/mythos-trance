@@ -19,7 +19,7 @@
      "motions": [{"kind": "sway", "degrees": 1.2, "period": 31, "phase": 0.4}],
      "effects": {"light_wave": {"tip": [760, 805], "amount": 0.18}, "bass_glow": 0.3}},
 
-    {"name": "semboller", "extract": "symbols", "items": [
+    {"name": "semboller", "extract": "symbols", "scale": 1.2, "opacity": 1.7, "items": [
       {"at": [558, 147], "radius": 40, "motions": [{"kind": "spin", "turn": 32, "boost": 1.5}, {"kind": "drift", "y": 4, "period": 11.0}, {"kind": "kick_flare", "amount": 0.5}]},
       {"at": [1132, 148], "radius": 40, "motions": [{"kind": "spin", "turn": -32, "boost": 1.5}, {"kind": "drift", "y": 4, "period": 11.6, "phase": 0.37}, {"kind": "kick_flare", "amount": 0.5}]},
       {"at": [318, 399], "radius": 32, "motions": [{"kind": "spin", "turn": 28, "boost": 1.5}, {"kind": "drift", "y": 4, "period": 12.2, "phase": 0.74}, {"kind": "kick_flare", "amount": 0.5}]},
@@ -59,9 +59,9 @@
      "effects": {"ripple": 3.0}},
 
     {"name": "kartal", "kind": "flyer", "file": "11-kartal.png", "key": "green",
-     "optional": true, "scale": 0.3, "sprites": 4,
+     "optional": true, "scale": 0.32, "sprites": 4,
      "heads": [[343, 508], [737, 508], [1175, 512], [1590, 508]],
-     "path": {"from": [-150, 510], "to": [1822, 510], "bob": 40}},
+     "path": {"from": [-150, 596], "to": [1822, 596], "bob": 20}},
 
     {"name": "dag-orta", "file": "06-dag-orta.png", "key": "green",
      "scale": 1.05, "origin": [836, 941], "target": [836, 945],
@@ -95,5 +95,5 @@
   "bead": [838, 886],
   "spectrum": {"inner": 52, "outer": 520, "half_height": 30},
   "accents": {"kick_glow": 0.6, "ring_speed": 900, "ring_reach": 520, "ring_opacity": 0.5,
-              "staff_glow": 0.45, "sparks": 1.0}
+              "staff_glow": 0.35, "sparks": 1.0}
 }

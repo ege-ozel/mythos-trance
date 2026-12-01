@@ -49,6 +49,7 @@ def pose(motions: list[dict], time: float, features: FrameFeatures) -> Pose:
         elif kind == "flip":
             width = np.cos(turn)
             squeeze *= np.copysign(max(abs(width), 0.04), width)
+            brightness *= min(max(abs(width) - 0.05, 0.0) / 0.35, 1.0)
         elif kind == "bass_lift":
             dy -= motion["px"] * features.bass * loud
         elif kind == "kick_flare":
