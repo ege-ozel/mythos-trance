@@ -92,6 +92,16 @@ class EffectTests(unittest.TestCase):
         self.assertEqual(changed[:70].max(), 0)
         self.assertEqual(changed[:, :90].max(), 0)
 
+    def test_pale_shimmer_runs_on_white_water_and_leaves_gold_alone(self):
+        image = solid(320, 180, (110, 70, 55))
+        image[20:160, 60:100, :3] = (230, 215, 200)  # a waterfall
+        image[20:160, 200:240, :3] = (255, 232, 168)  # a lit temple
+        engine = self.engine(grey({"shimmer": {"below_y": 0, "amount": 0.9, "pale": True}},
+                                  image=image))
+        changed = difference(engine.render(0.0, LOUD), engine.render(0.7, LOUD))
+        self.assertGreater(changed[30:150, 65:95].mean(), 8)
+        self.assertEqual(changed[:, 120:].max(), 0)
+
     def test_light_wave_travels(self):
         engine = self.engine(grey({"light_wave": {"tip": [0, 90], "amount": 0.18}}))
         a, b = engine.render(0.0, QUIET), engine.render(1.0, QUIET)
@@ -139,11 +149,20 @@ class EffectTests(unittest.TestCase):
                      effects={"path": {"from": [0, 90], "to": [320, 90], "bob": 10}})
         engine = self.engine(back, bird)
         self.assertEqual(engine.render(0.0, QUIET).max(), 0)
-        early = engine.render(0.0, QUIET, flight=Flight(0.25, 0, 0.0))
-        late = engine.render(0.0, QUIET, flight=Flight(0.75, 1, 1.0))
+        early = engine.render(0.0, QUIET, flight=Flight(0.25, 0.0, 0.0))
+        late = engine.render(0.0, QUIET, flight=Flight(0.75, 1.0, 1.0))
         np.testing.assert_allclose(early[90, 80], (200, 0, 0), atol=1)
         np.testing.assert_allclose(late[100, 240], (0, 200, 0), atol=1)
         self.assertEqual(late[90, 80].max(), 0)
+
+    def test_the_flyer_fades_from_one_pose_to_the_next(self):
+        bird = Layer("bird", "flyer", [solid(10, 10, (200, 0, 0)), solid(10, 10, (0, 200, 0))],
+                     origin=(5, 5), pivot=(5, 5),
+                     effects={"path": {"from": [0, 90], "to": [320, 90], "bob": 0}})
+        engine = self.engine(backdrop(solid(320, 180, (0, 0, 0))), bird)
+        half = engine.render(0.0, QUIET, flight=Flight(0.5, 0.5, 0.0))
+        red, green, _ = half[90, 160]
+        self.assertTrue(80 < red < 120 and 80 < green < 120, (red, green))
 
 
 if __name__ == "__main__":

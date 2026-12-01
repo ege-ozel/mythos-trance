@@ -1,5 +1,7 @@
 # v2 notları: alt motif denemesi
 
+> Geçmiş kaydı. Burada adı geçen videolar 1 Aralık 2026'da Çöp Kutusu'na taşındı; kalan görsel ve betikler `visualizer/out/arsiv/` altında. Güncel durum: [durum](../durum.md).
+
 Tarih: 1 Aralık 2026.
 
 ## Seçilen yol
@@ -46,7 +48,7 @@ Denenecek fikirler (henüz konuşulmadı): geçişi 1–2 bara yaymak veya renkl
 
 ## Motora eklendi
 
-[Tasarım](../../docs/superpowers/specs/2026-12-01-tengri-v2-design.md) ve [plan](../../docs/superpowers/plans/2026-12-01-tengri-v2.md) uygulandı: renk saati, katman başına ton kayması, alt motif, çizilen semboller, halkasız göz. 126 test geçiyor. Commit edilmedi.
+[Tasarım](../../../docs/superpowers/specs/2026-12-01-tengri-v2-design.md) ve [plan](../../../docs/superpowers/plans/2026-12-01-tengri-v2.md) uygulandı: renk saati, katman başına ton kayması, alt motif, çizilen semboller, halkasız göz. 126 test geçiyor. Commit edilmedi.
 
 Deneme: `visualizer/out/v2-deneme/tengri_v2_deneme.mp4` (176,4. saniyeden 37 sn; telefon kopyası `_telefon`). `motif_deneme*` dosyaları ve `motif_spike.py` eski atılacak denemedir.
 
@@ -113,4 +115,4 @@ Kullanıcı "ikinci bir komuta kadar her şeyi yap" dedi (push, satın alma, şa
 
 1. Tam videoyu izle.
 2. Beğenilirse dal birleştirme ve yayın (kullanıcı isteyince).
-3. Kayra Han: [seri otomasyonu](seri-otomasyonu.md).
+3. Kayra Han: [seri otomasyonu](../seri-otomasyonu.md).

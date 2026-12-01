@@ -1,0 +1,117 @@
+"""Draw a painting of glowing veins stroke by stroke, outward from one point.
+
+Nothing is painted anew. The painting is only uncovered, in the order a pen would
+travel along its bright lines, with a light at the tip of the stroke.
+"""
+import cv2
+import numpy as np
+from scipy import ndimage
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import dijkstra
+
+from visualizer.colours import Section, smooth
+from visualizer.power import full_entries
+
+_DONE = 2.0  # any progress past the last stroke
+_SPAN = 1.1  # progress at which the tip's light has left the farthest vein
+
+
+def _along(walk: np.ndarray, start: tuple) -> np.ndarray:
+    """For every vein pixel, in `nonzero` order, the distance along the veins from
+    the one nearest `start`; infinite where no vein leads."""
+    height, width = walk.shape
+    index = np.full(walk.shape, -1, np.int64)
+    count = int(walk.sum())
+    index[walk] = np.arange(count)
+    rows, columns, costs = [], [], []
+    for dy, dx in ((0, 1), (1, 0), (1, 1), (1, -1)):  # each pair of neighbours once
+        a = index[max(-dy, 0):height - max(dy, 0), max(-dx, 0):width - max(dx, 0)]
+        b = index[max(dy, 0):height - max(-dy, 0), max(dx, 0):width - max(-dx, 0)]
+        both = (a >= 0) & (b >= 0)
+        rows.append(a[both])
+        columns.append(b[both])
+        costs.append(np.full(int(both.sum()), np.hypot(dy, dx)))
+    graph = coo_matrix((np.concatenate(costs), (np.concatenate(rows), np.concatenate(columns))),
+                       shape=(count, count)).tocsr()
+    ys, xs = np.nonzero(walk)
+    first = int(np.argmin(np.hypot(xs - start[0], ys - start[1])))
+    return dijkstra(graph, directed=False, indices=[first], min_only=True)
+
+
+def drawing_order(rgba: np.ndarray, tip: tuple) -> np.ndarray:
+    """(H, W, 3) uint8: when each pixel is drawn (0..255), how much of a vein it
+    is, and the halo around the veins."""
+    grey = rgba[..., :3].astype(np.float32) @ np.array([0.25, 0.45, 0.3], np.float32)
+    # A vein is what stands out brightly against its close surroundings.
+    ridge = np.clip((grey - cv2.GaussianBlur(grey, (0, 0), 3) - 4) / 35, 0, 1)
+    walk = cv2.dilate((ridge > 0.2).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+    height, width = grey.shape
+    y, x = np.mgrid[0:height, 0:width]
+    straight = np.hypot(x - tip[0], y - tip[1])
+    if walk.any():
+        near = straight[walk]
+        along = _along(walk, tip)
+        along = np.where(np.isfinite(along), along, near * 1.4)
+        # Mostly along the veins, partly by plain distance, so loose strands keep up.
+        when_walk = (0.55 * along / max(np.percentile(along, 99), 1e-6)
+                     + 0.45 * near / max(np.percentile(near, 99), 1e-6))
+        when = np.zeros((height, width), np.float32)
+        when[walk] = np.clip(when_walk / max(np.percentile(when_walk, 99.5), 1e-6), 0, 1)
+        # The haze between the veins appears with the nearest vein.
+        nearest = ndimage.distance_transform_edt(~walk, return_distances=False,
+                                                 return_indices=True)
+        when = when[nearest[0], nearest[1]]
+    else:
+        when = straight / max(straight.max(), 1e-6)
+    halo = np.clip(cv2.GaussianBlur(ridge, (0, 0), 3) * 3.0, 0, 1)
+    return np.round(np.dstack([when, ridge, halo]) * 255).astype(np.uint8)
+
+
+class DrawClock:
+    """When the painting is drawn anew: with each section and every few bars of it.
+
+    Over the bar before, it pales to `faint`; then the drawing runs. The repeats
+    within a section pale only to `faint_repeat`, when that is given. With
+    `tip_colours`, the light at the tip takes them in turn, drawing by drawing.
+    `opening` draws it once as the video starts, and `entry` gives the drawing of
+    a full entry (power.full_entries) its own length and paling.
+    """
+
+    def __init__(self, sections: list[Section], config: dict):
+        self._colours = config.get("tip_colours")
+        self._opening = config.get("opening")
+        entry = config.get("entry")
+        self._drawings = []  # (start s, length s, bar s, faint)
+        for section, full in zip(sections, full_entries(sections)):
+            usual = config["draw_bars"] * section.bar
+            length, faint = usual, config["faint"]
+            if full and entry:
+                length, faint = entry["bars"] * section.bar, entry["faint"]
+            mark = section.start
+            while mark + length <= section.end + section.bar:
+                self._drawings.append((mark, length, section.bar, faint))
+                length, faint = usual, config.get("faint_repeat", config["faint"])
+                mark += config["every_bars"] * section.bar
+
+    def at(self, time: float) -> tuple:
+        """(progress, brightness of what is not drawn yet).
+
+        Progress runs from 0 to 1.1; below 0 nothing is lit at the tip yet, and
+        past 1.1 the painting is whole. While a drawing with `tip_colours` runs,
+        its colour (r, g, b of 0..255) comes third.
+        """
+        if self._opening and time < self._opening["seconds"]:
+            return self._drawing(0, time / self._opening["seconds"], self._opening["faint"])
+        for number, (start, length, bar, faint) in enumerate(self._drawings):
+            if start - bar < time < start:
+                part = float(smooth((time - start) / bar + 1))
+                return -0.1, 1.0 - (1.0 - faint) * part
+            if start <= time < start + length:
+                return self._drawing(number, (time - start) / length, faint)
+        return _DONE, 1.0
+
+    def _drawing(self, number: int, through: float, faint: float) -> tuple:
+        drawn = _SPAN * through, faint
+        if self._colours:
+            return (*drawn, self._colours[number % len(self._colours)])
+        return drawn

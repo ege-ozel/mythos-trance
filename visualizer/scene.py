@@ -6,13 +6,18 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from visualizer.assets import extract_symbols, extract_titles, load_layer, split_sprites
+from visualizer.assets import extract_symbols, extract_titles, load_layer,\
+    inbetweens, load_looks, split_islands, split_sprites
 from visualizer.colours import STATES
 from visualizer.motif import MOST_MOTIFS, MOTIFS
 from visualizer.symbols import SUPERSAMPLE, draw_symbol
 
 _TOP_KEYS = ("canvas", "layers_dir", "cover", "layers", "titles", "anchors", "iris_radius",
              "bead", "spectrum", "accents")
+_LOOKS = ("every_bars", "glide_bars", "dip", "rest", "variants")
+_LOOK = ("gamma", "strength", "fade")
+_MORPH = ("file", "every_bars", "hold_bars", "glide_bars")
+_ISLANDS = ("solid", "smallest", "rock", "bob", "swivel")
 _ACCENTS = ("kick_glow", "ring_speed", "ring_reach", "ring_opacity", "staff_glow", "sparks")
 
 
@@ -31,6 +36,7 @@ class Layer:
     follow: str | None = None
     effects: dict = field(default_factory=dict)
     tint: float = 0.0  # share of the song's hue shift this layer takes
+    looks: dict | None = None  # its images are looks that follow the song, see looks.py
 
 
 @dataclass(frozen=True)
@@ -46,6 +52,7 @@ class Scene:
     colours: dict | None = None  # see colours.ColourClock
     motif: tuple = ()  # motif names of the drawn band, from the bead outwards
     motif_height: float = 1.0
+    title_shadow: float = 0.0  # how dark the soft shadow around the titles is, 0..1
 
 
 def load_scene(config_path: Path, layers_dir: Path | None = None) -> Scene:
@@ -102,7 +109,8 @@ def load_scene(config_path: Path, layers_dir: Path | None = None) -> Scene:
                  anchors=anchors, iris_radius=float(config["iris_radius"]),
                  bead=tuple(config["bead"]), spectrum=config["spectrum"],
                  accents=config["accents"], colours=colours,
-                 motif=motif, motif_height=float(config.get("motif_height", 1.0)))
+                 motif=motif, motif_height=float(config.get("motif_height", 1.0)),
+                 title_shadow=float(config["titles"].get("shadow", 0.0)))
 
 
 def _layers(entry: dict, folder: Path, cover: np.ndarray, config_name: str) -> list:
@@ -150,18 +158,54 @@ def _layers(entry: dict, folder: Path, cover: np.ndarray, config_name: str) -> l
     if not path.is_file() and entry.get("optional"):
         print(f"isteğe bağlı katman yok, atlanıyor: {path.name}")
         return []
-    image = load_layer(path, need("key"))
+    looks = entry.get("looks")
+    if looks is None:
+        image = load_layer(path, need("key"))
+    else:
+        if kind != "image" or need("key") != "black" or "closed" in entry:
+            raise ValueError(f"{config_name}: layer '{name}': looks need a plain image "
+                             f"layer of light on black")
+        for key in _LOOKS:
+            if key not in looks:
+                raise ValueError(f"{config_name}: layer '{name}' missing key 'looks.{key}'")
+        if not looks["variants"] or any(key not in look for look in looks["variants"]
+                                        for key in _LOOK):
+            raise ValueError(f"{config_name}: layer '{name}': every one of looks.variants "
+                             f"needs {', '.join(_LOOK)}")
     common = dict(blend=entry.get("blend", "normal"), opacity=float(entry.get("opacity", 1.0)),
                   motions=entry.get("motions", []), follow=entry.get("follow"),
                   tint=float(entry.get("tint", 0.0)))
 
     if kind == "flyer":
         sprites = split_sprites(image, need("sprites"), path.name, entry.get("heads"))
+        sprites = inbetweens(sprites[:entry.get("poses", len(sprites))], entry.get("inbetween", 0))
         centre = (sprites[0].shape[1] // 2, sprites[0].shape[0] // 2)
         return [Layer(name, "flyer", sprites, scale=float(need("scale")), origin=centre,
                       pivot=centre, effects={"path": need("path")}, **common)]
 
-    images = [image]
+    if "islands" in entry:
+        if kind != "image" or looks or "closed" in entry:
+            raise ValueError(f"{config_name}: layer '{name}': islands need a plain image layer")
+        for key in _ISLANDS:
+            if key not in entry["islands"]:
+                raise ValueError(f"{config_name}: layer '{name}' missing key 'islands.{key}'")
+        return _islands(name, image, entry["islands"], float(need("scale")),
+                        tuple(need("origin")), tuple(need("target")),
+                        dict(common, effects=entry.get("effects", {})))
+
+    images = load_looks(path, looks) if looks else [image]
+    if "morph" in entry:
+        morph = entry["morph"]
+        if kind != "image" or looks or "closed" in entry:
+            raise ValueError(f"{config_name}: layer '{name}': morph needs a plain image layer")
+        for key in _MORPH:
+            if key not in morph:
+                raise ValueError(f"{config_name}: layer '{name}' missing key 'morph.{key}'")
+        images.append(load_layer(folder / morph["file"], need("key")))
+        if images[1].shape != image.shape:
+            raise ValueError(f"{config_name}: layer '{name}': {morph['file']} must be as "
+                             f"large as {entry['file']}")
+        looks = {key: value for key, value in morph.items() if key != "file"}
     if "closed" in entry:
         closed = folder / entry["closed"]["file"]
         if closed.is_file() or not entry["closed"].get("optional"):
@@ -171,4 +215,29 @@ def _layers(entry: dict, folder: Path, cover: np.ndarray, config_name: str) -> l
     origin = tuple(need("origin"))
     return [Layer(name, kind, images, scale=float(need("scale")), origin=origin,
                   target=tuple(need("target")), pivot=tuple(entry.get("pivot", origin)),
-                  effects=entry.get("effects", {}), **common)]
+                  effects=entry.get("effects", {}), looks=looks, **common)]
+
+
+def _islands(name: str, image: np.ndarray, config: dict, scale: float, origin: tuple,
+             target: tuple, common: dict) -> list:
+    """A layer per island, each rocking, bobbing and swivelling about its own middle."""
+    bodies = split_islands(image, config["solid"], config["smallest"])
+    out = []
+    for number, (sprite, (left, top)) in enumerate(bodies):
+        half = (sprite.shape[1] / 2, sprite.shape[0] / 2)
+        place = tuple(target[axis] + scale * ((left, top)[axis] + half[axis] - origin[axis])
+                      for axis in (0, 1))
+        # Golden-ratio steps, so that no two islands keep time with each other.
+        pace = 0.85 + 0.3 * ((number * 0.618) % 1.0)
+        phase = (number * 0.381) % 1.0
+        rock, bob, swivel = config["rock"], config["bob"], config["swivel"]
+        own = [{"kind": "sway", "degrees": rock["degrees"] * (-1) ** number,
+                "period": rock["period"] * pace, "phase": phase},
+               {"kind": "drift", "y": bob["y"], "period": bob["period"] * pace,
+                "phase": (phase + 0.5) % 1.0},
+               {"kind": "swivel", "amount": swivel["amount"], "period": swivel["period"] * pace,
+                "phase": (phase + 0.25) % 1.0}]
+        out.append(Layer(f"{name}-{number + 1}", "image", [sprite], scale=scale, origin=half,
+                         pivot=half, target=place,
+                         **dict(common, motions=[*common["motions"], *own])))
+    return out

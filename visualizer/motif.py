@@ -228,19 +228,6 @@ class Motif:
         def thick(pixels: float) -> int:
             return max(int(round(pixels * unit)), 1)
 
-        # A fine spectrum behind the motif, growing out with it.
-        reach = _GAP + _CELL * min(progress, self._cells)
-        spacing = span / len(now.spectrum)
-        places = _GAP + spacing * (np.arange(len(now.spectrum)) + 0.5)
-        shades = along(places) * (0.26 + 0.34 * lively)
-        for x, value, shade in zip(places, now.spectrum, shades.tolist()):
-            if x > reach:
-                break
-            height = 3 + self._half * 0.95 * float(value)
-            for side in (-1, 1):
-                cv2.line(layer, point(side * x, -height), point(side * x, height), shade,
-                         thick(1), cv2.LINE_AA, 4)
-
         shown = s[:, 4] <= progress
         grow = lift[cell] * (1 + 0.1 * pulse) * self._half
         shades = np.clip(colour // _SHADE * _SHADE + _SHADE // 2, 0, 255)

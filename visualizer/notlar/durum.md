@@ -1,0 +1,165 @@
+# Güncel durum ve klasör haritası
+
+Son güncelleme: 1 Aralık 2026. **Buradan başla.**
+
+## Klasör haritası
+
+```
+art/                       görseller: ana malzeme, git dışında, silinmez
+  kapaklar/                tanrı kapakları
+  katmanlar/<tanrı>/       sahnede kullanılan katmanlar
+  denemeler/               kullanılmayan görseller
+visualizer/
+  *.py, shaders/           motor
+  scenes/<tanrı>.json      sahne ayarı (kayra-han.json üretilir, elle değiştirilmez)
+  series/gods/<tanrı>.json tanrı tanımı: kayra-han sahnesi buradan üretilir
+  tests/                   testler
+  notlar/                  bu dosya, seri-otomasyonu.md, katman-talimatlari.md, gecmis/
+  out/<tanrı>/             o tanrının videoları (git dışında)
+  out/arsiv/               eski ara kareler ve deneme betikleri
+```
+
+## Taban hal (kabul edilen)
+
+| | Tengri | Kayra Han |
+|---|---|---|
+| Alt kilim motifi | buz mavisi–mor gradyan, kick'te neon | altın–bakır |
+| Semboller | döner, 8 barda bir hızlanır | aynı |
+| Işık | su pırıltısı; ana bölümlerde 8 barda bir nöbet: nebula açık / su kısık, sonra su parlak / nebula yarı (`turns`) | beyaz şelalelerde aynı pırıltı |
+| Karakter | göz kırpar, pelerin durağan | gözler arada sönük, bölümde yanar; taht 8 barda bir ışıklı haline dönüşür |
+| Gök | nebulalarda uçtan dışa akan ışık; her kick bir dalga yollar, öncekiler kesilmeden yoluna devam eder; damarlar bölüm girişinde (%12'den) ve bölüm içinde 16 barda bir (%35'ten) yeniden çizilir (`draw`) | gezegenler kendi etrafında döner; ağaç altın → bakır → zümrüt |
+| Adalar | – | yedi ayrı ada, yavaş süzülür |
+
+## Kurallar (kullanıcı kararı)
+
+- Tengri'de kartal yok (kullanıcı kaldırttı, 1 Aralık 2026). Görseli `art/katmanlar/tengri/11-kartal.png`; uçan katman ve ara poz altyapısı (`kind: "flyer"`, `inbetween`) motorda duruyor.
+- Boyalı şekli büken, dalgalandıran efekt yok.
+- Dağlarda ve adalarda kick'le sekme yok.
+- Hareket mümkün olduğunca ışıkla: pırıltı, parlama, renk, solma.
+- Alt motifin arkasında dik spektrum çizgisi yok; motifler yeterli.
+
+## Güç eğrisi (1 Aralık 2026, önizleme aşamasında)
+
+Üç videoda da efektler ortak bir eğriyi izler: 0–3 sn tam güç, ilk kick girişinde ve uzun aralardan dönüşte tam güç, uzun aralarda yavaş sönme. Ayrıntı: [güç eğrisi](guc-egrisi.md). Bağlı katmanlar: Tengri'de iki nebula, göz, su; Kayra Han'da altın ağaç (artık çizilir ve içinden nabız akar), şelaleler, taht; Ülgen'de yıldırımlar, güneş girdapları, pencereler, taht. Alt motif bağlı değil. Önizlemeler: `out/<tanrı>/<tanrı>_guc_preview.mp4` (0–12 sn ve ilk girişin 6 sn öncesinden 16 sn).
+
+## Videolar
+
+| Dosya | Ne |
+|---|---|
+| `out/tengri/tengri_full.mp4` | **Güncel** tam Tengri, 7:00, 1080p (nöbet ve kesilmeyen dalga dahil) |
+| `out/kayra-han/kayra-han_full.mp4` | **Güncel** tam Kayra Han, 5:36, 1080p |
+| `out/<tanrı>/<tanrı>_full_telefon*.mp4` | Aynılarının 720p telefon kopyaları ve parçaları |
+| `out/tengri/tengri_tam_2026-12-01.mp4`, `out/kayra-han/kayra-han_tam_2026-12-01.mp4` | Eski tam videolar |
+| `out/<tanrı>/*preview*.mp4` | Kısa önizlemeler |
+
+Diğer eski videolar (51 dosya) 1 Aralık 2026'da Çöp Kutusu'na taşındı.
+
+Çizim komutu (çıktı `out/<tanrı>/` altına yazılır):
+
+```powershell
+python -m visualizer.render full --scene visualizer/scenes/kayra-han.json --audio "<parça>.wav"
+```
+
+## Bu ana kadar yapılanlar
+
+1. Tengri v1: katmanlı sahne ve motor.
+2. Tengri v2: bölüme göre renk, kilim motifi, madalyonlar; tam video.
+3. Seri araçları (`series/`), ikinci tanrı Kayra Han; tam video. Süreç: [seri otomasyonu](seri-otomasyonu.md).
+4. Kayra Han: ağaç renk döngüsü (`looks`), ışıklı taht (`morph`), gözler, yedi ayrı ada (`islands`).
+5. Denenip kaldırılanlar: adaları ön-arka yüzle döndürme (şekiller parçalandı), pelerin dalgası, kick sekmesi.
+6. Şelale pırıltısı (`shimmer`), gezegen dönüşü (`planets`), nebula akışı (`flow`).
+7. Nebula damarlarının çizilmesi (`draw`, `veins.py`): kullanıcı çok beğendi, Tengri'ye eklendi.
+
+Eski ayrıntılar: [v1](gecmis/v1-onizleme.md), [v2](gecmis/v2-deneme.md).
+
+## Açık işler
+
+- **Adaların kendi etrafında dönmesi:** tek veya iki boyalı yüzle temiz olmuyor. Gerçek dönüş için adaların 3 boyutlu modeli gerekir (görselden model üreten bir servis; hesap ve indirme onayı ister).
+- Tahtın oymalarını da aynı yöntemle çizme: denendi, sahneye eklenmedi.
+- 3D ada araştırması (1 Aralık 2026): [Meshy](https://www.meshy.ai/pricing) ücretsiz planı ayda 100 kredi, GLB indirme, CC BY 4.0 (ticari kullanım atıfla); aylık üretim sayısı sınırlı. Yerel Hunyuan3D 2.1 ekran kartı belleğine sığmıyor (yalnız şekil için 10 GB). Tripo'nun koşulları doğrulanamadı.
+- Meshy denemesi için tek ada görseli hazır: `art/denemeler/kayra-han/meshy-ada-1.png` (kaynak ada küçük, yaklaşık 200×230 piksel; büyütüldü). Hesap açmak ve model indirmek kullanıcıda / onayında.
+- Ülgen katmanları ayrı bir oturumda hazırlandı: [not](ulgen.md). Üç videonun motoru ve render'ı artık ana oturumda.
+- Güç eğrisi önizlemeleri kullanıcı onayı bekliyor; tam videolar eğrisiz, onaydan sonra üçü de yeniden çizilmeli.
+- Kayra Han yazı gölgesi (`titles.shadow: 0.85`) eklendi, tek karede gösterildi (`out/kayra-han/kayra-han_golge_karsilastirma.png`); tam video gölgesiz, onaylanırsa yeniden çizilmeli.
+- Dal `feat/tengri-visualizer`: GitHub'a gönderilmedi, birleştirilmedi.
+
+## Güç eğrisi tam renderları (1 Aralık 2026)
+
+- `out/<tanrı>/<tanrı>_full.mp4` artık güç eğrisini içeriyor, Tengri'de kartal yok. Süreler doğru (7:00, 5:36, 4:39), ffmpeg kod çözme hatasız. Eskiler `*_full_guc-oncesi.mp4`.
+
+## 4. video: Kuyaş
+
+- Kapak `art/kapaklar/4.Kuyaş (1).png` (16:9). Parça `4.Kuyaş.wav`. Tanrı dosyası `series/gods/kuyas.json` (5 katman: gök, hale, bulutlar, dağlar, Kuyaş).
+- Katmanlar ChatGPT'de üretildi ("Create Sky Layer" sohbeti), hepsi kabul edildi; indirilmedi. Hale ve figür kapaktakinden küçük çizildi, yerleşimde `scale` gerekecek. Sıra: indir → `intake` → `scene` → `still` ayarı → `report` → `preview`.
+
+## Erlik (kapak 13)
+
+- `series/gods/erlik.json`: 4 katman (gök, kale, iblisler, taht), hepsi ChatGPT'de "ERLİK" sohbetinde üretildi (1 Aralık 2026); indirilmedi. Kapak yeşil: yeşil zeminli katmanlar `intake` sırasında anahtarlanıyor mu kontrol edilecek (figür koyu yeşil, zemin parlak #00FF00). Sohbette ayrıca Meshy için yeşil zeminde Erlik+taht var (parlamayan gözlü).
+- Parça: `Erlik Han Project` klasöründe WAV henüz yok/bakılmadı.
+
+## Umay (kapak 5, 2 Aralık 2026)
+
+- `series/gods/umay.json`: 6 katman (gök, hale, kanatlar, manzara, ağaçlar, Umay). Hepsi ChatGPT'de üretildi, indirildi, `intake` ile `art/katmanlar/umay/` altına alındı; `scenes/umay.json` yazıldı. Taslak kare: `out/umay/umay_still.png`.
+- Açık: ağaç ve rüya kapanlarının kenarında mor yeşil-sızıntısı; hale kapaktakinden küçük (sahnede büyütülecek).
+- Kuyaş ve Erlik de aynı aşamada (katmanlar alındı, sahne yazıldı); hepsinde `still` ayarı, `report` ve `preview` sırada.
+- Sıradaki tanrılar: Ay Ata, Yel Ana, Mergen, Tulpar, Asena, Kızağan, Albastı.
+
+## Ay Ata (kapak 6, 2 Aralık 2026)
+
+- `series/gods/ay-ata.json`: 5 katman (gök, halkalar, bulutlar, şehir, taht). Üretildi, indirildi, `intake` ile alındı, `scenes/ay-ata.json` yazıldı; taslak kare `out/ay-ata/ay-ata_still.png`.
+- Açık: taht kapaktakinden büyük çizilmiş (sahnede `scale` ~0,85 gerek), halkalar küçük, yazı kutuları ve motif ince ayar.
+- Sıradaki: Yel Ana, Mergen, Tulpar, Asena, Kızağan, Albastı.
+
+## Açık düşünme konuları (2 Aralık 2026, kullanıcı izleyince)
+
+1. **Kayra Han ve Kuyaş: durağan gözler iyi olmadı.** Kayra'da gözler `effects.eyes` ile iki küçük elips (yarıçap 8 ve 5 px), kick'siz aralarda `rest: 0.0` (sönük), yalnız güçte (`flare`) parlıyor; Kuyaş'ta göz efekti hiç tanımlı değil. Fikirler, tavsiye sırasıyla:
+   - Gözler hiç sönmesin: yavaş "nefes" (örn. 0,35–0,6 arası, 3–5 sn periyot) ve ara sıra çok yavaş göz kırpma (parlaklık kısa süre düşer).
+   - Elips yerine yumuşak kenarlı, boyalı gözün şeklini izleyen maske (iris çevresinde ince hale); bass'ta hafif tepki, güçte `flare`.
+   - Kuyaş için göz yerine alın/göğüs güneş madalyonunu (gökte ışıldayan nokta) kalp atışı gibi atıt; yüz zaten ışıkta eriyor.
+   - Karar için kısa denemeler: Kayra'da 4 sn'lik üç göz varyantı kıyaslanır.
+2. **Kayra Han: uçan adalar kendi etraflarında dönmüyor.** Sahnede `islands.swivel.amount` 0 (dönme hissi kapalı; boyalı sanata zarar vermemek için), yalnız `rock` ve `bob` var. Düzgün dönüş sahte olur (2B). Yapılacak, tavsiye sırasıyla:
+   - Işıkların yanıp sönmesi: adalardaki tapınak pencerelerinin sıcak küçük ışıkları (parlak ve küçük lekeler) her biri kendi fazında, yavaş kırpışsın (yeni `effects.lights`, `twinkle`'a benzer ama ada katmanında yerel parlak noktalar için). Hiçbir şey yer değiştirmez.
+   - Şelale pırıltısı zaten var (`shimmer`); güçte artıyor.
+   - İstenirse `swivel.amount` düşük bir değerle (0,02–0,04) yeniden denenir; "bükme yok" kuralı yüzünden varsayılan kapalı kalmalı.
+   - Gerçek dönüş yalnız 3D ada (Meshy araştırması) ile mümkün; ayrı iş.
+
+3. **Ornamentler (boncuk/madalyon, alt süs) kapaktan sökülünce kesik geliyor** (Kayra Han'da yazıya değen yerler eksik; Ülgen'deki gibi bütün ve firesiz olmalı; kullanıcı örnek olarak tam, altın, yuvarlak bir madalyon görseli verdi). Önerilen yol:
+   - Yazıyı ve ornamenti kapaktan söküp yamamak yerine ChatGPT'ye **iki ayrı görsel** ürettirmek: (a) yalnız başlık yazısı, (b) yalnız ornament/madalyon (bütün, yazıdan bağımsız, siyah zeminde). Her biri için 1–2 versiyon alınıp en iyisi seçilir.
+   - Ornament ayrı katman olunca ona yıldırım/akış gibi efektler verilebilir: `draw` (damar boyunca çizilme), `flow` (kick'te yayılan ışık), `power` (açılışta ve girişlerde tam güç, parlama/sönme); kick ışığı bugün kodla çizilen alt motifte, madalyon tarafı için aynı ışık motoru kullanılır.
+   - Bugünkü yöntem (`titles.boxes` ile kapaktan sökme + kodla çizilen motif) çalışıyor ama kesik kenarlar çıkarıyor; yeni yöntem tanrı dosyasında `titles` yerine ayrı katman (`baslik`, `ornament`) olarak denenir, önce Kayra Han'da.
+
+## Yel Ana (kapak 7, 2 Aralık 2026)
+
+- `series/gods/yel-ana.json`: 5 katman (gök, fırtına, şimşek, toprak, Yel Ana). Üretildi, indirildi, `intake` ile alındı, `scenes/yel-ana.json` yazıldı; taslak kare `out/yel-ana/yel-ana_still.png`.
+- Parçanın WAV'ı henüz yok (`7.Yel Ana Project` içinde yalnız .als); render için gerekli. Taslak kare başka parçanın sesiyle alındı, yalnız görüntü içindir.
+- Açık: figür kapaktakinden küçük ve sola kaymış (yerleşim), şimşek/sembol katmanı güçte parlatılacak, alt ornament kesik (madde 3).
+- Sıradaki: Mergen, Tulpar, Asena, Kızağan, Albastı.
+
+## Mergen Han (kapak 8, 2 Aralık 2026)
+
+- `series/gods/mergen.json`: 4 katman (gök, takımyıldız, adalar, Mergen). Üretildi, indirildi, `intake` ile alındı, `scenes/mergen.json` yazıldı; taslak kare `out/mergen/mergen_still.png` (başka parçanın sesiyle, yalnız görüntü).
+- Parçanın WAV'ı yok (`Mergen` klasörü adı yok; listede 8. parça görünmüyor).
+- Açık: okçu kapaktan farklı, boydan ve dinamik pozda çizildi; yay üstü başlığa değiyor, yerleşimde `scale` ve `target` ayarı gerek. Adalar küçük çizilmiş.
+- Sıradaki: Tulpar, Asena, Kızağan, Albastı.
+
+## Tulpar (kapak 9, 2 Aralık 2026)
+
+- `series/gods/tulpar.json`: 7 katman: gök, takımyıldız, manzara, kanatlar, Tulpar, **baslik** (yalnız yazılar), **ornament** (üst süsler, alt friz, yan rün sütunları). Üretildi, indirildi, `intake` ile alındı; `scenes/tulpar.json` yazıldı; taslak kare `out/tulpar/tulpar_still.png`.
+- Başlık ve ornament katmanları kapaktan söküp yamamaya göre bütün ve kesiksiz geldi (Tulpar'da deneme). Ayrı katman olarak sahneye henüz bağlanmadı (`titles.boxes` hâlâ kapaktan söküyor); sıradaki iş.
+- Kural (kullanıcı, 2 Aralık): bundan sonra her tanrıda isim ve ornament ayrı katman. Daha önce yapılan Kuyaş, Erlik, Umay, Ay Ata, Yel Ana, Mergen için de ayrıca alınacak (Kayra Han, Ülgen, Tengri sonra).
+- Parçanın WAV'ı yok: Yel Ana, Mergen, Tulpar.
+
+## Karar ve sıra (2 Aralık 2026, kullanıcı)
+
+- **Adalar:** döndürme yok; ışık kırpışması yapılır (pencere ışıkları kendi fazında). Şelale pırıltısı zaten var. Dönüş işi yapılmaz.
+- **İsim ve ornament katmanları her tanrıda eşit olacak** (Tengri, Kayra Han, Ülgen dahil). Sıra: Tengri → Kayra Han → Ülgen → Kuyaş → Erlik → Umay → Ay Ata → Yel Ana → Mergen → Tulpar (Tulpar'da var). Önce hepsinin görselleri alınır; sonra aynı sırayla baştan yerleşim ayarı.
+- **Üç not** (göz, ada ışığı, ornament) yerleşim ayarından sonra uygulanır, ilk iş Kayra Han'da.
+- **WAV'lar** (Yel Ana, Mergen, Tulpar ve sonrakiler) kullanıcıdan gelecek.
+- Asena, Kızağan, Albastı en sonda.
+
+- **MYTHOS TRANCE yazısı (kullanıcı, 2 Aralık):** tek bir yazı görseli alınıp her videoda kullanılacak, rengi tanrıya göre ayarlanacak. Bundan sonra `baslik` katmanları yalnız tanrı adını içerir; "MYTHOS TRANCE" istenmez. Mevcut `baslik` görsellerindekiler (Tulpar, Kuyaş, Tengri) kullanılmayacak ya da yazı ortak katmanla değiştirilecek.
+
+- **İsim/ornament görselleri alındı (2 Aralık):** Tengri (`art/katmanlar/tengri/12-baslik.png`, `13-ornament.png`), Kayra Han (`09-baslik.png`, `10-ornament.png`), Kuyaş, Tulpar (tanrı dosyasında). Sahnelere henüz bağlanmadı. Sırada Ülgen.
+- Ülgen: `art/katmanlar/ulgen/12-baslik.png`, `13-ornament.png` alındı. Sırada Erlik, Umay, Ay Ata, Yel Ana, Mergen (Kuyaş ve Tulpar tamam).
+
+- **İsim ve ornament görselleri tamamlandı (2 Aralık):** Tengri, Kayra Han, Ülgen, Kuyaş, Erlik, Umay, Ay Ata, Yel Ana, Mergen, Tulpar. `baslik` ve `ornament` dosyaları katman klasörlerinde; sahneler (`series scene --force`) yeniden yazıldı. Henüz yerleşim ve `titles.boxes` değişikliği yok: sahne yazıları hâlâ kapaktan sökmeye devam ediyor, ayrı katmanlar çizime bağlanacak (sıradaki iş).

@@ -6,7 +6,8 @@
 const float TAU = 6.28318530718;
 
 uniform sampler2D u_image;   // premultiplied
-uniform sampler2D u_closed;  // second picture for blinking
+uniform sampler2D u_closed;  // second picture: shut eyes, or the look coming in
+uniform float u_mix;         // share of the look coming in
 uniform sampler2D u_stars;   // r star pixel, g random value per star
 uniform vec2 u_size;
 uniform float u_brightness;
@@ -23,11 +24,26 @@ uniform vec4 u_blink_shape;  // ellipse centre x, y, radius x, y
 uniform vec4 u_cloth;        // start y, right limit, amplitude, wavelength
 uniform float u_cloth_speed;
 uniform vec2 u_shimmer;      // below y, amount
+uniform bool u_shimmer_pale; // the water is white, not cyan
 uniform vec3 u_wave;         // tip x, y, amount
 uniform float u_ripple;
+uniform float u_gain;        // dims or lifts what the layer ends up showing
+uniform float u_water;       // gain of the bright water while it takes its turn
+uniform sampler2D u_order;   // r when a pixel is drawn, g vein, b halo
+uniform vec2 u_draw;         // progress (past 1.1 whole), brightness of the undrawn
+uniform vec3 u_tip_colour;   // the light at the tip of a stroke being drawn
+uniform vec3 u_flow;        // tip x, y, amount
+uniform vec3 u_flow_colour;  // what the streams add where the layer is already bright
+uniform float u_glow;        // a halo of the layer's own light around it
+uniform float u_kick_ages[6]; // seconds since each of the last kicks
+uniform vec4 u_planets[4];   // centre x, y, radius, seconds per turn
+uniform int u_planet_count;
 uniform float u_hue;         // radians the hue turns
 uniform bool u_halo;         // a drawn symbol: red is its line, alpha its halo
 uniform vec3 u_halo_colour;
+uniform vec4 u_eyes;         // two centres: x, y, x, y
+uniform vec2 u_eye_size;     // radius x, y
+uniform float u_eye_level;   // 0 out, 1 as painted, above 1 flaring
 
 in vec2 v_pixel;
 out vec4 out_colour;
@@ -66,6 +82,45 @@ vec3 turned(vec3 c, float angle) {
     return max(vec3(dot(c, r), dot(c, g), dot(c, b)), 0.0);
 }
 
+// One eye going out into its socket, or flaring with a halo and a streak.
+vec3 eye(vec3 light, vec2 centre, float cover) {
+    vec2 d = (v_pixel - centre) / u_eye_size;
+    float core = exp(-pow(dot(d, d), 1.5));
+    if (u_eye_level < 1.0) {
+        vec3 socket = vec3(0.20, 0.12, 0.07) * cover;
+        return mix(light, socket, core * (1.0 - u_eye_level));
+    }
+    vec2 wide = d / vec2(2.5, 2.2), thin = d / vec2(4.25, 0.44);
+    vec3 add = vec3(1.0, 0.75, 0.31) * exp(-dot(wide, wide)) * 0.8
+               + vec3(1.0, 0.90, 0.67) * exp(-dot(thin, thin)) * 0.7
+               + vec3(1.0, 0.98, 0.90) * core;
+    add = clamp(add * (u_eye_level - 1.0), 0.0, 1.0);
+    return 1.0 - (1.0 - light) * (1.0 - add * cover);
+}
+
+// A planet turning under its painted light: the soft light stays put, and a
+// surface made on the sphere itself travels across it, so it never smears.
+vec3 planet(vec3 light, vec4 body) {
+    vec2 p = (v_pixel - body.xy) / body.z;
+    float r = length(p);
+    if (r >= 1.0) {
+        return light;
+    }
+    vec3 normal = vec3(p, sqrt(1.0 - r * r));
+    float tilt = 0.32;
+    normal.xy = mat2(cos(tilt), -sin(tilt), sin(tilt), cos(tilt)) * normal.xy;
+    float angle = TAU * u_time / body.w;
+    vec3 at = vec3(normal.x * cos(angle) + normal.z * sin(angle), normal.y,
+                   normal.z * cos(angle) - normal.x * sin(angle));
+    vec3 seed = at * 2.6 + body.x * 0.013;
+    float land = noise(seed) + 0.5 * noise(seed * 2.3 + 7.1) + 0.25 * noise(seed * 5.1 + 3.7);
+    float vein = pow(1.0 - abs(2.0 * noise(seed * 1.9 + 11.3) - 1.0), 7.0);
+    vec3 soft = textureLod(u_image, v_pixel / u_size, log2(max(body.z / 5.0, 1.0))).rgb;
+    vec3 turned_surface = soft * (0.35 + 0.75 * land) + soft * vec3(1.5, 1.15, 0.7) * vein;
+    // The painted bright rim stays as it is.
+    return mix(light, turned_surface, 1.0 - smoothstep(0.72, 0.98, r));
+}
+
 // Sample at a moved position, filtered as if it had not moved.
 vec4 fetch(sampler2D picture, vec2 at) {
     vec2 uv = v_pixel / u_size;
@@ -80,6 +135,12 @@ vec4 mist() {
     float cloud = (noise(at) + 0.5 * noise(at * 2.03 + 19.1)) / 1.5;
     float density = smoothstep(0.28, 0.80, cloud) * edge;
     return vec4(vec3(0.45, 0.55, 0.75) * density, density);
+}
+
+// How much of a colour is the bright cyan water.
+float river(vec3 light) {
+    return smoothstep(0.60, 0.72, light.b) * smoothstep(0.37, 0.48, light.g)
+           * (1.0 - smoothstep(0.55, 0.66, light.r));
 }
 
 void main() {
@@ -101,6 +162,9 @@ void main() {
                 * sin(TAU * v_pixel.y / u_cloth.w - u_cloth_speed * u_time);
     }
     vec4 colour = fetch(u_image, at);
+    if (u_mix > 0.0) {
+        colour = mix(colour, fetch(u_closed, at), u_mix);
+    }
 
     if (u_iris.z > 0.0) {
         vec2 arm = v_pixel - u_iris.xy;
@@ -132,14 +196,76 @@ void main() {
     }
     if (u_shimmer.y > 0.0 && v_pixel.y > u_shimmer.x) {
         // Only the bright cyan water, with glints running downstream.
-        float water = smoothstep(0.60, 0.72, light.b) * smoothstep(0.37, 0.48, light.g)
-                      * (1.0 - smoothstep(0.55, 0.66, light.r));
+        float water = river(light);
         float glint = noise(vec3(v_pixel.x / 14.0, v_pixel.y / 9.0 - u_time * 2.2,
                                  u_time * 0.4)) - 0.5;
+        if (u_shimmer_pale) {
+            // White falls: bright, and not as warm as the lit stone around them.
+            vec3 pure = colour.rgb / max(colour.a, 0.001);
+            water = smoothstep(0.55, 0.75, pure.b) * smoothstep(-0.28, -0.16, pure.b - pure.r);
+        }
         light *= 1.0 + 2.0 * u_shimmer.y * glint * water * (0.5 + 0.5 * u_gate);
+    }
+    if (u_water != 1.0 && v_pixel.y > u_shimmer.x) {
+        light *= mix(1.0, u_water, river(colour.rgb));
+        if (u_water > 1.0) {
+            // Bright water throws its light on the banks around it.
+            float around = 0.0;
+            for (int i = 0; i < 16; i++) {
+                float angle = TAU * float(i) / 8.0;
+                float reach = i < 8 ? 5.0 : 11.0;
+                around += river(fetch(u_image, at + reach * vec2(cos(angle), sin(angle))).rgb);
+            }
+            light += (u_water - 1.0) * 0.45 * around / 16.0 * colour.a * vec3(0.25, 0.75, 1.0);
+        }
     }
     if (u_wave.z > 0.0) {
         light *= 1.0 + u_wave.z * sin(distance(v_pixel, u_wave.xy) * 0.025 - u_time * 1.6);
+    }
+
+    for (int i = 0; i < u_planet_count; i++) {
+        light = planet(light, u_planets[i]);
+    }
+    if (u_flow.z > 0.0) {
+        float out_ = distance(v_pixel, u_flow.xy);
+        float wander = 6.0 * noise(vec3(v_pixel / 110.0, u_time * 0.25));
+        float stream = pow(0.5 + 0.5 * sin(out_ * 0.028 - u_time * 6.0 + wander), 5.0);
+        // Every kick sends its own pulse, which runs on while later ones follow.
+        float pulse = 0.0;
+        for (int i = 0; i < 6; i++) {
+            float front = (out_ - u_kick_ages[i] * 900.0) / 70.0;
+            pulse += exp(-front * front) * exp(-u_kick_ages[i] * 0.7);
+        }
+        float boost = u_flow.z * (stream * (0.4 + 1.2 * u_gate) + 1.8 * pulse * u_gate);
+        // Brighter, and towards white where it was already bright.
+        float lit = dot(light, vec3(0.3, 0.5, 0.2));
+        light = light * (1.0 + 1.6 * boost) + boost * lit * lit * u_flow_colour;
+    }
+
+    if (u_glow > 0.0) {
+        vec3 around = textureLod(u_image, at / u_size, 4.0).rgb;
+        for (int i = 0; i < 8; i++) {
+            float angle = TAU * float(i) / 8.0;
+            vec2 beside = at + 14.0 * vec2(cos(angle), sin(angle));
+            around += textureLod(u_image, beside / u_size, 3.0).rgb;
+        }
+        light += u_glow * 1.4 * around / 9.0;
+    }
+
+    if (u_draw.x < 1.1) {
+        vec3 order = texture(u_order, v_pixel / u_size).rgb;
+        float done = clamp((u_draw.x - order.r) / 0.025, 0.0, 1.0);
+        light *= mix(u_draw.y, 1.0, done);
+        if (u_draw.x > 0.0) {
+            // The light at the tip of each stroke.
+            float front = (u_draw.x - order.r - 0.012) / 0.018;
+            float tip = exp(-front * front) * min(order.g + order.b, 1.0);
+            light = mix(light, u_tip_colour, tip);
+        }
+    }
+
+    if (u_eye_size.x > 0.0 && u_eye_level != 1.0) {
+        light = eye(eye(light, u_eyes.xy, colour.a), u_eyes.zw, colour.a);
     }
 
     if (u_hue != 0.0) {
@@ -148,5 +274,18 @@ void main() {
 
     // Paint stays premultiplied; light may brighten past its own coverage.
     vec3 ceiling = u_light ? vec3(1.0) : vec3(colour.a);
-    out_colour = vec4(min(light * u_brightness, ceiling), colour.a) * u_opacity;
+    vec3 shown = min(light * u_brightness, ceiling);
+    if (u_gain > 1.0) {
+        // Lifted towards full and never into it, so the bright strokes keep their shape.
+        vec3 room = max(ceiling, vec3(0.001));
+        shown = ceiling * (1.0 - pow(max(1.0 - shown / room, 0.0), vec3(u_gain)));
+    } else if (u_gain < 1.0) {
+        // Clipped channels turn grey when dimmed: scale them back together instead.
+        vec3 bright = light * u_brightness;
+        vec3 share = bright / max(ceiling, vec3(0.001));
+        vec3 hued = bright / max(1.0, max(share.r, max(share.g, share.b)));
+        shown = mix(shown, hued, clamp((1.0 - u_gain) * 4.0, 0.0, 1.0));
+        shown = min(shown * u_gain, ceiling);
+    }
+    out_colour = vec4(shown, colour.a) * u_opacity;
 }

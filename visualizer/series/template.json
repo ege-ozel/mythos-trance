@@ -28,8 +28,7 @@
       "background": "Everything else must be a perfectly flat, solid pure green (#00FF00) background, with no sky, no clouds, no glow and no gradient on the green. Crisp edges, no green colors inside the objects.",
       "layer": {"tint": 0.4, "scale": 1.03, "anchor": "centre",
                 "motions": [{"kind": "drift", "y": 7, "period": 19},
-                            {"kind": "drift", "x": 6, "period": 47},
-                            {"kind": "bass_lift", "px": 3}]}
+                            {"kind": "drift", "x": 6, "period": 47}]}
     },
     "ana": {
       "key": "green",
@@ -42,8 +41,7 @@
       "background": "Everything else must be a perfectly flat, solid pure green (#00FF00) background, with no sky, no glow and no gradient on the green. Crisp edges, no green colors inside the objects.",
       "layer": {"tint": 0.3, "scale": 1.08, "anchor": "bottom",
                 "motions": [{"kind": "drift", "x": 16, "period": 31},
-                            {"kind": "breathe", "amount": 0.015, "period": 43},
-                            {"kind": "bass_lift", "px": 5}]}
+                            {"kind": "breathe", "amount": 0.015, "period": 43}]}
     }
   },
   "scene": {

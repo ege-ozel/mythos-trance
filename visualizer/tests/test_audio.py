@@ -84,6 +84,15 @@ class AnalyzeTests(unittest.TestCase):
         self.assertEqual(one.energy, f.energy[30])
         np.testing.assert_array_equal(one.spectrum, f.spectrum[30])
 
+    def test_remembers_the_kicks_before_the_latest(self):
+        samples, times = kick_track()
+        f = analyze(samples, 48000)
+        frame = f.at(90)  # at 3 s, six kicks have struck
+        heard = 3.0 - times[times <= 3.0][::-1]
+        np.testing.assert_allclose([frame.kick_age, *frame.earlier_kicks], heard, atol=0.04)
+        self.assertEqual(len(f.at(270).earlier_kicks), 5)  # only the last few are kept
+        self.assertEqual(f.at(0).earlier_kicks, ())
+
     def test_file_matches_array(self):
         samples, _ = kick_track(seconds=3.0)
         with tempfile.TemporaryDirectory() as folder:

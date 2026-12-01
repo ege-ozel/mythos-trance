@@ -8,6 +8,7 @@ from scipy import signal
 from scipy.ndimage import uniform_filter1d
 
 SPECTRUM_BANDS = 48
+PULSES = 6  # kicks a frame remembers, the latest included
 
 _NO_KICK_AGE = 1000.0
 _KICK_DECAY = 0.12
@@ -27,6 +28,7 @@ class FrameFeatures:
     spectrum: np.ndarray
     drive: float = 0.0  # seconds of loud music so far
     surge: float = 0.0  # seconds of eight bar surges so far (motion.surges)
+    earlier_kicks: tuple = ()  # ages of the kicks before the latest, newest first
 
 
 def gate(energy):
@@ -45,15 +47,20 @@ class AudioFeatures:
     spectrum: np.ndarray
     kick_times: np.ndarray
     drive: np.ndarray
+    loudness: np.ndarray | None = None  # level of the whole band, per frame
 
     @property
     def frames(self) -> int:
         return len(self.kick)
 
     def at(self, index: int) -> FrameFeatures:
+        time = index / self.fps
+        struck = int(np.searchsorted(self.kick_times, time + 0.5 / self.fps, side="right"))
+        before = self.kick_times[max(struck - PULSES, 0):max(struck - 1, 0)][::-1]
         return FrameFeatures(float(self.kick[index]), float(self.kick_age[index]),
                              float(self.bass[index]), float(self.energy[index]),
-                             self.spectrum[index], float(self.drive[index]))
+                             self.spectrum[index], float(self.drive[index]),
+                             earlier_kicks=tuple(float(max(time - at, 0.0)) for at in before))
 
 
 def analyze(samples: np.ndarray, sample_rate: int, fps: int = 30) -> AudioFeatures:
@@ -76,6 +83,7 @@ def analyze(samples: np.ndarray, sample_rate: int, fps: int = 30) -> AudioFeatur
         spectrum=_spectrum(mono, sample_rate, fps, frames),
         kick_times=kick_times,
         drive=np.cumsum(gate(energy)) / fps,
+        loudness=_frame_rms(mono, sample_rate, fps, frames),
     )
 
 

@@ -134,9 +134,22 @@ class EventTests(unittest.TestCase):
         self.assertIsNone(flight_at(passes, 9.9))
         self.assertIsNone(flight_at(passes, 24.1))
         self.assertAlmostEqual(flight_at(passes, 17.0).progress, 0.5)
-        self.assertEqual(flight_at(passes, 17.0).frame, 2)  # gliding
-        flapping = [flight_at(passes, 10.0 + (i + 0.5) / 5).frame for i in range(6)]
-        self.assertEqual(flapping, [0, 1, 2, 3, 2, 1])
+        self.assertEqual(flight_at(passes, 17.0).wings, 1.0)  # gliding, wings level
+
+    def test_wings_beat_between_up_and_level(self):
+        passes = [(10.0, 24.0)]
+        self.assertEqual(flight_at(passes, 10.0).wings, 0.0)  # raised
+        self.assertAlmostEqual(flight_at(passes, 10.0 + 0.3).wings, 0.5)
+        self.assertAlmostEqual(flight_at(passes, 10.0 + 0.6).wings, 1.0)  # level
+        self.assertAlmostEqual(flight_at(passes, 10.0 + 1.2).wings, 0.0)
+
+    def test_the_wings_move_gently(self):
+        passes = [(10.0, 24.0)]
+        seen = [flight_at(passes, 10.0 + i / 30).wings for i in range(int(14 * 30))]
+        self.assertLess(np.abs(np.diff(seen)).max(), 0.12)
+        self.assertTrue(0 <= min(seen) and max(seen) <= 1)
+        # They settle level for the glide in the middle of the pass and leave it again.
+        self.assertTrue(all(wing == 1.0 for wing in seen[int(5.5 * 30):int(8.5 * 30)]))
 
     def test_same_input_same_events(self):
         a, b = track(120, 0.1), track(120, 0.1)

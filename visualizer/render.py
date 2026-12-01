@@ -19,9 +19,12 @@ from visualizer.assets import load_layer
 from visualizer.audio import AudioFeatures, analyze_file
 from visualizer.colours import ColourClock, find_sections
 from visualizer.engine import Engine
+from visualizer.looks import EyeClock, LookClock, MorphClock, TurnClock
 from visualizer.motif import Motif
 from visualizer.motion import blink_closure, flight_at, flights, surges
+from visualizer.power import PowerClock, peak
 from visualizer.scene import load_scene
+from visualizer.veins import DrawClock
 
 _HERE = Path(__file__).parent
 _DEFAULT_SCENE = _HERE / "scenes" / "tengri.json"
@@ -44,14 +47,58 @@ def iter_frames(engine, features: AudioFeatures, start: int, count: int) -> Iter
                           scene.titles, scene.motif_height)
     sections = clock.sections if clock else find_sections(features)
     surge = surges(sections, features.frames, features.fps)
+    layers = scene.layers if scene else ()
+    looks = {layer.name: (LookClock if "variants" in layer.looks else MorphClock)(
+                 sections, layer.looks)
+             for layer in layers if layer.looks}
+    eyes = {}
+    for layer in layers:
+        if "eyes" in layer.effects:
+            morph = looks.get(layer.name)
+            eyes[layer.name] = EyeClock(sections, layer.effects["eyes"],
+                                        morph if isinstance(morph, MorphClock) else None)
+    draws = {layer.name: DrawClock(sections, layer.effects["draw"])
+             for layer in layers if "draw" in layer.effects}
+    turns = {layer.name: TurnClock(sections, layer.effects["turns"])
+             for layer in layers if "turns" in layer.effects}
+    powered = [layer for layer in layers if "power" in layer.effects]
+    strength = PowerClock(features, sections) if powered else None
     for index in range(start, start + count):
         at = index / features.fps
         outro = min(max((at - (duration - _OUTRO_SECONDS)) / _OUTRO_SECONDS, 0.0), 1.0)
         heard = replace(features.at(index), surge=float(surge[index]))
+        shown = dict(looks={name: look.at(at) for name, look in looks.items()},
+                     eyes={name: shine.at(at) for name, shine in eyes.items()},
+                     draws={name: draw.at(at) for name, draw in draws.items()},
+                     turns={name: turn.at(at) for name, turn in turns.items()})
+        if strength:
+            level = strength.at(at)
+            for layer in powered:
+                _at_its_strongest(layer, peak(level), shown)
+            shown.update(power={layer.name: level for layer in powered},
+                         pulses=strength.pulses(at))
         frame = engine.render(at, heard, outro, blink=float(closure[index]),
                               flight=flight_at(passes, at),
-                              colours=clock.at(index) if clock else None)
+                              colours=clock.at(index) if clock else None, **shown)
         yield motif.apply(frame, index) if motif else frame
+
+
+def _at_its_strongest(layer, share: float, shown: dict) -> None:
+    """Take a layer's slow changes towards their strongest by `share`."""
+    name = layer.name
+    if name in shown["turns"]:
+        most = max(layer.effects["turns"]["gains"])
+        shown["turns"][name] += (most - shown["turns"][name]) * share
+    if name in shown["eyes"]:
+        most = max(layer.effects["eyes"]["flare"], shown["eyes"][name])
+        shown["eyes"][name] += (most - shown["eyes"][name]) * share
+    if name in shown["looks"]:
+        out, coming, mix, opacity = shown["looks"][name]
+        if "variants" in layer.looks:  # a recoloured layer stops paling
+            opacity += (1 - opacity) * share
+        else:  # a layer with a second painting shows it
+            mix += (1 - mix) * share
+        shown["looks"][name] = out, coming, mix, opacity
 
 
 def encode(frames: Iterable[np.ndarray], out_path: Path, audio_path: Path,
@@ -126,7 +173,8 @@ def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     if args.mode == "layers":
         _check_layers(Path(args.scene), args.layers,
-                      Path(args.out) if args.out else _OUT / "layers_check.png")
+                      Path(args.out) if args.out
+                      else _OUT / Path(args.scene).stem / "layers_check.png")
         return 0
     features = analyze_file(args.audio)
 
@@ -136,7 +184,8 @@ def main(argv: list[str] | None = None) -> int:
 
     scene_path = Path(args.scene)
     suffix = ".png" if args.mode == "still" else ".mp4"
-    out_path = Path(args.out) if args.out else _OUT / f"{scene_path.stem}_{args.mode}{suffix}"
+    out_path = (Path(args.out) if args.out
+                else _OUT / scene_path.stem / f"{scene_path.stem}_{args.mode}{suffix}")
     track = f"{_clock(features.frames / features.fps)}"
 
     if args.mode == "still":

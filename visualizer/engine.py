@@ -4,17 +4,25 @@ from pathlib import Path
 import moderngl
 import numpy as np
 
-from visualizer.audio import FrameFeatures, gate
+from visualizer.assets import add_shadow
+from visualizer.audio import PULSES, FrameFeatures, gate
 from visualizer.colours import Colours
 from visualizer.motion import Flight, Pose, pose
+from visualizer.power import drive, halo, response
 from visualizer.scene import Layer, Scene
 from visualizer.stars import star_map
+from visualizer.veins import drawing_order
 
 _SHADERS = Path(__file__).parent / "shaders"
 _SPARK_TOP = 750 / 941  # sparks stay below this share of the height
+_MOST_PLANETS = 4  # as many as layer.frag holds
 _PLAIN = dict(u_mist=False, u_light=False, u_twinkle=0.0, u_iris=(0, 0, 0, 1), u_blink=0.0,
               u_blink_shape=(0, 0, 1, 1), u_cloth=(0, 0, 0, 1), u_cloth_speed=0.0,
-              u_shimmer=(0, 0), u_wave=(0, 0, 0), u_ripple=0.0, u_hue=0.0, u_halo=False)
+              u_shimmer=(0, 0), u_shimmer_pale=False, u_wave=(0, 0, 0), u_ripple=0.0, u_hue=0.0, u_halo=False,
+              u_mix=0.0, u_flow=(0, 0, 0), u_planet_count=0,
+              u_water=1.0, u_gain=1.0, u_glow=0.0, u_flow_colour=(0.5, 0.75, 1.0),
+              u_draw=(2.0, 1.0), u_tip_colour=(0.75, 0.94, 1.0),
+              u_eyes=(0, 0, 0, 0), u_eye_size=(0, 0), u_eye_level=1.0)
 _HALO = (150, 175, 255)  # when the scene has no colours of its own
 _BLEND = {
     "normal": (moderngl.ONE, moderngl.ONE_MINUS_SRC_ALPHA),
@@ -72,7 +80,12 @@ class Engine:
                     stars = self._texture(star_map(layer.images[0][..., :3]), mipmaps=False)
                     stars.filter = (moderngl.NEAREST, moderngl.NEAREST)  # one value per star
                     self._stars[layer.name] = stars
-            self._titles = self._texture(scene.titles, mipmaps=False)
+            self._orders = {
+                layer.name: self._texture(
+                    drawing_order(layer.images[0], layer.effects["draw"]["tip"]), mipmaps=False)
+                for layer in scene.layers if "draw" in layer.effects}
+            self._titles = self._texture(add_shadow(scene.titles, scene.title_shadow),
+                                         mipmaps=False)
 
             composite = self._keep(self._ctx.texture(size, 4, dtype="f2"))
             composite.filter = (moderngl.NEAREST, moderngl.NEAREST)
@@ -126,7 +139,7 @@ class Engine:
     def _set_scene_uniforms(self) -> None:
         scene, (width, height) = self._scene, self._size
         sx, sy = width / scene.canvas[0], height / scene.canvas[1]
-        self._set(self._layer_program, u_image=0, u_closed=1, u_stars=2, u_output=self._size)
+        self._set(self._layer_program, u_image=0, u_closed=1, u_stars=2, u_order=3, u_output=self._size)
         self._set(self._post_program, u_composite=0, u_titles=1, u_resolution=self._size,
                   u_unit=width / 1920, u_bead=(scene.bead[0] * sx, scene.bead[1] * sy),
                   u_iris=scene.iris_radius * sx,
@@ -169,14 +182,26 @@ class Engine:
         return matrices, poses
 
     def _draw(self, layer: Layer, matrix: np.ndarray, image: int, brightness: float,
-              blink: float = 0.0, hue: float = 0.0) -> None:
+              blink: float = 0.0, hue: float = 0.0, look: tuple | None = None,
+              shine: float = 1.0, drawn: tuple = (2.0, 1.0), turn: float = 1.0,
+              level: float | None = None) -> None:
+        mix, opacity = 0.0, layer.opacity
+        if look:
+            image, other, mix, shown = look
+            opacity *= shown
+            self._textures[layer.name][other].use(location=1)
         texture = self._textures[layer.name][image]
         uniforms = dict(_PLAIN, u_size=texture.size, u_brightness=brightness,
-                        u_opacity=layer.opacity, u_hue=float(np.radians(layer.tint * hue)))
+                        u_opacity=opacity, u_mix=mix,
+                        u_hue=float(np.radians(layer.tint * hue)), u_gate=self._loud)
         effects = layer.effects
         uniforms["u_halo"] = "halo" in effects
         if "halo" in effects:
             uniforms["u_halo_colour"] = self._tone(layer.name, self._colours)
+        if "eyes" in effects:
+            first, second = effects["eyes"]["at"]
+            uniforms.update(u_eyes=(*first, *second), u_eye_size=tuple(effects["eyes"]["radius"]),
+                            u_eye_level=shine)
         if "twinkle" in effects:
             uniforms["u_twinkle"] = effects["twinkle"]
             self._stars[layer.name].use(location=2)
@@ -195,13 +220,51 @@ class Engine:
             uniforms["u_cloth_speed"] = cloth["speed"]
         if "shimmer" in effects:
             uniforms["u_shimmer"] = (effects["shimmer"]["below_y"], effects["shimmer"]["amount"])
+            uniforms["u_shimmer_pale"] = bool(effects["shimmer"].get("pale"))
         if "light_wave" in effects:
             wave = effects["light_wave"]
             uniforms["u_wave"] = (*wave["tip"], wave["amount"])
+        if "turns" in effects:
+            if effects["turns"].get("part") == "water":
+                uniforms["u_water"] = turn
+            else:
+                uniforms["u_gain"] = turn
+        if "draw" in effects:
+            uniforms["u_draw"] = drawn[:2]
+            if len(drawn) > 2:  # this drawing has a tip colour of its own
+                uniforms["u_tip_colour"] = tuple(part / 255 for part in drawn[2])
+            self._orders[layer.name].use(location=3)
+        if "flow" in effects:
+            flow = effects["flow"]
+            uniforms["u_flow"] = (*flow["tip"], flow["amount"])
+            if "colour" in flow:
+                uniforms["u_flow_colour"] = tuple(part / 255 for part in flow["colour"])
+        if "planets" in effects:
+            planets = effects["planets"][:_MOST_PLANETS]
+            uniforms["u_planet_count"] = len(planets)
+            packed = np.zeros((_MOST_PLANETS, 4), "f4")
+            for number, planet in enumerate(planets):
+                packed[number] = (*planet["at"], planet["radius"], planet["period"])
+            self._layer_program["u_planets"].write(packed.tobytes())
         if "ripple" in effects:
             uniforms["u_ripple"] = effects["ripple"]
+        if "power" in effects and level is not None:
+            self._empower(uniforms, effects["power"], level)
         texture.use(location=0)
         self._paint(layer.blend, self._to_output @ matrix, uniforms)
+
+    def _empower(self, uniforms: dict, config: dict, level: float) -> None:
+        """Fit a layer's light to how strongly the effects show now (power.py)."""
+        uniforms["u_gate"] = max(self._loud, drive(level))
+        if "gain" in config:
+            uniforms["u_gain"] *= response(level, config["gain"])
+        uniforms["u_glow"] = config.get("glow", 0.0) * halo(level)
+        if "flow" in config and "u_flow" in uniforms:
+            x, y, amount = uniforms["u_flow"]
+            uniforms["u_flow"] = (x, y, amount * response(level, config["flow"]))
+        if "shimmer" in config and "u_shimmer" in uniforms:
+            below, amount = uniforms["u_shimmer"]
+            uniforms["u_shimmer"] = (below, amount * response(level, config["shimmer"]))
 
     def _draw_mist(self, layer: Layer) -> None:
         top, bottom = layer.effects["band"]
@@ -226,11 +289,18 @@ class Engine:
         matrix = (_shift(x, y + path.get("bob", 0) * flight.bob)
                   @ _stretch(layer.scale, layer.scale)
                   @ _shift(-layer.origin[0], -layer.origin[1]))
-        self._draw(layer, matrix, flight.frame % len(layer.images), brightness, hue=hue)
+        place = flight.wings * (len(layer.images) - 1)  # poses are a sheet from raised to level
+        frame = min(int(place), max(len(layer.images) - 2, 0))
+        other = min(frame + 1, len(layer.images) - 1)
+        self._draw(layer, matrix, frame, brightness, hue=hue,
+                   look=(frame, other, place - frame, 1.0))
 
     def render(self, time: float, features: FrameFeatures, outro: float = 0.0,
                blink: float = 0.0, flight: Flight | None = None,
-               colours: Colours | None = None) -> np.ndarray:
+               colours: Colours | None = None, looks: dict | None = None,
+               eyes: dict | None = None, draws: dict | None = None,
+               turns: dict | None = None, power: dict | None = None,
+               pulses: tuple = ()) -> np.ndarray:
         """Return the frame at `time` as (H, W, 3) uint8, top row first."""
         matrices, poses = self._matrices(time, features)
         hue = colours.hue if colours else 0.0
@@ -239,13 +309,24 @@ class Engine:
             self._composite_target.use()
             self._composite_target.clear(0.0, 0.0, 0.0, 0.0)
             self._ctx.enable(moderngl.BLEND)
-            loud = float(gate(features.energy))
+            self._loud = loud = float(gate(features.energy))
             self._set(self._layer_program, u_time=time, u_gate=loud)
+            ages = np.full(PULSES, 1000.0, "f4")
+            heard = sorted((features.kick_age, *features.earlier_kicks, *pulses))[:PULSES]
+            ages[:len(heard)] = heard
+            self._layer_program["u_kick_ages"].write(ages.tobytes())
             for layer in self._scene.layers:
                 brightness = poses[layer.name].brightness
                 brightness *= 1.0 + layer.effects.get("bass_glow", 0.0) * features.bass * loud
                 if layer.kind == "image":
-                    self._draw(layer, matrices[layer.name], 0, brightness, blink, hue)
+                    look = None
+                    if layer.looks:
+                        look = (looks or {}).get(layer.name, (0, 0, 0.0, 1.0))
+                    self._draw(layer, matrices[layer.name], 0, brightness, blink, hue, look,
+                               (eyes or {}).get(layer.name, 1.0),
+                               (draws or {}).get(layer.name, (2.0, 1.0)),
+                               (turns or {}).get(layer.name, 1.0),
+                               (power or {}).get(layer.name))
                 elif layer.kind == "mist":
                     self._draw_mist(layer)
                 elif layer.kind == "flyer" and flight is not None:

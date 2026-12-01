@@ -1,5 +1,7 @@
 # Tengri görselleştirici: v1 render önizleme notları
 
+> Geçmiş kaydı. Burada adı geçen videolar 1 Aralık 2026'da Çöp Kutusu'na taşındı; kalan görsel ve betikler `visualizer/out/arsiv/` altında. Güncel durum: [durum](../durum.md).
+
 Tarih: 1 Aralık 2026. Dal: `feat/tengri-visualizer` (push edilmedi, `master`'a birleştirilmedi). Kod: commit `54960ce`.
 
 ## Durum
@@ -70,4 +72,4 @@ v1 önizlemesinden sonra, v2 için istenenler:
 
 ## Klasör düzeni değişikliği
 
-Görseller `docs/thumbnails-feeling/` altından `art/` altına taşındı. Eski plan ve tasarım belgeleri eski yolları anar; güncel düzen [README](../README.md) içinde.
+Görseller `docs/thumbnails-feeling/` altından `art/` altına taşındı. Eski plan ve tasarım belgeleri eski yolları anar; güncel düzen [README](../../README.md) içinde.

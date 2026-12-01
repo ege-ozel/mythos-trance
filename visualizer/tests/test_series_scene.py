@@ -115,7 +115,10 @@ class KayraHanSceneTests(unittest.TestCase):
         config = json.loads((ROOT / "visualizer" / "scenes" / "kayra-han.json")
                             .read_text(encoding="utf-8"))
         files = {layer["file"]: layer["key"] for layer in config["layers"] if "file" in layer}
-        self.assertEqual(files, {layer.file: layer.key for layer in god.layers})
+        # The manifest may swap a layer's painting for a newer one.
+        changed = god.scene.get("layers", {})
+        self.assertEqual(files, {changed.get(layer.name, {}).get("file", layer.file): layer.key
+                                 for layer in god.layers})
         self.assertEqual(tuple(config["canvas"]), god.canvas)
 
     def test_symbols_do_not_pulse(self):

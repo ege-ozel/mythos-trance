@@ -2,24 +2,15 @@
 
 Tarih: 1 Aralık 2026. Türk mitolojisi serisinde her tanrı için aynı yol izlenir. İlk video Tengri, ikincisi Kayra Han.
 
-## Kayra Han'da neredeyiz
-
-| İş | Durum |
-|---|---|
-| 5 katman görseli | ChatGPT'de üretildi |
-| Görselleri indirme | Yapıldı (kullanıcının sohbetteki onayıyla); beş görsel `intake` ile yerleşti |
-| Katman ayıklama kontrolü | Yapıldı; altın kenarlardaki pembe saçak motorda düzeltildi |
-| Sahne ayarı `scenes/kayra-han.json` | Gerçek görsellerle kontrol edildi; taht ölçeği oturuyor |
-| Önizleme | `visualizer/out/kayra-han/kayra-han_onizleme.mp4` (1:10'dan 38 sn). Kullanıcının izlemesi bekleniyor |
-| Tam video | `visualizer/out/kayra-han/kayra-han_tam.mp4` (5:36, 1080p, sesli; çözme hatası yok, karelerden kontrol edildi). Önizleme onayı beklenmeden, kullanıcının "her şeyi yap" talimatıyla çizildi |
+Güncel durum, klasör haritası ve açık işler: [durum](durum.md).
 
 ## Tengri'de yapılanlar (özet)
 
 1. Tek görselli ilk deneme yetersiz bulundu: arka plan dalgalanması kötüydü, semboller dönmeli, dağlar hareket etmeliydi.
 2. Kendi motorumuz yazıldı (`visualizer/`, Remotion yok): 1920×1080, 30 fps, parçaya tepki veren katmanlı sahne.
 3. ChatGPT'ye kapak referans verilip yaklaşık 12 katman ürettirildi ([talimatlar](katman-talimatlari.md)): ışıklar düz siyah, katı nesneler düz yeşil (#00FF00), gök tam dolu. Zemini kod ayıklıyor. Talimatları ChatGPT sekmesine Claude yazdı, görselleri kullanıcı indirdi.
-4. v1 önizlemesi çizildi ([notlar](v1-onizleme.md)).
-5. v2 ([notlar](v2-deneme.md), [tasarım](../../docs/superpowers/specs/2026-12-01-tengri-v2-design.md)): bölüme göre kayan mavi-mor gradyan, katman başına ton kayması (`tint`), kodla çizilen alt kilim motifi (kick'te neon ışık), 10 madalyon ve Göktürk harfleri (8 barda bir hızlanır, kick'e tepki vermez).
+4. v1 önizlemesi çizildi ([notlar](gecmis/v1-onizleme.md)).
+5. v2 ([notlar](gecmis/v2-deneme.md), [tasarım](../../docs/superpowers/specs/2026-12-01-tengri-v2-design.md)): bölüme göre kayan mavi-mor gradyan, katman başına ton kayması (`tint`), kodla çizilen alt kilim motifi (kick'te neon ışık), 10 madalyon ve Göktürk harfleri (8 barda bir hızlanır, kick'e tepki vermez).
 
 Sonuç: semboller ve alt süs için artık görsel gerekmiyor. Seride el emeği isteyen kısım katman görselleri.
 
@@ -183,7 +174,7 @@ Layer: only the giant glowing golden world tree behind the god: all of its twist
 
 ## Kayra Han: parça
 
-5:36, yaklaşık 140 BPM. Bulunan ana bölümler (saniye): 78,1–103,4 · 105,5–117,1 · 119,2–148,1 · 185,7–198,5 · 201,5–254,2 · 270,1–281,7 · 283,8–297,8 · 300,9–314,2. Bu parçada `gap_beats: 8` ile 2–3 saniyelik aralar bölümü bölmüyor: ana bölümler 78,1–148,1 · 185,7–254,2 · 270,1–314,2. Önizleme penceresi 70–108 sn.
+5:36, yaklaşık 140 BPM. Bulunan ana bölümler (saniye): 78,1–103,4 · 105,5–117,1 · 119,2–148,1 · 185,7–198,5 · 201,5–254,2 · 270,1–281,7 · 283,8–297,8 · 300,9–314,2. Bu parçada `gap_beats: 8` ile 2–3 saniyelik aralar bölümü bölmüyor: bölümler 78,1–153,6 · 181,1–257,3 · 270,1–314,2 · 318,1–328,3. İlk önizleme penceresi 70–108 sn.
 
 ## Kayra Han: sahne için verilen kararlar
 
@@ -199,6 +190,7 @@ Layer: only the giant glowing golden world tree behind the god: all of its twist
 | Boncuk (836, 889), daire yarıçapı 42: 1080p'de yaklaşık 48 px. Motifin halkaları 53 px'ten başlar; önerilen 46 px sınırını 2 px aşar, halkanın tamamı kalsın diye | Yarıçap 40 yapılır |
 | Alt motif basıklaştırıldı (`motif_height: 0.75`): başlık aşağıda durduğu için | Değer büyütülür, motif harflerin altına biraz girer |
 | Ağaç katmanı %82 opaklıkta: madalyonlar üstünde seçilsin diye | `opacity` değişir |
+| Ağaç rengi 8 barda bir değişiyor (91,8 · 105,5 · 119,3 …); geçişte katman %40'a, kick'siz aralarda %65'e soluyor. Hale boyalı rengini koruyor ama birlikte soluyor | `looks` altındaki `dip`, `rest`, `every_bars`, `variants` değişir; halenin hiç solmaması motorda ek iş ister |
 | Kısa kick araları bölümü bölmüyor (`gap_beats: 8`) | Değer 3'e döner, motif kısa aralarda sönüp yeniden çizilir |
 | Kick ışığı göğüsteki madalyonda, gücü 0,45; ışık zerreleri ve asa ışığı kapalı (motorda renkleri mavi-mor sabit) | `accents` değişir |
 

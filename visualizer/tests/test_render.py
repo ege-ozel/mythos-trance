@@ -103,6 +103,22 @@ class RenderTests(unittest.TestCase):
         self.assertEqual(surge[round(18 * 30)], 0.0)
         self.assertGreater(surge[-1], 0.5)
 
+    def test_looks_follow_the_song_into_the_engine(self):
+        config = json.loads(self.scene.read_text(encoding="utf-8"))
+        glow = next(item for item in config["layers"] if item["name"] == "glow")
+        del glow["closed"], glow["effects"]
+        glow["looks"] = {"every_bars": 8, "glide_bars": 2, "dip": 0.4, "rest": 0.65,
+                         "variants": [{"gamma": 1.0, "strength": 1.0, "fade": 0.0}] * 2}
+        self.scene.write_text(json.dumps(config), encoding="utf-8")
+        recorder = Recorder()
+        with contextlib.redirect_stdout(io.StringIO()):
+            recorder.scene = load_scene(self.scene)
+        features = song(40, [(5, 64)])
+        list(iter_frames(recorder, features, start=0, count=features.frames))
+        looks = [events["looks"]["glow"] for _, _, events in recorder.calls]
+        self.assertEqual(looks[0], (0, 0, 0.0, 0.65))
+        self.assertEqual(looks[round(24 * 30)][:2], (1, 1))
+
     def test_events_reach_the_engine(self):
         features = analyze(np.zeros(48000 * 30), 48000)
         recorder = Recorder()

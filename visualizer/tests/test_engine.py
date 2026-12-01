@@ -68,6 +68,19 @@ class EngineTests(unittest.TestCase):
         self.addCleanup(engine.close)
         return engine
 
+    def test_looks_mix_two_paintings_and_fade_them(self):
+        red, green = solid(20, 10, (200, 0, 0)), solid(20, 10, (0, 200, 0))
+        patch = Layer("patch", "image", [red, green], target=(40, 30), looks={"variants": 2})
+        engine = self.engine(make_scene([backdrop(solid(*SIZE, (0, 0, 0))), patch]))
+
+        def seen(**events):
+            return engine.render(2.0, QUIET, **events)[35, 50].astype(int)
+
+        np.testing.assert_allclose(seen(), (200, 0, 0), atol=2)
+        np.testing.assert_allclose(seen(looks={"patch": (0, 1, 1.0, 1.0)}), (0, 200, 0), atol=2)
+        np.testing.assert_allclose(seen(looks={"patch": (0, 1, 0.5, 1.0)}), (100, 100, 0), atol=2)
+        np.testing.assert_allclose(seen(looks={"patch": (1, 1, 0.0, 0.5)}), (0, 100, 0), atol=2)
+
     def test_orientation_and_placement(self):
         base = backdrop()
         patch = layer("patch", solid(20, 10, (250, 10, 10)), (40, 30))

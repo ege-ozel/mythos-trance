@@ -8,9 +8,8 @@ from visualizer.colours import Section, smooth
 
 _TAU = 2.0 * np.pi
 _BLINK_CLOSE, _BLINK_SHUT, _BLINK_OPEN = 0.14, 0.07, 0.14
-_WING_CYCLE = (0, 1, 2, 3, 2, 1)
-_WING_RATE = 5.0
-_GLIDE_FRAME = 2
+_WING_BEAT = 1.2  # seconds for wings to come down to level and rise again
+_GLIDE_EASE = 0.8  # seconds to settle into the glide, and to leave it
 _SURGE_BARS, _SURGE_UP, _SURGE_DOWN = 8, 2, 4  # how often; beats rising and falling
 
 
@@ -27,7 +26,7 @@ class Pose:
 @dataclass(frozen=True)
 class Flight:
     progress: float  # 0 entering, 1 gone
-    frame: int  # wing pose
+    wings: float  # 0 raised .. 1 level, through all the poses of the sprite
     bob: float  # -1..1
 
 
@@ -56,6 +55,8 @@ def pose(motions: list[dict], time: float, features: FrameFeatures) -> Pose:
             width = np.cos(turn + _TAU * extra / motion.get("period", 1.0))
             squeeze *= np.copysign(max(abs(width), 0.04), width)
             brightness *= min(max(abs(width) - 0.05, 0.0) / 0.35, 1.0)
+        elif kind == "swivel":  # a hint of turning about the upright axis
+            squeeze *= 1.0 - motion["amount"] * (1.0 - np.cos(turn)) / 2
         elif kind == "bass_lift":
             dy -= motion["px"] * features.bass * loud
         elif kind == "kick_flare":
@@ -128,8 +129,10 @@ def flight_at(passes: list[tuple[float, float]], time: float) -> Flight | None:
     for start, end in passes:
         if start <= time <= end:
             progress = (time - start) / (end - start)
-            gliding = 1 / 3 <= progress < 2 / 3
-            beat = _WING_CYCLE[int((time - start) * _WING_RATE) % len(_WING_CYCLE)]
-            return Flight(progress, _GLIDE_FRAME if gliding else beat,
+            beat = 0.5 - 0.5 * np.cos(_TAU * (time - start) / _WING_BEAT)
+            # The glide is the middle third of the pass; wings settle level for it and leave it.
+            into, out = start + (end - start) / 3, start + 2 * (end - start) / 3
+            settled = smooth((time - into) / _GLIDE_EASE + 1) * smooth((out - time) / _GLIDE_EASE + 1)
+            return Flight(progress, float(beat + (1.0 - beat) * settled),
                           float(np.sin(_TAU * 1.5 * progress)))
     return None

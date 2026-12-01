@@ -4,6 +4,9 @@ from pathlib import Path
 import cv2
 import numpy as np
 from PIL import Image
+from scipy import ndimage
+
+from visualizer.looks import recolour
 
 _LUMA = np.array([0.2126, 0.7152, 0.0722], np.float32)
 
@@ -26,6 +29,17 @@ def load_layer(path: Path, key: str) -> np.ndarray:
     if key == "opaque":
         return _pack(rgb, np.full(rgb.shape[:2], 255.0))
     raise ValueError(f"{path.name}: unknown key '{key}'")
+
+
+def load_looks(path: Path, looks: dict) -> list[np.ndarray]:
+    """One premultiplied layer for each look of a painting of light on black."""
+    path = Path(path)
+    if not path.is_file():
+        raise FileNotFoundError(f"layer image not found: {path.resolve()}")
+    with Image.open(path) as source:
+        rgb = np.asarray(source.convert("RGB"))
+    return [_key_black(recolour(rgb, look, looks).astype(np.float32), path.name)
+            for look in looks["variants"]]
 
 
 def _pack(colour: np.ndarray, alpha: np.ndarray) -> np.ndarray:
@@ -116,6 +130,67 @@ def split_sprites(rgba: np.ndarray, count: int, name: str, anchors=None) -> list
     return out
 
 
+def inbetweens(poses: list[np.ndarray], count: int) -> list[np.ndarray]:
+    """The premultiplied `poses` with `count` more drawn between each neighbouring two.
+
+    Each is found by following the picture's motion from one pose to the next
+    (optical flow) and blending the two poses moved to that moment, so a wing
+    travels instead of fading out over its next position.
+    """
+    out = [poses[0]]
+    for before, after in zip(poses, poses[1:]):
+        a, b = before.astype(np.float32), after.astype(np.float32)
+        forward, back = _motion(a, b), _motion(b, a)
+        for number in range(1, count + 1):
+            part = number / (count + 1)
+            mixed = (1 - part) * _carried(a, forward, part) + part * _carried(b, back, 1 - part)
+            out.append(np.clip(np.round(mixed), 0, 255).astype(np.uint8))
+        out.append(after)
+    return out
+
+
+def _motion(a: np.ndarray, b: np.ndarray) -> np.ndarray:
+    """(H, W, 2): where each pixel of `a` has moved to in `b`."""
+    def grey(pose):  # the outline matters as much as the colour
+        return np.clip(0.5 * pose[..., :3].mean(axis=2) + 0.5 * pose[..., 3], 0, 255).astype(np.uint8)
+
+    flow = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+    return flow.calc(grey(a), grey(b), None)
+
+
+def _carried(pose: np.ndarray, motion: np.ndarray, part: float) -> np.ndarray:
+    """`pose` moved `part` of the way along `motion`."""
+    height, width = pose.shape[:2]
+    x, y = np.meshgrid(np.arange(width, dtype=np.float32), np.arange(height, dtype=np.float32))
+    return cv2.remap(pose, x - part * motion[..., 0], y - part * motion[..., 1],
+                     cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+
+
+def split_islands(rgba: np.ndarray, solid: int,
+                  smallest: int) -> list[tuple[np.ndarray, tuple[int, int]]]:
+    """(sprite, its top left in the layer) for each separate shape, left to right.
+
+    A shape is at least `smallest` pixels more opaque than `solid`; fainter
+    pixels and specks go with the nearest one. Shapes that touch stay together.
+    """
+    labels, _ = ndimage.label(rgba[..., 3] > solid, structure=np.ones((3, 3)))
+    bodies = np.flatnonzero(np.bincount(labels.ravel())[1:] >= smallest) + 1
+    if not len(bodies):
+        raise ValueError("no island found in the layer")
+    labels[~np.isin(labels, bodies)] = 0
+    rows, columns = ndimage.distance_transform_edt(labels == 0, return_distances=False,
+                                                   return_indices=True)
+    owner = np.where(rgba.any(axis=2), labels[rows, columns], 0)
+    out = []
+    for body in bodies:
+        ys, xs = np.nonzero(owner == body)
+        top, left = ys.min(), xs.min()
+        window = slice(top, ys.max() + 1), slice(left, xs.max() + 1)
+        sprite = np.where((owner[window] == body)[..., None], rgba[window], 0).astype(np.uint8)
+        out.append((sprite, (int(left), int(top))))
+    return sorted(out, key=lambda island: island[1])
+
+
 def extract_symbols(cover: np.ndarray, symbols: list[dict]) -> list[np.ndarray]:
     """Lift thin whitish symbols off the cover as sprites of pure added light."""
     ellipse = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))
@@ -140,6 +215,16 @@ def extract_symbols(cover: np.ndarray, symbols: list[dict]) -> list[np.ndarray]:
         patch[np.hypot(cols, rows) > radius + 1] = 0
         sprites.append(_pack(patch, patch.max(axis=2)))
     return sprites
+
+
+def add_shadow(titles: np.ndarray, strength: float) -> np.ndarray:
+    """The lettering with a soft dark rim, so that it reads on a bright painting."""
+    if strength <= 0:
+        return titles
+    alpha = titles[..., 3].astype(np.float32) / 255
+    spread = cv2.GaussianBlur(cv2.dilate(alpha, np.ones((29, 29))), (0, 0), 17)
+    shaded = alpha + strength * spread * (1 - alpha)
+    return np.dstack([titles[..., :3], np.round(shaded * 255).astype(np.uint8)])
 
 
 def extract_titles(cover: np.ndarray, boxes: list) -> np.ndarray:

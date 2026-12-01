@@ -54,6 +54,48 @@ class SceneTests(unittest.TestCase):
         self.assertEqual(self.layer(scene, "sky").pivot, (160, 90))
         self.assertEqual(scene.anchors["staff"], ("figure", (20, 5)))
 
+    def test_a_flyer_keeps_some_poses_and_draws_more_between_them(self):
+        def change(config):
+            entry = next(item for item in config["layers"] if item["name"] == "bird")
+            entry.update(poses=3, inbetween=2)
+
+        self.edit(change)
+        scene, _ = self.load()
+        self.assertEqual(len(self.layer(scene, "bird").images), 7)  # 3 poses, 2 between each two
+
+    def with_looks(self, name="glow", **changes):
+        looks = {"every_bars": 8, "glide_bars": 2, "dip": 0.4, "rest": 0.65, "variants": [
+            {"gamma": 1.0, "strength": 1.0, "fade": 0.0},
+            {"gamma": 1.0, "strength": 0.5, "fade": 0.0}]}
+        looks.update(changes)
+
+        def change(config):
+            entry = next(item for item in config["layers"] if item["name"] == name)
+            entry.pop("closed", None)
+            entry.pop("effects", None)
+            entry["looks"] = {key: value for key, value in looks.items() if value is not None}
+
+        self.edit(change)
+
+    def test_a_layer_with_looks_is_painted_once_for_each(self):
+        self.with_looks()
+        scene, _ = self.load()
+        layer = self.layer(scene, "glow")
+        self.assertEqual(len(layer.images), 2)
+        self.assertLess(layer.images[1].sum(), 0.7 * layer.images[0].sum())
+        self.assertEqual(layer.looks["every_bars"], 8)
+        self.assertIsNone(self.layer(scene, "sky").looks)
+
+    def test_looks_need_all_their_settings(self):
+        self.with_looks(dip=None)
+        with self.assertRaisesRegex(ValueError, "looks.dip"):
+            self.load()
+
+    def test_looks_need_light_on_black(self):
+        self.with_looks("ground")
+        with self.assertRaisesRegex(ValueError, "looks"):
+            self.load()
+
     def test_symbol_group_scale_and_strength(self):
         self.edit(lambda c: c["layers"][1].update(scale=1.5, opacity=1.7))
         scene, _ = self.load()
@@ -176,7 +218,7 @@ class SceneTests(unittest.TestCase):
                 self.assertEqual([motion["surge"] for motion in item.motions
                                   if motion["kind"] in ("spin", "flip")], [4])
         self.assertEqual(set(scene.anchors), {"eye", "staff"})
-        self.assertEqual(len(self.layer(scene, "kartal").images), 4)
+        self.assertNotIn("kartal", names)  # the eagle was taken out
         self.assertEqual(len(self.layer(scene, "goz").images), 2)
         self.assertTrue(np.any(scene.titles[..., 3] == 255))
 

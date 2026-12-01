@@ -1,4 +1,5 @@
 import unittest
+from dataclasses import replace
 
 import numpy as np
 
@@ -53,6 +54,18 @@ class MotifTests(unittest.TestCase):
         cls.clock = ColourClock(cls.features, colour_config())
         cls.motif = Motif(cls.features, cls.clock, NAMES, (960, 1017), (1920, 1080),
                           (1920, 1080))
+
+    def test_draws_no_spectrum_lines_behind_the_motif(self):
+        # The same loudness under every motif, spread differently within each.
+        rising = np.concatenate([np.linspace(0, 1, len(part)) for part in
+                                 np.array_split(np.arange(48), len(NAMES))]).astype(np.float32)
+        falling = np.concatenate([part[::-1] for part in np.array_split(rising, len(NAMES))])
+        frames = []
+        for values in (rising, falling):
+            heard = replace(self.features, spectrum=np.tile(values, (self.features.frames, 1)))
+            motif = Motif(heard, self.clock, NAMES, (960, 1017), (1920, 1080), (1920, 1080))
+            frames.append(self.frame(30.0, motif=motif)[0].astype(int))
+        self.assertLessEqual(np.abs(frames[0] - frames[1]).max(), 1)
 
     def frame(self, seconds, level=60, motif=None, size=(1920, 1080)):
         plain = np.full((size[1], size[0], 3), level, np.uint8)

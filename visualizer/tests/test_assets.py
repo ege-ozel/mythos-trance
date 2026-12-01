@@ -5,7 +5,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from visualizer.assets import extract_symbols, extract_titles, load_layer, split_sprites
+from visualizer.assets import (extract_symbols, extract_titles, inbetweens, load_layer,
+                               split_sprites)
 
 SCREEN = (3, 249, 2)
 
@@ -118,6 +119,45 @@ class SpriteTests(unittest.TestCase):
     def test_wrong_sprite_count(self):
         with self.assertRaisesRegex(ValueError, "expected 4 sprites, found 3 in k.png"):
             split_sprites(self.sheet(3), 4, "k.png")
+
+
+class InbetweenTests(unittest.TestCase):
+    def poses(self):
+        """A feathered bar that sits left in the first pose and a little right in the second."""
+        grain = np.random.default_rng(3).integers(120, 255, (20, 30))
+        out = []
+        for left in (20, 32):
+            pose = np.zeros((40, 120, 4), np.uint8)
+            pose[10:30, left:left + 30, :3] = grain[..., None]
+            pose[10:30, left:left + 30, 3] = 255
+            out.append(pose)
+        return out
+
+    def test_draws_poses_between_each_two(self):
+        a, b = self.poses()
+        out = inbetweens([a, b, a], 3)
+        self.assertEqual(len(out), 9)  # 3 poses and 3 between each two
+        np.testing.assert_array_equal(out[0], a)
+        np.testing.assert_array_equal(out[4], b)
+        np.testing.assert_array_equal(out[8], a)
+
+    def test_the_shape_travels_from_one_pose_to_the_next(self):
+        a, b = self.poses()
+        out = inbetweens([a, b], 3)
+        centres = [np.average(np.arange(120), weights=pose[..., 3].sum(axis=0) + 1e-9)
+                   for pose in out]
+        self.assertEqual(centres, sorted(centres))
+        steps = np.diff(centres)
+        self.assertLess(steps.max(), 1.6 * steps.min())  # about evenly spaced
+        # Drawn as a whole, not as two faint copies fading over each other.
+        half = out[2][..., 3]
+        self.assertGreater(half[12:28, 34:46].mean(), 200)
+        self.assertLess(half[12:28, 21:24].mean(), 70)  # nothing left of where it has got to
+        self.assertLess(half[12:28, 58:61].mean(), 70)
+
+    def test_no_poses_in_between_leaves_them_as_they_are(self):
+        a, b = self.poses()
+        self.assertEqual(len(inbetweens([a, b], 0)), 2)
 
 
 class ExtractTests(unittest.TestCase):
