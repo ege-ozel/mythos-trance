@@ -2,6 +2,17 @@
 
 Bir tanrının kapak görselini, parçasına tepki veren 1920×1080, 30 fps bir videoya çevirir.
 
+## Klasörler
+
+| Yol | İçinde ne var |
+|---|---|
+| `art/kapaklar/` | Tanrı kapakları (git dışında; site görselleri de buradan üretilir) |
+| `art/katmanlar/<tanrı>/` | Sahne katmanları (git dışında) |
+| `art/denemeler/` | Kullanılmayan deneme görselleri (git dışında) |
+| `visualizer/` | Kod; `scenes/` sahne ayarları, `shaders/` GPU kodu, `tests/` testler |
+| `visualizer/notlar/` | [v1 önizleme notları](notlar/v1-onizleme.md) ve [katman talimatları](notlar/katman-talimatlari.md) |
+| `visualizer/out/` | Render çıktıları (git dışında); `v1-onizleme/` ilk deneme, `arsiv/` ara kareler |
+
 ## Gerekenler
 
 - Python 3.12 ve OpenGL 3.3 destekli ekran kartı
@@ -11,7 +22,7 @@ Bir tanrının kapak görselini, parçasına tepki veren 1920×1080, 30 fps bir 
 pip install -r visualizer/requirements.txt
 ```
 
-Kapak ve katman görselleri git'te tutulmaz; `scenes/tengri.json` onları `docs/thumbnails-feeling/` altında arar. Katmanların nasıl üretildiği [katman talimatlarında](katman-talimatlari.md).
+Kapak ve katman görselleri git'te tutulmaz; `scenes/tengri.json` onları `art/` altında arar. Katmanların nasıl üretildiği [katman talimatlarında](notlar/katman-talimatlari.md).
 
 ## Komutlar
 

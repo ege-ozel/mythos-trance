@@ -7,7 +7,7 @@ Kapağı ürettiğin araçta (dosya bilgisine göre OpenAI görsel üreticisi, C
 1. Her istekte `1.1.1Tengri.png` dosyasını referans olarak ekle.
 2. Aşağıdaki **ortak metni** yaz, altına o katmanın metnini ekle.
 3. Yatay (16:9 ya da en geniş yatay) boyut seç.
-4. İndirdiğin dosyayı `docs/thumbnails-feeling/tengri-katmanlar/` klasörüne tablodaki adla kaydet. Kırpma, yeniden boyutlandırma veya ekran görüntüsü alma.
+4. İndirdiğin dosyayı `art/katmanlar/tengri/` klasörüne tablodaki adla kaydet. Kırpma, yeniden boyutlandırma veya ekran görüntüsü alma.
 
 **Ortak metin**
 

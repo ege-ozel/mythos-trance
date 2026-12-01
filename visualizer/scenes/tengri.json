@@ -1,7 +1,7 @@
 {
   "canvas": [1672, 941],
-  "layers_dir": "../../docs/thumbnails-feeling/tengri-katmanlar",
-  "cover": "../../docs/thumbnails-feeling/1.1.1Tengri.png",
+  "layers_dir": "../../art/katmanlar/tengri",
+  "cover": "../../art/kapaklar/1.1.1Tengri.png",
   "layers": [
     {"name": "gok", "file": "01-gok.png", "key": "opaque",
      "scale": 1.12, "origin": [836, 470], "target": [836, 470],

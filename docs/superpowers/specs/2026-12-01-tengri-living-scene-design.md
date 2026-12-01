@@ -52,7 +52,7 @@ Diğer tanrılar, gerçek 3D arazi ve ileri uçuş, arayüz, YouTube'a yükleme,
 ## Kısıtlar
 
 - Yeni görselleri kullanıcı üretir. Mevcut kapağın dosya bilgisi OpenAI `gpt-image` ile üretildiğini gösteriyor; talimatlar [katman talimatlarında](../../../visualizer/katman-talimatlari.md).
-- Görseller `docs/thumbnails-feeling/tengri-katmanlar/` altında durur, git dışında kalır.
+- Görseller `art/katmanlar/tengri/` altında durur, git dışında kalır.
 - Işıklı katmanlar düz siyah, katı nesneler düz yeşil zeminde istenir; zemin kodla ayıklanır.
 - Katmanların piksel hizası gerekmez: konum ve ölçek ayar dosyasında verilir.
 - Mevcut ses analizi, render komutu, kick pulse'ı ve frekans çizgileri korunur. Nebula bükmesi ve eski sis maskesi kalkar.

@@ -1,5 +1,7 @@
 # Tengri visualizer: kısa tasarım
 
+> **Eski sürüm.** Yerini [canlı sahne belgesi](2026-12-01-tengri-living-scene-design.md) aldı.
+
 ## Amaç
 
 Mythos Trance YouTube kanalındaki Tengri parçası için, hazır kapak görseli üzerinde hareket eden bir video. Sürekli akan bir ambiyans katmanının üstüne müziğe tepki veren birkaç vurgu biner (konuştuğumuz C seçeneği).

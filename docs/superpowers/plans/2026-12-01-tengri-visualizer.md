@@ -1,5 +1,7 @@
 # Tengri Visualizer Implementation Plan
 
+> **Eski sürüm.** Yerini [canlı sahne belgesi](2026-12-01-tengri-living-scene.md) aldı.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Render a 7-minute audio-reactive YouTube video of the Tengri cover art, driven by `1.Tengri.wav`.
