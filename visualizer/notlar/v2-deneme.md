@@ -100,8 +100,17 @@ Onaylandı ("Koy") ve motora eklendi; çark çizimi kaldırıldı. Hayat ağacı
 
 İzlenince: dönen motiflerde pulse olmasın; 8 barların sonunda dönüş bir anlığına hızlansın; yalnızca hafif gradyan geçişi ve şimdiki süzülme kalsın. Kick'teki neon renk ve v1'den gelen kick parlaması kaldırıldı. Hızlanma 4 kat (`surge: 4`); ölçülen dönüş 28°/sn'den 112°/sn'ye çıkıp 2 sn içinde geri iniyor. Alt motifin neon pulse'ı aynen duruyor. Video: `visualizer/out/v2-deneme/tengri_v2_deneme_6.mp4`. 137 test geçiyor.
 
+## Tam video
+
+Kullanıcı "ikinci bir komuta kadar her şeyi yap" dedi (push, satın alma, şart kabulü, hesap ayarı ve dosya silme hariç). v2 commit edildi ve tam parça çizildi.
+
+- `visualizer/out/tengri_v2_tam_2.mp4`: 7:00, 1080p, 30 fps, sesli; çözme hatası yok. **Güncel dosya budur.**
+- `visualizer/out/tengri_v2_tam.mp4`: ilk çizim; boncuğun boyalı halkası kare biçiminde kesik. Silinmedi.
+- Düzeltme: yazı bölgesi artık daire de olabiliyor; motifin boncuk halkaları boyalı halkanın dışına alındı.
+- Video hareketli izlenmedi; kontrol tek tek karelerden yapıldı.
+
 ## Sıradaki adımlar
 
-1. Altıncı videoyu izle.
-2. Commit.
-3. Tam render (tahminen 12 dakika).
+1. Tam videoyu izle.
+2. Beğenilirse dal birleştirme ve yayın (kullanıcı isteyince).
+3. Kayra Han: [seri otomasyonu](seri-otomasyonu.md).
