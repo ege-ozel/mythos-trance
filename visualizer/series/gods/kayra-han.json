@@ -24,7 +24,7 @@
     "bead": [836, 889],
     "iris_radius": 62,
     "anchors": {"eye": [835, 505], "staff": [835, 150]},
-    "titles": {"boxes": [[105, 14, 478, 104], [478, 26, 800, 100], [800, 22, 874, 88], [874, 26, 1196, 100], [1196, 14, 1568, 104], [262, 726, 1460, 866], [262, 866, 436, 902], {"circle": [836, 889, 42]}]},
+    "titles": {"shadow": 0.85, "boxes": [[105, 14, 478, 104], [478, 26, 800, 100], [800, 22, 874, 88], [874, 26, 1196, 100], [1196, 14, 1568, 104], [262, 726, 1460, 866], [262, 866, 436, 902], {"circle": [836, 889, 42]}]},
     "accents": {"kick_glow": 0.45, "staff_glow": 0.0, "sparks": 0.0},
     "motif": ["ram_horn", "tree", "eye", "wolf_mouth", "ram_horn"],
     "motif_height": 0.75,
@@ -52,8 +52,37 @@
       ]
     },
     "layers": {
-      "agac": {"opacity": 0.82, "effects": {"light_wave": {"tip": [836, 420], "amount": 0.14}, "bass_glow": 0.25}},
-      "taht": {"scale": 0.845, "origin": [831, 476], "target": [835, 505]}
+      "agac": {"opacity": 0.82, "effects": {"light_wave": {"tip": [836, 420], "amount": 0.14}, "bass_glow": 0.25,
+          "draw": {"tip": [836, 600], "every_bars": 16, "draw_bars": 4, "faint": 0.12, "faint_repeat": 0.35, "tip_colours": [[255, 219, 122], [255, 250, 238]], "opening": {"seconds": 2.0, "faint": 0.5}, "entry": {"bars": 2, "faint": 0.6}},
+          "flow": {"tip": [836, 600], "amount": 0.18, "colour": [255, 214, 140]},
+          "power": {"gain": [0.7, 1.12], "glow": 0.22, "flow": [0.15, 1.1]}},
+        "looks": {
+          "every_bars": 8, "glide_bars": 2, "dip": 0.4, "rest": 0.65,
+          "keep": [[835, 360, 182, 182], [835, 145, 150, 95], [835, 80, 18, 90]],
+          "trunks": [[600, 400], [1072, 400]], "reach": [560, 390],
+          "variants": [
+            {"gamma": 1.7, "strength": 0.8, "fade": 0.55},
+            {"gamma": 1.35, "strength": 0.85, "fade": 0.4,
+             "stops": [[0.3, [70, 22, 10]], [0.65, [170, 72, 30]], [1.0, [255, 186, 120]]]},
+            {"gamma": 1.35, "strength": 0.85, "fade": 0.4,
+             "stops": [[0.3, [6, 48, 34]], [0.65, [30, 138, 96]], [1.0, [190, 255, 214]]]}
+          ]
+        }},
+      "gok": {"effects": {"twinkle": 0.35, "planets": [
+        {"at": [1420, 359], "radius": 42, "period": 34},
+        {"at": [1548, 395], "radius": 15, "period": 22},
+        {"at": [186, 320], "radius": 20, "period": 27},
+        {"at": [98, 304], "radius": 7, "period": 17}]}},
+      "adalar": {"file": "08-adalar-on.png",
+        "effects": {"shimmer": {"below_y": 0, "amount": 0.55, "pale": true}, "power": {"shimmer": [0.6, 2.2]}},
+        "islands": {
+        "solid": 128, "smallest": 400,
+        "rock": {"degrees": 0.8, "period": 14}, "bob": {"y": 6, "period": 10},
+        "swivel": {"amount": 0, "period": 18}}},
+      "taht": {"scale": 0.845, "origin": [831, 476], "target": [835, 505],
+        "morph": {"file": "06-taht-isikli.png", "every_bars": 8, "hold_bars": 4, "glide_bars": 1},
+        "effects": {"eyes": {"at": [[815.6, 171.5], [854.4, 171.5]], "radius": [8, 5],
+                             "rest": 0.0, "flare": 1.6}, "power": {}}}
     }
   }
 }

@@ -1,0 +1,501 @@
+{
+  "canvas": [
+    1672,
+    941
+  ],
+  "layers_dir": "../../art/katmanlar/yel-ana",
+  "cover": "../../art/kapaklar/7.YelAna.png",
+  "layers": [
+    {
+      "name": "gok",
+      "file": "01-gok.png",
+      "key": "opaque",
+      "tint": 1.0,
+      "scale": 1.12,
+      "motions": [
+        {
+          "kind": "sway",
+          "degrees": 2,
+          "period": 120
+        },
+        {
+          "kind": "energy_glow",
+          "amount": 0.1
+        }
+      ],
+      "effects": {
+        "twinkle": 0.35
+      },
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ]
+    },
+    {
+      "name": "firtina",
+      "file": "02-firtina.png",
+      "key": "black",
+      "tint": 0.7,
+      "blend": "screen",
+      "opacity": 0.85,
+      "scale": 1.08,
+      "motions": [
+        {
+          "kind": "drift",
+          "x": 28,
+          "period": 53
+        }
+      ],
+      "effects": {
+        "ripple": 3.0
+      },
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        836,
+        941
+      ]
+    },
+    {
+      "name": "simsek",
+      "file": "03-simsek.png",
+      "key": "black",
+      "tint": 1.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "motions": [
+        {
+          "kind": "breathe",
+          "amount": 0.012,
+          "period": 11
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.25
+      },
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ]
+    },
+    {
+      "name": "semboller",
+      "draw": "symbols",
+      "scale": 1.1,
+      "opacity": 0.72,
+      "items": [
+        {
+          "at": [
+            518,
+            151
+          ],
+          "radius": 40,
+          "shape": "ram_horn",
+          "motions": [
+            {
+              "kind": "spin",
+              "turn": 32,
+              "boost": 1.5,
+              "surge": 4
+            },
+            {
+              "kind": "drift",
+              "y": 4,
+              "period": 11.0,
+              "phase": 0.0
+            }
+          ]
+        },
+        {
+          "at": [
+            1154,
+            151
+          ],
+          "radius": 40,
+          "shape": "swirl",
+          "motions": [
+            {
+              "kind": "spin",
+              "turn": -32,
+              "boost": 1.5,
+              "surge": 4
+            },
+            {
+              "kind": "drift",
+              "y": 4,
+              "period": 11.6,
+              "phase": 0.37
+            }
+          ]
+        },
+        {
+          "at": [
+            318,
+            311
+          ],
+          "radius": 32,
+          "shape": "drum",
+          "motions": [
+            {
+              "kind": "spin",
+              "turn": 28,
+              "boost": 1.5,
+              "surge": 4
+            },
+            {
+              "kind": "drift",
+              "y": 4,
+              "period": 12.2,
+              "phase": 0.74
+            }
+          ]
+        },
+        {
+          "at": [
+            1354,
+            311
+          ],
+          "radius": 32,
+          "shape": "spiral",
+          "motions": [
+            {
+              "kind": "spin",
+              "turn": -24,
+              "boost": 1.5,
+              "surge": 4
+            },
+            {
+              "kind": "drift",
+              "y": 4,
+              "period": 12.8,
+              "phase": 0.11
+            }
+          ]
+        },
+        {
+          "at": [
+            568,
+            470
+          ],
+          "radius": 28,
+          "shape": "tree",
+          "motions": [
+            {
+              "kind": "spin",
+              "turn": 26,
+              "boost": 1.5,
+              "surge": 4
+            },
+            {
+              "kind": "drift",
+              "y": 4,
+              "period": 13.4,
+              "phase": 0.48
+            }
+          ]
+        },
+        {
+          "at": [
+            1104,
+            470
+          ],
+          "radius": 28,
+          "shape": "wolf_mouth",
+          "motions": [
+            {
+              "kind": "spin",
+              "turn": -30,
+              "boost": 1.5,
+              "surge": 4
+            },
+            {
+              "kind": "drift",
+              "y": 4,
+              "period": 14.0,
+              "phase": 0.85
+            }
+          ]
+        },
+        {
+          "at": [
+            217,
+            188
+          ],
+          "radius": 25,
+          "shape": "star",
+          "motions": [
+            {
+              "kind": "spin",
+              "turn": 36,
+              "boost": 1.5,
+              "surge": 4
+            },
+            {
+              "kind": "drift",
+              "y": 4,
+              "period": 14.6,
+              "phase": 0.22
+            }
+          ]
+        },
+        {
+          "at": [
+            1455,
+            188
+          ],
+          "radius": 25,
+          "shape": "sun",
+          "motions": [
+            {
+              "kind": "spin",
+              "turn": -40,
+              "boost": 1.5,
+              "surge": 4
+            },
+            {
+              "kind": "drift",
+              "y": 4,
+              "period": 15.2,
+              "phase": 0.59
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "toprak",
+      "file": "04-toprak.png",
+      "key": "green",
+      "tint": 0.4,
+      "scale": 1.03,
+      "motions": [
+        {
+          "kind": "drift",
+          "y": 7,
+          "period": 19
+        },
+        {
+          "kind": "drift",
+          "x": 6,
+          "period": 47
+        }
+      ],
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ]
+    },
+    {
+      "name": "yelana",
+      "file": "05-yelana.png",
+      "key": "black",
+      "tint": 1.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "motions": [
+        {
+          "kind": "breathe",
+          "amount": 0.012,
+          "period": 11
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.25
+      },
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ]
+    },
+    {
+      "name": "baslik",
+      "file": "06-baslik.png",
+      "key": "black",
+      "tint": 1.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "motions": [
+        {
+          "kind": "breathe",
+          "amount": 0.012,
+          "period": 11
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.25
+      },
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ]
+    },
+    {
+      "name": "ornament",
+      "file": "07-ornament.png",
+      "key": "black",
+      "tint": 1.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "motions": [
+        {
+          "kind": "breathe",
+          "amount": 0.012,
+          "period": 11
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.25
+      },
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ]
+    }
+  ],
+  "titles": {
+    "shadow": 0.85,
+    "boxes": [
+      [
+        480,
+        25,
+        1160,
+        100
+      ],
+      [
+        430,
+        715,
+        1250,
+        860
+      ],
+      {
+        "circle": [
+          836,
+          880,
+          44
+        ]
+      }
+    ]
+  },
+  "anchors": {
+    "eye": {
+      "layer": "ornament",
+      "at": [
+        780,
+        160
+      ]
+    },
+    "staff": {
+      "layer": "ornament",
+      "at": [
+        836,
+        130
+      ]
+    }
+  },
+  "iris_radius": 62,
+  "bead": [
+    836,
+    880
+  ],
+  "spectrum": {
+    "inner": 0,
+    "outer": 0,
+    "half_height": 30
+  },
+  "accents": {
+    "kick_glow": 0.45,
+    "ring_speed": 900,
+    "ring_reach": 520,
+    "ring_opacity": 0.0,
+    "staff_glow": 0.0,
+    "sparks": 0.0
+  },
+  "motif": [
+    "eye",
+    "tree",
+    "ram_horn"
+  ],
+  "motif_height": 0.75,
+  "colours": {
+    "calm": [
+      [
+        90,
+        110,
+        180
+      ],
+      [
+        30,
+        45,
+        100
+      ]
+    ],
+    "ice": [
+      170,
+      205,
+      255
+    ],
+    "violet": [
+      120,
+      150,
+      255
+    ],
+    "flash": [
+      [
+        220,
+        235,
+        255
+      ],
+      [
+        110,
+        170,
+        255
+      ],
+      [
+        140,
+        130,
+        255
+      ],
+      [
+        110,
+        170,
+        255
+      ]
+    ],
+    "flash_bars": 4,
+    "hue": {
+      "calm": 0,
+      "ice": 0,
+      "violet": 6
+    },
+    "fade": 0.9,
+    "hue_fade_bars": 1,
+    "release_bars": 1,
+    "gap_beats": 8
+  }
+}

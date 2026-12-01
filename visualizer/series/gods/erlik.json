@@ -1,0 +1,151 @@
+{
+  "slug": "erlik",
+  "name": "Erlik",
+  "cover": "art/kapaklar/13.Erlik.png",
+  "canvas": [
+    1672,
+    941
+  ],
+  "layers": [
+    {
+      "role": "gok",
+      "name": "gok",
+      "what": "the sky only. Deep black-green cosmic background with fine green star dust, swirling toxic green nebula clouds, the giant ghostly skull face made of green mist in the upper left and the dark round eclipse sun with a thin green corona in the upper right, in the same positions and sizes as in the reference, filling the entire image edge to edge.",
+      "avoid": "Remove the god, the sword, the throne, the towers, the castle, the banners, the chains, the lightning, the demons, the ground, the side rune columns and the titles. Calm and even, with no central object."
+    },
+    {
+      "role": "uzak",
+      "name": "kale",
+      "what": "only the dark gothic towers, spires, ruined castle walls, hanging chains, the torn banner on the right and the small green flame braziers on the left and on the right side, in the same positions, sizes and shapes as in the reference, each structure complete down to its base.",
+      "avoid": "No god, no throne, no sword, no demons, no sky, no skull, no eclipse sun, no lightning, no rune columns, no title lettering."
+    },
+    {
+      "role": "on",
+      "name": "iblisler",
+      "what": "only the crouching horned demon warriors with glowing eyes at the left and at the right in the foreground, together with the rough dark rocky ground and rubble they stand on along the bottom edge, in the same positions, sizes and shapes as in the reference.",
+      "avoid": "No god, no throne, no sword, no towers, no sky, no title lettering, no rune columns."
+    },
+    {
+      "role": "ana",
+      "name": "taht",
+      "what": "only Erlik seated on his dark spiked stone throne, holding the huge rune-carved sword, exactly as in the reference, with the green glowing eyes and the glowing green runes on the sword, in the same position and size as in the reference. Complete the lower part of the throne that is hidden behind the large title, down to the bottom edge.",
+      "avoid": "No demons, no towers, no banners, no sky, no lightning, no title lettering, no ornaments."
+    },
+    {
+      "role": "isik",
+      "name": "baslik",
+      "what": "only the two title texts exactly as in the reference: the small \"MYTHOS TRANCE\" lettering at the top centre and the huge \"ERLIK\" lettering at the bottom, with their glowing green filigree letter shapes and soft glow, in the same positions, sizes and letter shapes as in the reference. Every letter must be complete and uncut.",
+      "avoid": "No figure, no sky, no ornaments, no medallion, no other symbols. The rest of the image stays completely black."
+    },
+    {
+      "role": "isik",
+      "name": "ornament",
+      "what": "only the decorative ornaments exactly as in the reference: the two ornate glowing green filigree emblems with their long thin horizontal lines at the top left and top right beside the title, the ornate vine-like frieze at the bottom centre with the glowing green rune medallion in its middle, and the two tall columns of small runes along the far left and far right edges. Every ornament must be complete and uncut, in the same positions and sizes as in the reference.",
+      "avoid": "No title lettering, no letters, no figure, no sky, no landscape. The rest of the image stays completely black."
+    }
+  ],
+  "scene": {
+    "bead": [
+      836,
+      895
+    ],
+    "iris_radius": 62,
+    "anchors": {
+      "eye": [
+        836,
+        240
+      ],
+      "staff": [
+        836,
+        150
+      ]
+    },
+    "titles": {
+      "shadow": 0.85,
+      "boxes": [
+        [
+          455,
+          25,
+          1195,
+          105
+        ],
+        [
+          420,
+          670,
+          1255,
+          880
+        ],
+        {
+          "circle": [
+            836,
+            895,
+            44
+          ]
+        }
+      ]
+    },
+    "accents": {
+      "kick_glow": 0.45,
+      "staff_glow": 0.0,
+      "sparks": 0.0
+    },
+    "motif": [
+      "eye",
+      "wolf_mouth",
+      "ram_horn"
+    ],
+    "motif_height": 0.75,
+    "colours": {
+      "calm": [
+        [
+          60,
+          130,
+          70
+        ],
+        [
+          30,
+          70,
+          50
+        ]
+      ],
+      "ice": [
+        140,
+        255,
+        110
+      ],
+      "violet": [
+        40,
+        210,
+        130
+      ],
+      "flash": [
+        [
+          200,
+          255,
+          90
+        ],
+        [
+          60,
+          255,
+          80
+        ],
+        [
+          20,
+          200,
+          150
+        ],
+        [
+          60,
+          255,
+          80
+        ]
+      ],
+      "hue": {
+        "calm": 0,
+        "ice": 0,
+        "violet": 8
+      },
+      "gap_beats": 8
+    }
+  }
+}

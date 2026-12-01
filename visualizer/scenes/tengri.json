@@ -12,12 +12,12 @@
     {"name": "nebula-sol", "tint": 1.0, "file": "02-nebula-sol.png", "key": "black", "blend": "screen",
      "scale": 0.8, "origin": [360, 430], "target": [375, 370], "pivot": [900, 805],
      "motions": [{"kind": "sway", "degrees": 1.2, "period": 23}],
-     "effects": {"light_wave": {"tip": [900, 805], "amount": 0.18}, "bass_glow": 0.3}},
+     "effects": {"flow": {"tip": [900, 805], "amount": 0.5}, "turns": {"every_bars": 8, "fade_bars": 1, "gains": [1.0, 0.5]}, "draw": {"tip": [900, 805], "every_bars": 16, "draw_bars": 4, "faint": 0.12, "faint_repeat": 0.35, "opening": {"seconds": 2.0, "faint": 0.5}, "entry": {"bars": 2, "faint": 0.6}}, "power": {"gain": [0.5, 1.25], "glow": 0.35, "flow": [0.3, 1.25]}, "twinkle": 0.7, "light_wave": {"tip": [900, 805], "amount": 0.12}, "bass_glow": 0.3}},
 
     {"name": "nebula-sag", "tint": 1.0, "file": "03-nebula-sag.png", "key": "black", "blend": "screen",
      "scale": 0.8, "origin": [1310, 430], "target": [1297, 370], "pivot": [760, 805],
      "motions": [{"kind": "sway", "degrees": 1.2, "period": 31, "phase": 0.4}],
-     "effects": {"light_wave": {"tip": [760, 805], "amount": 0.18}, "bass_glow": 0.3}},
+     "effects": {"flow": {"tip": [760, 805], "amount": 0.5}, "turns": {"every_bars": 8, "fade_bars": 1, "gains": [1.0, 0.5]}, "draw": {"tip": [760, 805], "every_bars": 16, "draw_bars": 4, "faint": 0.12, "faint_repeat": 0.35, "opening": {"seconds": 2.0, "faint": 0.5}, "entry": {"bars": 2, "faint": 0.6}}, "power": {"gain": [0.5, 1.25], "glow": 0.35, "flow": [0.3, 1.25]}, "twinkle": 0.7, "light_wave": {"tip": [760, 805], "amount": 0.12}, "bass_glow": 0.3}},
 
     {"name": "semboller", "draw": "symbols", "scale": 1.1, "opacity": 0.72, "items": [
       {"at": [558, 147], "radius": 40, "shape": "ram_horn", "motions": [{"kind": "spin", "turn": 32, "boost": 1.5, "surge": 4}, {"kind": "drift", "y": 4, "period": 11.0}]},
@@ -43,13 +43,13 @@
      "motions": [{"kind": "breathe", "amount": 0.015, "period": 7}],
      "closed": {"file": "04-goz-kapali.png", "optional": true},
      "effects": {"iris": {"center": [836, 463], "radius": 150, "turn": 40},
-                 "blink": {"center": [835, 465], "radius": [400, 170]}}},
+                 "blink": {"center": [835, 465], "radius": [400, 170]},
+                 "power": {"gain": [0.8, 1.35], "glow": 0.4}}},
 
     {"name": "dag-uzak", "tint": 0.5, "file": "05-dag-uzak.png", "key": "green",
      "scale": 1.05, "origin": [836, 780], "target": [836, 672],
      "motions": [{"kind": "drift", "x": 6, "period": 47},
-                 {"kind": "breathe", "amount": 0.005, "period": 29},
-                 {"kind": "bass_lift", "px": 2}]},
+                 {"kind": "breathe", "amount": 0.005, "period": 29}]},
 
     {"name": "sis-uzak", "kind": "mist", "band": [640, 720], "opacity": 0.14},
 
@@ -58,25 +58,20 @@
      "motions": [{"kind": "drift", "x": 45, "period": 53}],
      "effects": {"ripple": 3.0}},
 
-    {"name": "kartal", "kind": "flyer", "file": "11-kartal.png", "key": "green",
-     "optional": true, "scale": 0.32, "sprites": 4,
-     "heads": [[343, 508], [737, 508], [1175, 512], [1590, 508]],
-     "path": {"from": [-150, 596], "to": [1822, 596], "bob": 20}},
-
     {"name": "dag-orta", "tint": 0.5, "file": "06-dag-orta.png", "key": "green",
      "scale": 1.05, "origin": [836, 941], "target": [836, 945],
      "motions": [{"kind": "drift", "x": 10, "period": 37, "phase": 0.2},
-                 {"kind": "breathe", "amount": 0.01, "period": 41},
-                 {"kind": "bass_lift", "px": 4}],
-     "effects": {"shimmer": {"below_y": 740, "amount": 0.5}}},
+                 {"kind": "breathe", "amount": 0.01, "period": 41}],
+     "effects": {"shimmer": {"below_y": 740, "amount": 0.5},
+                 "turns": {"every_bars": 8, "fade_bars": 1, "gains": [0.7, 1.9], "part": "water"},
+                 "power": {"shimmer": [0.7, 2.0]}}},
 
     {"name": "sis-yakin", "kind": "mist", "band": [760, 860], "opacity": 0.12},
 
     {"name": "dag-on", "tint": 0.5, "file": "10-dag-on.png", "key": "green",
      "scale": 1.08, "origin": [836, 941], "target": [836, 950],
      "motions": [{"kind": "drift", "x": 18, "period": 31, "phase": 0.55},
-                 {"kind": "breathe", "amount": 0.018, "period": 43},
-                 {"kind": "bass_lift", "px": 6}]},
+                 {"kind": "breathe", "amount": 0.018, "period": 43}]},
 
     {"name": "tepe", "file": "08-tepe.png", "key": "green",
      "scale": 0.66, "origin": [845, 941], "target": [850, 943],
@@ -84,9 +79,7 @@
                  {"kind": "breathe", "amount": 0.006, "period": 41}]},
 
     {"name": "saman", "file": "09-saman.png", "key": "green",
-     "scale": 0.19, "origin": [775, 915], "target": [838, 696], "follow": "tepe",
-     "effects": {"cloth": {"from_y": 300, "right_x": 975, "amplitude": 20,
-                           "wavelength": 260, "speed": 3.0}}}
+     "scale": 0.19, "origin": [775, 915], "target": [838, 696], "follow": "tepe"}
   ],
   "titles": {"boxes": [[150, 8, 1525, 108], [495, 724, 1190, 848], {"circle": [839, 886, 43]}]},
   "anchors": {"eye": {"layer": "goz", "at": [836, 463]},

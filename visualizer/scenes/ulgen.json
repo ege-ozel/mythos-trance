@@ -1,0 +1,800 @@
+{
+  "canvas": [
+    1672,
+    941
+  ],
+  "layers_dir": "../../art/katmanlar/ulgen",
+  "cover": "../../art/kapaklar/3.Ülgen.png",
+  "layers": [
+    {
+      "name": "gok",
+      "file": "01-gok.png",
+      "key": "opaque",
+      "tint": 1.0,
+      "scale": 1.12,
+      "motions": [
+        {
+          "kind": "sway",
+          "degrees": 2,
+          "period": 120
+        },
+        {
+          "kind": "energy_glow",
+          "amount": 0.1
+        }
+      ],
+      "effects": {
+        "twinkle": 0.35
+      },
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ]
+    },
+    {
+      "name": "girdap-sol",
+      "file": "02-girdap-sol.png",
+      "key": "black",
+      "tint": 1.0,
+      "blend": "screen",
+      "scale": 0.76,
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": 220
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.25,
+        "power": {
+          "gain": [
+            0.65,
+            1.4
+          ],
+          "glow": 0.45
+        },
+        "planets": [
+          {
+            "at": [
+              274,
+              321
+            ],
+            "radius": 61,
+            "period": 30
+          }
+        ]
+      },
+      "origin": [
+        274,
+        321
+      ],
+      "target": [
+        244,
+        281
+      ]
+    },
+    {
+      "name": "girdap-sag",
+      "file": "03-girdap-sag.png",
+      "key": "black",
+      "tint": 1.0,
+      "blend": "screen",
+      "scale": 0.84,
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": -260
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.25,
+        "power": {
+          "gain": [
+            0.65,
+            1.4
+          ],
+          "glow": 0.45
+        },
+        "planets": [
+          {
+            "at": [
+              1384,
+              306
+            ],
+            "radius": 56,
+            "period": 36
+          }
+        ]
+      },
+      "origin": [
+        1384,
+        306
+      ],
+      "target": [
+        1385,
+        288
+      ]
+    },
+    {
+      "name": "simsek-sol",
+      "file": "04-simsek-sol.png",
+      "key": "black",
+      "tint": 1.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "motions": [],
+      "effects": {
+        "draw": {
+          "tip": [
+            232,
+            345
+          ],
+          "every_bars": 16,
+          "draw_bars": 4,
+          "faint": 0.12,
+          "faint_repeat": 0.35,
+          "tip_colours": [
+            [
+              255,
+              219,
+              122
+            ],
+            [
+              255,
+              250,
+              238
+            ],
+            [
+              191,
+              240,
+              255
+            ]
+          ],
+          "opening": {
+            "seconds": 2.0,
+            "faint": 0.5
+          },
+          "entry": {
+            "bars": 2,
+            "faint": 0.6
+          }
+        },
+        "flow": {
+          "tip": [
+            232,
+            345
+          ],
+          "amount": 0.3,
+          "colour": [
+            255,
+            214,
+            140
+          ]
+        },
+        "power": {
+          "gain": [
+            0.45,
+            1.5
+          ],
+          "glow": 0.7,
+          "flow": [
+            0.15,
+            2.0
+          ]
+        },
+        "light_wave": {
+          "tip": [
+            232,
+            345
+          ],
+          "amount": 0.12
+        },
+        "bass_glow": 0.3
+      },
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ]
+    },
+    {
+      "name": "simsek-sag",
+      "file": "05-simsek-sag.png",
+      "key": "black",
+      "tint": 1.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "motions": [],
+      "effects": {
+        "draw": {
+          "tip": [
+            1444,
+            350
+          ],
+          "every_bars": 16,
+          "draw_bars": 4,
+          "faint": 0.12,
+          "faint_repeat": 0.35,
+          "tip_colours": [
+            [
+              255,
+              219,
+              122
+            ],
+            [
+              255,
+              250,
+              238
+            ],
+            [
+              191,
+              240,
+              255
+            ]
+          ],
+          "opening": {
+            "seconds": 2.0,
+            "faint": 0.5
+          },
+          "entry": {
+            "bars": 2,
+            "faint": 0.6
+          }
+        },
+        "flow": {
+          "tip": [
+            1444,
+            350
+          ],
+          "amount": 0.3,
+          "colour": [
+            255,
+            214,
+            140
+          ]
+        },
+        "power": {
+          "gain": [
+            0.45,
+            1.5
+          ],
+          "glow": 0.7,
+          "flow": [
+            0.15,
+            2.0
+          ]
+        },
+        "light_wave": {
+          "tip": [
+            1444,
+            350
+          ],
+          "amount": 0.12
+        },
+        "bass_glow": 0.3
+      },
+      "origin": [
+        1444,
+        350
+      ],
+      "target": [
+        1412,
+        322
+      ]
+    },
+    {
+      "name": "bulutlar",
+      "file": "06-bulutlar.png",
+      "key": "black",
+      "tint": 0.7,
+      "blend": "screen",
+      "opacity": 0.85,
+      "scale": 1.08,
+      "motions": [
+        {
+          "kind": "drift",
+          "x": 28,
+          "period": 53
+        }
+      ],
+      "effects": {},
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        836,
+        941
+      ]
+    },
+    {
+      "name": "semboller",
+      "draw": "symbols",
+      "scale": 1.0,
+      "opacity": 0.8,
+      "items": [
+        {
+          "at": [
+            505,
+            165
+          ],
+          "radius": 28,
+          "shape": "ram_horn",
+          "motions": [
+            {
+              "kind": "spin",
+              "turn": 32,
+              "boost": 1.5,
+              "surge": 4
+            },
+            {
+              "kind": "drift",
+              "y": 4,
+              "period": 11.0,
+              "phase": 0.0
+            }
+          ]
+        },
+        {
+          "at": [
+            1170,
+            165
+          ],
+          "radius": 28,
+          "shape": "swirl",
+          "motions": [
+            {
+              "kind": "spin",
+              "turn": -32,
+              "boost": 1.5,
+              "surge": 4
+            },
+            {
+              "kind": "drift",
+              "y": 4,
+              "period": 11.6,
+              "phase": 0.37
+            }
+          ]
+        },
+        {
+          "at": [
+            478,
+            284
+          ],
+          "radius": 21,
+          "shape": "tree",
+          "motions": [
+            {
+              "kind": "spin",
+              "turn": 28,
+              "boost": 1.5,
+              "surge": 4
+            },
+            {
+              "kind": "drift",
+              "y": 4,
+              "period": 12.2,
+              "phase": 0.74
+            }
+          ]
+        },
+        {
+          "at": [
+            1196,
+            284
+          ],
+          "radius": 21,
+          "shape": "wolf_mouth",
+          "motions": [
+            {
+              "kind": "spin",
+              "turn": -24,
+              "boost": 1.5,
+              "surge": 4
+            },
+            {
+              "kind": "drift",
+              "y": 4,
+              "period": 12.8,
+              "phase": 0.11
+            }
+          ]
+        },
+        {
+          "at": [
+            105,
+            530
+          ],
+          "radius": 22,
+          "shape": "drum",
+          "motions": [
+            {
+              "kind": "spin",
+              "turn": 26,
+              "boost": 1.5,
+              "surge": 4
+            },
+            {
+              "kind": "drift",
+              "y": 4,
+              "period": 13.4,
+              "phase": 0.48
+            }
+          ]
+        },
+        {
+          "at": [
+            1566,
+            530
+          ],
+          "radius": 22,
+          "shape": "hooks",
+          "motions": [
+            {
+              "kind": "spin",
+              "turn": -30,
+              "boost": 1.5,
+              "surge": 4
+            },
+            {
+              "kind": "drift",
+              "y": 4,
+              "period": 14.0,
+              "phase": 0.85
+            }
+          ]
+        },
+        {
+          "at": [
+            318,
+            532
+          ],
+          "radius": 18,
+          "shape": "star",
+          "motions": [
+            {
+              "kind": "spin",
+              "turn": 36,
+              "boost": 1.5,
+              "surge": 4
+            },
+            {
+              "kind": "drift",
+              "y": 4,
+              "period": 14.6,
+              "phase": 0.22
+            }
+          ]
+        },
+        {
+          "at": [
+            1352,
+            532
+          ],
+          "radius": 18,
+          "shape": "spiral",
+          "motions": [
+            {
+              "kind": "spin",
+              "turn": -40,
+              "boost": 1.5,
+              "surge": 4
+            },
+            {
+              "kind": "drift",
+              "y": 4,
+              "period": 15.2,
+              "phase": 0.59
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "daglar",
+      "file": "07-daglar.png",
+      "key": "green",
+      "tint": 0.4,
+      "scale": 1.05,
+      "motions": [
+        {
+          "kind": "drift",
+          "x": 18,
+          "period": 23
+        },
+        {
+          "kind": "breathe",
+          "amount": 0.018,
+          "period": 17
+        }
+      ],
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        836,
+        941
+      ]
+    },
+    {
+      "name": "taht",
+      "file": "08-taht.png",
+      "key": "green",
+      "tint": 0.0,
+      "scale": 1.0,
+      "motions": [
+        {
+          "kind": "breathe",
+          "amount": 0.006,
+          "period": 13
+        }
+      ],
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        836,
+        941
+      ],
+      "morph": {
+        "file": "09-taht-isikli.png",
+        "every_bars": 8,
+        "hold_bars": 4,
+        "glide_bars": 1
+      },
+      "effects": {
+        "eyes": {
+          "at": [
+            [
+              830.5,
+              229.5
+            ],
+            [
+              859.5,
+              229.5
+            ]
+          ],
+          "radius": [
+            7,
+            4.5
+          ],
+          "rest": 0.0,
+          "flare": 1.6
+        },
+        "power": {}
+      }
+    },
+    {
+      "name": "pencere-dag",
+      "file": "09-pencere-dag.png",
+      "key": "black",
+      "tint": 0.4,
+      "blend": "screen",
+      "scale": 1.05,
+      "motions": [],
+      "effects": {
+        "light_wave": {
+          "tip": [
+            600,
+            500
+          ],
+          "amount": 1.0
+        },
+        "power": {
+          "gain": [
+            0.6,
+            1.5
+          ],
+          "glow": 0.6
+        }
+      },
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        836,
+        941
+      ],
+      "follow": "daglar"
+    },
+    {
+      "name": "pencere-taht",
+      "file": "10-pencere-taht.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "motions": [],
+      "effects": {
+        "light_wave": {
+          "tip": [
+            836,
+            100
+          ],
+          "amount": 1.0
+        },
+        "power": {
+          "gain": [
+            0.6,
+            1.5
+          ],
+          "glow": 0.6
+        }
+      },
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        836,
+        941
+      ],
+      "follow": "taht"
+    },
+    {
+      "name": "madalyon",
+      "file": "11-madalyon.png",
+      "key": "green",
+      "tint": 0.0,
+      "scale": 1.0,
+      "motions": [],
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ]
+    }
+  ],
+  "titles": {
+    "boxes": [
+      [
+        75,
+        18,
+        455,
+        122
+      ],
+      [
+        468,
+        28,
+        808,
+        112
+      ],
+      [
+        878,
+        28,
+        1218,
+        112
+      ],
+      [
+        1222,
+        18,
+        1595,
+        122
+      ],
+      [
+        375,
+        652,
+        1265,
+        856
+      ],
+      {
+        "circle": [
+          836,
+          881,
+          46
+        ]
+      }
+    ]
+  },
+  "anchors": {
+    "eye": {
+      "layer": "taht",
+      "at": [
+        843,
+        450
+      ]
+    },
+    "staff": {
+      "layer": "taht",
+      "at": [
+        603,
+        190
+      ]
+    }
+  },
+  "iris_radius": 62,
+  "bead": [
+    836,
+    881
+  ],
+  "spectrum": {
+    "inner": 0,
+    "outer": 0,
+    "half_height": 30
+  },
+  "accents": {
+    "kick_glow": 0.45,
+    "ring_speed": 900,
+    "ring_reach": 520,
+    "ring_opacity": 0.0,
+    "staff_glow": 0.0,
+    "sparks": 0.0
+  },
+  "motif": [
+    "ram_horn",
+    "eye",
+    "tree",
+    "wolf_mouth",
+    "ram_horn"
+  ],
+  "motif_height": 0.75,
+  "colours": {
+    "calm": [
+      [
+        196,
+        140,
+        70
+      ],
+      [
+        104,
+        70,
+        110
+      ]
+    ],
+    "ice": [
+      255,
+      208,
+      110
+    ],
+    "violet": [
+      188,
+      120,
+      255
+    ],
+    "flash": [
+      [
+        255,
+        226,
+        110
+      ],
+      [
+        255,
+        150,
+        40
+      ],
+      [
+        180,
+        90,
+        255
+      ],
+      [
+        255,
+        150,
+        40
+      ]
+    ],
+    "flash_bars": 4,
+    "hue": {
+      "calm": -4,
+      "ice": 0,
+      "violet": -8
+    },
+    "fade": 0.9,
+    "hue_fade_bars": 1,
+    "release_bars": 1
+  }
+}

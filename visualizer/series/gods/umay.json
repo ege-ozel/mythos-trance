@@ -1,0 +1,163 @@
+{
+  "slug": "umay",
+  "name": "Umay",
+  "cover": "art/kapaklar/5.Umay.png",
+  "canvas": [
+    1672,
+    941
+  ],
+  "layers": [
+    {
+      "role": "gok",
+      "name": "gok",
+      "what": "the sky only. Deep midnight-blue starry night sky with fine silver stars, soft violet-blue clouds low at the horizon, the glowing crescent moon in the upper left and the faint arc of the milky way in the upper centre, in the same positions and sizes as in the reference, filling the entire image edge to edge.",
+      "avoid": "Remove the goddess, her wings, her crown, the ring of sigils, the dream catchers, the birch trees, the mountains, the yurts, the side ornaments and the titles. Calm and even, with no central object."
+    },
+    {
+      "role": "isik",
+      "name": "hale",
+      "what": "only the thin glowing ring of constellation sigils and star symbols arching over the goddess's head, with the bright star at its top and the two small glowing orbs of light at the sides low near her hands, traced closely from the reference, in the same positions, sizes and soft brightness. Complete the parts hidden behind her head and wings.",
+      "avoid": "No goddess, no wings, no crown, no moon, no trees, no mountains, no dream catchers, no text."
+    },
+    {
+      "role": "isik",
+      "name": "kanatlar",
+      "what": "only the two huge luminous silver-white feathered wings spreading to the left and to the right, with the long flowing silver hair strands that fall over them, in the same positions, sizes and shapes as in the reference. Complete the parts of the wings hidden behind the goddess's body.",
+      "avoid": "No goddess body, no face, no crown, no dress, no sky, no trees, no mountains, no text."
+    },
+    {
+      "role": "uzak",
+      "name": "manzara",
+      "what": "only the distant landscape: the snowy blue mountain ranges on the left and on the right, the dark pine forest, the mist and the small yurts with their warm glowing lights at the bottom left and bottom right, in the same positions, sizes and shapes as in the reference, down to the bottom edge.",
+      "avoid": "No goddess, no wings, no birch trees, no sky, no stars, no moon, no dream catchers, no title lettering."
+    },
+    {
+      "role": "on",
+      "name": "agaclar",
+      "what": "only the tall white birch trees at the far left and the far right edges with their dark branches and leaves, and the hanging dream catchers with feathers beside them, in the same positions, sizes and shapes as in the reference.",
+      "avoid": "No goddess, no wings, no mountains, no yurts, no sky, no side rune columns, no title lettering."
+    },
+    {
+      "role": "ana",
+      "name": "umay",
+      "what": "only Umay herself: the goddess looking upwards with the crescent-horn silver crown and tall spire, her long silver hair, the intricate silver-lace dress with belt, the long translucent sleeves and open hands, and the long gown flowing down to the bottom edge, exactly as in the reference, in the same position and size. Complete the gown that is hidden behind the large title.",
+      "avoid": "No wings, no halo ring, no orbs of light, no sky, no trees, no mountains, no yurts, no title lettering."
+    },
+    {
+      "role": "isik",
+      "name": "baslik",
+      "what": "only the two title texts exactly as in the reference: the small \"MYTHOS TRANCE\" lettering at the top centre and the huge \"UMAY\" lettering at the bottom, with their silver filigree letter shapes and soft glow, in the same positions, sizes and letter shapes as in the reference. Every letter must be complete and uncut.",
+      "avoid": "No figure, no sky, no ornaments, no medallion, no other symbols. The rest of the image stays completely black."
+    },
+    {
+      "role": "isik",
+      "name": "ornament",
+      "what": "only the decorative ornaments exactly as in the reference: the two ornate silver filigree emblems with their long thin horizontal lines at the top left and top right beside the title, the ornate vine-like frieze at the bottom centre with the silver star medallion in its middle, and the two tall columns of small runes along the far left and far right edges. Every ornament must be complete and uncut, in the same positions and sizes as in the reference.",
+      "avoid": "No title lettering, no letters, no figure, no sky, no landscape. The rest of the image stays completely black."
+    }
+  ],
+  "scene": {
+    "bead": [
+      836,
+      895
+    ],
+    "iris_radius": 62,
+    "anchors": {
+      "eye": [
+        836,
+        270
+      ],
+      "staff": [
+        836,
+        130
+      ]
+    },
+    "titles": {
+      "shadow": 0.85,
+      "boxes": [
+        [
+          455,
+          25,
+          1170,
+          105
+        ],
+        [
+          470,
+          700,
+          1190,
+          855
+        ],
+        {
+          "circle": [
+            836,
+            895,
+            44
+          ]
+        }
+      ]
+    },
+    "accents": {
+      "kick_glow": 0.45,
+      "staff_glow": 0.0,
+      "sparks": 0.0
+    },
+    "motif": [
+      "eye",
+      "tree",
+      "ram_horn"
+    ],
+    "motif_height": 0.75,
+    "colours": {
+      "calm": [
+        [
+          130,
+          140,
+          190
+        ],
+        [
+          60,
+          70,
+          120
+        ]
+      ],
+      "ice": [
+        200,
+        215,
+        255
+      ],
+      "violet": [
+        160,
+        140,
+        255
+      ],
+      "flash": [
+        [
+          235,
+          240,
+          255
+        ],
+        [
+          150,
+          190,
+          255
+        ],
+        [
+          190,
+          150,
+          255
+        ],
+        [
+          150,
+          190,
+          255
+        ]
+      ],
+      "hue": {
+        "calm": 0,
+        "ice": 0,
+        "violet": 10
+      },
+      "gap_beats": 8
+    }
+  }
+}

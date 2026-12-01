@@ -1,0 +1,157 @@
+{
+  "slug": "yel-ana",
+  "name": "Yel Ana",
+  "cover": "art/kapaklar/7.YelAna.png",
+  "canvas": [
+    1672,
+    941
+  ],
+  "layers": [
+    {
+      "role": "gok",
+      "name": "gok",
+      "what": "the sky only. Deep dark navy-black stormy night sky with fine blue stars and faint dark blue cloud texture, calm and mostly dark, filling the entire image edge to edge.",
+      "avoid": "Remove the goddess, the swirling wind streams, the bright clouds, the lightning, the constellation sigils, the mountains, the ground, the side ornaments and the titles. Calm and even, with no central object."
+    },
+    {
+      "role": "bulut",
+      "name": "firtina",
+      "what": "only the huge swirling storm clouds and the luminous silver-blue wind streams and spirals, billowing across the left and the right of the picture and around the centre, in the same positions, sizes and shapes as in the reference. Complete the parts hidden behind the goddess with continuing swirls.",
+      "avoid": "No goddess, no face, no hair, no dress, no lightning bolts, no sigils, no ground, no mountains, no text. The bottom fifth of the image stays completely black."
+    },
+    {
+      "role": "isik",
+      "name": "simsek",
+      "what": "only the bright blue forked lightning bolts on the left and especially on the right side, and the thin glowing constellation sigils and star-circle symbols floating in the air, in the same positions, sizes and shapes as in the reference.",
+      "avoid": "No goddess, no clouds, no wind streams, no ground, no mountains, no text. The centre and the lower third of the image stay completely black."
+    },
+    {
+      "role": "uzak",
+      "name": "toprak",
+      "what": "only the dark wind-swept plain: the distant low mountain silhouettes, the dark ground with its thin glowing blue rivers, and the dark rocky peak the goddess stands on, in the same positions, sizes and shapes as in the reference, down to the bottom edge.",
+      "avoid": "No goddess, no clouds, no wind, no lightning, no sky, no stars, no title lettering."
+    },
+    {
+      "role": "isik",
+      "name": "yelana",
+      "what": "only Yel Ana herself: the goddess standing with her head tilted back and arms open, with her long silver-white hair streaming to the left, the dark lace gown and translucent veils blowing in the wind and the long flowing silver strands around her, exactly as in the reference, in the same position and size.",
+      "avoid": "No separate storm clouds, no wind spirals, no lightning, no sigils, no ground, no mountains, no text."
+    },
+    {
+      "role": "isik",
+      "name": "baslik",
+      "what": "only the two title texts exactly as in the reference: the small \"MYTHOS TRANCE\" lettering at the top centre and the huge \"YEL ANA\" lettering at the bottom, with their silver-blue filigree letter shapes and soft glow, in the same positions, sizes and letter shapes as in the reference. Every letter must be complete and uncut.",
+      "avoid": "No figure, no sky, no ornaments, no medallion, no other symbols. The rest of the image stays completely black."
+    },
+    {
+      "role": "isik",
+      "name": "ornament",
+      "what": "only the decorative ornaments exactly as in the reference: the two ornate silver-blue filigree emblems with their long thin horizontal lines at the top left and top right beside the title, the ornate vine-like frieze at the bottom centre with the glowing blue compass-star medallion in its middle, and the two tall columns of small runes along the far left and far right edges. Every ornament must be complete and uncut, in the same positions and sizes as in the reference.",
+      "avoid": "No title lettering, no letters, no figure, no sky, no landscape. The rest of the image stays completely black."
+    }
+  ],
+  "scene": {
+    "bead": [
+      836,
+      880
+    ],
+    "iris_radius": 62,
+    "anchors": {
+      "eye": [
+        780,
+        160
+      ],
+      "staff": [
+        836,
+        130
+      ]
+    },
+    "titles": {
+      "shadow": 0.85,
+      "boxes": [
+        [
+          480,
+          25,
+          1160,
+          100
+        ],
+        [
+          430,
+          715,
+          1250,
+          860
+        ],
+        {
+          "circle": [
+            836,
+            880,
+            44
+          ]
+        }
+      ]
+    },
+    "accents": {
+      "kick_glow": 0.45,
+      "staff_glow": 0.0,
+      "sparks": 0.0
+    },
+    "motif": [
+      "eye",
+      "tree",
+      "ram_horn"
+    ],
+    "motif_height": 0.75,
+    "colours": {
+      "calm": [
+        [
+          90,
+          110,
+          180
+        ],
+        [
+          30,
+          45,
+          100
+        ]
+      ],
+      "ice": [
+        170,
+        205,
+        255
+      ],
+      "violet": [
+        120,
+        150,
+        255
+      ],
+      "flash": [
+        [
+          220,
+          235,
+          255
+        ],
+        [
+          110,
+          170,
+          255
+        ],
+        [
+          140,
+          130,
+          255
+        ],
+        [
+          110,
+          170,
+          255
+        ]
+      ],
+      "hue": {
+        "calm": 0,
+        "ice": 0,
+        "violet": 6
+      },
+      "gap_beats": 8
+    }
+  }
+}

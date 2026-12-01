@@ -1,0 +1,157 @@
+{
+  "slug": "ay-ata",
+  "name": "Ay Ata",
+  "cover": "art/kapaklar/6.AyAta.png",
+  "canvas": [
+    1672,
+    941
+  ],
+  "layers": [
+    {
+      "role": "gok",
+      "name": "gok",
+      "what": "the sky only. Deep navy-blue starry night sky with fine silver and blue stars and subtle blue haze, with the huge glowing crescent moon behind the centre, in the same position and size as in the reference, filling the entire image edge to edge.",
+      "avoid": "Remove the seated god, his throne, his staff, the circles of constellations, the clouds, the mountains, the temples, the banners, the side ornaments and the titles. Calm and even."
+    },
+    {
+      "role": "isik",
+      "name": "halkalar",
+      "what": "only the thin glowing circles and arcs of constellation geometry with the bright star-like nodes on them, the large faint ring around the centre and the four glowing compass-star medallions (two on the left, two on the right), traced closely from the reference, in the same positions, sizes and soft brightness.",
+      "avoid": "No god, no throne, no staff, no moon, no clouds, no mountains, no temples, no text. The lower third of the image stays completely black."
+    },
+    {
+      "role": "bulut",
+      "name": "bulutlar",
+      "what": "only the large moonlit blue-grey cloud banks on the left and on the right side edges and the low cloud layer below the mountains, in the same positions and sizes as in the reference.",
+      "avoid": "No god, no throne, no mountains, no temples, no moon, no stars. The upper middle of the image and the whole centre stay completely black."
+    },
+    {
+      "role": "uzak",
+      "name": "sehir",
+      "what": "only the distant world: the dark blue mountain ranges, the multi-tiered pagoda temples with their warm glowing windows on the left and on the right, the waterfalls beside them and the two dark hanging banners with crescent emblems at the far bottom left and bottom right, in the same positions, sizes and shapes as in the reference, down to the bottom edge.",
+      "avoid": "No god, no throne, no staff, no moon, no clouds, no sky, no stars, no title lettering."
+    },
+    {
+      "role": "ana",
+      "name": "taht",
+      "what": "only Ay Ata, the old god with long white beard and silver crown, seated on his tall carved ornate stone throne, holding the tall staff topped by a crescent moon and an orb in his left hand, exactly as in the reference, in the same position and size. Complete the lower part of the throne and robe that is hidden behind the large title, down to the bottom edge.",
+      "avoid": "No moon behind, no clouds, no temples, no banners, no mountains, no sky, no title lettering."
+    },
+    {
+      "role": "isik",
+      "name": "baslik",
+      "what": "only the two title texts exactly as in the reference: the small \"MYTHOS TRANCE\" lettering at the top centre and the huge \"AY ATA\" lettering at the bottom, with their silver-blue filigree letter shapes and soft glow, in the same positions, sizes and letter shapes as in the reference. Every letter must be complete and uncut.",
+      "avoid": "No figure, no sky, no ornaments, no medallion, no other symbols. The rest of the image stays completely black."
+    },
+    {
+      "role": "isik",
+      "name": "ornament",
+      "what": "only the decorative ornaments exactly as in the reference: the two ornate silver-blue filigree emblems with their long thin horizontal lines at the top left and top right beside the title, the ornate vine-like frieze at the bottom centre with the glowing blue compass-star medallion in its middle, and the two tall columns of small runes along the far left and far right edges. Every ornament must be complete and uncut, in the same positions and sizes as in the reference.",
+      "avoid": "No title lettering, no letters, no figure, no sky, no landscape. The rest of the image stays completely black."
+    }
+  ],
+  "scene": {
+    "bead": [
+      836,
+      880
+    ],
+    "iris_radius": 62,
+    "anchors": {
+      "eye": [
+        836,
+        330
+      ],
+      "staff": [
+        585,
+        150
+      ]
+    },
+    "titles": {
+      "shadow": 0.85,
+      "boxes": [
+        [
+          470,
+          25,
+          1160,
+          100
+        ],
+        [
+          480,
+          715,
+          1195,
+          870
+        ],
+        {
+          "circle": [
+            836,
+            880,
+            44
+          ]
+        }
+      ]
+    },
+    "accents": {
+      "kick_glow": 0.45,
+      "staff_glow": 0.0,
+      "sparks": 0.0
+    },
+    "motif": [
+      "eye",
+      "tree",
+      "ram_horn"
+    ],
+    "motif_height": 0.75,
+    "colours": {
+      "calm": [
+        [
+          100,
+          120,
+          190
+        ],
+        [
+          40,
+          60,
+          120
+        ]
+      ],
+      "ice": [
+        170,
+        205,
+        255
+      ],
+      "violet": [
+        130,
+        140,
+        255
+      ],
+      "flash": [
+        [
+          220,
+          235,
+          255
+        ],
+        [
+          120,
+          180,
+          255
+        ],
+        [
+          150,
+          140,
+          255
+        ],
+        [
+          120,
+          180,
+          255
+        ]
+      ],
+      "hue": {
+        "calm": 0,
+        "ice": 0,
+        "violet": 8
+      },
+      "gap_beats": 8
+    }
+  }
+}

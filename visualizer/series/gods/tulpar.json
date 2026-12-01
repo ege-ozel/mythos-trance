@@ -1,0 +1,157 @@
+{
+  "slug": "tulpar",
+  "name": "Tulpar",
+  "cover": "art/kapaklar/9.Tulpar.png",
+  "canvas": [
+    1672,
+    941
+  ],
+  "layers": [
+    {
+      "role": "gok",
+      "name": "gok",
+      "what": "the sky only. Deep navy-blue cosmic night sky with countless fine silver and blue stars, the large glowing spiral galaxy on the left and the huge thin glowing crescent ring on the right, in the same positions and sizes as in the reference, filling the entire image edge to edge.",
+      "avoid": "Remove the winged horse, his wings, the constellation chart circle, the mountains, the yurts, the banners, the side ornaments and the titles. Calm and even, with no central object."
+    },
+    {
+      "role": "isik",
+      "name": "takimyildiz",
+      "what": "only the thin glowing star-chart mandala with its rings, the constellation lines connecting bright stars on the right side, the small constellation figures and the small swirl near the top left of the horse's head, traced closely from the reference, in the same positions, sizes and soft brightness.",
+      "avoid": "No horse, no wings, no galaxy, no moon, no mountains, no yurts, no text. The lower fifth of the image stays completely black."
+    },
+    {
+      "role": "uzak",
+      "name": "manzara",
+      "what": "only the distant landscape: the dark snowy mountain ranges on the left and on the right, the dark steppe plain, the white yurts with their warm lights and the small dark banners at the bottom left and bottom right, in the same positions, sizes and shapes as in the reference, down to the bottom edge.",
+      "avoid": "No horse, no wings, no sky, no stars, no galaxy, no moon, no title lettering."
+    },
+    {
+      "role": "isik",
+      "name": "kanatlar",
+      "what": "only the two huge glowing feathered wings of the horse, the large one spreading to the upper left and the smaller one to the right, with their sparkling silver and blue feather tips, in the same positions, sizes and shapes as in the reference. Complete the parts of the wings hidden behind the horse's body.",
+      "avoid": "No horse body, no head, no mane, no legs, no tail, no sky, no mountains, no text. Pure black everywhere else."
+    },
+    {
+      "role": "ana",
+      "name": "tulpar",
+      "what": "only Tulpar the horse himself, rearing and galloping in the air: the dark blue armoured body with glowing silver ornate harness and glowing blue eyes, the flowing glowing mane, the four legs with sparkling hooves and the flowing sparkling tail, exactly as in the reference, in the same position and size, without the wings.",
+      "avoid": "No wings, no stars, no sky, no mountains, no yurts, no title lettering."
+    },
+    {
+      "role": "isik",
+      "name": "baslik",
+      "what": "only the two title texts exactly as in the reference: the small \"MYTHOS TRANCE\" lettering at the top centre and the huge \"TULPAR\" lettering at the bottom centre, with their silver filigree letter shapes, glowing blue gems and soft glow, in the same positions, sizes and letter shapes as in the reference. Every letter must be complete and uncut.",
+      "avoid": "No horse, no wings, no sky, no ornaments, no side columns, no medallion, no other symbols. The rest of the image stays completely black."
+    },
+    {
+      "role": "isik",
+      "name": "ornament",
+      "what": "only the decorative ornaments exactly as in the reference: the two ornate silver filigree emblems with their long thin horizontal lines at the top left and top right beside the title, the ornate vine-like silver frieze at the bottom centre with the glowing blue star medallion in its middle, and the two tall columns of small silver runes along the far left and far right edges. Every ornament must be complete and uncut, in the same positions and sizes as in the reference.",
+      "avoid": "No title lettering, no letters, no horse, no wings, no sky, no mountains. The rest of the image stays completely black."
+    }
+  ],
+  "scene": {
+    "bead": [
+      836,
+      895
+    ],
+    "iris_radius": 62,
+    "anchors": {
+      "eye": [
+        975,
+        210
+      ],
+      "staff": [
+        836,
+        130
+      ]
+    },
+    "titles": {
+      "shadow": 0.85,
+      "boxes": [
+        [
+          460,
+          25,
+          1165,
+          105
+        ],
+        [
+          395,
+          700,
+          1330,
+          880
+        ],
+        {
+          "circle": [
+            836,
+            895,
+            44
+          ]
+        }
+      ]
+    },
+    "accents": {
+      "kick_glow": 0.45,
+      "staff_glow": 0.0,
+      "sparks": 0.0
+    },
+    "motif": [
+      "eye",
+      "tree",
+      "ram_horn"
+    ],
+    "motif_height": 0.75,
+    "colours": {
+      "calm": [
+        [
+          100,
+          120,
+          200
+        ],
+        [
+          35,
+          50,
+          120
+        ]
+      ],
+      "ice": [
+        180,
+        205,
+        255
+      ],
+      "violet": [
+        120,
+        150,
+        255
+      ],
+      "flash": [
+        [
+          225,
+          235,
+          255
+        ],
+        [
+          110,
+          170,
+          255
+        ],
+        [
+          150,
+          140,
+          255
+        ],
+        [
+          110,
+          170,
+          255
+        ]
+      ],
+      "hue": {
+        "calm": 0,
+        "ice": 0,
+        "violet": 6
+      },
+      "gap_beats": 8
+    }
+  }
+}

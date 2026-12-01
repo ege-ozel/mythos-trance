@@ -1,0 +1,157 @@
+{
+  "slug": "kuyas",
+  "name": "Kuyaş",
+  "cover": "art/kapaklar/4.Kuyaş (1).png",
+  "canvas": [
+    1672,
+    941
+  ],
+  "layers": [
+    {
+      "role": "gok",
+      "name": "gok",
+      "what": "the sky only. Deep warm black cosmic background with fine golden star dust, tiny glowing stars and subtle haze, with the two small dark round suns ringed by thin golden coronas in the same positions and sizes as in the reference (one in the upper left, one in the upper right), filling the entire image edge to edge.",
+      "avoid": "Remove the standing god, the radiant aura and its sunburst rays, the large circle of runes, the floating runes, the clouds, the mountains, the side ornaments and the titles. Calm and even, with no central object."
+    },
+    {
+      "role": "isik",
+      "name": "hale",
+      "what": "only the blazing golden aura behind the god, traced closely from the reference: the dense burst of glowing golden rays and lightning-like filaments radiating in a circle from the place of the god's head and chest, and the large thin circle of glowing runes and fine ring lines around it, in the same position, size and soft brightness as in the reference. Complete the parts that were hidden behind the god with continuing rays.",
+      "avoid": "No god, no body, no face, no clouds, no mountains, no dark suns, no stars outside the aura, no text. The lower third of the image stays completely black."
+    },
+    {
+      "role": "bulut",
+      "name": "bulutlar",
+      "what": "only the golden-lit night clouds: the billowing banks on the left and on the right side edges and the low clouds at the bottom corners, with glowing golden rims, as in the reference, spreading from the side edges toward the centre.",
+      "avoid": "No god, no aura, no mountains, no dark suns, no runes. The upper middle of the image and the whole centre stay completely black."
+    },
+    {
+      "role": "uzak",
+      "name": "daglar",
+      "what": "only the dark rocky mountain peaks with thin glowing golden edges and veins, all of those on the left and on the right side and the small distant peaks behind the god's feet, in the same positions, sizes and shapes as in the reference, each peak complete down to the bottom edge.",
+      "avoid": "No god, no aura, no clouds, no sky, no suns, no title lettering."
+    },
+    {
+      "role": "isik",
+      "name": "kuyas",
+      "what": "only Kuyaş himself, the standing glowing golden figure with long flowing hair, arms hanging slightly away from the body, the small sun medallion on his chest, the belt with its glowing centre and the flowing lower robe, exactly as in the reference, in the same position and size. Complete the lower robe that is hidden behind the large title down to the bottom edge.",
+      "avoid": "No aura rays, no rune circle, no clouds, no mountains, no suns, no text."
+    },
+    {
+      "role": "isik",
+      "name": "baslik",
+      "what": "only the two title texts exactly as in the reference: the small \"MYTHOS TRANCE\" lettering at the top centre and the huge \"KUYAŞ\" lettering at the bottom, with their golden filigree letter shapes and soft glow, in the same positions, sizes and letter shapes as in the reference. Every letter must be complete and uncut.",
+      "avoid": "No figure, no sky, no ornaments, no medallion, no other symbols. The rest of the image stays completely black."
+    },
+    {
+      "role": "isik",
+      "name": "ornament",
+      "what": "only the decorative ornaments exactly as in the reference: the two ornate golden filigree emblems with their long thin horizontal lines at the top left and top right beside the title, the ornate vine-like frieze at the bottom centre with the round golden tree-of-life medallion in its middle. Every ornament must be complete and uncut, in the same positions and sizes as in the reference.",
+      "avoid": "No title lettering, no letters, no figure, no sky, no landscape. The rest of the image stays completely black."
+    }
+  ],
+  "scene": {
+    "bead": [
+      836,
+      885
+    ],
+    "iris_radius": 62,
+    "anchors": {
+      "eye": [
+        836,
+        290
+      ],
+      "staff": [
+        836,
+        150
+      ]
+    },
+    "titles": {
+      "shadow": 0.85,
+      "boxes": [
+        [
+          480,
+          20,
+          1150,
+          96
+        ],
+        [
+          455,
+          665,
+          1230,
+          835
+        ],
+        {
+          "circle": [
+            836,
+            885,
+            46
+          ]
+        }
+      ]
+    },
+    "accents": {
+      "kick_glow": 0.45,
+      "staff_glow": 0.0,
+      "sparks": 0.0
+    },
+    "motif": [
+      "eye",
+      "tree",
+      "ram_horn"
+    ],
+    "motif_height": 0.75,
+    "colours": {
+      "calm": [
+        [
+          196,
+          138,
+          72
+        ],
+        [
+          112,
+          72,
+          52
+        ]
+      ],
+      "ice": [
+        255,
+        198,
+        104
+      ],
+      "violet": [
+        228,
+        106,
+        52
+      ],
+      "flash": [
+        [
+          255,
+          222,
+          70
+        ],
+        [
+          255,
+          140,
+          30
+        ],
+        [
+          255,
+          60,
+          110
+        ],
+        [
+          255,
+          140,
+          30
+        ]
+      ],
+      "hue": {
+        "calm": -6,
+        "ice": 0,
+        "violet": -12
+      },
+      "gap_beats": 8
+    }
+  }
+}
