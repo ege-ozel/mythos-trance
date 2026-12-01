@@ -6,6 +6,7 @@ from dataclasses import replace
 import numpy as np
 
 from visualizer.audio import SPECTRUM_BANDS, FrameFeatures
+from visualizer.colours import Colours
 from visualizer.engine import Engine
 from visualizer.scene import Layer, Scene
 
@@ -23,6 +24,10 @@ def features(level=0.0, kick_age=1000.0, **changes):
 
 QUIET = features(0.0)
 LOUD = features(1.0, kick_age=0.0)
+
+
+def colours(main=(150, 175, 255), hue=0.0, **changes):
+    return replace(Colours(np.array(main, float), hue, 1.0), **changes)
 
 
 def solid(width, height, colour, alpha=255):
@@ -71,6 +76,52 @@ class EngineTests(unittest.TestCase):
         np.testing.assert_allclose(frame[35, 50], (250, 10, 10), atol=1)
         np.testing.assert_allclose(frame[150, 300], base.images[0][150, 300, :3], atol=1)
         np.testing.assert_allclose(frame[35, 70], base.images[0][35, 70, :3], atol=1)
+
+    def test_hue_turns_only_tinted_layers(self):
+        titles = np.zeros((180, 320, 4), np.uint8)
+        titles[10:20, 10:40] = (40, 90, 200, 255)
+        layers = [backdrop(solid(*SIZE, (0, 0, 0))),
+                  layer("tinted", solid(40, 40, (40, 90, 200)), (50, 60), tint=1.0),
+                  layer("half", solid(40, 40, (40, 90, 200)), (120, 60), tint=0.5),
+                  layer("plain", solid(40, 40, (40, 90, 200)), (200, 60))]
+        engine = self.engine(make_scene(layers, titles=titles))
+        before = engine.render(1.0, QUIET)
+        after = engine.render(1.0, QUIET, colours=colours(hue=25.0))
+        luma = np.array([0.2126, 0.7152, 0.0722])
+        self.assertGreater(int(after[80, 70, 0]) - int(before[80, 70, 0]), 30)
+        self.assertAlmostEqual(float(after[80, 70] @ luma), float(before[80, 70] @ luma), delta=4)
+        self.assertTrue(before[80, 140, 0] < after[80, 140, 0] < after[80, 70, 0])
+        np.testing.assert_array_equal(after[80, 220], before[80, 220])
+        np.testing.assert_array_equal(after[10:20, 10:40], before[10:20, 10:40])
+        np.testing.assert_array_equal(
+            engine.render(1.0, QUIET, colours=colours(hue=0.0)), before)
+
+    def signs(self):
+        """Two drawn symbols, one near the eye (at 80, 80) and one far from it."""
+        sprite = np.zeros((40, 40, 4), np.uint8)
+        sprite[10:30, 10:30, 3] = 128  # halo
+        sprite[18:22, 10:30] = 255  # core
+        halo = {"blend": "add", "effects": {"halo": True}}
+        layers = [backdrop(solid(*SIZE, (0, 0, 0))), layer("near", sprite, (60, 40), **halo),
+                  layer("far", sprite, (240, 120), **halo)]
+        return self.engine(make_scene(layers))
+
+    def test_a_symbol_is_a_line_and_a_halo_in_the_songs_colour(self):
+        engine = self.signs()
+        green = engine.render(1.0, QUIET, colours=colours(main=(20, 200, 40)))
+        line, halo = green[60, 80].astype(int), green[53, 80]
+        self.assertGreater(line[1], 220)
+        self.assertGreater(line[1] - line[0], 120)  # the line takes the colour too
+        self.assertLess(line[0], 150)
+        np.testing.assert_allclose(halo, (12, 120, 24), atol=2)
+        default = engine.render(1.0, QUIET)
+        self.assertGreater(default[53, 80, 2], default[53, 80, 1])
+
+    def test_symbols_follow_the_gradient_from_the_eye_outwards(self):
+        ramp = np.array([(200, 20, 20), (110, 20, 110), (20, 20, 200)], float)
+        frame = self.signs().render(1.0, QUIET, colours=colours(ramp=ramp))
+        np.testing.assert_allclose(frame[53, 80], (120, 12, 12), atol=2)
+        np.testing.assert_allclose(frame[133, 260], (12, 12, 120), atol=2)
 
     def test_output_size_scales_canvas(self):
         patch = layer("patch", solid(20, 10, (250, 10, 10)), (40, 30))

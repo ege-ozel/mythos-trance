@@ -3,49 +3,49 @@
   "layers_dir": "../../art/katmanlar/tengri",
   "cover": "../../art/kapaklar/1.1.1Tengri.png",
   "layers": [
-    {"name": "gok", "file": "01-gok.png", "key": "opaque",
+    {"name": "gok", "tint": 1.0, "file": "01-gok.png", "key": "opaque",
      "scale": 1.12, "origin": [836, 470], "target": [836, 470],
      "motions": [{"kind": "sway", "degrees": 2, "period": 120},
                  {"kind": "energy_glow", "amount": 0.1}],
      "effects": {"twinkle": 0.35}},
 
-    {"name": "nebula-sol", "file": "02-nebula-sol.png", "key": "black", "blend": "screen",
+    {"name": "nebula-sol", "tint": 1.0, "file": "02-nebula-sol.png", "key": "black", "blend": "screen",
      "scale": 0.8, "origin": [360, 430], "target": [375, 370], "pivot": [900, 805],
      "motions": [{"kind": "sway", "degrees": 1.2, "period": 23}],
      "effects": {"light_wave": {"tip": [900, 805], "amount": 0.18}, "bass_glow": 0.3}},
 
-    {"name": "nebula-sag", "file": "03-nebula-sag.png", "key": "black", "blend": "screen",
+    {"name": "nebula-sag", "tint": 1.0, "file": "03-nebula-sag.png", "key": "black", "blend": "screen",
      "scale": 0.8, "origin": [1310, 430], "target": [1297, 370], "pivot": [760, 805],
      "motions": [{"kind": "sway", "degrees": 1.2, "period": 31, "phase": 0.4}],
      "effects": {"light_wave": {"tip": [760, 805], "amount": 0.18}, "bass_glow": 0.3}},
 
-    {"name": "semboller", "extract": "symbols", "scale": 1.2, "opacity": 1.7, "items": [
-      {"at": [558, 147], "radius": 40, "motions": [{"kind": "spin", "turn": 32, "boost": 1.5}, {"kind": "drift", "y": 4, "period": 11.0}, {"kind": "kick_flare", "amount": 0.5}]},
-      {"at": [1132, 148], "radius": 40, "motions": [{"kind": "spin", "turn": -32, "boost": 1.5}, {"kind": "drift", "y": 4, "period": 11.6, "phase": 0.37}, {"kind": "kick_flare", "amount": 0.5}]},
-      {"at": [318, 399], "radius": 32, "motions": [{"kind": "spin", "turn": 28, "boost": 1.5}, {"kind": "drift", "y": 4, "period": 12.2, "phase": 0.74}, {"kind": "kick_flare", "amount": 0.5}]},
-      {"at": [567, 491], "radius": 28, "motions": [{"kind": "spin", "turn": -24, "boost": 1.5}, {"kind": "drift", "y": 4, "period": 12.8, "phase": 0.11}, {"kind": "kick_flare", "amount": 0.5}]},
-      {"at": [1127, 429], "radius": 23, "motions": [{"kind": "spin", "turn": 26, "boost": 1.5}, {"kind": "drift", "y": 4, "period": 13.4, "phase": 0.48}, {"kind": "kick_flare", "amount": 0.5}]},
-      {"at": [1114, 491], "radius": 28, "motions": [{"kind": "spin", "turn": -30, "boost": 1.5}, {"kind": "drift", "y": 4, "period": 14.0, "phase": 0.85}, {"kind": "kick_flare", "amount": 0.5}]},
-      {"at": [355, 309], "radius": 26, "motions": [{"kind": "spin", "turn": 36, "boost": 1.5}, {"kind": "drift", "y": 4, "period": 14.6, "phase": 0.22}, {"kind": "kick_flare", "amount": 0.5}]},
-      {"at": [403, 435], "radius": 30, "motions": [{"kind": "spin", "turn": -40, "boost": 1.5}, {"kind": "drift", "y": 4, "period": 15.2, "phase": 0.59}, {"kind": "kick_flare", "amount": 0.5}]},
-      {"at": [1323, 309], "radius": 28, "motions": [{"kind": "spin", "turn": 34, "boost": 1.5}, {"kind": "drift", "y": 4, "period": 15.8, "phase": 0.96}, {"kind": "kick_flare", "amount": 0.5}]},
-      {"at": [609, 599], "radius": 20, "motions": [{"kind": "spin", "turn": 25, "boost": 1.5}, {"kind": "drift", "y": 4, "period": 16.4, "phase": 0.33}, {"kind": "kick_flare", "amount": 0.5}]},
-      {"at": [285, 243], "radius": 24, "motions": [{"kind": "flip", "period": 11}, {"kind": "drift", "y": 4, "period": 17.0}, {"kind": "kick_flare", "amount": 0.5}]},
-      {"at": [1379, 245], "radius": 24, "motions": [{"kind": "flip", "period": 13, "phase": 0.23}, {"kind": "drift", "y": 4, "period": 16.3, "phase": 0.51}, {"kind": "kick_flare", "amount": 0.5}]},
-      {"at": [1249, 381], "radius": 22, "motions": [{"kind": "flip", "period": 9, "phase": 0.46}, {"kind": "drift", "y": 4, "period": 15.6, "phase": 0.02}, {"kind": "kick_flare", "amount": 0.5}]},
-      {"at": [551, 429], "radius": 18, "motions": [{"kind": "flip", "period": 15, "phase": 0.69}, {"kind": "drift", "y": 4, "period": 14.9, "phase": 0.53}, {"kind": "kick_flare", "amount": 0.5}]},
-      {"at": [509, 441], "radius": 17, "motions": [{"kind": "flip", "period": 12, "phase": 0.92}, {"kind": "drift", "y": 4, "period": 14.2, "phase": 0.04}, {"kind": "kick_flare", "amount": 0.5}]},
-      {"at": [1364, 581], "radius": 26, "motions": [{"kind": "flip", "period": 14, "phase": 0.15}, {"kind": "drift", "y": 4, "period": 13.5, "phase": 0.55}, {"kind": "kick_flare", "amount": 0.5}]}
+    {"name": "semboller", "draw": "symbols", "scale": 1.1, "opacity": 0.72, "items": [
+      {"at": [558, 147], "radius": 40, "shape": "ram_horn", "motions": [{"kind": "spin", "turn": 32, "boost": 1.5, "surge": 4}, {"kind": "drift", "y": 4, "period": 11.0}]},
+      {"at": [1132, 148], "radius": 40, "shape": "swirl", "motions": [{"kind": "spin", "turn": -32, "boost": 1.5, "surge": 4}, {"kind": "drift", "y": 4, "period": 11.6, "phase": 0.37}]},
+      {"at": [318, 399], "radius": 32, "shape": "drum", "motions": [{"kind": "spin", "turn": 28, "boost": 1.5, "surge": 4}, {"kind": "drift", "y": 4, "period": 12.2, "phase": 0.74}]},
+      {"at": [567, 491], "radius": 28, "shape": "tree", "motions": [{"kind": "spin", "turn": -24, "boost": 1.5, "surge": 4}, {"kind": "drift", "y": 4, "period": 12.8, "phase": 0.11}]},
+      {"at": [1127, 429], "radius": 23, "shape": "eye", "motions": [{"kind": "spin", "turn": 26, "boost": 1.5, "surge": 4}, {"kind": "drift", "y": 4, "period": 13.4, "phase": 0.48}]},
+      {"at": [1114, 491], "radius": 28, "shape": "wolf_mouth", "motions": [{"kind": "spin", "turn": -30, "boost": 1.5, "surge": 4}, {"kind": "drift", "y": 4, "period": 14.0, "phase": 0.85}]},
+      {"at": [355, 309], "radius": 26, "shape": "hooks", "motions": [{"kind": "spin", "turn": 36, "boost": 1.5, "surge": 4}, {"kind": "drift", "y": 4, "period": 14.6, "phase": 0.22}]},
+      {"at": [403, 435], "radius": 30, "shape": "sun", "motions": [{"kind": "spin", "turn": -40, "boost": 1.5, "surge": 4}, {"kind": "drift", "y": 4, "period": 15.2, "phase": 0.59}]},
+      {"at": [1323, 309], "radius": 28, "shape": "spiral", "motions": [{"kind": "spin", "turn": 34, "boost": 1.5, "surge": 4}, {"kind": "drift", "y": 4, "period": 15.8, "phase": 0.96}]},
+      {"at": [609, 599], "radius": 20, "shape": "star", "motions": [{"kind": "spin", "turn": 25, "boost": 1.5, "surge": 4}, {"kind": "drift", "y": 4, "period": 16.4, "phase": 0.33}]},
+      {"at": [285, 243], "radius": 24, "shape": "𐰚", "motions": [{"kind": "flip", "period": 11, "surge": 4}, {"kind": "drift", "y": 4, "period": 17.0}]},
+      {"at": [1379, 245], "radius": 24, "shape": "𐰇", "motions": [{"kind": "flip", "period": 13, "phase": 0.23, "surge": 4}, {"kind": "drift", "y": 4, "period": 16.3, "phase": 0.51}]},
+      {"at": [1249, 381], "radius": 22, "shape": "𐱅", "motions": [{"kind": "flip", "period": 9, "phase": 0.46, "surge": 4}, {"kind": "drift", "y": 4, "period": 15.6, "phase": 0.02}]},
+      {"at": [551, 429], "radius": 18, "shape": "𐰭", "motions": [{"kind": "flip", "period": 15, "phase": 0.69, "surge": 4}, {"kind": "drift", "y": 4, "period": 14.9, "phase": 0.53}]},
+      {"at": [509, 441], "radius": 17, "shape": "𐰼", "motions": [{"kind": "flip", "period": 12, "phase": 0.92, "surge": 4}, {"kind": "drift", "y": 4, "period": 14.2, "phase": 0.04}]},
+      {"at": [1364, 581], "radius": 26, "shape": "𐰃", "motions": [{"kind": "flip", "period": 14, "phase": 0.15, "surge": 4}, {"kind": "drift", "y": 4, "period": 13.5, "phase": 0.55}]}
     ]},
 
-    {"name": "goz", "file": "04-goz.png", "key": "black", "blend": "screen",
+    {"name": "goz", "tint": 1.0, "file": "04-goz.png", "key": "black", "blend": "screen",
      "scale": 0.5, "origin": [836, 463], "target": [836, 335],
      "motions": [{"kind": "breathe", "amount": 0.015, "period": 7}],
      "closed": {"file": "04-goz-kapali.png", "optional": true},
      "effects": {"iris": {"center": [836, 463], "radius": 150, "turn": 40},
                  "blink": {"center": [835, 465], "radius": [400, 170]}}},
 
-    {"name": "dag-uzak", "file": "05-dag-uzak.png", "key": "green",
+    {"name": "dag-uzak", "tint": 0.5, "file": "05-dag-uzak.png", "key": "green",
      "scale": 1.05, "origin": [836, 780], "target": [836, 672],
      "motions": [{"kind": "drift", "x": 6, "period": 47},
                  {"kind": "breathe", "amount": 0.005, "period": 29},
@@ -53,7 +53,7 @@
 
     {"name": "sis-uzak", "kind": "mist", "band": [640, 720], "opacity": 0.14},
 
-    {"name": "bulutlar", "file": "07-bulutlar.png", "key": "black", "blend": "screen",
+    {"name": "bulutlar", "tint": 1.0, "file": "07-bulutlar.png", "key": "black", "blend": "screen",
      "opacity": 0.8, "scale": 1.08, "origin": [836, 500], "target": [836, 610],
      "motions": [{"kind": "drift", "x": 45, "period": 53}],
      "effects": {"ripple": 3.0}},
@@ -63,7 +63,7 @@
      "heads": [[343, 508], [737, 508], [1175, 512], [1590, 508]],
      "path": {"from": [-150, 596], "to": [1822, 596], "bob": 20}},
 
-    {"name": "dag-orta", "file": "06-dag-orta.png", "key": "green",
+    {"name": "dag-orta", "tint": 0.5, "file": "06-dag-orta.png", "key": "green",
      "scale": 1.05, "origin": [836, 941], "target": [836, 945],
      "motions": [{"kind": "drift", "x": 10, "period": 37, "phase": 0.2},
                  {"kind": "breathe", "amount": 0.01, "period": 41},
@@ -72,7 +72,7 @@
 
     {"name": "sis-yakin", "kind": "mist", "band": [760, 860], "opacity": 0.12},
 
-    {"name": "dag-on", "file": "10-dag-on.png", "key": "green",
+    {"name": "dag-on", "tint": 0.5, "file": "10-dag-on.png", "key": "green",
      "scale": 1.08, "origin": [836, 941], "target": [836, 950],
      "motions": [{"kind": "drift", "x": 18, "period": 31, "phase": 0.55},
                  {"kind": "breathe", "amount": 0.018, "period": 43},
@@ -88,12 +88,24 @@
      "effects": {"cloth": {"from_y": 300, "right_x": 975, "amplitude": 20,
                            "wavelength": 260, "speed": 3.0}}}
   ],
-  "titles": {"boxes": [[150, 8, 1525, 108], [495, 724, 1190, 848], [170, 850, 1505, 938]]},
+  "titles": {"boxes": [[150, 8, 1525, 108], [495, 724, 1190, 848], [806, 854, 871, 919]]},
   "anchors": {"eye": {"layer": "goz", "at": [836, 463]},
               "staff": {"layer": "saman", "at": [1042, 70]}},
   "iris_radius": 75,
   "bead": [838, 886],
-  "spectrum": {"inner": 52, "outer": 520, "half_height": 30},
-  "accents": {"kick_glow": 0.6, "ring_speed": 900, "ring_reach": 520, "ring_opacity": 0.5,
-              "staff_glow": 0.35, "sparks": 1.0}
+  "spectrum": {"inner": 0, "outer": 0, "half_height": 30},
+  "accents": {"kick_glow": 0.6, "ring_speed": 900, "ring_reach": 520, "ring_opacity": 0.0,
+              "staff_glow": 0.35, "sparks": 1.0},
+  "motif": ["ram_horn", "eye", "tree", "wolf_mouth", "ram_horn"],
+  "colours": {
+    "calm": [[110, 88, 220], [72, 70, 175]],
+    "ice": [110, 150, 255],
+    "violet": [175, 105, 250],
+    "flash": [[40, 240, 220], [80, 150, 255], [205, 90, 255], [80, 150, 255]],
+    "flash_bars": 4,
+    "hue": {"calm": 12, "ice": 0, "violet": 25},
+    "fade": 0.9,
+    "hue_fade_bars": 1,
+    "release_bars": 1
+  }
 }

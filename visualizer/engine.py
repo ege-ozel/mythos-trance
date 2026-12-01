@@ -5,6 +5,7 @@ import moderngl
 import numpy as np
 
 from visualizer.audio import FrameFeatures, gate
+from visualizer.colours import Colours
 from visualizer.motion import Flight, Pose, pose
 from visualizer.scene import Layer, Scene
 from visualizer.stars import star_map
@@ -13,7 +14,8 @@ _SHADERS = Path(__file__).parent / "shaders"
 _SPARK_TOP = 750 / 941  # sparks stay below this share of the height
 _PLAIN = dict(u_mist=False, u_light=False, u_twinkle=0.0, u_iris=(0, 0, 0, 1), u_blink=0.0,
               u_blink_shape=(0, 0, 1, 1), u_cloth=(0, 0, 0, 1), u_cloth_speed=0.0,
-              u_shimmer=(0, 0), u_wave=(0, 0, 0), u_ripple=0.0)
+              u_shimmer=(0, 0), u_wave=(0, 0, 0), u_ripple=0.0, u_hue=0.0, u_halo=False)
+_HALO = (150, 175, 255)  # when the scene has no colours of its own
 _BLEND = {
     "normal": (moderngl.ONE, moderngl.ONE_MINUS_SRC_ALPHA),
     "screen": (moderngl.ONE, moderngl.ONE_MINUS_SRC_COLOR),
@@ -80,6 +82,15 @@ class Engine:
             colour = self._keep(self._ctx.renderbuffer(size, components=3))
             self._target = self._keep(self._ctx.framebuffer(color_attachments=[colour]))
             self._set_scene_uniforms()
+        self._places = self._symbol_places()
+
+    @property
+    def scene(self) -> Scene:
+        return self._scene
+
+    @property
+    def size(self) -> tuple[int, int]:
+        return self._size
 
     def _keep(self, resource):
         self._resources.append(resource)
@@ -125,6 +136,26 @@ class Engine:
         self._set(self._post_program,
                   **{f"u_{name}": float(value) for name, value in scene.accents.items()})
 
+    def _symbol_places(self) -> dict:
+        """How far out each drawn symbol sits: 0 the nearest to the eye, 1 the farthest."""
+        symbols = [layer for layer in self._scene.layers if "halo" in layer.effects]
+        if not symbols:
+            return {}
+        name, point = self._scene.anchors["eye"]
+        eye = (_placement(self._by_name[name]) @ (*point, 1.0))[:2]
+        reach = np.array([np.linalg.norm(eye - layer.target) for layer in symbols])
+        places = (reach - reach.min()) / max(np.ptp(reach), 1e-6)
+        return {layer.name: float(place) for layer, place in zip(symbols, places)}
+
+    def _tone(self, name: str, colours: Colours | None) -> tuple:
+        """The colour of one drawn symbol, 0..1: its share of the gradient."""
+        tone = np.array(_HALO if colours is None else colours.main, float)
+        if colours is not None and colours.ramp is not None:
+            steps = np.linspace(0.0, 1.0, len(colours.ramp))
+            tone = np.array([np.interp(self._places[name], steps, channel)
+                             for channel in colours.ramp.T])
+        return tuple(float(part) / 255 for part in tone)
+
     def _matrices(self, time: float, features: FrameFeatures):
         """Per layer: layer pixels -> canvas, and the pose that got it there."""
         poses = {layer.name: pose(layer.motions, time, features) for layer in self._scene.layers}
@@ -138,11 +169,14 @@ class Engine:
         return matrices, poses
 
     def _draw(self, layer: Layer, matrix: np.ndarray, image: int, brightness: float,
-              blink: float = 0.0) -> None:
+              blink: float = 0.0, hue: float = 0.0) -> None:
         texture = self._textures[layer.name][image]
         uniforms = dict(_PLAIN, u_size=texture.size, u_brightness=brightness,
-                        u_opacity=layer.opacity)
+                        u_opacity=layer.opacity, u_hue=float(np.radians(layer.tint * hue)))
         effects = layer.effects
+        uniforms["u_halo"] = "halo" in effects
+        if "halo" in effects:
+            uniforms["u_halo_colour"] = self._tone(layer.name, self._colours)
         if "twinkle" in effects:
             uniforms["u_twinkle"] = effects["twinkle"]
             self._stars[layer.name].use(location=2)
@@ -184,19 +218,23 @@ class Engine:
         self._ctx.blend_func = _BLEND[blend]
         self._layer_quad.render(moderngl.TRIANGLE_STRIP)
 
-    def _draw_flyer(self, layer: Layer, flight: Flight, brightness: float) -> None:
+    def _draw_flyer(self, layer: Layer, flight: Flight, brightness: float,
+                    hue: float) -> None:
         path = layer.effects["path"]
         start, end = np.array(path["from"], float), np.array(path["to"], float)
         x, y = start + (end - start) * flight.progress
         matrix = (_shift(x, y + path.get("bob", 0) * flight.bob)
                   @ _stretch(layer.scale, layer.scale)
                   @ _shift(-layer.origin[0], -layer.origin[1]))
-        self._draw(layer, matrix, flight.frame % len(layer.images), brightness)
+        self._draw(layer, matrix, flight.frame % len(layer.images), brightness, hue=hue)
 
     def render(self, time: float, features: FrameFeatures, outro: float = 0.0,
-               blink: float = 0.0, flight: Flight | None = None) -> np.ndarray:
+               blink: float = 0.0, flight: Flight | None = None,
+               colours: Colours | None = None) -> np.ndarray:
         """Return the frame at `time` as (H, W, 3) uint8, top row first."""
         matrices, poses = self._matrices(time, features)
+        hue = colours.hue if colours else 0.0
+        self._colours = colours
         with self._ctx:
             self._composite_target.use()
             self._composite_target.clear(0.0, 0.0, 0.0, 0.0)
@@ -207,11 +245,11 @@ class Engine:
                 brightness = poses[layer.name].brightness
                 brightness *= 1.0 + layer.effects.get("bass_glow", 0.0) * features.bass * loud
                 if layer.kind == "image":
-                    self._draw(layer, matrices[layer.name], 0, brightness, blink)
+                    self._draw(layer, matrices[layer.name], 0, brightness, blink, hue)
                 elif layer.kind == "mist":
                     self._draw_mist(layer)
                 elif layer.kind == "flyer" and flight is not None:
-                    self._draw_flyer(layer, flight, brightness)
+                    self._draw_flyer(layer, flight, brightness, hue)
             self._ctx.disable(moderngl.BLEND)
 
             anchors = {}

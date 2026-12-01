@@ -1,5 +1,6 @@
 import contextlib
 import io
+import json
 import subprocess
 import sys
 import tempfile
@@ -15,7 +16,7 @@ from visualizer.audio import analyze
 from visualizer.engine import Engine
 from visualizer.render import encode, iter_frames, main
 from visualizer.scene import load_scene
-from visualizer.tests.synth import kick_track, write_scene
+from visualizer.tests.synth import colour_config, kick_track, song, write_scene
 
 
 def probe(path):
@@ -28,10 +29,14 @@ def probe(path):
 class Recorder:
     """Stands in for the engine and notes what it was asked to draw."""
 
+    scene = None
+
     def __init__(self):
         self.calls = []
+        self.features = []
 
     def render(self, time, features, outro=0.0, **events):
+        self.features.append(features)
         self.calls.append((time, outro, events))
 
 
@@ -76,6 +81,27 @@ class RenderTests(unittest.TestCase):
                 whole = list(iter_frames(engine, features, start=0, count=start + 3))
                 for a, b in zip(part, whole[start:]):
                     np.testing.assert_array_equal(a, b)
+
+    def test_colours_and_motif_are_laid_on_alike_in_preview_and_full(self):
+        features = song(30, [(10, 48)])
+        with Engine(load_scene(self.scene), (320, 180)) as engine:
+            (plain,) = iter_frames(engine, features, start=450, count=1)
+        config = json.loads(self.scene.read_text(encoding="utf-8"))
+        config.update(colours=colour_config(), motif=["ram_horn", "eye"])
+        self.scene.write_text(json.dumps(config), encoding="utf-8")
+        with Engine(load_scene(self.scene), (320, 180)) as engine:
+            (part,) = iter_frames(engine, features, start=450, count=1)
+            whole = list(iter_frames(engine, features, start=0, count=451))
+        np.testing.assert_array_equal(part, whole[450])
+        self.assertFalse(np.array_equal(part[160:], plain[160:]))
+
+    def test_the_surge_of_each_eight_bars_reaches_the_engine(self):
+        features = song(30, [(5, 48)])
+        recorder = Recorder()
+        list(iter_frames(recorder, features, start=0, count=features.frames))
+        surge = [kwargs_features.surge for kwargs_features in recorder.features]
+        self.assertEqual(surge[round(18 * 30)], 0.0)
+        self.assertGreater(surge[-1], 0.5)
 
     def test_events_reach_the_engine(self):
         features = analyze(np.zeros(48000 * 30), 48000)

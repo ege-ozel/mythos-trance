@@ -26,6 +26,7 @@ class FrameFeatures:
     energy: float
     spectrum: np.ndarray
     drive: float = 0.0  # seconds of loud music so far
+    surge: float = 0.0  # seconds of eight bar surges so far (motion.surges)
 
 
 def gate(energy):

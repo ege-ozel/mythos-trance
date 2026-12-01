@@ -9,7 +9,7 @@ import numpy as np
 from PIL import Image
 
 from visualizer.scene import load_scene
-from visualizer.tests.synth import write_scene
+from visualizer.tests.synth import colour_config, write_scene
 
 TENGRI = Path(__file__).resolve().parents[1] / "scenes" / "tengri.json"
 
@@ -108,6 +108,57 @@ class SceneTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "100x100.*320x180"):
             self.load()
 
+    def test_tint_colours_and_motif_are_optional(self):
+        scene, _ = self.load()
+        self.assertEqual((scene.colours, scene.motif, self.layer(scene, "sky").tint),
+                         (None, (), 0.0))
+        self.edit(lambda c: c.update(colours=colour_config(), motif=["eye", "tree"]))
+        self.edit(lambda c: c["layers"][0].update(tint=0.5))
+        scene, _ = self.load()
+        self.assertEqual(scene.colours["hue"]["violet"], 25)
+        self.assertEqual(scene.motif, ("eye", "tree"))
+        self.assertEqual(self.layer(scene, "sky").tint, 0.5)
+
+    def test_missing_colour_is_named(self):
+        self.edit(lambda c: c.update(colours=colour_config()))
+        self.edit(lambda c: c["colours"].pop("violet"))
+        with self.assertRaisesRegex(ValueError, "colours.violet"):
+            self.load()
+
+    def test_motif_needs_colours(self):
+        self.edit(lambda c: c.update(motif=["eye"]))
+        with self.assertRaisesRegex(ValueError, "motif needs 'colours'"):
+            self.load()
+
+    def test_unknown_motif_and_too_many_are_refused(self):
+        self.edit(lambda c: c.update(colours=colour_config(), motif=["eye", "dragon"]))
+        with self.assertRaisesRegex(ValueError, "unknown motif 'dragon'"):
+            self.load()
+        self.edit(lambda c: c.update(motif=["eye"] * 6))
+        with self.assertRaisesRegex(ValueError, "at most 5 motifs"):
+            self.load()
+
+    def drawn(self, shape):
+        group = {"name": "signs", "draw": "symbols", "scale": 1.2,
+                 "items": [{"at": [60, 60], "radius": 16, "shape": shape,
+                            "motions": [{"kind": "spin", "turn": 24}]}]}
+        self.edit(lambda c: c["layers"].__setitem__(1, group))
+
+    def test_drawn_symbols(self):
+        self.drawn("star")
+        scene, _ = self.load()
+        sign = self.layer(scene, "signs-1")
+        self.assertEqual((sign.blend, sign.target, sign.effects), ("add", (60, 60), {"halo": True}))
+        self.assertAlmostEqual(sign.scale, 0.4)
+        half = sign.images[0].shape[0] // 2
+        self.assertEqual((sign.origin, sign.pivot), ((half, half), (half, half)))
+        self.assertEqual(sign.motions[0]["kind"], "spin")
+
+    def test_unknown_drawn_shape_names_the_group(self):
+        self.drawn("dragon")
+        with self.assertRaisesRegex(ValueError, "signs.*dragon"):
+            self.load()
+
     def test_tengri_scene_loads(self):
         config = json.loads(TENGRI.read_text(encoding="utf-8"))
         if not (TENGRI.parent / config["cover"]).exists():
@@ -116,6 +167,12 @@ class SceneTests(unittest.TestCase):
             scene = load_scene(TENGRI)
         names = [item.name for item in scene.layers]
         self.assertEqual(sum(n.startswith("semboller") for n in names), 16)
+        for item in scene.layers:
+            if item.name.startswith("semboller"):  # they drift and turn, but never pulse
+                kinds = {motion["kind"] for motion in item.motions}
+                self.assertNotIn("kick_flare", kinds)
+                self.assertEqual([motion["surge"] for motion in item.motions
+                                  if motion["kind"] in ("spin", "flip")], [4])
         self.assertEqual(set(scene.anchors), {"eye", "staff"})
         self.assertEqual(len(self.layer(scene, "kartal").images), 4)
         self.assertEqual(len(self.layer(scene, "goz").images), 2)

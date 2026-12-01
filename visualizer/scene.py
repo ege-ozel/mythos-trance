@@ -7,6 +7,9 @@ import numpy as np
 from PIL import Image
 
 from visualizer.assets import extract_symbols, extract_titles, load_layer, split_sprites
+from visualizer.colours import STATES
+from visualizer.motif import MOST_MOTIFS, MOTIFS
+from visualizer.symbols import SUPERSAMPLE, draw_symbol
 
 _TOP_KEYS = ("canvas", "layers_dir", "cover", "layers", "titles", "anchors", "iris_radius",
              "bead", "spectrum", "accents")
@@ -27,6 +30,7 @@ class Layer:
     motions: list = field(default_factory=list)
     follow: str | None = None
     effects: dict = field(default_factory=dict)
+    tint: float = 0.0  # share of the song's hue shift this layer takes
 
 
 @dataclass(frozen=True)
@@ -39,6 +43,8 @@ class Scene:
     bead: tuple
     spectrum: dict
     accents: dict
+    colours: dict | None = None  # see colours.ColourClock
+    motif: tuple = ()  # motif names of the drawn band, from the bead outwards
 
 
 def load_scene(config_path: Path, layers_dir: Path | None = None) -> Scene:
@@ -50,6 +56,20 @@ def load_scene(config_path: Path, layers_dir: Path | None = None) -> Scene:
     for key in _ACCENTS:
         if key not in config["accents"]:
             raise ValueError(f"{config_path.name}: missing key 'accents.{key}'")
+    colours = config.get("colours")
+    if colours is not None:
+        for key in (*STATES, "flash", "hue", "fade", "hue_fade_bars",
+                    "release_bars", "flash_bars"):
+            if key not in colours:
+                raise ValueError(f"{config_path.name}: missing key 'colours.{key}'")
+    motif = tuple(config.get("motif", ()))
+    if motif and colours is None:
+        raise ValueError(f"{config_path.name}: motif needs 'colours'")
+    for name in motif:
+        if name not in MOTIFS:
+            raise ValueError(f"{config_path.name}: unknown motif '{name}'")
+    if len(motif) > MOST_MOTIFS:
+        raise ValueError(f"{config_path.name}: at most {MOST_MOTIFS} motifs fit")
     folder = Path(layers_dir) if layers_dir else config_path.parent / config["layers_dir"]
     canvas = tuple(config["canvas"])
 
@@ -80,7 +100,8 @@ def load_scene(config_path: Path, layers_dir: Path | None = None) -> Scene:
                  titles=extract_titles(cover, config["titles"]["boxes"]),
                  anchors=anchors, iris_radius=float(config["iris_radius"]),
                  bead=tuple(config["bead"]), spectrum=config["spectrum"],
-                 accents=config["accents"])
+                 accents=config["accents"], colours=colours,
+                 motif=motif)
 
 
 def _layers(entry: dict, folder: Path, cover: np.ndarray, config_name: str) -> list:
@@ -91,6 +112,21 @@ def _layers(entry: dict, folder: Path, cover: np.ndarray, config_name: str) -> l
         if key not in entry:
             raise ValueError(f"{config_name}: layer '{name}' missing key '{key}'")
         return entry[key]
+
+    if entry.get("draw") == "symbols":
+        scale = float(entry.get("scale", 1.0)) / SUPERSAMPLE
+        out = []
+        for number, item in enumerate(need("items"), 1):
+            try:
+                sprite = draw_symbol(item["shape"], item["radius"])
+            except ValueError as error:
+                raise ValueError(f"{config_name}: layer '{name}': {error}") from None
+            half = (sprite.shape[1] // 2, sprite.shape[0] // 2)
+            out.append(Layer(f"{name}-{number}", "image", [sprite], origin=half, pivot=half,
+                             target=tuple(item["at"]), blend="add", scale=scale,
+                             opacity=float(entry.get("opacity", 1.0)),
+                             motions=item.get("motions", []), effects={"halo": True}))
+        return out
 
     if entry.get("extract") == "symbols":
         items = need("items")
@@ -115,7 +151,8 @@ def _layers(entry: dict, folder: Path, cover: np.ndarray, config_name: str) -> l
         return []
     image = load_layer(path, need("key"))
     common = dict(blend=entry.get("blend", "normal"), opacity=float(entry.get("opacity", 1.0)),
-                  motions=entry.get("motions", []), follow=entry.get("follow"))
+                  motions=entry.get("motions", []), follow=entry.get("follow"),
+                  tint=float(entry.get("tint", 0.0)))
 
     if kind == "flyer":
         sprites = split_sprites(image, need("sprites"), path.name, entry.get("heads"))

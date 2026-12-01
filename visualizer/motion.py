@@ -4,12 +4,14 @@ from dataclasses import dataclass
 import numpy as np
 
 from visualizer.audio import AudioFeatures, FrameFeatures, gate
+from visualizer.colours import Section, smooth
 
 _TAU = 2.0 * np.pi
 _BLINK_CLOSE, _BLINK_SHUT, _BLINK_OPEN = 0.14, 0.07, 0.14
 _WING_CYCLE = (0, 1, 2, 3, 2, 1)
 _WING_RATE = 5.0
 _GLIDE_FRAME = 2
+_SURGE_BARS, _SURGE_UP, _SURGE_DOWN = 8, 2, 4  # how often; beats rising and falling
 
 
 @dataclass(frozen=True)
@@ -45,9 +47,13 @@ def pose(motions: list[dict], time: float, features: FrameFeatures) -> Pose:
         elif kind == "sway":
             angle += motion["degrees"] * np.sin(turn)
         elif kind == "spin":
-            angle += 360.0 * (time + motion.get("boost", 0.0) * features.drive) / motion["turn"]
+            boost = motion.get("boost", 0.0)
+            # "surge" is how many times faster than in a loud passage it turns at the peak.
+            extra = (motion.get("surge", 1.0) - 1.0) * (1.0 + boost) * features.surge
+            angle += 360.0 * (time + boost * features.drive + extra) / motion["turn"]
         elif kind == "flip":
-            width = np.cos(turn)
+            extra = (motion.get("surge", 1.0) - 1.0) * features.surge
+            width = np.cos(turn + _TAU * extra / motion.get("period", 1.0))
             squeeze *= np.copysign(max(abs(width), 0.04), width)
             brightness *= min(max(abs(width) - 0.05, 0.0) / 0.35, 1.0)
         elif kind == "bass_lift":
@@ -59,6 +65,26 @@ def pose(motions: list[dict], time: float, features: FrameFeatures) -> Pose:
         else:
             raise ValueError(f"unknown motion kind '{kind}'")
     return Pose(float(dx), float(dy), float(scale), float(angle), float(squeeze), float(brightness))
+
+
+def surges(sections: list[Section], frames: int, fps: int) -> np.ndarray:
+    """Per frame, the seconds of surge so far.
+
+    The surge rises from 0 to 1 over the last two beats of every eight bars of a
+    section and dies away over the next bar.
+    """
+    times = np.arange(frames) / fps
+    level = np.zeros(frames)
+    for section in sections:
+        phrase = _SURGE_BARS * 4 * section.beat
+        # The last mark falls a beat after the section's last kick.
+        for number in range(1, int((section.end + 1.5 * section.beat - section.start)
+                                   // phrase) + 1):
+            since = times - (section.start + number * phrase)
+            rise = smooth(1 + since / (_SURGE_UP * section.beat))
+            fall = 1 - smooth(since / (_SURGE_DOWN * section.beat))
+            level = np.maximum(level, np.where(since < 0, rise, fall))
+    return np.cumsum(level) / fps
 
 
 def blink_closure(features: AudioFeatures, min_gap: float = 12.0) -> np.ndarray:

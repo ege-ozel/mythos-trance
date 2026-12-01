@@ -5,7 +5,36 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
+from visualizer.audio import SPECTRUM_BANDS, AudioFeatures
+
 SCREEN = (0, 255, 0)
+BEAT = 60.0 / 137.0
+
+
+def song(seconds, runs, loudness=1.0, skip=(), grid=0.0, fps=30):
+    """Features of a made-up song: `runs` of (start second, kick count) on the beat."""
+    times = [start + n * BEAT for start, count in runs for n in range(count) if n not in skip]
+    times = np.array(times, float)
+    if grid:  # detected kick times come on a coarse grid
+        times = np.round(times / grid) * grid
+    frames = int(seconds * fps)
+    now = np.arange(frames) / fps
+    age = np.full(frames, 1000.0)
+    for time in times:
+        after = now >= time - 0.5 / fps
+        age[after] = np.maximum(now[after] - time, 0.0)
+    return AudioFeatures(fps=fps, kick=np.exp(-age / 0.12), kick_age=age,
+                         bass=np.full(frames, 0.5), energy=np.full(frames, float(loudness)),
+                         spectrum=np.full((frames, SPECTRUM_BANDS), 0.5, np.float32),
+                         kick_times=times, drive=now.copy())
+
+
+def colour_config():
+    return {"calm": [[110, 88, 220], [72, 70, 175]], "ice": [110, 150, 255],
+            "violet": [175, 105, 250], "flash": [[40, 240, 220], [80, 150, 255], [205, 90, 255], [80, 150, 255]],
+            "flash_bars": 4,
+            "hue": {"calm": 12, "ice": 0, "violet": 25}, "fade": 0.9, "hue_fade_bars": 1,
+            "release_bars": 1}
 
 
 def kick_track(seconds=10.0, sr=48000, period=0.4375, first=0.5):

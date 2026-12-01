@@ -10,8 +10,8 @@ Bir tanrının kapak görselini, parçasına tepki veren 1920×1080, 30 fps bir 
 | `art/katmanlar/<tanrı>/` | Sahne katmanları (git dışında) |
 | `art/denemeler/` | Kullanılmayan deneme görselleri (git dışında) |
 | `visualizer/` | Kod; `scenes/` sahne ayarları, `shaders/` GPU kodu, `tests/` testler |
-| `visualizer/notlar/` | [v1 önizleme notları](notlar/v1-onizleme.md) ve [katman talimatları](notlar/katman-talimatlari.md) |
-| `visualizer/out/` | Render çıktıları (git dışında); `v1-onizleme/` ilk deneme, `arsiv/` ara kareler |
+| `visualizer/notlar/` | [v1 önizleme notları](notlar/v1-onizleme.md), [v2 notları](notlar/v2-deneme.md) ve [katman talimatları](notlar/katman-talimatlari.md) |
+| `visualizer/out/` | Render çıktıları (git dışında); `v1-onizleme/` ilk deneme, `v2-deneme/` ikinci sürüm denemeleri, `arsiv/` ara kareler |
 
 ## Gerekenler
 
@@ -66,10 +66,20 @@ python -m visualizer.render layers
 2. `scenes/tengri.json` dosyasını yeni adla kopyala; `layers_dir`, `cover` ve `canvas` (kapağın boyutu) değerlerini değiştir.
 3. `layers` listesi arkadan öne sıralıdır. Her katmanda `origin` (katmanın pikseli) tuvaldeki `target` noktasına `scale` ölçeğiyle oturur.
 4. `key`: katı nesneler için `green`, ışıklar için `black`, gökyüzü için `opaque`.
-5. `motions`: `drift`, `breathe`, `sway`, `spin`, `flip`, `bass_lift`, `kick_flare`, `energy_glow`. `follow` bir katmanı diğerine bağlar.
+5. `motions`: `drift`, `breathe`, `sway`, `spin`, `flip`, `bass_lift`, `kick_flare`, `energy_glow`. `follow` bir katmanı diğerine bağlar. `spin` ve `flip` için `surge: 4` yazılırsa her ana bölümde 8 barda bir dönüş kısa bir an 4 katına çıkar.
 6. `layers` komutuyla kenarları, `still` ile yerleşimi kontrol et.
 
-Başlıklar kapaktaki `titles.boxes` kutularından, semboller `extract: symbols` listesinden sökülür. `accents` içindeki ölçüler 1920 genişliğe göredir.
+Başlıklar kapaktaki `titles.boxes` kutularından sökülür. `accents` içindeki ölçüler 1920 genişliğe göredir.
+
+Semboller kodla çizilir: `draw: symbols` listesinde her öğeye bir `shape` verilir: madalyonlar (`ram_horn`, `swirl`, `star`, `eye`, `tree`, `wolf_mouth`, `drum`, `sun`, `spiral`, `hooks`) veya "Kök Teŋri" harflerinden biri. Eski yol, kapaktan sökme (`extract: symbols`), hâlâ çalışır.
+
+### Renk ve alt motif
+
+İkisi de isteğe bağlıdır; yazılmazsa sahne tek renkte ve motifsiz çizilir.
+
+- `colours`: ara bölüm için boncuktaki ve uçtaki renk (`calm`), ana bölümlerin iki rengi buz mavisi (`ice`) ve mor (`violet`); kick ışığının neon renk döngüsü (`flash` renk listesi, döngü `flash_bars` bar sürer ve her bölümde baştan başlar); arka plan ton kayması derecesi (`hue`); bölüme giriş süreleri (`fade` saniye, arka plan için `hue_fade_bars` bar) ve çıkış süresi (`release_bars`). Bölümler kick'lerden bulunur; bölüm içinde alt motifte boncuktan uca bir buz mavisi–mor gradyan durmadan kayar ve her 8 barda iki uç yer değiştirir. Çizilen semboller aynı gradyanı gözden dışa doğru alır (en yakın sembol boncuktaki, en uzak olan uçtaki renk).
+- Katmandaki `tint` (0–1): ton kaymasından ne kadar pay alacağı.
+- `motif`: boncuktan dışa doğru en çok 5 motif (`ram_horn`, `eye`, `tree`, `wolf_mouth`). `colours` gerektirir.
 
 ## Testler
 

@@ -25,6 +25,9 @@ uniform float u_cloth_speed;
 uniform vec2 u_shimmer;      // below y, amount
 uniform vec3 u_wave;         // tip x, y, amount
 uniform float u_ripple;
+uniform float u_hue;         // radians the hue turns
+uniform bool u_halo;         // a drawn symbol: red is its line, alpha its halo
+uniform vec3 u_halo_colour;
 
 in vec2 v_pixel;
 out vec4 out_colour;
@@ -49,6 +52,18 @@ float noise(vec3 p) {
         mix(hash(i + ivec3(0, 0, 1)), hash(i + ivec3(1, 0, 1)), f.x),
         mix(hash(i + ivec3(0, 1, 1)), hash(i + ivec3(1, 1, 1)), f.x), f.y);
     return mix(near, far, f.z);
+}
+
+// Turn the hue and keep the luminance.
+vec3 turned(vec3 c, float angle) {
+    float co = cos(angle), si = sin(angle);
+    vec3 r = vec3(0.213 + 0.787 * co - 0.213 * si, 0.715 - 0.715 * co - 0.715 * si,
+                  0.072 - 0.072 * co + 0.928 * si);
+    vec3 g = vec3(0.213 - 0.213 * co + 0.143 * si, 0.715 + 0.285 * co + 0.140 * si,
+                  0.072 - 0.072 * co - 0.283 * si);
+    vec3 b = vec3(0.213 - 0.213 * co - 0.787 * si, 0.715 - 0.715 * co + 0.715 * si,
+                  0.072 + 0.928 * co + 0.072 * si);
+    return max(vec3(dot(c, r), dot(c, g), dot(c, b)), 0.0);
 }
 
 // Sample at a moved position, filtered as if it had not moved.
@@ -104,6 +119,11 @@ void main() {
     }
 
     vec3 light = colour.rgb;
+    if (u_halo) {
+        // The line is mostly the colour itself, a little brighter than the halo.
+        light = colour.r * mix(vec3(1.0), u_halo_colour, 0.8) * 1.15
+                + colour.a * u_halo_colour * 1.2;
+    }
     if (u_twinkle > 0.0) {
         vec2 star = texture(u_stars, at / u_size).rg;
         float speed = 1.2 + 2.0 * fract(star.g * 7.31);
@@ -120,6 +140,10 @@ void main() {
     }
     if (u_wave.z > 0.0) {
         light *= 1.0 + u_wave.z * sin(distance(v_pixel, u_wave.xy) * 0.025 - u_time * 1.6);
+    }
+
+    if (u_hue != 0.0) {
+        light = turned(light, u_hue);
     }
 
     // Paint stays premultiplied; light may brighten past its own coverage.

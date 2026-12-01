@@ -3,12 +3,14 @@ import unittest
 import numpy as np
 
 from visualizer.audio import SPECTRUM_BANDS, AudioFeatures, FrameFeatures, analyze, gate
-from visualizer.motion import Pose, blink_closure, flight_at, flights, pose
-from visualizer.tests.synth import kick_track
+from visualizer.colours import Section
+from visualizer.motion import Pose, blink_closure, flight_at, flights, pose, surges
+from visualizer.tests.synth import BEAT, kick_track
 
 
-def frame(kick=0.0, bass=0.0, energy=0.0, drive=0.0):
-    return FrameFeatures(kick, 1000.0, bass, energy, np.zeros(SPECTRUM_BANDS, np.float32), drive)
+def frame(kick=0.0, bass=0.0, energy=0.0, drive=0.0, surge=0.0):
+    return FrameFeatures(kick, 1000.0, bass, energy, np.zeros(SPECTRUM_BANDS, np.float32), drive,
+                         surge)
 
 
 def track(seconds, energy):
@@ -39,6 +41,18 @@ class PoseTests(unittest.TestCase):
         reverse = pose([{"kind": "spin", "turn": -40}], 10.0, frame())
         self.assertAlmostEqual(reverse.angle, -90)
 
+    def test_a_surge_multiplies_the_speed_of_turning(self):
+        spin = [{"kind": "spin", "turn": 40, "boost": 1.5, "surge": 4}]
+        # One surge second adds three more seconds of turning at the loud speed of 2.5.
+        self.assertAlmostEqual(pose(spin, 10.0, frame(drive=4, surge=1)).angle,
+                               360 * (16 + 7.5) / 40)
+        reverse = [{"kind": "spin", "turn": -40, "surge": 4}]
+        self.assertAlmostEqual(pose(reverse, 10.0, frame(surge=1)).angle, -360 * 13 / 40)  # no boost: three seconds more
+        flip = [{"kind": "flip", "period": 8, "surge": 4}]
+        self.assertAlmostEqual(pose(flip, 1.0, frame(surge=1)).squeeze, -1)
+        plain = [{"kind": "spin", "turn": 40}]
+        self.assertAlmostEqual(pose(plain, 10.0, frame(surge=5)).angle, 90)
+
     def test_flip_never_vanishes(self):
         flip = [{"kind": "flip", "period": 8}]
         self.assertAlmostEqual(pose(flip, 4.0, frame()).squeeze, -1)
@@ -64,6 +78,27 @@ class PoseTests(unittest.TestCase):
     def test_unknown_kind_is_named(self):
         with self.assertRaisesRegex(ValueError, "wobble"):
             pose([{"kind": "wobble"}], 0.0, frame())
+
+
+class SurgeTests(unittest.TestCase):
+    def test_one_short_surge_at_the_end_of_every_eight_bars(self):
+        section = Section(10.0, 10.0 + 127 * BEAT, BEAT)  # 32 bars
+        surge = surges([section], 80 * 30, 30)
+        speed = np.diff(surge) * 30
+        marks = [10.0 + n * 32 * BEAT for n in (1, 2, 3, 4)]
+        for mark in marks:
+            self.assertGreater(speed[round(mark * 30) - 1], 0.95, mark)
+            self.assertAlmostEqual(speed[round((mark - 3 * BEAT) * 30)], 0.0)
+            self.assertAlmostEqual(speed[round((mark + 5 * BEAT) * 30)], 0.0)
+        quiet = np.ones(len(speed), bool)
+        for mark in marks:
+            quiet[round((mark - 2 * BEAT) * 30) - 1:round((mark + 4 * BEAT) * 30) + 1] = False
+        self.assertAlmostEqual(np.abs(speed[quiet]).max(), 0.0)
+        # Two beats up and a bar down: three beats' worth of surge each.
+        self.assertAlmostEqual(surge[-1], 4 * 3 * BEAT, delta=0.1)
+
+    def test_no_sections_no_surge(self):
+        np.testing.assert_array_equal(surges([], 90, 30), np.zeros(90))
 
 
 class EventTests(unittest.TestCase):

@@ -8,6 +8,7 @@ import sys
 import tempfile
 import time
 from collections.abc import Iterable, Iterator
+from dataclasses import replace
 from pathlib import Path
 
 import imageio_ffmpeg
@@ -16,8 +17,10 @@ from PIL import Image
 
 from visualizer.assets import load_layer
 from visualizer.audio import AudioFeatures, analyze_file
+from visualizer.colours import ColourClock, find_sections
 from visualizer.engine import Engine
-from visualizer.motion import blink_closure, flight_at, flights
+from visualizer.motif import Motif
+from visualizer.motion import blink_closure, flight_at, flights, surges
 from visualizer.scene import load_scene
 
 _HERE = Path(__file__).parent
@@ -32,11 +35,22 @@ def iter_frames(engine, features: AudioFeatures, start: int, count: int) -> Iter
     duration = features.frames / features.fps
     # Events are planned over the whole track, so any stretch of it looks the same.
     closure, passes = blink_closure(features), flights(features)
+    surge = surges(find_sections(features), features.frames, features.fps)
+    scene = engine.scene
+    clock = motif = None
+    if scene and scene.colours:
+        clock = ColourClock(features, scene.colours)
+        if scene.motif:
+            motif = Motif(features, clock, scene.motif, scene.bead, scene.canvas, engine.size,
+                          scene.titles)
     for index in range(start, start + count):
         at = index / features.fps
         outro = min(max((at - (duration - _OUTRO_SECONDS)) / _OUTRO_SECONDS, 0.0), 1.0)
-        yield engine.render(at, features.at(index), outro, blink=float(closure[index]),
-                            flight=flight_at(passes, at))
+        heard = replace(features.at(index), surge=float(surge[index]))
+        frame = engine.render(at, heard, outro, blink=float(closure[index]),
+                              flight=flight_at(passes, at),
+                              colours=clock.at(index) if clock else None)
+        yield motif.apply(frame, index) if motif else frame
 
 
 def encode(frames: Iterable[np.ndarray], out_path: Path, audio_path: Path,
