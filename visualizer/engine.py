@@ -4,12 +4,16 @@ from pathlib import Path
 import moderngl
 import numpy as np
 
-from visualizer.audio import FrameFeatures
+from visualizer.audio import FrameFeatures, gate
 from visualizer.motion import Flight, Pose, pose
 from visualizer.scene import Layer, Scene
+from visualizer.stars import star_map
 
 _SHADERS = Path(__file__).parent / "shaders"
 _SPARK_TOP = 750 / 941  # sparks stay below this share of the height
+_PLAIN = dict(u_mist=False, u_twinkle=0.0, u_iris=(0, 0, 0, 1), u_blink=0.0,
+              u_blink_shape=(0, 0, 1, 1), u_cloth=(0, 0, 0, 1), u_cloth_speed=0.0,
+              u_shimmer=(0, 0), u_wave=(0, 0, 0), u_ripple=0.0)
 _BLEND = {
     "normal": (moderngl.ONE, moderngl.ONE_MINUS_SRC_ALPHA),
     "screen": (moderngl.ONE, moderngl.ONE_MINUS_SRC_COLOR),
@@ -60,6 +64,12 @@ class Engine:
                                          [-1, -1, 1, -1, -1, 1, 1, 1])
             self._textures = {layer.name: [self._texture(image) for image in layer.images]
                               for layer in scene.layers}
+            self._stars = {}
+            for layer in scene.layers:
+                if "twinkle" in layer.effects:
+                    stars = self._texture(star_map(layer.images[0][..., :3]), mipmaps=False)
+                    stars.filter = (moderngl.NEAREST, moderngl.NEAREST)  # one value per star
+                    self._stars[layer.name] = stars
             self._titles = self._texture(scene.titles, mipmaps=False)
 
             composite = self._keep(self._ctx.texture(size, 4, dtype="f2"))
@@ -105,7 +115,7 @@ class Engine:
     def _set_scene_uniforms(self) -> None:
         scene, (width, height) = self._scene, self._size
         sx, sy = width / scene.canvas[0], height / scene.canvas[1]
-        self._set(self._layer_program, u_image=0, u_output=self._size)
+        self._set(self._layer_program, u_image=0, u_closed=1, u_stars=2, u_output=self._size)
         self._set(self._post_program, u_composite=0, u_titles=1, u_resolution=self._size,
                   u_unit=width / 1920, u_bead=(scene.bead[0] * sx, scene.bead[1] * sy),
                   u_iris=scene.iris_radius * sx,
@@ -127,13 +137,51 @@ class Engine:
             matrices[layer.name] = matrix
         return matrices, poses
 
-    def _draw(self, layer: Layer, matrix: np.ndarray, image: int, brightness: float) -> None:
+    def _draw(self, layer: Layer, matrix: np.ndarray, image: int, brightness: float,
+              blink: float = 0.0) -> None:
         texture = self._textures[layer.name][image]
-        program = self._layer_program
-        program["u_matrix"].write((self._to_output @ matrix).T.astype("f4").tobytes())
-        self._set(program, u_size=texture.size, u_brightness=brightness, u_opacity=layer.opacity)
+        uniforms = dict(_PLAIN, u_size=texture.size, u_brightness=brightness,
+                        u_opacity=layer.opacity)
+        effects = layer.effects
+        if "twinkle" in effects:
+            uniforms["u_twinkle"] = effects["twinkle"]
+            self._stars[layer.name].use(location=2)
+        if "iris" in effects:
+            iris = effects["iris"]
+            uniforms["u_iris"] = (*iris["center"], iris["radius"], iris["turn"])
+        if "blink" in effects and len(self._textures[layer.name]) > 1:
+            shape = effects["blink"]
+            uniforms["u_blink"] = blink
+            uniforms["u_blink_shape"] = (*shape["center"], *shape["radius"])
+            self._textures[layer.name][1].use(location=1)
+        if "cloth" in effects:
+            cloth = effects["cloth"]
+            uniforms["u_cloth"] = (cloth["from_y"], cloth["right_x"], cloth["amplitude"],
+                                   cloth["wavelength"])
+            uniforms["u_cloth_speed"] = cloth["speed"]
+        if "shimmer" in effects:
+            uniforms["u_shimmer"] = (effects["shimmer"]["below_y"], effects["shimmer"]["amount"])
+        if "light_wave" in effects:
+            wave = effects["light_wave"]
+            uniforms["u_wave"] = (*wave["tip"], wave["amount"])
+        if "ripple" in effects:
+            uniforms["u_ripple"] = effects["ripple"]
         texture.use(location=0)
-        self._ctx.blend_func = _BLEND[layer.blend]
+        self._paint(layer.blend, self._to_output @ matrix, uniforms)
+
+    def _draw_mist(self, layer: Layer) -> None:
+        top, bottom = layer.effects["band"]
+        margin = 0.35 * (bottom - top)
+        size = (self._scene.canvas[0], bottom - top + 2 * margin)
+        uniforms = dict(_PLAIN, u_mist=True, u_size=size, u_brightness=1.0,
+                        u_opacity=layer.opacity)
+        self._paint(layer.blend, self._to_output @ _shift(0, top - margin), uniforms)
+
+    def _paint(self, blend: str, matrix: np.ndarray, uniforms: dict) -> None:
+        program = self._layer_program
+        program["u_matrix"].write(matrix.T.astype("f4").tobytes())
+        self._set(program, **uniforms)
+        self._ctx.blend_func = _BLEND[blend]
         self._layer_quad.render(moderngl.TRIANGLE_STRIP)
 
     def _draw_flyer(self, layer: Layer, flight: Flight, brightness: float) -> None:
@@ -153,10 +201,15 @@ class Engine:
             self._composite_target.use()
             self._composite_target.clear(0.0, 0.0, 0.0, 0.0)
             self._ctx.enable(moderngl.BLEND)
+            loud = float(gate(features.energy))
+            self._set(self._layer_program, u_time=time, u_gate=loud)
             for layer in self._scene.layers:
                 brightness = poses[layer.name].brightness
+                brightness *= 1.0 + layer.effects.get("bass_glow", 0.0) * features.bass * loud
                 if layer.kind == "image":
-                    self._draw(layer, matrices[layer.name], 0, brightness)
+                    self._draw(layer, matrices[layer.name], 0, brightness, blink)
+                elif layer.kind == "mist":
+                    self._draw_mist(layer)
                 elif layer.kind == "flyer" and flight is not None:
                     self._draw_flyer(layer, flight, brightness)
             self._ctx.disable(moderngl.BLEND)
