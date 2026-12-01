@@ -25,6 +25,13 @@ class FrameFeatures:
     bass: float
     energy: float
     spectrum: np.ndarray
+    drive: float = 0.0  # seconds of loud music so far
+
+
+def gate(energy):
+    """0 in quiet passages, 1 in loud ones; every reaction to the music goes through it."""
+    x = np.clip((np.asarray(energy) - 0.35) / 0.35, 0.0, 1.0)
+    return x * x * (3.0 - 2.0 * x)
 
 
 @dataclass(frozen=True)
@@ -36,6 +43,7 @@ class AudioFeatures:
     energy: np.ndarray
     spectrum: np.ndarray
     kick_times: np.ndarray
+    drive: np.ndarray
 
     @property
     def frames(self) -> int:
@@ -44,7 +52,7 @@ class AudioFeatures:
     def at(self, index: int) -> FrameFeatures:
         return FrameFeatures(float(self.kick[index]), float(self.kick_age[index]),
                              float(self.bass[index]), float(self.energy[index]),
-                             self.spectrum[index])
+                             self.spectrum[index], float(self.drive[index]))
 
 
 def analyze(samples: np.ndarray, sample_rate: int, fps: int = 30) -> AudioFeatures:
@@ -57,14 +65,16 @@ def analyze(samples: np.ndarray, sample_rate: int, fps: int = 30) -> AudioFeatur
     kick_age = _kick_ages(kick_times, frames, fps)
     rms = _frame_rms(_bandpass(mono, sample_rate, 110, 300), sample_rate, fps, frames)
 
+    energy = _normalise(uniform_filter1d(rms, int(round(1.5 * fps)), mode="nearest"), 90)
     return AudioFeatures(
         fps=fps,
         kick=np.exp(-kick_age / _KICK_DECAY),
         kick_age=kick_age,
         bass=_normalise(_follow(rms, fps, attack=0.03, release=0.2), 98),
-        energy=_normalise(uniform_filter1d(rms, int(round(1.5 * fps)), mode="nearest"), 90),
+        energy=energy,
         spectrum=_spectrum(mono, sample_rate, fps, frames),
         kick_times=kick_times,
+        drive=np.cumsum(gate(energy)) / fps,
     )
 
 
