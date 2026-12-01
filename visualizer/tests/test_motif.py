@@ -116,6 +116,11 @@ class MotifTests(unittest.TestCase):
         self.assertAlmostEqual((columns.min() + columns.max()) / 2, 480, delta=3)
         self.assertAlmostEqual((rows.min() + rows.max()) / 2, 508.5, delta=5)
 
+    def test_the_beads_ring_clears_the_painted_bead(self):
+        above = self.light(25.0)[1017 - 900 - 70:1017 - 900 - 40, 960].max(axis=1)
+        radius = 70 - int(np.argmax(above))
+        self.assertTrue(52 <= radius <= 57, radius)
+
     def test_the_scene_chooses_the_motifs(self):
         other = Motif(self.features, self.clock, ("eye", "eye"), (960, 1017), (1920, 1080),
                       (1920, 1080))

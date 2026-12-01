@@ -260,8 +260,9 @@ class Motif:
         presence = min(share * 8, 1.0)
         latest = np.searchsorted(self._kicks, time, side="right") - 1
         outer = self._flashes[latest] if latest >= 0 else colours.main
-        for radius, strength, tone in ((43 + 5 * kick, 0.55 + 0.45 * kick, colours.main),
-                                       (50 + 14 * kick, 0.7 * kick, outer)):
+        # Both rings stay outside the painted bead (about 46 from its middle).
+        for radius, strength, tone in ((53 + 5 * kick, 0.55 + 0.45 * kick, colours.main),
+                                       (60 + 10 * kick, 0.7 * kick, outer)):
             if strength > 0.03:
                 cv2.circle(layer, point(0, 0), int(round(radius * unit * 16)),
                            (tone * strength * presence).tolist(), thick(2), cv2.LINE_AA, 4)

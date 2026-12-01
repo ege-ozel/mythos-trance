@@ -131,15 +131,29 @@ def extract_symbols(cover: np.ndarray, symbols: list[dict]) -> list[np.ndarray]:
 
 
 def extract_titles(cover: np.ndarray, boxes: list) -> np.ndarray:
-    """The lettering and ornaments inside `boxes`, solid where they are bright."""
+    """The lettering and ornaments inside `boxes`, solid where they are bright.
+
+    A region is a box [x0, y0, x1, y1] or a disc {"circle": [x, y, radius]}.
+    """
     luminance = cover.astype(np.float32) @ _LUMA / 255.0
     alpha = np.zeros(luminance.shape, np.float32)
-    for x0, y0, x1, y1 in boxes:
+    for region in boxes:
+        disc = None
+        if isinstance(region, dict):
+            x, y, radius = region["circle"]
+            x0, y0, x1, y1 = x - radius, y - radius, x + radius + 1, y + radius + 1
+            rows, columns = np.mgrid[y0:y1, x0:x1]
+            disc = np.hypot(columns - x, rows - y) <= radius
+        else:
+            x0, y0, x1, y1 = region
         part = np.clip((luminance[y0:y1, x0:x1] - 0.18) / 0.30, 0, 1)
+        if disc is not None:
+            part = part * disc
         count, labels, stats, _ = cv2.connectedComponentsWithStats((part > 0.5).astype(np.uint8))
         large = [i for i in range(1, count) if stats[i, cv2.CC_STAT_AREA] > 40]
         core = np.isin(labels, large).astype(np.uint8)
         core = cv2.morphologyEx(np.pad(core, 4), cv2.MORPH_CLOSE, np.ones((5, 5)))[4:-4, 4:-4]
         grown = cv2.dilate(core, np.ones((7, 7))) > 0
-        alpha[y0:y1, x0:x1] = np.maximum(core, part * grown)
+        alpha[y0:y1, x0:x1] = np.maximum(alpha[y0:y1, x0:x1],
+                                         np.maximum(core, part * grown))
     return _pack(cover.astype(np.float32) * alpha[..., None], alpha * 255.0)

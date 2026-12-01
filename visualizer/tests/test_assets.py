@@ -132,6 +132,19 @@ class ExtractTests(unittest.TestCase):
         self.assertEqual(titles[71, 151, 3], 0)
         self.assertEqual(titles[5, 5, 3], 0)
 
+    def test_a_round_region_takes_a_ring_whole_and_leaves_the_corners(self):
+        cover = np.full((100, 200, 3), 12, np.uint8)
+        rows, columns = np.mgrid[0:100, 0:200]
+        ring = np.abs(np.hypot(columns - 100, rows - 50) - 20) < 2.5
+        cover[ring] = 240
+        cover[26:33, 76:83] = 240  # a neighbour inside the bounding box, outside the circle
+        cover[10:20, 60:120] = 240  # lettering from another region, partly overlapped
+        titles = extract_titles(cover, [[55, 5, 125, 22], {"circle": [100, 50, 24]}])
+        for y, x in ((30, 100), (70, 100), (50, 80), (50, 120)):
+            self.assertEqual(titles[y, x, 3], 255, (y, x))
+        self.assertEqual(titles[29, 79, 3], 0)
+        self.assertEqual(titles[15, 90, 3], 255)
+
 
 if __name__ == "__main__":
     unittest.main()

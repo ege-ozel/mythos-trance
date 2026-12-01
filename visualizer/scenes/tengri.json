@@ -88,7 +88,7 @@
      "effects": {"cloth": {"from_y": 300, "right_x": 975, "amplitude": 20,
                            "wavelength": 260, "speed": 3.0}}}
   ],
-  "titles": {"boxes": [[150, 8, 1525, 108], [495, 724, 1190, 848], [806, 854, 871, 919]]},
+  "titles": {"boxes": [[150, 8, 1525, 108], [495, 724, 1190, 848], {"circle": [839, 886, 43]}]},
   "anchors": {"eye": {"layer": "goz", "at": [836, 463]},
               "staff": {"layer": "saman", "at": [1042, 70]}},
   "iris_radius": 75,
