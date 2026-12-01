@@ -163,3 +163,8 @@ Eski ayrıntılar: [v1](gecmis/v1-onizleme.md), [v2](gecmis/v2-deneme.md).
 - Ülgen: `art/katmanlar/ulgen/12-baslik.png`, `13-ornament.png` alındı. Sırada Erlik, Umay, Ay Ata, Yel Ana, Mergen (Kuyaş ve Tulpar tamam).
 
 - **İsim ve ornament görselleri tamamlandı (2 Aralık):** Tengri, Kayra Han, Ülgen, Kuyaş, Erlik, Umay, Ay Ata, Yel Ana, Mergen, Tulpar. `baslik` ve `ornament` dosyaları katman klasörlerinde; sahneler (`series scene --force`) yeniden yazıldı. Henüz yerleşim ve `titles.boxes` değişikliği yok: sahne yazıları hâlâ kapaktan sökmeye devam ediyor, ayrı katmanlar çizime bağlanacak (sıradaki iş).
+
+## Tengri: isim ve ornament katmanları sahnede (2 Aralık 2026)
+
+- `scenes/tengri.json`: `baslik` (12-baslik.png) ve `ornament` (13-ornament.png) siyah zeminli screen katmanı olarak en üste eklendi; `titles.boxes` yalnız boncuk dairesine indi (yazı kapaktan sökülmüyor). Kare: `out/tengri/tengri_still_yeni.png`.
+- Açık: ornament ve başlığa `power`/`draw`/`flow` efektleri; ortak MYTHOS TRANCE yazısı; kodla çizilen alt kilim ile ornament friz çakışması gözden geçirilecek.
