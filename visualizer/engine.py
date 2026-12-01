@@ -1,63 +1,179 @@
-"""Draws one video frame of a scene on an offscreen GPU context."""
+"""Composites a layered scene into video frames on an offscreen GPU context."""
 from pathlib import Path
 
 import moderngl
 import numpy as np
 
 from visualizer.audio import FrameFeatures
-from visualizer.scene import Scene
-from visualizer.stars import star_map
+from visualizer.motion import Flight, Pose, pose
+from visualizer.scene import Layer, Scene
 
 _SHADERS = Path(__file__).parent / "shaders"
+_SPARK_TOP = 750 / 941  # sparks stay below this share of the height
+_BLEND = {
+    "normal": (moderngl.ONE, moderngl.ONE_MINUS_SRC_ALPHA),
+    "screen": (moderngl.ONE, moderngl.ONE_MINUS_SRC_COLOR),
+    "add": (moderngl.ONE, moderngl.ONE),
+}
+
+
+def _shift(x: float, y: float) -> np.ndarray:
+    return np.array([[1.0, 0, x], [0, 1.0, y], [0, 0, 1.0]])
+
+
+def _stretch(x: float, y: float) -> np.ndarray:
+    return np.diag([x, y, 1.0])
+
+
+def _turn(degrees: float) -> np.ndarray:
+    """Clockwise on screen, because y points down."""
+    c, s = np.cos(np.radians(degrees)), np.sin(np.radians(degrees))
+    return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1.0]])
+
+
+def _placement(layer: Layer) -> np.ndarray:
+    return _shift(*layer.target) @ _stretch(layer.scale, layer.scale) @ _shift(
+        -layer.origin[0], -layer.origin[1])
+
+
+def _motion(layer: Layer, move: Pose) -> np.ndarray:
+    """What a pose does on the canvas, around the layer's pivot."""
+    x, y, _ = _placement(layer) @ (*layer.pivot, 1.0)
+    return (_shift(x + move.dx, y + move.dy) @ _turn(move.angle)
+            @ _stretch(move.scale * move.squeeze, move.scale) @ _shift(-x, -y))
 
 
 class Engine:
-    def __init__(self, scene: Scene):
-        height, width = scene.image.shape[:2]
-        self._size = (width, height)
+    def __init__(self, scene: Scene, size: tuple[int, int] = (1920, 1080)):
+        self._scene = scene
+        self._size = size
+        self._by_name = {layer.name: layer for layer in scene.layers}
+        self._to_output = _stretch(size[0] / scene.canvas[0], size[1] / scene.canvas[1])
+        self._resources = []
         self._ctx = moderngl.create_standalone_context(require=330)
         with self._ctx:
-            self._program = self._ctx.program(
-                vertex_shader=(_SHADERS / "quad.vert").read_text(encoding="utf-8"),
-                fragment_shader=(_SHADERS / "scene.frag").read_text(encoding="utf-8"))
-            corners = np.array([-1, -1, 1, -1, -1, 1, 1, 1], dtype="f4")
-            self._quad = self._ctx.buffer(corners.tobytes())
-            self._vao = self._ctx.vertex_array(self._program, [(self._quad, "2f", "in_position")])
-            stars = self._texture(star_map(scene.image))
-            stars.filter = (moderngl.NEAREST, moderngl.NEAREST)  # one value per star
-            self._textures = [self._texture(scene.image), self._texture(scene.masks), stars]
-            self._colour = self._ctx.renderbuffer(self._size, components=3)
-            self._target = self._ctx.framebuffer(color_attachments=[self._colour])
+            self._layer_program = self._program("layer.vert", "layer.frag")
+            self._post_program = self._program("quad.vert", "post.frag")
+            self._layer_quad = self._quad(self._layer_program, "in_corner",
+                                          [0, 0, 1, 0, 0, 1, 1, 1])
+            self._post_quad = self._quad(self._post_program, "in_position",
+                                         [-1, -1, 1, -1, -1, 1, 1, 1])
+            self._textures = {layer.name: [self._texture(image) for image in layer.images]
+                              for layer in scene.layers}
+            self._titles = self._texture(scene.titles, mipmaps=False)
 
-            self._set(u_image=0, u_masks=1, u_stars=2, u_resolution=self._size,
-                      u_eye=scene.eye, u_staff=scene.staff, u_bead=scene.bead,
-                      u_iris=scene.iris_radius,
-                      u_lines=(scene.spectrum["inner"], scene.spectrum["outer"],
-                               scene.spectrum["half_height"]))
-            self._set(**{f"u_{name}": value for name, value in scene.effects.items()})
+            composite = self._keep(self._ctx.texture(size, 4, dtype="f2"))
+            composite.filter = (moderngl.NEAREST, moderngl.NEAREST)
+            self._composite = composite
+            self._composite_target = self._keep(
+                self._ctx.framebuffer(color_attachments=[composite]))
+            colour = self._keep(self._ctx.renderbuffer(size, components=3))
+            self._target = self._keep(self._ctx.framebuffer(color_attachments=[colour]))
+            self._set_scene_uniforms()
 
-    def _texture(self, pixels: np.ndarray):
-        texture = self._ctx.texture(self._size, pixels.shape[2],
-                                    np.ascontiguousarray(pixels).tobytes(), alignment=1)
+    def _keep(self, resource):
+        self._resources.append(resource)
+        return resource
+
+    def _program(self, vertex: str, fragment: str):
+        return self._keep(self._ctx.program(
+            vertex_shader=(_SHADERS / vertex).read_text(encoding="utf-8"),
+            fragment_shader=(_SHADERS / fragment).read_text(encoding="utf-8")))
+
+    def _quad(self, program, attribute: str, corners: list):
+        buffer = self._keep(self._ctx.buffer(np.array(corners, dtype="f4").tobytes()))
+        return self._keep(self._ctx.vertex_array(program, [(buffer, "2f", attribute)]))
+
+    def _texture(self, pixels: np.ndarray, mipmaps: bool = True):
+        height, width = pixels.shape[:2]
+        texture = self._keep(self._ctx.texture(
+            (width, height), pixels.shape[2], np.ascontiguousarray(pixels).tobytes(),
+            alignment=1))
         texture.repeat_x = texture.repeat_y = False
-        texture.filter = (moderngl.LINEAR, moderngl.LINEAR)
+        if mipmaps:  # layers are drawn much smaller than painted
+            texture.build_mipmaps()
+            texture.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR)
+        else:
+            texture.filter = (moderngl.LINEAR, moderngl.LINEAR)
         return texture
 
-    def _set(self, **uniforms):
+    @staticmethod
+    def _set(program, **uniforms) -> None:
         for name, value in uniforms.items():
-            self._program[name].value = value
+            program[name].value = value
 
-    def render(self, time: float, features: FrameFeatures, outro: float = 0.0) -> np.ndarray:
+    def _set_scene_uniforms(self) -> None:
+        scene, (width, height) = self._scene, self._size
+        sx, sy = width / scene.canvas[0], height / scene.canvas[1]
+        self._set(self._layer_program, u_image=0, u_output=self._size)
+        self._set(self._post_program, u_composite=0, u_titles=1, u_resolution=self._size,
+                  u_unit=width / 1920, u_bead=(scene.bead[0] * sx, scene.bead[1] * sy),
+                  u_iris=scene.iris_radius * sx,
+                  u_lines=(scene.spectrum["inner"] * sx, scene.spectrum["outer"] * sx,
+                           scene.spectrum["half_height"] * sy),
+                  u_spark_top=_SPARK_TOP * height)
+        self._set(self._post_program,
+                  **{f"u_{name}": float(value) for name, value in scene.accents.items()})
+
+    def _matrices(self, time: float, features: FrameFeatures):
+        """Per layer: layer pixels -> canvas, and the pose that got it there."""
+        poses = {layer.name: pose(layer.motions, time, features) for layer in self._scene.layers}
+        matrices = {}
+        for layer in self._scene.layers:
+            matrix = _motion(layer, poses[layer.name]) @ _placement(layer)
+            if layer.follow:
+                leader = self._by_name[layer.follow]
+                matrix = _motion(leader, poses[leader.name]) @ matrix
+            matrices[layer.name] = matrix
+        return matrices, poses
+
+    def _draw(self, layer: Layer, matrix: np.ndarray, image: int, brightness: float) -> None:
+        texture = self._textures[layer.name][image]
+        program = self._layer_program
+        program["u_matrix"].write((self._to_output @ matrix).T.astype("f4").tobytes())
+        self._set(program, u_size=texture.size, u_brightness=brightness, u_opacity=layer.opacity)
+        texture.use(location=0)
+        self._ctx.blend_func = _BLEND[layer.blend]
+        self._layer_quad.render(moderngl.TRIANGLE_STRIP)
+
+    def _draw_flyer(self, layer: Layer, flight: Flight, brightness: float) -> None:
+        path = layer.effects["path"]
+        start, end = np.array(path["from"], float), np.array(path["to"], float)
+        x, y = start + (end - start) * flight.progress
+        matrix = (_shift(x, y + path.get("bob", 0) * flight.bob)
+                  @ _stretch(layer.scale, layer.scale)
+                  @ _shift(-layer.origin[0], -layer.origin[1]))
+        self._draw(layer, matrix, flight.frame % len(layer.images), brightness)
+
+    def render(self, time: float, features: FrameFeatures, outro: float = 0.0,
+               blink: float = 0.0, flight: Flight | None = None) -> np.ndarray:
         """Return the frame at `time` as (H, W, 3) uint8, top row first."""
+        matrices, poses = self._matrices(time, features)
         with self._ctx:
-            self._set(u_time=time, u_kick=features.kick, u_kick_age=features.kick_age,
-                      u_bass=features.bass, u_energy=features.energy, u_outro=outro)
-            self._program["u_spectrum"].write(
+            self._composite_target.use()
+            self._composite_target.clear(0.0, 0.0, 0.0, 0.0)
+            self._ctx.enable(moderngl.BLEND)
+            for layer in self._scene.layers:
+                brightness = poses[layer.name].brightness
+                if layer.kind == "image":
+                    self._draw(layer, matrices[layer.name], 0, brightness)
+                elif layer.kind == "flyer" and flight is not None:
+                    self._draw_flyer(layer, flight, brightness)
+            self._ctx.disable(moderngl.BLEND)
+
+            anchors = {}
+            for name, (layer_name, point) in self._scene.anchors.items():
+                x, y, _ = self._to_output @ matrices[layer_name] @ (*point, 1.0)
+                anchors[name] = (float(x), float(y))
+            self._set(self._post_program, u_time=time, u_kick=features.kick,
+                      u_kick_age=features.kick_age, u_energy=features.energy, u_outro=outro,
+                      u_eye=anchors["eye"], u_staff=anchors["staff"])
+            self._post_program["u_spectrum"].write(
                 np.asarray(features.spectrum, dtype="f4").tobytes())
-            for unit, texture in enumerate(self._textures):
-                texture.use(location=unit)
+            self._composite.use(location=0)
+            self._titles.use(location=1)
             self._target.use()
-            self._vao.render(moderngl.TRIANGLE_STRIP)
+            self._post_quad.render(moderngl.TRIANGLE_STRIP)
             data = self._target.read(components=3, alignment=1)
         width, height = self._size
         return np.frombuffer(data, dtype=np.uint8).reshape(height, width, 3)
@@ -66,8 +182,7 @@ class Engine:
         if self._ctx is None:
             return
         with self._ctx:
-            for resource in (self._vao, self._quad, self._target, self._colour,
-                             *self._textures, self._program):
+            for resource in reversed(self._resources):
                 resource.release()
         self._ctx.release()
         self._ctx = None

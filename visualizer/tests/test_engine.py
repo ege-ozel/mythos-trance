@@ -1,25 +1,18 @@
-import json
+import contextlib
+import io
 import unittest
 from dataclasses import replace
-from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw
 
 from visualizer.audio import SPECTRUM_BANDS, FrameFeatures
 from visualizer.engine import Engine
-from visualizer.scene import FOG, LOCK, NEBULA, SKY, Scene, load_scene
+from visualizer.scene import Layer, Scene
 
-TENGRI = Path(__file__).resolve().parents[1] / "scenes" / "tengri.json"
-
-EFFECTS = {
-    "flow_px": 3.0, "bass_flow_px": 6.0, "bass_glow": 0.22, "star_twinkle": 0.35,
-    "eye_breath": 0.08, "breath_period": 7.0, "fog_opacity": 0.18, "kick_glow": 0.45,
-    "ring_speed": 900.0, "ring_reach": 120.0, "ring_opacity": 0.35, "staff_glow": 0.3,
-}
-STILL = {**EFFECTS, "flow_px": 0.0, "bass_flow_px": 0.0, "bass_glow": 0.0,
-         "star_twinkle": 0.0, "eye_breath": 0.0, "fog_opacity": 0.0, "kick_glow": 0.0,
-         "ring_opacity": 0.0, "staff_glow": 0.0}
+SIZE = (320, 180)
+ACCENTS = {"kick_glow": 0.6, "ring_speed": 900, "ring_reach": 520, "ring_opacity": 0.5,
+           "staff_glow": 0.45, "sparks": 1.0}
+NO_ACCENTS = {name: 0.0 if name != "ring_reach" else 520 for name in ACCENTS}
 
 
 def features(level=0.0, kick_age=1000.0, **changes):
@@ -32,16 +25,32 @@ QUIET = features(0.0)
 LOUD = features(1.0, kick_age=0.0)
 
 
-def small_scene(effects=EFFECTS, image=None):
-    if image is None:
-        image = np.random.default_rng(3).integers(0, 200, (360, 640, 3), dtype=np.uint8)
-    masks = np.zeros((360, 640, 4), dtype=np.uint8)
-    masks[:, :, [NEBULA, SKY, FOG]] = 255
-    masks[10:40, 100:500, LOCK] = 255
-    return Scene(image=image, masks=masks, eye=(320.0, 150.0), iris_radius=30.0,
-                 staff=(330.0, 260.0), bead=(320.0, 320.0),
-                 spectrum={"inner": 20.0, "outer": 200.0, "half_height": 20.0},
-                 effects=effects)
+def solid(width, height, colour, alpha=255):
+    image = np.zeros((height, width, 4), np.uint8)
+    image[...] = (*colour, alpha)
+    return image
+
+
+def layer(name, image, target, origin=(0, 0), **more):
+    return Layer(name, "image", [image], origin=origin, pivot=origin, target=target, **more)
+
+
+def noise(width, height):
+    image = solid(width, height, (0, 0, 0))
+    image[..., :3] = np.random.default_rng(1).integers(0, 150, (height, width, 3))
+    return image
+
+
+def make_scene(layers, titles=None, accents=NO_ACCENTS, anchors=None, bead=(160, 165)):
+    if titles is None:
+        titles = np.zeros((SIZE[1], SIZE[0], 4), np.uint8)
+    anchors = anchors or {"eye": (layers[0].name, (80, 80)), "staff": (layers[0].name, (260, 100))}
+    return Scene(SIZE, layers, titles, anchors, 12.0, bead,
+                 {"inner": 10, "outer": 100, "half_height": 8}, accents)
+
+
+def backdrop(image=None):
+    return layer("back", noise(*SIZE) if image is None else image, (0, 0))
 
 
 def difference(a, b):
@@ -49,149 +58,125 @@ def difference(a, b):
 
 
 class EngineTests(unittest.TestCase):
-    def engine(self, scene):
-        engine = Engine(scene)
+    def engine(self, scene, size=SIZE):
+        engine = Engine(scene, size)
         self.addCleanup(engine.close)
         return engine
 
-    def test_orientation(self):
-        scene = small_scene(STILL)
-        frame = self.engine(scene).render(5.0, QUIET)
-        self.assertEqual(frame.shape, (360, 640, 3))
-        self.assertEqual(frame.dtype, np.uint8)
-        self.assertLessEqual(difference(frame, scene.image).max(), 1)
+    def test_orientation_and_placement(self):
+        base = backdrop()
+        patch = layer("patch", solid(20, 10, (250, 10, 10)), (40, 30))
+        frame = self.engine(make_scene([base, patch])).render(2.0, QUIET)
+        self.assertEqual(frame.shape, (180, 320, 3))
+        np.testing.assert_allclose(frame[35, 50], (250, 10, 10), atol=1)
+        np.testing.assert_allclose(frame[150, 300], base.images[0][150, 300, :3], atol=1)
+        np.testing.assert_allclose(frame[35, 70], base.images[0][35, 70, :3], atol=1)
 
-    def test_locked_pixels_equal_source(self):
-        scene = small_scene()
+    def test_output_size_scales_canvas(self):
+        patch = layer("patch", solid(20, 10, (250, 10, 10)), (40, 30))
+        frame = self.engine(make_scene([patch]), (640, 360)).render(0.0, QUIET)
+        np.testing.assert_allclose(frame[70, 100], (250, 10, 10), atol=1)
+        self.assertEqual(frame[70, 140, 0], 0)
+
+    def test_front_covers_back(self):
+        a = layer("a", solid(50, 50, (200, 0, 0)), (0, 0))
+        b = layer("b", solid(50, 50, (0, 200, 0)), (25, 0))
+        frame = self.engine(make_scene([a, b])).render(0.0, QUIET)
+        np.testing.assert_allclose(frame[20, 40], (0, 200, 0), atol=1)
+        np.testing.assert_allclose(frame[20, 10], (200, 0, 0), atol=1)
+
+    def test_blend_modes(self):
+        back = layer("back", solid(*SIZE, (100, 100, 100)), (0, 0))
+        black = layer("black", solid(60, 60, (0, 0, 0)), (0, 0), blend="screen")
+        light = layer("light", solid(60, 60, (100, 100, 100), 100), (100, 0), blend="screen")
+        added = layer("added", solid(60, 60, (50, 50, 50), 50), (200, 0), blend="add")
+        frame = self.engine(make_scene([back, black, light, added])).render(0.0, QUIET)
+        self.assertAlmostEqual(int(frame[30, 30, 0]), 100, delta=1)
+        self.assertAlmostEqual(int(frame[30, 130, 0]), 161, delta=2)
+        self.assertAlmostEqual(int(frame[30, 230, 0]), 150, delta=2)
+
+    def test_motion_and_follow(self):
+        leader = layer("leader", solid(20, 20, (0, 0, 220)), (40, 40),
+                       motions=[{"kind": "drift", "x": 30, "period": 4}])
+        follower = layer("follower", solid(20, 20, (220, 0, 0)), (40, 100), follow="leader")
+        frame = self.engine(make_scene([leader, follower])).render(1.0, QUIET)
+        self.assertGreater(frame[50, 85, 2], 200)
+        self.assertEqual(frame[50, 45, 2], 0)
+        self.assertGreater(frame[110, 85, 0], 200)
+
+    def test_rotation_about_pivot(self):
+        bar = solid(40, 8, (220, 220, 220))
+        turned = layer("bar", bar, (160, 90), origin=(20, 4),
+                       motions=[{"kind": "spin", "turn": 4}])
+        frame = self.engine(make_scene([turned])).render(1.0, QUIET)
+        self.assertGreater(frame[105, 160, 0], 200)
+        self.assertEqual(frame[90, 175, 0], 0)
+
+    def test_titles_never_change(self):
+        titles = np.zeros((180, 320, 4), np.uint8)
+        titles[10:30, 100:220] = (230, 220, 240, 255)
+        scene = make_scene([backdrop()], titles=titles, accents=ACCENTS,
+                           anchors={"eye": ("back", (160, 30)), "staff": ("back", (160, 20))})
         engine = self.engine(scene)
-        locked = scene.masks[:, :, LOCK] == 255
         for t in (0.0, 3.3, 200.0):
             frame = engine.render(t, LOUD, outro=1.0)
-            np.testing.assert_array_equal(frame[locked], scene.image[locked])
+            np.testing.assert_array_equal(frame[10:30, 100:220], titles[10:30, 100:220, :3])
 
     def test_same_input_same_frame(self):
-        engine = self.engine(small_scene())
+        engine = self.engine(make_scene([backdrop()], accents=ACCENTS))
         np.testing.assert_array_equal(engine.render(12.3, LOUD), engine.render(12.3, LOUD))
 
     def test_two_engines_do_not_interfere(self):
-        first = self.engine(small_scene())
+        first = self.engine(make_scene([backdrop()], accents=ACCENTS))
         before = first.render(2.0, LOUD)
-        self.engine(small_scene(STILL)).render(2.0, QUIET)
+        self.engine(make_scene([backdrop()])).render(2.0, QUIET)
         np.testing.assert_array_equal(first.render(2.0, LOUD), before)
 
-    def test_ambient_moves(self):
-        scene = small_scene()
+    def test_kick_light_follows_the_eye(self):
+        black = layer("back", solid(*SIZE, (0, 0, 0)), (0, 0),
+                      motions=[{"kind": "drift", "x": 40, "period": 4}])
+        scene = make_scene([black], accents={**NO_ACCENTS, "kick_glow": 0.6},
+                           anchors={"eye": ("back", (80, 80)), "staff": ("back", (260, 100))})
         engine = self.engine(scene)
-        moved = difference(engine.render(1.0, QUIET), engine.render(4.0, QUIET))
-        self.assertGreater((moved[scene.masks[:, :, LOCK] == 0] > 2).mean(), 0.2)
-
-    def test_outro_darkens(self):
-        engine = self.engine(small_scene(STILL))
-        plain = engine.render(1.0, QUIET)[100:].astype(float)
-        faded = engine.render(1.0, QUIET, outro=1.0)[100:].astype(float)
-        self.assertAlmostEqual(faded.mean() / plain.mean(), 0.6, delta=0.02)
-
-    def test_kick_stays_local(self):
-        engine = self.engine(small_scene())
-        calm = features(0.0, energy=1.0)
         hit = features(0.0, energy=1.0, kick=1.0, kick_age=0.0)
-        changed = difference(engine.render(2.0, hit), engine.render(2.0, calm))
-        y, x = np.mgrid[0:360, 0:640] + 0.5
-        eye = np.hypot(x - 320, y - 150)
-        staff = np.hypot(x - 330, y - 260)
-        self.assertGreater(changed[eye < 20].mean(), 5)
-        self.assertGreater(changed[staff < 20].mean(), 5)
-        self.assertLessEqual(changed[(eye > 120) & (staff > 80)].max(), 1)
+        moved = engine.render(1.0, hit).astype(int)  # eye at x = 120
+        y, x = np.mgrid[0:180, 0:320] + 0.5
+        self.assertGreater(moved[80, 120].max(), 5)
+        self.assertGreater(moved[80, 120].max(), moved[80, 80].max())
+        self.assertLessEqual(moved[np.hypot(x - 120, y - 80) > 80].max(), 1)
 
-    def test_ring_travels_outward(self):
-        black = np.zeros((360, 640, 3), np.uint8)
-        engine = self.engine(small_scene(
-            {**STILL, "ring_opacity": 0.35, "ring_speed": 300.0}, image=black))
-        calm = engine.render(2.0, features(0.0, energy=1.0))
-        ring = engine.render(2.0, features(0.0, energy=1.0, kick_age=0.15))
-        changed = difference(ring, calm)
-        self.assertGreater(changed[150, 320 + 75], 10)  # iris 30 + 300 * 0.15
-        self.assertLessEqual(changed[150, 320 + 40], 1)
-
-    def test_quiet_section_gates_accents(self):
-        engine = self.engine(small_scene())
+    def test_quiet_energy_gates_accents(self):
+        engine = self.engine(make_scene([backdrop()], accents=ACCENTS))
         np.testing.assert_array_equal(
             engine.render(2.0, replace(LOUD, energy=0.1)),
             engine.render(2.0, replace(QUIET, energy=0.1)))
 
-    def test_spectrum_is_symmetric(self):
-        black = np.zeros((360, 640, 3), np.uint8)
-        engine = self.engine(small_scene(STILL, image=black))
-        bands = np.random.default_rng(4).uniform(0.3, 1.0, SPECTRUM_BANDS).astype(np.float32)
+    def test_sparks_rise_with_energy(self):
+        engine = self.engine(make_scene([backdrop(solid(*SIZE, (0, 0, 0)))],
+                                        accents={**NO_ACCENTS, "sparks": 1.0}), (640, 360))
+        calm = engine.render(5.0, QUIET)
+        loud = engine.render(5.0, features(0.0, energy=1.0))
+        self.assertGreater((loud > 20).sum(), (calm > 20).sum())
+        self.assertGreater((calm > 20).sum(), 0)
+        self.assertTrue(np.all(loud[:240] == 0))  # only the lower part of the picture
+        self.assertFalse(np.array_equal(loud, engine.render(5.5, features(0.0, energy=1.0))))
+
+    def test_spectrum_is_symmetric_and_above_titles(self):
+        titles = np.zeros((180, 320, 4), np.uint8)
+        titles[150:180, 20:300] = (0, 0, 0, 255)
+        engine = self.engine(make_scene([backdrop(solid(*SIZE, (0, 0, 0)))], titles=titles))
+        bands = np.random.default_rng(4).uniform(0.4, 1.0, SPECTRUM_BANDS).astype(np.float32)
         frame = engine.render(1.0, features(0.0, energy=1.0, spectrum=bands)).astype(int)
-        left = frame[290:351, 120:300]
-        right = frame[290:351, 340:520][:, ::-1]
-        self.assertGreater(left.max(), 100)
+        left = frame[156:175, 60:160]
+        right = frame[156:175, 160:260][:, ::-1]
+        self.assertGreater(left.max(), 60)
         self.assertLessEqual(np.abs(left - right).max(), 2)
 
-    def test_low_band_is_nearest_the_bead(self):
-        black = np.zeros((360, 640, 3), np.uint8)
-        engine = self.engine(small_scene(STILL, image=black))
-        bands = np.zeros(SPECTRUM_BANDS, np.float32)
-        bands[0] = 1.0
-        frame = engine.render(1.0, features(0.0, energy=1.0, spectrum=bands))
-        columns = np.nonzero(frame.max(axis=(0, 2)))[0]
-        self.assertGreater(len(columns), 0)
-        distance = np.abs(columns + 0.5 - 320)
-        self.assertTrue(np.all((distance >= 19) & (distance <= 25)))
-
-    def test_twinkle_picks_points_not_filaments(self):
-        picture = Image.new("RGB", (640, 360))
-        draw = ImageDraw.Draw(picture)
-        draw.rectangle((304, 208, 307, 211), fill=(150, 150, 150))  # one star
-        for angle, y in ((0.0, 60), (22.5, 90), (67.5, 60)):  # filaments
-            x = 60 if angle < 45 else 480
-            run, rise = 120 * np.cos(np.radians(angle)), 120 * np.sin(np.radians(angle))
-            draw.line((x, y, x + run, y + rise), fill=(200, 200, 200), width=3)
-        image = np.asarray(picture)
-        engine = self.engine(small_scene({**STILL, "star_twinkle": 0.35}, image=image))
-
-        frames = np.stack([engine.render(t, QUIET)[:, :, 0] for t in np.arange(0, 6, 0.4)])
-        change = np.abs(frames.astype(int) - image[:, :, 0].astype(int))
-        lines = image[:, :, 0] == 200
-        for x, y in ((60, 60), (60, 90), (480, 60), (180, 60), (171, 136), (526, 171)):
-            lines[max(y - 10, 0):y + 11, x - 10:x + 11] = False  # line ends are points
-        self.assertLess(change[:, lines].mean(), 1.0)
-
-        star = frames[:, 208:212, 304:308].astype(int)
-        self.assertGreater(np.ptp(star.mean(axis=(1, 2))), 30)  # it twinkles
-        self.assertLessEqual(np.ptp(star, axis=(1, 2)).max(), 2)  # as one point
-
-    def test_twinkle_leaves_no_dark_patches(self):
-        image = np.full((360, 640, 3), 100, np.uint8)
-        image[208:212, 304:308] = 150
-        engine = self.engine(small_scene({**STILL, "star_twinkle": 0.35}, image=image))
-        frames = np.stack([engine.render(t, QUIET)[200:220, 296:316, 0]
-                           for t in np.arange(0, 6, 0.4)]).astype(int)
-        self.assertGreaterEqual(frames.min(), 98)  # never darker than the sky around it
-        self.assertGreater(np.ptp(frames[:, 8:12, 8:12].mean(axis=(1, 2))), 10)
-
-    def test_kick_light_keeps_dark_detail_dark(self):
-        image = np.zeros((360, 640, 3), np.uint8)
-        image[:, 320:] = 100
-        engine = self.engine(small_scene({**STILL, "kick_glow": 0.45}, image=image))
-        calm = engine.render(1.0, features(0.0, energy=1.0))
-        hit = engine.render(1.0, features(0.0, energy=1.0, kick=1.0, kick_age=0.0))
-        changed = difference(hit, calm)
-        dark, lit = changed[150, 315], changed[150, 325]
-        self.assertTrue(5 < dark < 30, f"dark pixel changed by {dark}")
-        self.assertGreater(lit, 1.5 * dark)
-
-    def test_tengri_kick_is_not_a_flash(self):
-        config = json.loads(TENGRI.read_text(encoding="utf-8"))
-        if not (TENGRI.parent / config["image"]).exists():
-            self.skipTest("cover art not present")
-        engine = self.engine(load_scene(TENGRI))
-        calm = engine.render(60.0, features(0.0, energy=1.0)).astype(float)
-        hit = engine.render(60.0, features(0.0, energy=1.0, kick=1.0, kick_age=0.0))
-        change = np.abs(hit - calm).mean()
-        self.assertGreater(change, 0.1)
-        self.assertLessEqual(change, 5.0)
+    def test_outro_darkens(self):
+        engine = self.engine(make_scene([backdrop()]))
+        plain = engine.render(1.0, QUIET).astype(float)
+        faded = engine.render(1.0, QUIET, outro=1.0).astype(float)
+        self.assertAlmostEqual(faded.mean() / plain.mean(), 0.6, delta=0.02)
 
 
 if __name__ == "__main__":
