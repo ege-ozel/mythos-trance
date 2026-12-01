@@ -1,0 +1,120 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+from visualizer.assets import extract_symbols, extract_titles, load_layer, split_sprites
+
+SCREEN = (3, 249, 2)
+
+
+class LayerKeyTests(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.folder = Path(folder.name)
+
+    def save(self, name, image):
+        path = self.folder / name
+        image.save(path)
+        return path
+
+    def green_square(self):
+        image = Image.new("RGB", (100, 100), SCREEN)
+        ImageDraw.Draw(image).rectangle((25, 25, 74, 74), fill=(20, 30, 90))
+        return self.save("kare.png", image.filter(ImageFilter.GaussianBlur(0.8)))
+
+    def test_green_removed_without_fringe(self):
+        a = load_layer(self.green_square(), "green")
+        self.assertEqual(a.shape, (100, 100, 4))
+        self.assertEqual(a[0, 0, 3], 0)
+        self.assertEqual(a[50, 50, 3], 255)
+        np.testing.assert_allclose(a[50, 50, :3], (20, 30, 90), atol=2)
+        edge = (a[..., 3] > 0) & (a[..., 3] < 255)
+        self.assertGreater(edge.sum(), 0)
+        red, green, blue = (a[edge, i].astype(int) for i in range(3))
+        self.assertTrue(np.all(green <= np.maximum(red, blue) + 1))
+        self.assertTrue(np.all(a[..., :3].max(axis=2).astype(int) <= a[..., 3].astype(int) + 1))
+
+    def test_wrong_background_names_file(self):
+        path = self.save("beyaz.png", Image.new("RGB", (40, 40), (255, 255, 255)))
+        with self.assertRaisesRegex(ValueError, "beyaz.png: no green background"):
+            load_layer(path, "green")
+        with self.assertRaisesRegex(ValueError, "beyaz.png: background is not black"):
+            load_layer(path, "black")
+
+    def test_transparent_png_used_as_is(self):
+        image = Image.new("RGBA", (40, 40), (200, 100, 50, 0))
+        ImageDraw.Draw(image).rectangle((10, 10, 29, 29), fill=(200, 100, 50, 255))
+        a = load_layer(self.save("saydam.png", image), "green")
+        np.testing.assert_array_equal(a[..., 3], np.asarray(image)[..., 3])
+        np.testing.assert_array_equal(a[0, 0], (0, 0, 0, 0))
+        np.testing.assert_array_equal(a[20, 20], (200, 100, 50, 255))
+
+    def test_black_layer_floor(self):
+        image = Image.new("RGB", (40, 40), (5, 5, 5))
+        ImageDraw.Draw(image).rectangle((18, 18, 21, 21), fill=(220, 120, 255))
+        a = load_layer(self.save("isik.png", image), "black")
+        np.testing.assert_array_equal(a[0, 0], (0, 0, 0, 0))
+        self.assertGreater(a[19, 19, 0], 200)
+        self.assertEqual(a[19, 19, 3], 255)
+
+    def test_opaque_layer_and_missing_file(self):
+        path = self.save("gok.png", Image.new("RGB", (8, 8), (1, 2, 3)))
+        np.testing.assert_array_equal(load_layer(path, "opaque")[0, 0], (1, 2, 3, 255))
+        with self.assertRaisesRegex(FileNotFoundError, "yok.png"):
+            load_layer(self.folder / "yok.png", "opaque")
+
+
+class SpriteTests(unittest.TestCase):
+    def sheet(self, blobs):
+        a = np.zeros((60, 400, 4), np.uint8)
+        for i in range(blobs):
+            a[10 + i * 5:30 + i * 5, 20 + i * 90:60 + i * 90 + i * 4] = 255
+        return a
+
+    def test_split_four_sprites(self):
+        parts = split_sprites(self.sheet(4), 4, "k.png")
+        self.assertEqual(len(parts), 4)
+        self.assertEqual(len({p.shape for p in parts}), 1)
+
+    def test_split_aligns_heads(self):
+        heads = [(25, 12), (115, 17), (205, 22), (295, 27)]
+        parts = split_sprites(self.sheet(4), 4, "k.png", heads)
+        tops = {tuple(np.argwhere(p[..., 3] > 0).min(axis=0)) for p in parts}
+        self.assertEqual(len(tops), 1)
+
+    def test_wrong_sprite_count(self):
+        with self.assertRaisesRegex(ValueError, "expected 4 sprites, found 3 in k.png"):
+            split_sprites(self.sheet(3), 4, "k.png")
+
+
+class ExtractTests(unittest.TestCase):
+    def test_symbol_lifted(self):
+        rng = np.random.default_rng(2)
+        cover = np.zeros((120, 160, 3), np.uint8)
+        cover[..., 2] = rng.integers(60, 90, (120, 160))
+        cover[58:61, 40:81] = 235
+        cover[40:81, 59:62] = 235
+        (sprite,) = extract_symbols(cover, [{"at": [60, 59], "radius": 24}])
+        self.assertEqual(sprite.shape, (56, 56, 4))
+        self.assertGreater(sprite[28, 14, 0], 150)  # on the arm of the cross
+        self.assertEqual(sprite[6, 6, 3], 0)  # outside the radius
+
+    def test_titles_keep_exact_pixels(self):
+        cover = np.full((100, 200, 3), 12, np.uint8)
+        cover[30:60, 40:90] = (230, 225, 240)
+        cover[70:72, 150:152] = 255  # speckle
+        titles = extract_titles(cover, [[10, 10, 190, 90]])
+        self.assertEqual(titles.shape, (100, 200, 4))
+        solid = titles[..., 3] == 255
+        self.assertTrue(solid[45, 65])
+        np.testing.assert_array_equal(titles[solid][:, :3], cover[solid])
+        self.assertEqual(titles[71, 151, 3], 0)
+        self.assertEqual(titles[5, 5, 3], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
