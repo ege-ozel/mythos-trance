@@ -233,3 +233,5 @@ Eski ayrıntılar: [v1](gecmis/v1-onizleme.md), [v2](gecmis/v2-deneme.md).
 - Halo yumuşatıldı (içi dolu, dışa doğru solar); sert kenar koyu leke bırakıyordu.
 - Yel Ana: figür 0.88'e küçüldü, target [828,470], normal blend + gölge 0.6 (fırtına şeffaf elbiseden sızmasın); ram_horn/swirl/spiral sembolleri kalktı; üst kutu y1=92 (S'nin altındaki bulut kıvrımı yazıya karışıyordu); boncuk [836,872] r43; başlık/ornament ortak düzen.
 - Mergen: figür katmanı kapağa göre 126 px yukarıdaydı; scale 1.04, target [836,1067]. ram_horn/swirl kalktı; boncuk [831,888] r44; başlık/ornament ortak düzen.
+- Tulpar: at 0.80 (target [820,821]), kanatlar 0.72 (target [788,402]) — ikisi de kapaktan çok büyüktü. ram_horn/swirl/spiral kalktı; boncuk [837,896] r30 (medalyon küçük); başlık/ornament ortak düzen. Ölçek arama betiği kapak kenarlarına Canny korelasyonu ile çalışıyor.
+- Yerleşim turu on tanrı için bitti. Sıradaki: alt ornamentleri ChatGPT'den yeniden almak (1672×941 siyah zemin, sadece alt şerit, medalyon kapaktaki yerinde); kod şerit animasyonunun nereye taşınacağı konuşulacak.

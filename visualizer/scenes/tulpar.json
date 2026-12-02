@@ -69,50 +69,6 @@
       "items": [
         {
           "at": [
-            518,
-            151
-          ],
-          "radius": 40,
-          "shape": "ram_horn",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 32,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 11.0,
-              "phase": 0.0
-            }
-          ]
-        },
-        {
-          "at": [
-            1154,
-            151
-          ],
-          "radius": 40,
-          "shape": "swirl",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": -32,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 11.6,
-              "phase": 0.37
-            }
-          ]
-        },
-        {
-          "at": [
             318,
             311
           ],
@@ -130,28 +86,6 @@
               "y": 4,
               "period": 12.2,
               "phase": 0.74
-            }
-          ]
-        },
-        {
-          "at": [
-            1354,
-            311
-          ],
-          "radius": 32,
-          "shape": "spiral",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": -24,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 12.8,
-              "phase": 0.11
             }
           ]
         },
@@ -278,7 +212,7 @@
       "key": "black",
       "tint": 1.0,
       "blend": "screen",
-      "scale": 1.0,
+      "scale": 0.72,
       "motions": [
         {
           "kind": "breathe",
@@ -294,8 +228,8 @@
         470
       ],
       "target": [
-        836,
-        470
+        788,
+        402
       ]
     },
     {
@@ -303,7 +237,7 @@
       "file": "05-tulpar.png",
       "key": "green",
       "tint": 0.0,
-      "scale": 1.0,
+      "scale": 0.8,
       "motions": [
         {
           "kind": "breathe",
@@ -316,27 +250,19 @@
         941
       ],
       "target": [
-        836,
-        941
+        820,
+        821
       ]
     },
     {
       "name": "baslik-ust",
       "file": "06-baslik.png",
       "key": "black",
-      "tint": 1.0,
+      "tint": 0.0,
       "blend": "screen",
       "scale": 1.0,
-      "motions": [
-        {
-          "kind": "breathe",
-          "amount": 0.012,
-          "period": 11
-        }
-      ],
-      "effects": {
-        "bass_glow": 0.25
-      },
+      "motions": [],
+      "effects": {},
       "origin": [
         836,
         470
@@ -358,26 +284,18 @@
       "name": "baslik",
       "file": "06-baslik.png",
       "key": "black",
-      "tint": 1.0,
-      "blend": "screen",
+      "tint": 0.0,
+      "blend": "normal",
       "scale": 1.014,
-      "motions": [
-        {
-          "kind": "breathe",
-          "amount": 0.012,
-          "period": 11
-        }
-      ],
-      "effects": {
-        "bass_glow": 0.25
-      },
+      "motions": [],
+      "effects": {},
       "origin": [
         860,
         857
       ],
       "target": [
-        836,
-        863
+        837,
+        864
       ],
       "erase": [
         [
@@ -386,24 +304,60 @@
           1672,
           300
         ]
-      ]
+      ],
+      "shield": true,
+      "shadow": 0.5
     },
     {
       "name": "ornament",
       "file": "07-ornament.png",
       "key": "black",
-      "tint": 1.0,
+      "tint": 0.0,
       "blend": "screen",
       "scale": 1.0,
-      "motions": [
-        {
-          "kind": "breathe",
-          "amount": 0.012,
-          "period": 11
-        }
-      ],
+      "motions": [],
       "effects": {
-        "bass_glow": 0.25
+        "draw": {
+          "tip": [
+            837,
+            896
+          ],
+          "every_bars": 16,
+          "draw_bars": 4,
+          "faint": 0.3,
+          "faint_repeat": 0.5,
+          "opening": {
+            "seconds": 2.0,
+            "faint": 0.5
+          },
+          "entry": {
+            "bars": 2,
+            "faint": 0.6
+          }
+        },
+        "flow": {
+          "tip": [
+            837,
+            896
+          ],
+          "amount": 0.2,
+          "colour": [
+            200,
+            220,
+            255
+          ]
+        },
+        "power": {
+          "gain": [
+            0.75,
+            1.25
+          ],
+          "glow": 0.3,
+          "flow": [
+            0.3,
+            1.2
+          ]
+        }
       },
       "origin": [
         836,
@@ -412,6 +366,15 @@
       "target": [
         836,
         470
+      ],
+      "shield": true,
+      "erase": [
+        [
+          420,
+          800,
+          1252,
+          941
+        ]
       ]
     }
   ],
@@ -420,9 +383,9 @@
     "boxes": [
       {
         "circle": [
-          836,
-          895,
-          44
+          837,
+          896,
+          30
         ]
       }
     ]
@@ -445,8 +408,8 @@
   },
   "iris_radius": 62,
   "bead": [
-    836,
-    895
+    837,
+    896
   ],
   "spectrum": {
     "inner": 0,
