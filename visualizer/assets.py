@@ -255,9 +255,11 @@ def extract_titles(cover: np.ndarray, boxes: list) -> np.ndarray:
         core = np.isin(labels, large).astype(np.uint8)
         core = cv2.morphologyEx(np.pad(core, 4), cv2.MORPH_CLOSE, np.ones((5, 5)))[4:-4, 4:-4]
         grown = cv2.dilate(core, np.ones((7, 7))) > 0
-        if halo:
-            core = cv2.dilate(core, cv2.getStructuringElement(cv2.MORPH_ELLIPSE,
+        if halo:  # soft at its outer edge, so no hard rim of the cover's sky shows
+            ring = cv2.dilate(core, cv2.getStructuringElement(cv2.MORPH_ELLIPSE,
                                                               (2 * halo + 1, 2 * halo + 1)))
+            fade = cv2.GaussianBlur(ring.astype(np.float32), (0, 0), halo / 3)
+            core = np.maximum(core, np.clip(2 * fade, 0, 1))  # solid inside, fading just outside
         alpha[y0:y1, x0:x1] = np.maximum(alpha[y0:y1, x0:x1],
                                          np.maximum(core, part * grown))
     return _pack(cover.astype(np.float32) * alpha[..., None], alpha * 255.0)

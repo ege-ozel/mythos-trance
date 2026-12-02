@@ -207,6 +207,7 @@ class ExtractTests(unittest.TestCase):
         np.testing.assert_array_equal(haloed[31, 41, :3], cover[31, 41])
         self.assertEqual(haloed[45, 100, 3], 0)  # far from the letter, still the sky
         self.assertEqual(haloed[5, 5, 3], 0)
+        self.assertTrue(0 < haloed[45, 37, 3] < 255)  # the halo fades out, no hard rim
 
     def test_a_round_region_takes_a_ring_whole_and_leaves_the_corners(self):
         cover = np.full((100, 200, 3), 12, np.uint8)
