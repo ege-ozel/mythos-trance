@@ -451,16 +451,16 @@
       "key": "black",
       "tint": 0.0,
       "blend": "screen",
-      "scale": 0.72,
+      "scale": 0.577,
       "motions": [],
       "effects": {},
       "origin": [
-        847,
-        730
+        846,
+        845
       ],
       "target": [
-        850,
-        772
+        836,
+        851
       ],
       "shield": true
     },

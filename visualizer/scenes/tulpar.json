@@ -321,7 +321,7 @@
       ]
     },
     {
-      "name": "baslik",
+      "name": "baslik-ust",
       "file": "06-baslik.png",
       "key": "black",
       "tint": 1.0,
@@ -344,6 +344,48 @@
       "target": [
         836,
         470
+      ],
+      "erase": [
+        [
+          0,
+          300,
+          1672,
+          941
+        ]
+      ]
+    },
+    {
+      "name": "baslik",
+      "file": "06-baslik.png",
+      "key": "black",
+      "tint": 1.0,
+      "blend": "screen",
+      "scale": 1.014,
+      "motions": [
+        {
+          "kind": "breathe",
+          "amount": 0.012,
+          "period": 11
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.25
+      },
+      "origin": [
+        860,
+        857
+      ],
+      "target": [
+        836,
+        863
+      ],
+      "erase": [
+        [
+          0,
+          0,
+          1672,
+          300
+        ]
       ]
     },
     {

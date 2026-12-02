@@ -618,14 +618,14 @@
       "file": "09-baslik.png",
       "key": "black",
       "blend": "screen",
-      "scale": 1.0,
+      "scale": 1.087,
       "origin": [
-        836,
-        470
+        866,
+        863
       ],
       "target": [
         836,
-        470
+        857
       ],
       "shield": true
     },

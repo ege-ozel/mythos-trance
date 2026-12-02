@@ -226,3 +226,4 @@ Eski ayrıntılar: [v1](gecmis/v1-onizleme.md), [v2](gecmis/v2-deneme.md).
 ## Yazı boyutları (2026-12-02)
 
 - ChatGPT Erlik, Umay ve Ay Ata'nın isim yazısını kapaktakinden çok büyük ve yüksek çizmişti. Kapağa şablon eşleştirmeyle (ölçek taraması) oturtuldu: Erlik `scale 0.72` (origin [847,730] → target [850,772]), Umay `0.52` ([844,675] → [822,791]), Ay Ata `0.54` ([838,634] → [814,788]). Kuyaş, Yel Ana, Mergen, Tulpar zaten kapaktaki boyutta.
+- Sonra hepsi tek kurala bağlandı (tutarlılık): isim yazısının harf gövdesi (en geniş satırların %25'inden yoğun satırlar, noktalar hariç) tuvalde 150 px; yazı boncuğun x'inde ortalı; gövdenin altı boncuğun 32 px üstünde. `origin` = katmandaki gövde altı/orta, `target` = [bead_x, bead_y-32], `scale` = 150/gövde. Kuyaş ve Tulpar'da başlık görselindeki üst "MYTHOS TRANCE" ayrı parça (`baslik-ust`, yerinde) — isim kayınca o kaymasın diye. Karşılaştırma: `out/yazi_karsilastirma.png`.

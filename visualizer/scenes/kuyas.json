@@ -305,7 +305,7 @@
       ]
     },
     {
-      "name": "baslik",
+      "name": "baslik-ust",
       "file": "06-baslik.png",
       "key": "black",
       "tint": 0.0,
@@ -322,7 +322,43 @@
         470
       ],
       "shadow": 0.35,
-      "shield": true
+      "shield": true,
+      "erase": [
+        [
+          0,
+          300,
+          1672,
+          941
+        ]
+      ]
+    },
+    {
+      "name": "baslik",
+      "file": "06-baslik.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 0.98,
+      "motions": [],
+      "effects": {},
+      "origin": [
+        838,
+        824
+      ],
+      "target": [
+        836,
+        853
+      ],
+      "shadow": 0.35,
+      "shield": true,
+      "erase": [
+        [
+          0,
+          0,
+          1672,
+          300
+        ]
+      ]
     },
     {
       "name": "ornament",

@@ -807,14 +807,14 @@
       "file": "12-baslik.png",
       "key": "black",
       "blend": "screen",
-      "scale": 1.0,
+      "scale": 0.955,
       "origin": [
-        836,
-        470
+        833,
+        852
       ],
       "target": [
-        836,
-        470
+        838,
+        854
       ],
       "shield": true
     },
