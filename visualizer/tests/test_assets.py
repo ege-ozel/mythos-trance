@@ -196,6 +196,18 @@ class ExtractTests(unittest.TestCase):
         self.assertEqual(titles[71, 151, 3], 0)
         self.assertEqual(titles[5, 5, 3], 0)
 
+    def test_a_halo_keeps_the_dark_bevel_of_the_letters(self):
+        cover = np.full((100, 200, 3), 12, np.uint8)
+        cover[30:60, 40:90] = 30  # the letter's dark shaded edge
+        cover[34:56, 44:86] = (230, 225, 240)
+        plain = extract_titles(cover, [[10, 10, 190, 90]])
+        haloed = extract_titles(cover, [{"box": [10, 10, 190, 90], "halo": 6}])
+        self.assertLess(plain[31, 41, 3], 128)
+        self.assertEqual(haloed[31, 41, 3], 255)
+        np.testing.assert_array_equal(haloed[31, 41, :3], cover[31, 41])
+        self.assertEqual(haloed[45, 100, 3], 0)  # far from the letter, still the sky
+        self.assertEqual(haloed[5, 5, 3], 0)
+
     def test_a_round_region_takes_a_ring_whole_and_leaves_the_corners(self):
         cover = np.full((100, 200, 3), 12, np.uint8)
         rows, columns = np.mgrid[0:100, 0:200]

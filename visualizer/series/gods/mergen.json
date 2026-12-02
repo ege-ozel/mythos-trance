@@ -63,12 +63,15 @@
     "titles": {
       "shadow": 0.85,
       "boxes": [
-        [
-          465,
-          25,
-          1230,
-          110
-        ],
+        {
+          "box": [
+            465,
+            25,
+            1230,
+            110
+          ],
+          "halo": 5
+        },
         {
           "circle": [
             836,
@@ -83,11 +86,7 @@
       "staff_glow": 0.0,
       "sparks": 0.0
     },
-    "motif": [
-      "eye",
-      "tree",
-      "ram_horn"
-    ],
+    "motif": [],
     "motif_height": 0.75,
     "colours": {
       "calm": [

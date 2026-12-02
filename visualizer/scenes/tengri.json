@@ -926,13 +926,7 @@
     "staff_glow": 0.35,
     "sparks": 1.0
   },
-  "motif": [
-    "ram_horn",
-    "eye",
-    "tree",
-    "wolf_mouth",
-    "ram_horn"
-  ],
+  "motif": [],
   "colours": {
     "calm": [
       [

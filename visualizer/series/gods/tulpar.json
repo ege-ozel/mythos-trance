@@ -83,11 +83,7 @@
       "staff_glow": 0.0,
       "sparks": 0.0
     },
-    "motif": [
-      "eye",
-      "tree",
-      "ram_horn"
-    ],
+    "motif": [],
     "motif_height": 0.75,
     "colours": {
       "calm": [

@@ -229,13 +229,18 @@ def add_shadow(titles: np.ndarray, strength: float) -> np.ndarray:
 def extract_titles(cover: np.ndarray, boxes: list) -> np.ndarray:
     """The lettering and ornaments inside `boxes`, solid where they are bright.
 
-    A region is a box [x0, y0, x1, y1] or a disc {"circle": [x, y, radius]}.
+    A region is a box [x0, y0, x1, y1], a disc {"circle": [x, y, radius]} or
+    {"box": [...], "halo": pixels}: a box that also keeps, exactly as painted, everything
+    within `halo` pixels of the lettering, so its dark bevelled edges stay whole.
     """
     luminance = cover.astype(np.float32) @ _LUMA / 255.0
     alpha = np.zeros(luminance.shape, np.float32)
     for region in boxes:
-        disc = None
-        if isinstance(region, dict):
+        disc, halo = None, 0
+        if isinstance(region, dict) and "box" in region:
+            x0, y0, x1, y1 = region["box"]
+            halo = int(region.get("halo", 0))
+        elif isinstance(region, dict):
             x, y, radius = region["circle"]
             x0, y0, x1, y1 = x - radius, y - radius, x + radius + 1, y + radius + 1
             rows, columns = np.mgrid[y0:y1, x0:x1]
@@ -250,6 +255,9 @@ def extract_titles(cover: np.ndarray, boxes: list) -> np.ndarray:
         core = np.isin(labels, large).astype(np.uint8)
         core = cv2.morphologyEx(np.pad(core, 4), cv2.MORPH_CLOSE, np.ones((5, 5)))[4:-4, 4:-4]
         grown = cv2.dilate(core, np.ones((7, 7))) > 0
+        if halo:
+            core = cv2.dilate(core, cv2.getStructuringElement(cv2.MORPH_ELLIPSE,
+                                                              (2 * halo + 1, 2 * halo + 1)))
         alpha[y0:y1, x0:x1] = np.maximum(alpha[y0:y1, x0:x1],
                                          np.maximum(core, part * grown))
     return _pack(cover.astype(np.float32) * alpha[..., None], alpha * 255.0)

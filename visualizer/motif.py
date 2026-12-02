@@ -117,7 +117,7 @@ def _segments(names: tuple, gap: float = _GAP) -> np.ndarray:
                     order = cell + _LAG * (done + length * (i + 1) / pieces) / total
                     out.append((*p, *q, order, cell, number >= len(paths)))
                 done += length
-    return np.array(out, float)
+    return np.array(out, float).reshape(-1, 7)
 
 
 class Motif:
@@ -200,7 +200,7 @@ class Motif:
         s = self._segments
         progress = share * (self._cells + _LAG)
         phase = self._phase[index]
-        bands = np.array([part.mean() for part in np.array_split(now.spectrum, self._cells)])
+        bands = np.array([part.mean() for part in np.array_split(now.spectrum, max(self._cells, 1))])
         lift = 0.74 + 0.32 * np.clip(bands * (0.35 + 0.65 * lively), 0, 1)
         cell = s[:, 5].astype(int)
         distance = (s[:, 0] + s[:, 2]) / 2

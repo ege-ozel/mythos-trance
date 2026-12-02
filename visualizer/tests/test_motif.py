@@ -183,6 +183,14 @@ class MotifTests(unittest.TestCase):
         row = self.frame(25.0, level=0, motif=wide)[0][1017, 960:].max(axis=1)
         self.assertGreaterEqual(np.nonzero(row > 60)[0].min(), 112)
 
+    def test_no_motifs_leaves_only_the_beads_rings(self):
+        bare = Motif(self.features, self.clock, (), (960, 1017), (1920, 1080), (1920, 1080))
+        for seconds in (21.0, 25.0, 20 + 16 * BEAT + 0.07):
+            out = self.frame(seconds, level=0, motif=bare)[0]
+            rows, columns = np.nonzero(out.max(axis=2) > 40)
+            self.assertGreater(len(rows), 0)
+            self.assertLess(np.hypot(columns - 960, rows - 1017).max(), 46 + 14 + 10 + 12)
+
     def test_a_silent_track_only_dims(self):
         features = song(10, [])
         motif = Motif(features, ColourClock(features, colour_config()), NAMES, (960, 1017),
