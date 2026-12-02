@@ -243,3 +243,4 @@ Eski ayrıntılar: [v1](gecmis/v1-onizleme.md), [v2](gecmis/v2-deneme.md).
 - İstek kalıbı: kapaktaki frizin kırpılmış hali referans, 1536x1024, tam simetrik, ortada madalyon, düz siyah zemin (parlayan friz) — yazı, zemin, duman yok.
 - Erlik: `art/katmanlar/erlik/08-friz.png`, ornament-friz katmanı scale 0.49, origin [767,496] (madalyon), target [834,877]; kapağa Canny uyumu ile bulundu. Kollar eskisinden kısa, kullanıcı beğendi.
 - Tengri isteği aynı konuşmaya gönderildi (gümüş/mor, ortada nazar madalyonu, yeşil #00FF00 zemin), ama ChatGPT günlük görsel hakkı bitti ("wait for more tomorrow"). Yarın aynı mesajı yeniden dene. Referans: kapak 1.1.1Tengri.png, kırpım y 830-941, x 280-1392.
+- Erlik tam video (2026-12-02): `out/erlik/erlik_full.mp4`, 8:07, 1080p, kendi parçası `Erlik Han Project/Erlik Han.wav` (7 Nisan; .als 23 Nisan'da kaydedilmiş, yeni mix varsa yeniden çizilmeli). Telefon kopyası `erlik_full_telefon.mp4`.
