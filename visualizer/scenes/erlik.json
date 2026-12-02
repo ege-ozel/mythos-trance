@@ -536,11 +536,11 @@
     },
     {
       "name": "ornament-friz",
-      "file": "06-ornament.png",
+      "file": "08-friz.png",
       "key": "black",
       "tint": 0.0,
       "blend": "normal",
-      "scale": 1.0,
+      "scale": 0.49,
       "motions": [],
       "effects": {
         "draw": {
@@ -586,24 +586,16 @@
         }
       },
       "origin": [
-        836,
-        470
+        767,
+        496
       ],
       "target": [
-        836,
-        505
+        834,
+        877
       ],
       "shield": true,
       "shadow": 0.6,
-      "erase": [
-        [
-          0,
-          0,
-          1672,
-          790
-        ]
-      ],
-      "opacity": 0.65
+      "opacity": 0.9
     }
   ],
   "titles": {

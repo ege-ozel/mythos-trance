@@ -237,3 +237,8 @@ Eski ayrıntılar: [v1](gecmis/v1-onizleme.md), [v2](gecmis/v2-deneme.md).
 - Yerleşim turu on tanrı için bitti. Sıradaki: alt ornamentleri ChatGPT'den yeniden almak (1672×941 siyah zemin, sadece alt şerit, medalyon kapaktaki yerinde); kod şerit animasyonunun nereye taşınacağı konuşulacak.
 - Alt friz geri açıldı: kod şeridi kalkınca ChatGPT'nin ornament katmanlarındaki alt friz (zaten çizilmişti, `erase` ile silinmişti) tüm tanrılarda yeniden görünür. Ölçüm: frizler kapaktaki yerinde (kayma 0). Karşılaştırma: `out/friz_karsilastirma.png`. Kalan: Kayra'da friz başlığın altında kayboluyor, Erlik'te fazla parlak, Umay'da beyaz elbise üstünde zayıf.
 - Friz düzeltmeleri: Kayra ve Umay ornamenti `normal` + `shadow 1.0` (açık zeminde friz kayboluyordu). Erlik'te friz ayrı parça `ornament-friz` (aynı dosya, üstü silinmiş): madalyonu kapağa göre 35 px yukarıdaydı → target [836,505]; `normal`, gölge 0.6, opaklık 0.65, glow 0 (fazla parlaktı). Ana ornament screen'e döndü, alt kısmı silinmiş. Not: büyük karşılaştırma sayfaları ekranda küçülünce gölgeler görünmüyor; tek tek kırpıp bakmak lazım.
+
+## Erlik frizi GPT'den yeniden (2026-12-02)
+- Tüm friz istekleri tek ChatGPT konuşmasında: "Generate Erlik Frieze" (chatgpt.com/c/6b1034a4-cd78-83eb-a36c-e4771bf0db47).
+- İstek kalıbı: kapaktaki frizin kırpılmış hali referans, 1536x1024, tam simetrik, ortada madalyon, düz siyah zemin (parlayan friz) — yazı, zemin, duman yok.
+- Erlik: `art/katmanlar/erlik/08-friz.png`, ornament-friz katmanı scale 0.49, origin [767,496] (madalyon), target [834,877]; kapağa Canny uyumu ile bulundu. Kollar eskisinden kısa, kullanıcı beğendi.
