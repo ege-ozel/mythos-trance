@@ -42,6 +42,12 @@
       "name": "ornament",
       "what": "only the decorative ornaments exactly as in the reference: the two ornate glowing green filigree emblems with their long thin horizontal lines at the top left and top right beside the title, the ornate vine-like frieze at the bottom centre with the glowing green rune medallion in its middle, and the two tall columns of small runes along the far left and far right edges. Every ornament must be complete and uncut, in the same positions and sizes as in the reference.",
       "avoid": "No title lettering, no letters, no figure, no sky, no landscape. The rest of the image stays completely black."
+    },
+    {
+      "role": "isik",
+      "name": "isik",
+      "what": "only the glowing green light details: Erlik's two glowing green eyes, the glowing green runes and edge glow on his sword blade, the glowing green eyes of the demons and skulls, and the small glowing green runes on the throne, in the same positions, sizes and shapes as in the reference.",
+      "avoid": "No figure, no armour, no throne stone, no sky, no castle, no smoke, no title, no ornaments. Everything else stays completely black."
     }
   ],
   "scene": {

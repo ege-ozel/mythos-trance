@@ -206,3 +206,10 @@ Eski ayrıntılar: [v1](gecmis/v1-onizleme.md), [v2](gecmis/v2-deneme.md).
 - Göğüs güneşi (kalp atışı): göz çapası göğse [826,382] taşındı; `iris_radius 45`, `kick_glow 0.8`, `ring_opacity 0.5`, `ring_speed 700`, `ring_reach 380` → her vuruşta göğüsten halka yayılır.
 - Semboller: karanlık güneşlerin üstüne düşen yıldız ve güneş kaldırıldı; koçboynuzu [392,150], girdap [1280,150].
 - Not: kilim bandının koyulaştırdığı yerde cüppe zeytin tonlu görünüyor.
+
+## Yerleşim turu: Erlik (2026-12-02)
+
+- Yeşil perde gözleri ve kılıç runlarını siliyordu → ChatGPT'den (Erlik sohbeti) siyah zemin üstünde ayrı ışık katmanı alındı: `07-isik.png` (gözler, kılıç runları, iblis gözleri, taht runları). Kapakla hizalı.
+- Taht katmanındaki kılıç kapaktakinden ~24 px sola, ~15 px yukarıda. Işık katmanı ikiye ayrıldı: `isik` (kılıç `erase` ile çıkarıldı) ve `isik-kilic` (aynı resim, yalnız kılıç; `target` [812,926]). İkisi de `follow: taht`, `bass_glow 0.3`, `power gain [0.7,1.4] glow 0.5`.
+- Başlık/ornament: nefes hareketi ve renk kayması kaldırıldı, `shield`; friz `erase [[405,780,1265,941]]`; ornament efektleri (yeşil akış).
+- Erlik'in WAV'ı yok; kareler Tengri sesiyle.

@@ -296,22 +296,104 @@
       ]
     },
     {
+      "name": "isik",
+      "file": "07-isik.png",
+      "key": "black",
+      "blend": "screen",
+      "tint": 0.0,
+      "scale": 1.0,
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        836,
+        941
+      ],
+      "follow": "taht",
+      "motions": [],
+      "effects": {
+        "bass_glow": 0.3,
+        "power": {
+          "gain": [
+            0.7,
+            1.4
+          ],
+          "glow": 0.5
+        }
+      },
+      "erase": [
+        [
+          535,
+          320,
+          645,
+          810
+        ]
+      ]
+    },
+    {
+      "name": "isik-kilic",
+      "file": "07-isik.png",
+      "key": "black",
+      "blend": "screen",
+      "tint": 0.0,
+      "scale": 1.0,
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        812,
+        926
+      ],
+      "follow": "taht",
+      "motions": [],
+      "effects": {
+        "bass_glow": 0.3,
+        "power": {
+          "gain": [
+            0.7,
+            1.4
+          ],
+          "glow": 0.5
+        }
+      },
+      "erase": [
+        [
+          0,
+          0,
+          1672,
+          320
+        ],
+        [
+          0,
+          810,
+          1672,
+          941
+        ],
+        [
+          0,
+          320,
+          535,
+          810
+        ],
+        [
+          645,
+          320,
+          1672,
+          810
+        ]
+      ]
+    },
+    {
       "name": "baslik",
       "file": "05-baslik.png",
       "key": "black",
-      "tint": 1.0,
+      "tint": 0.0,
       "blend": "screen",
       "scale": 1.0,
-      "motions": [
-        {
-          "kind": "breathe",
-          "amount": 0.012,
-          "period": 11
-        }
-      ],
-      "effects": {
-        "bass_glow": 0.25
-      },
+      "motions": [],
+      "effects": {},
       "origin": [
         836,
         470
@@ -319,24 +401,59 @@
       "target": [
         836,
         470
-      ]
+      ],
+      "shield": true
     },
     {
       "name": "ornament",
       "file": "06-ornament.png",
       "key": "black",
-      "tint": 1.0,
+      "tint": 0.0,
       "blend": "screen",
       "scale": 1.0,
-      "motions": [
-        {
-          "kind": "breathe",
-          "amount": 0.012,
-          "period": 11
-        }
-      ],
+      "motions": [],
       "effects": {
-        "bass_glow": 0.25
+        "draw": {
+          "tip": [
+            836,
+            895
+          ],
+          "every_bars": 16,
+          "draw_bars": 4,
+          "faint": 0.3,
+          "faint_repeat": 0.5,
+          "opening": {
+            "seconds": 2.0,
+            "faint": 0.5
+          },
+          "entry": {
+            "bars": 2,
+            "faint": 0.6
+          }
+        },
+        "flow": {
+          "tip": [
+            836,
+            895
+          ],
+          "amount": 0.2,
+          "colour": [
+            150,
+            255,
+            150
+          ]
+        },
+        "power": {
+          "gain": [
+            0.75,
+            1.25
+          ],
+          "glow": 0.3,
+          "flow": [
+            0.3,
+            1.2
+          ]
+        }
       },
       "origin": [
         836,
@@ -345,6 +462,15 @@
       "target": [
         836,
         470
+      ],
+      "shield": true,
+      "erase": [
+        [
+          405,
+          780,
+          1265,
+          941
+        ]
       ]
     }
   ],
