@@ -168,3 +168,11 @@ Eski ayrıntılar: [v1](gecmis/v1-onizleme.md), [v2](gecmis/v2-deneme.md).
 
 - `scenes/tengri.json`: `baslik` (12-baslik.png) ve `ornament` (13-ornament.png) siyah zeminli screen katmanı olarak en üste eklendi; `titles.boxes` yalnız boncuk dairesine indi (yazı kapaktan sökülmüyor). Kare: `out/tengri/tengri_still_yeni.png`.
 - Açık: ornament ve başlığa `power`/`draw`/`flow` efektleri; ortak MYTHOS TRANCE yazısı; kodla çizilen alt kilim ile ornament friz çakışması gözden geçirilecek.
+
+## İsim ve ornament katmanları bütün tanrılarda bağlandı (2026-12-02)
+
+- Kayra Han (`09-baslik`, `10-ornament`) ve Ülgen (`12-baslik`, `13-ornament`) sahnelerine elle eklendi (sahneler elle ayarlı, `scene --force` kullanılmadı).
+- Kuyaş, Erlik, Umay, Ay Ata, Yel Ana, Mergen, Tulpar: katmanlar zaten sahnedeydi; `titles.boxes` içinden alt büyük yazı kutusu çıkarıldı (tanrı dosyası ve sahne).
+- "MYTHOS TRANCE": Kuyaş ve Tulpar'ın başlık görselinde var, kutu yok. Diğerlerinde ortak logo gelene kadar kapaktan üst kutuyla alınıyor (Kayra'da ornament çizgilerine değmeyen orta kutular).
+- Kareler: `out/<tanrı>/<tanrı>_still_yeni.png` (Yel Ana, Mergen, Tulpar, Erlik Tengri sesiyle).
+- Görülenler: kodla çizilen alt kilim motifi hepsinde ornament frizinin üstüne biniyor; Kuyaş'ta parlak figür/aura "KUYAŞ" yazısını okunmaz yapıyor. İkisi yerleşim turunda.

@@ -602,17 +602,41 @@
         },
         "power": {}
       }
+    },
+    {
+      "name": "baslik",
+      "file": "09-baslik.png",
+      "key": "black",
+      "blend": "screen",
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ]
+    },
+    {
+      "name": "ornament",
+      "file": "10-ornament.png",
+      "key": "black",
+      "blend": "screen",
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ]
     }
   ],
   "titles": {
     "shadow": 0.85,
     "boxes": [
-      [
-        105,
-        14,
-        478,
-        104
-      ],
       [
         478,
         26,
@@ -630,24 +654,6 @@
         26,
         1196,
         100
-      ],
-      [
-        1196,
-        14,
-        1568,
-        104
-      ],
-      [
-        262,
-        726,
-        1460,
-        866
-      ],
-      [
-        262,
-        866,
-        436,
-        902
       ],
       {
         "circle": [

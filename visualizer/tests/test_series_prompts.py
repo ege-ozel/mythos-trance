@@ -99,10 +99,11 @@ class ManifestTests(unittest.TestCase):
 
 
 class KayraHanManifestTests(unittest.TestCase):
-    def test_five_layers_in_template_order(self):
+    def test_layers_in_template_order_then_title_and_ornament(self):
         god = load_god(KAYRA)
         self.assertEqual([layer.role for layer in god.layers],
-                         ["gok", "isik", "bulut", "uzak", "ana"])
+                         ["gok", "isik", "bulut", "uzak", "ana", "isik", "isik"])
+        self.assertEqual([layer.name for layer in god.layers][-2:], ["baslik", "ornament"])
         self.assertEqual(god.slug, "kayra-han")
 
     def test_repo_file_holds_no_personal_path(self):

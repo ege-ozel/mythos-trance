@@ -2,87 +2,534 @@
   "slug": "kayra-han",
   "name": "Kayra Han",
   "cover": "art/kapaklar/2.Kayra Han.png",
-  "canvas": [1672, 941],
+  "canvas": [
+    1672,
+    941
+  ],
   "layers": [
-    {"role": "gok", "name": "gok",
-     "what": "the sky only. Deep warm black cosmic background with fine stars, faint golden star dust and subtle haze, with the few small planets in the same positions as in the reference, filling the entire image edge to edge.",
-     "avoid": "Remove the seated god, the throne, the stone pillars, the glowing golden tree and all its branches, the halo, all medallions, the floating islands, the clouds, the side ornaments and the titles. Calm and even, with no central object."},
-    {"role": "isik", "name": "agac",
-     "what": "only the glowing pale-gold branches and halo from behind the god, traced closely from the reference: two thick braided trunks that rise separately on the left and on the right of the centre and curve outwards, their thin glowing branches filling the upper left and upper right, and the round ornamental halo with the two thin curved horns of light at top centre, around the place of the god's head. Same positions, sizes and soft brightness as in the reference.",
-     "avoid": "No roots and no single central trunk: the lower third of the image stays completely black. No god, no throne, no stone pillars, no number medallions, no floating islands."},
-    {"role": "bulut", "name": "bulutlar",
-     "what": "only the two large banks of warm golden-cream night clouds on the left and on the right, as in the reference, spreading from the side edges toward the centre and reaching the bottom edge, rising to about half of the image height at the sides.",
-     "avoid": "No god, no throne, no tree, no floating islands, no buildings. The upper half of the image stays completely black."},
-    {"role": "uzak", "name": "adalar",
-     "what": "only the floating rock islands with golden temples and thin waterfalls, all of those on the left and on the right side, in the same positions, sizes and shapes as in the reference, each island complete from rooftop to the lowest hanging rock.",
-     "avoid": "No god, no throne, no pillars, no tree, no medallions, no planets."},
-    {"role": "ana", "name": "taht",
-     "what": "only Kayra Han seated cross-legged on his carved stone throne, exactly as in the reference: antler crown, glowing eyes, long white beard, ornate robe, both hands on his knees, the two carved stone pillars beside him and the wide rune-carved stone base, in the same position and size as in the reference. Complete the lower part of the base that is hidden behind the large title, down to the bottom edge.",
-     "avoid": "No tree, no branches, no halo, no clouds, no floating islands, no number medallions."}
+    {
+      "role": "gok",
+      "name": "gok",
+      "what": "the sky only. Deep warm black cosmic background with fine stars, faint golden star dust and subtle haze, with the few small planets in the same positions as in the reference, filling the entire image edge to edge.",
+      "avoid": "Remove the seated god, the throne, the stone pillars, the glowing golden tree and all its branches, the halo, all medallions, the floating islands, the clouds, the side ornaments and the titles. Calm and even, with no central object."
+    },
+    {
+      "role": "isik",
+      "name": "agac",
+      "what": "only the glowing pale-gold branches and halo from behind the god, traced closely from the reference: two thick braided trunks that rise separately on the left and on the right of the centre and curve outwards, their thin glowing branches filling the upper left and upper right, and the round ornamental halo with the two thin curved horns of light at top centre, around the place of the god's head. Same positions, sizes and soft brightness as in the reference.",
+      "avoid": "No roots and no single central trunk: the lower third of the image stays completely black. No god, no throne, no stone pillars, no number medallions, no floating islands."
+    },
+    {
+      "role": "bulut",
+      "name": "bulutlar",
+      "what": "only the two large banks of warm golden-cream night clouds on the left and on the right, as in the reference, spreading from the side edges toward the centre and reaching the bottom edge, rising to about half of the image height at the sides.",
+      "avoid": "No god, no throne, no tree, no floating islands, no buildings. The upper half of the image stays completely black."
+    },
+    {
+      "role": "uzak",
+      "name": "adalar",
+      "what": "only the floating rock islands with golden temples and thin waterfalls, all of those on the left and on the right side, in the same positions, sizes and shapes as in the reference, each island complete from rooftop to the lowest hanging rock.",
+      "avoid": "No god, no throne, no pillars, no tree, no medallions, no planets."
+    },
+    {
+      "role": "ana",
+      "name": "taht",
+      "what": "only Kayra Han seated cross-legged on his carved stone throne, exactly as in the reference: antler crown, glowing eyes, long white beard, ornate robe, both hands on his knees, the two carved stone pillars beside him and the wide rune-carved stone base, in the same position and size as in the reference. Complete the lower part of the base that is hidden behind the large title, down to the bottom edge.",
+      "avoid": "No tree, no branches, no halo, no clouds, no floating islands, no number medallions."
+    },
+    {
+      "role": "isik",
+      "name": "baslik",
+      "what": "only the huge \"KAYRA HAN\" title lettering at the bottom exactly as in the reference, with its golden filigree letter shapes and soft glow, in the same position, size and letter shapes. Every letter must be complete and uncut.",
+      "avoid": "No \"MYTHOS TRANCE\" lettering, no figure, no sky, no ornaments, no medallion, no other symbols. The rest of the image stays completely black."
+    },
+    {
+      "role": "isik",
+      "name": "ornament",
+      "what": "only the decorative ornaments exactly as in the reference: the ornate golden filigree emblems with their long thin horizontal lines at the top left and top right beside the title, the ornate frieze at the bottom centre with the medallion in its middle, and the tall columns of small runes along the far left and far right edges. Every ornament must be complete and uncut, in the same positions and sizes as in the reference.",
+      "avoid": "No title lettering, no letters, no figure, no sky, no landscape. The rest of the image stays completely black."
+    }
   ],
   "scene": {
-    "bead": [836, 889],
+    "bead": [
+      836,
+      889
+    ],
     "iris_radius": 62,
-    "anchors": {"eye": [835, 505], "staff": [835, 150]},
-    "titles": {"shadow": 0.85, "boxes": [[105, 14, 478, 104], [478, 26, 800, 100], [800, 22, 874, 88], [874, 26, 1196, 100], [1196, 14, 1568, 104], [262, 726, 1460, 866], [262, 866, 436, 902], {"circle": [836, 889, 42]}]},
-    "accents": {"kick_glow": 0.45, "staff_glow": 0.0, "sparks": 0.0},
-    "motif": ["ram_horn", "tree", "eye", "wolf_mouth", "ram_horn"],
+    "anchors": {
+      "eye": [
+        835,
+        505
+      ],
+      "staff": [
+        835,
+        150
+      ]
+    },
+    "titles": {
+      "shadow": 0.85,
+      "boxes": [
+        [
+          478,
+          26,
+          800,
+          100
+        ],
+        [
+          800,
+          22,
+          874,
+          88
+        ],
+        [
+          874,
+          26,
+          1196,
+          100
+        ],
+        {
+          "circle": [
+            836,
+            889,
+            42
+          ]
+        }
+      ]
+    },
+    "accents": {
+      "kick_glow": 0.45,
+      "staff_glow": 0.0,
+      "sparks": 0.0
+    },
+    "motif": [
+      "ram_horn",
+      "tree",
+      "eye",
+      "wolf_mouth",
+      "ram_horn"
+    ],
     "motif_height": 0.75,
     "colours": {
-      "calm": [[196, 138, 72], [112, 72, 52]],
-      "ice": [255, 198, 104],
-      "violet": [228, 106, 52],
-      "flash": [[255, 222, 70], [255, 140, 30], [255, 60, 110], [255, 140, 30]],
-      "hue": {"calm": -6, "ice": 0, "violet": -12},
+      "calm": [
+        [
+          196,
+          138,
+          72
+        ],
+        [
+          112,
+          72,
+          52
+        ]
+      ],
+      "ice": [
+        255,
+        198,
+        104
+      ],
+      "violet": [
+        228,
+        106,
+        52
+      ],
+      "flash": [
+        [
+          255,
+          222,
+          70
+        ],
+        [
+          255,
+          140,
+          30
+        ],
+        [
+          255,
+          60,
+          110
+        ],
+        [
+          255,
+          140,
+          30
+        ]
+      ],
+      "hue": {
+        "calm": -6,
+        "ice": 0,
+        "violet": -12
+      },
       "gap_beats": 8
     },
     "symbols": {
       "scale": 1.0,
       "opacity": 0.8,
       "items": [
-        {"at": [366, 148], "radius": 36, "shape": "ram_horn"},
-        {"at": [1353, 156], "radius": 36, "shape": "swirl"},
-        {"at": [584, 289], "radius": 28, "shape": "tree"},
-        {"at": [1081, 289], "radius": 28, "shape": "wolf_mouth"},
-        {"at": [466, 404], "radius": 31, "shape": "sun"},
-        {"at": [1197, 406], "radius": 31, "shape": "spiral"},
-        {"at": [196, 252], "radius": 24, "shape": "drum"},
-        {"at": [1480, 258], "radius": 24, "shape": "hooks"},
-        {"at": [836, 126], "radius": 22, "shape": "star"}
+        {
+          "at": [
+            366,
+            148
+          ],
+          "radius": 36,
+          "shape": "ram_horn"
+        },
+        {
+          "at": [
+            1353,
+            156
+          ],
+          "radius": 36,
+          "shape": "swirl"
+        },
+        {
+          "at": [
+            584,
+            289
+          ],
+          "radius": 28,
+          "shape": "tree"
+        },
+        {
+          "at": [
+            1081,
+            289
+          ],
+          "radius": 28,
+          "shape": "wolf_mouth"
+        },
+        {
+          "at": [
+            466,
+            404
+          ],
+          "radius": 31,
+          "shape": "sun"
+        },
+        {
+          "at": [
+            1197,
+            406
+          ],
+          "radius": 31,
+          "shape": "spiral"
+        },
+        {
+          "at": [
+            196,
+            252
+          ],
+          "radius": 24,
+          "shape": "drum"
+        },
+        {
+          "at": [
+            1480,
+            258
+          ],
+          "radius": 24,
+          "shape": "hooks"
+        },
+        {
+          "at": [
+            836,
+            126
+          ],
+          "radius": 22,
+          "shape": "star"
+        }
       ]
     },
     "layers": {
-      "agac": {"opacity": 0.82, "effects": {"light_wave": {"tip": [836, 420], "amount": 0.14}, "bass_glow": 0.25,
-          "draw": {"tip": [836, 600], "every_bars": 16, "draw_bars": 4, "faint": 0.12, "faint_repeat": 0.35, "tip_colours": [[255, 219, 122], [255, 250, 238]], "opening": {"seconds": 2.0, "faint": 0.5}, "entry": {"bars": 2, "faint": 0.6}},
-          "flow": {"tip": [836, 600], "amount": 0.18, "colour": [255, 214, 140]},
-          "power": {"gain": [0.7, 1.12], "glow": 0.22, "flow": [0.15, 1.1]}},
+      "agac": {
+        "opacity": 0.82,
+        "effects": {
+          "light_wave": {
+            "tip": [
+              836,
+              420
+            ],
+            "amount": 0.14
+          },
+          "bass_glow": 0.25,
+          "draw": {
+            "tip": [
+              836,
+              600
+            ],
+            "every_bars": 16,
+            "draw_bars": 4,
+            "faint": 0.12,
+            "faint_repeat": 0.35,
+            "tip_colours": [
+              [
+                255,
+                219,
+                122
+              ],
+              [
+                255,
+                250,
+                238
+              ]
+            ],
+            "opening": {
+              "seconds": 2.0,
+              "faint": 0.5
+            },
+            "entry": {
+              "bars": 2,
+              "faint": 0.6
+            }
+          },
+          "flow": {
+            "tip": [
+              836,
+              600
+            ],
+            "amount": 0.18,
+            "colour": [
+              255,
+              214,
+              140
+            ]
+          },
+          "power": {
+            "gain": [
+              0.7,
+              1.12
+            ],
+            "glow": 0.22,
+            "flow": [
+              0.15,
+              1.1
+            ]
+          }
+        },
         "looks": {
-          "every_bars": 8, "glide_bars": 2, "dip": 0.4, "rest": 0.65,
-          "keep": [[835, 360, 182, 182], [835, 145, 150, 95], [835, 80, 18, 90]],
-          "trunks": [[600, 400], [1072, 400]], "reach": [560, 390],
+          "every_bars": 8,
+          "glide_bars": 2,
+          "dip": 0.4,
+          "rest": 0.65,
+          "keep": [
+            [
+              835,
+              360,
+              182,
+              182
+            ],
+            [
+              835,
+              145,
+              150,
+              95
+            ],
+            [
+              835,
+              80,
+              18,
+              90
+            ]
+          ],
+          "trunks": [
+            [
+              600,
+              400
+            ],
+            [
+              1072,
+              400
+            ]
+          ],
+          "reach": [
+            560,
+            390
+          ],
           "variants": [
-            {"gamma": 1.7, "strength": 0.8, "fade": 0.55},
-            {"gamma": 1.35, "strength": 0.85, "fade": 0.4,
-             "stops": [[0.3, [70, 22, 10]], [0.65, [170, 72, 30]], [1.0, [255, 186, 120]]]},
-            {"gamma": 1.35, "strength": 0.85, "fade": 0.4,
-             "stops": [[0.3, [6, 48, 34]], [0.65, [30, 138, 96]], [1.0, [190, 255, 214]]]}
+            {
+              "gamma": 1.7,
+              "strength": 0.8,
+              "fade": 0.55
+            },
+            {
+              "gamma": 1.35,
+              "strength": 0.85,
+              "fade": 0.4,
+              "stops": [
+                [
+                  0.3,
+                  [
+                    70,
+                    22,
+                    10
+                  ]
+                ],
+                [
+                  0.65,
+                  [
+                    170,
+                    72,
+                    30
+                  ]
+                ],
+                [
+                  1.0,
+                  [
+                    255,
+                    186,
+                    120
+                  ]
+                ]
+              ]
+            },
+            {
+              "gamma": 1.35,
+              "strength": 0.85,
+              "fade": 0.4,
+              "stops": [
+                [
+                  0.3,
+                  [
+                    6,
+                    48,
+                    34
+                  ]
+                ],
+                [
+                  0.65,
+                  [
+                    30,
+                    138,
+                    96
+                  ]
+                ],
+                [
+                  1.0,
+                  [
+                    190,
+                    255,
+                    214
+                  ]
+                ]
+              ]
+            }
           ]
-        }},
-      "gok": {"effects": {"twinkle": 0.35, "planets": [
-        {"at": [1420, 359], "radius": 42, "period": 34},
-        {"at": [1548, 395], "radius": 15, "period": 22},
-        {"at": [186, 320], "radius": 20, "period": 27},
-        {"at": [98, 304], "radius": 7, "period": 17}]}},
-      "adalar": {"file": "08-adalar-on.png",
-        "effects": {"shimmer": {"below_y": 0, "amount": 0.55, "pale": true}, "power": {"shimmer": [0.6, 2.2]}},
+        }
+      },
+      "gok": {
+        "effects": {
+          "twinkle": 0.35,
+          "planets": [
+            {
+              "at": [
+                1420,
+                359
+              ],
+              "radius": 42,
+              "period": 34
+            },
+            {
+              "at": [
+                1548,
+                395
+              ],
+              "radius": 15,
+              "period": 22
+            },
+            {
+              "at": [
+                186,
+                320
+              ],
+              "radius": 20,
+              "period": 27
+            },
+            {
+              "at": [
+                98,
+                304
+              ],
+              "radius": 7,
+              "period": 17
+            }
+          ]
+        }
+      },
+      "adalar": {
+        "file": "08-adalar-on.png",
+        "effects": {
+          "shimmer": {
+            "below_y": 0,
+            "amount": 0.55,
+            "pale": true
+          },
+          "power": {
+            "shimmer": [
+              0.6,
+              2.2
+            ]
+          }
+        },
         "islands": {
-        "solid": 128, "smallest": 400,
-        "rock": {"degrees": 0.8, "period": 14}, "bob": {"y": 6, "period": 10},
-        "swivel": {"amount": 0, "period": 18}}},
-      "taht": {"scale": 0.845, "origin": [831, 476], "target": [835, 505],
-        "morph": {"file": "06-taht-isikli.png", "every_bars": 8, "hold_bars": 4, "glide_bars": 1},
-        "effects": {"eyes": {"at": [[815.6, 171.5], [854.4, 171.5]], "radius": [8, 5],
-                             "rest": 0.0, "flare": 1.6}, "power": {}}}
+          "solid": 128,
+          "smallest": 400,
+          "rock": {
+            "degrees": 0.8,
+            "period": 14
+          },
+          "bob": {
+            "y": 6,
+            "period": 10
+          },
+          "swivel": {
+            "amount": 0,
+            "period": 18
+          }
+        }
+      },
+      "taht": {
+        "scale": 0.845,
+        "origin": [
+          831,
+          476
+        ],
+        "target": [
+          835,
+          505
+        ],
+        "morph": {
+          "file": "06-taht-isikli.png",
+          "every_bars": 8,
+          "hold_bars": 4,
+          "glide_bars": 1
+        },
+        "effects": {
+          "eyes": {
+            "at": [
+              [
+                815.6,
+                171.5
+              ],
+              [
+                854.4,
+                171.5
+              ]
+            ],
+            "radius": [
+              8,
+              5
+            ],
+            "rest": 0.0,
+            "flare": 1.6
+          },
+          "power": {}
+        }
+      },
+      "baslik": {
+        "file": "09-baslik.png"
+      },
+      "ornament": {
+        "file": "10-ornament.png"
+      }
     }
   }
 }
