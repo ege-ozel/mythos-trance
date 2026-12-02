@@ -568,8 +568,13 @@
             7,
             4.5
           ],
-          "rest": 0.0,
-          "flare": 1.6
+          "rest": 1.0,
+          "flare": 1.6,
+          "glow": 0.45,
+          "breath": {
+            "period": 6.0,
+            "depth": 0.5
+          }
         },
         "power": {}
       }
@@ -671,7 +676,8 @@
       "target": [
         836,
         470
-      ]
+      ],
+      "shield": true
     },
     {
       "name": "ornament",
@@ -686,7 +692,59 @@
       "target": [
         836,
         470
-      ]
+      ],
+      "shield": true,
+      "erase": [
+        [
+          470,
+          815,
+          1200,
+          941
+        ]
+      ],
+      "effects": {
+        "draw": {
+          "tip": [
+            836,
+            881
+          ],
+          "every_bars": 16,
+          "draw_bars": 4,
+          "faint": 0.3,
+          "faint_repeat": 0.5,
+          "opening": {
+            "seconds": 2.0,
+            "faint": 0.5
+          },
+          "entry": {
+            "bars": 2,
+            "faint": 0.6
+          }
+        },
+        "flow": {
+          "tip": [
+            836,
+            881
+          ],
+          "amount": 0.2,
+          "colour": [
+            255,
+            214,
+            140
+          ]
+        },
+        "power": {
+          "gain": [
+            0.75,
+            1.25
+          ],
+          "glow": 0.3,
+          "flow": [
+            0.3,
+            1.2
+          ]
+        }
+      }
     }
   ],
   "titles": {

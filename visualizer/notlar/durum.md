@@ -190,3 +190,9 @@ Eski ayrıntılar: [v1](gecmis/v1-onizleme.md), [v2](gecmis/v2-deneme.md).
 - Gözler (not 1): sönüklüğün sebebi boyalı gözlerin gri-mavi olması, ışığın yalnız `06-taht-isikli` geçişinde gelmesiydi. `eyes` artık `glow` alıyor: boyalının üstüne hep eklenen ışık (molada 0.6'sı, bölümde tamamı), `breath: {period, depth}` ile nefes alıyor. Kayra: `rest 1.0, glow 0.45, breath 6 sn / 0.5`.
 - Ada ışığı (not 2, dönme yok): yeni `windows` efekti — katmanın sıcak, parlak pencere ışığını her pencere ayrı alev gibi titretir (gümüş şelaleye ve taşa dokunmaz); `power.windows` ile güçle büyür. Kayra adalar: `windows 0.5`, `power.windows [0.6,1.6]`.
 - Kuyaş'ın gözü/göğüs güneşi ve diğer tanrılar sırayla.
+
+## Yerleşim turu: Ülgen (2026-12-02)
+
+- Başlık + ornament `shield`; alt friz `erase [[470,815,1200,941]]`; ornament efektleri (uç boncuk [836,881], altın akış).
+- Gözler Kayra'daki gibi: `rest 1.0, glow 0.45, breath 6 sn / 0.5`.
+- Not: Ü'nün noktaları parlak tahtın önünde biraz kayboluyor; gerekirse başlığa hafif gölge (titles.shadow gibi) düşünülebilir.
