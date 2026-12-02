@@ -96,50 +96,6 @@
       "items": [
         {
           "at": [
-            518,
-            151
-          ],
-          "radius": 40,
-          "shape": "ram_horn",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 32,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 11.0,
-              "phase": 0.0
-            }
-          ]
-        },
-        {
-          "at": [
-            1154,
-            151
-          ],
-          "radius": 40,
-          "shape": "swirl",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": -32,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 11.6,
-              "phase": 0.37
-            }
-          ]
-        },
-        {
-          "at": [
             318,
             311
           ],
@@ -304,7 +260,7 @@
       "file": "05-taht.png",
       "key": "green",
       "tint": 0.0,
-      "scale": 1.0,
+      "scale": 0.92,
       "motions": [
         {
           "kind": "breathe",
@@ -317,52 +273,80 @@
         941
       ],
       "target": [
-        836,
-        941
+        830,
+        983
       ]
     },
     {
       "name": "baslik",
       "file": "06-baslik.png",
       "key": "black",
-      "tint": 1.0,
-      "blend": "screen",
+      "tint": 0.0,
+      "blend": "normal",
       "scale": 0.579,
-      "motions": [
-        {
-          "kind": "breathe",
-          "amount": 0.012,
-          "period": 11
-        }
-      ],
-      "effects": {
-        "bass_glow": 0.25
-      },
+      "motions": [],
+      "effects": {},
       "origin": [
         836,
         768
       ],
       "target": [
         836,
-        848
-      ]
+        855
+      ],
+      "shield": true,
+      "shadow": 0.5
     },
     {
       "name": "ornament",
       "file": "07-ornament.png",
       "key": "black",
-      "tint": 1.0,
+      "tint": 0.0,
       "blend": "screen",
       "scale": 1.0,
-      "motions": [
-        {
-          "kind": "breathe",
-          "amount": 0.012,
-          "period": 11
-        }
-      ],
+      "motions": [],
       "effects": {
-        "bass_glow": 0.25
+        "draw": {
+          "tip": [
+            836,
+            887
+          ],
+          "every_bars": 16,
+          "draw_bars": 4,
+          "faint": 0.3,
+          "faint_repeat": 0.5,
+          "opening": {
+            "seconds": 2.0,
+            "faint": 0.5
+          },
+          "entry": {
+            "bars": 2,
+            "faint": 0.6
+          }
+        },
+        "flow": {
+          "tip": [
+            836,
+            887
+          ],
+          "amount": 0.2,
+          "colour": [
+            200,
+            220,
+            255
+          ]
+        },
+        "power": {
+          "gain": [
+            0.75,
+            1.25
+          ],
+          "glow": 0.3,
+          "flow": [
+            0.3,
+            1.2
+          ]
+        }
       },
       "origin": [
         836,
@@ -371,6 +355,15 @@
       "target": [
         836,
         470
+      ],
+      "shield": true,
+      "erase": [
+        [
+          440,
+          800,
+          1232,
+          941
+        ]
       ]
     }
   ],
@@ -386,8 +379,8 @@
       {
         "circle": [
           836,
-          880,
-          44
+          887,
+          40
         ]
       }
     ]
@@ -411,7 +404,7 @@
   "iris_radius": 62,
   "bead": [
     836,
-    880
+    887
   ],
   "spectrum": {
     "inner": 0,
