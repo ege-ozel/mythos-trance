@@ -213,3 +213,4 @@ Eski ayrıntılar: [v1](gecmis/v1-onizleme.md), [v2](gecmis/v2-deneme.md).
 - Taht katmanındaki kılıç kapaktakinden ~24 px sola, ~15 px yukarıda. Işık katmanı ikiye ayrıldı: `isik` (kılıç `erase` ile çıkarıldı) ve `isik-kilic` (aynı resim, yalnız kılıç; `target` [812,926]). İkisi de `follow: taht`, `bass_glow 0.3`, `power gain [0.7,1.4] glow 0.5`.
 - Başlık/ornament: nefes hareketi ve renk kayması kaldırıldı, `shield`; friz `erase [[405,780,1265,941]]`; ornament efektleri (yeşil akış).
 - Erlik'in WAV'ı yok; kareler Tengri sesiyle.
+- Düzeltme: taht resmindeki yüz kapağa göre (+6, -30) kaymış; göz ışığı ayrı parça `isik-goz` (kutu [785,225,890,268], `target` [842,911]). Boncuk madalyonun merkezine çekildi: `bead [836,883]`, daire r=50 (önce 12 px aşağıdan kesiyordu).
