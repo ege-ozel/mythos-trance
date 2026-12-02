@@ -251,3 +251,9 @@ Eski ayrıntılar: [v1](gecmis/v1-onizleme.md), [v2](gecmis/v2-deneme.md).
 - Kara gezegen gökten ayrıldı: `01-gezegen.png` (yumuşak kenarlı disk) kendi merkezi (1321.5,249) etrafında döner (`spin` turn 90, müzikle hızlanır); gökteki yeri `01-gok-gezegensiz.png`'de dolduruldu.
 - Kule pencereleri: `02-kale-isik.png`, yalnız kapakta yanan sarı pencereler, screen + güç eğrisi. Pencere boşluklarını yakmak iblislerin arkasında leke yapıyordu, bırakıldı. Uzak köprü dokunulmadı.
 - Katmanları üreten betikler: `notlar/erlik/` (depo kökünden çalıştır).
+
+## Umay düzeltmeleri (2026-12-02)
+- Kanatlar kapaktakinden çok büyüktü (ekranı enine kaplıyordu): scale 0.70, origin [833,360] (iki kanat kökünün ortası) → target [836,390]; kanat uçları kapaktakilerle örtüşüyor. Hale (yıldız halkası) uyumlu, dokunulmadı.
+- Avuçlardaki ışık küreleri (kapakta var, figürde yoktu): `09-kureler.png`, figürü izler, kick ve bas ile parlar. Betik: `notlar/umay/kureler.py`.
+- Çadır kapı/pencere ışıkları: `04-manzara-isik.png`, manzarayı izler, güç eğrisiyle. Betik: `notlar/umay/cadir_isik.py`.
+- Tam video: `out/umay/umay_full.mp4` (5.Umay.wav).

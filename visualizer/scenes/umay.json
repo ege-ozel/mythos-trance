@@ -67,7 +67,7 @@
       "key": "black",
       "tint": 1.0,
       "blend": "screen",
-      "scale": 1.0,
+      "scale": 0.7,
       "motions": [
         {
           "kind": "breathe",
@@ -79,12 +79,12 @@
         "bass_glow": 0.25
       },
       "origin": [
-        836,
-        470
+        833,
+        360
       ],
       "target": [
         836,
-        470
+        390
       ]
     },
     {
@@ -255,6 +255,34 @@
       ]
     },
     {
+      "name": "manzara-isik",
+      "file": "04-manzara-isik.png",
+      "key": "black",
+      "blend": "screen",
+      "tint": 0.0,
+      "scale": 1.03,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "follow": "manzara",
+      "motions": [],
+      "effects": {
+        "bass_glow": 0.3,
+        "power": {
+          "gain": [
+            0.6,
+            1.4
+          ],
+          "glow": 0.4
+        }
+      }
+    },
+    {
       "name": "agaclar",
       "file": "05-agaclar.png",
       "key": "green",
@@ -302,6 +330,39 @@
         836,
         941
       ]
+    },
+    {
+      "name": "kureler",
+      "file": "09-kureler.png",
+      "key": "black",
+      "blend": "screen",
+      "tint": 0.0,
+      "scale": 1.0,
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        836,
+        941
+      ],
+      "follow": "umay",
+      "motions": [
+        {
+          "kind": "kick_flare",
+          "amount": 0.4
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.4,
+        "power": {
+          "gain": [
+            0.6,
+            1.5
+          ],
+          "glow": 0.5
+        }
+      }
     },
     {
       "name": "baslik",
