@@ -328,7 +328,7 @@
       "file": "08-ornament.png",
       "key": "black",
       "tint": 0.0,
-      "blend": "screen",
+      "blend": "normal",
       "scale": 1.0,
       "motions": [],
       "effects": {
@@ -382,7 +382,8 @@
         836,
         470
       ],
-      "shield": true
+      "shield": true,
+      "shadow": 1.0
     }
   ],
   "titles": {

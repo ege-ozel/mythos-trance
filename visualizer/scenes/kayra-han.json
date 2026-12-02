@@ -633,7 +633,7 @@
       "name": "ornament",
       "file": "10-ornament.png",
       "key": "black",
-      "blend": "screen",
+      "blend": "normal",
       "scale": 1.0,
       "origin": [
         836,
@@ -686,7 +686,8 @@
             1.2
           ]
         }
-      }
+      },
+      "shadow": 1.0
     }
   ],
   "titles": {

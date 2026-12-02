@@ -523,7 +523,87 @@
         836,
         470
       ],
-      "shield": true
+      "shield": true,
+      "shadow": 0.0,
+      "erase": [
+        [
+          380,
+          790,
+          1300,
+          941
+        ]
+      ]
+    },
+    {
+      "name": "ornament-friz",
+      "file": "06-ornament.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 1.0,
+      "motions": [],
+      "effects": {
+        "draw": {
+          "tip": [
+            836,
+            883
+          ],
+          "every_bars": 16,
+          "draw_bars": 4,
+          "faint": 0.3,
+          "faint_repeat": 0.5,
+          "opening": {
+            "seconds": 2.0,
+            "faint": 0.5
+          },
+          "entry": {
+            "bars": 2,
+            "faint": 0.6
+          }
+        },
+        "flow": {
+          "tip": [
+            836,
+            883
+          ],
+          "amount": 0.05,
+          "colour": [
+            150,
+            255,
+            150
+          ]
+        },
+        "power": {
+          "gain": [
+            0.6,
+            1.0
+          ],
+          "glow": 0.0,
+          "flow": [
+            0.2,
+            0.8
+          ]
+        }
+      },
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        505
+      ],
+      "shield": true,
+      "shadow": 0.6,
+      "erase": [
+        [
+          0,
+          0,
+          1672,
+          790
+        ]
+      ],
+      "opacity": 0.65
     }
   ],
   "titles": {
