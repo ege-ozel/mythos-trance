@@ -163,6 +163,15 @@ class MotifTests(unittest.TestCase):
             np.testing.assert_array_equal(out[920:1040, 700:760], plain[920:1040, 700:760])
             self.assertLess(out[1079, 650, 0], 200)
 
+    def test_a_plain_mask_keeps_the_band_off_too(self):
+        mask = np.zeros((1080, 1920), np.uint8)
+        mask[920:1040, 700:760] = 255
+        motif = Motif(self.features, self.clock, NAMES, (960, 1017), (1920, 1080),
+                      (1920, 1080), mask)
+        out, plain = self.frame(25.0, level=200, motif=motif)
+        np.testing.assert_array_equal(out[920:1040, 700:760], plain[920:1040, 700:760])
+        self.assertLess(out[1079, 650, 0], 200)
+
     def test_a_silent_track_only_dims(self):
         features = song(10, [])
         motif = Motif(features, ColourClock(features, colour_config()), NAMES, (960, 1017),

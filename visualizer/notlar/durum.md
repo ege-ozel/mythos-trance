@@ -176,3 +176,10 @@ Eski ayrıntılar: [v1](gecmis/v1-onizleme.md), [v2](gecmis/v2-deneme.md).
 - "MYTHOS TRANCE": Kuyaş ve Tulpar'ın başlık görselinde var, kutu yok. Diğerlerinde ortak logo gelene kadar kapaktan üst kutuyla alınıyor (Kayra'da ornament çizgilerine değmeyen orta kutular).
 - Kareler: `out/<tanrı>/<tanrı>_still_yeni.png` (Yel Ana, Mergen, Tulpar, Erlik Tengri sesiyle).
 - Görülenler: kodla çizilen alt kilim motifi hepsinde ornament frizinin üstüne biniyor; Kuyaş'ta parlak figür/aura "KUYAŞ" yazısını okunmaz yapıyor. İkisi yerleşim turunda.
+
+## Yerleşim turu: Tengri (2026-12-02)
+
+- Kilim bandı artık `shield: true` işaretli katmanlara dokunmuyor (sahne `band_mask` kuruyor: başlık kutuları + kalkanlı katmanlar). Eskiden yalnız kapaktan alınan yazıyı koruyordu; yeni yazı katmanının altı kararıyordu.
+- Katmanlara `erase: [[x0,y0,x1,y1], ...]` (katmanın kendi pikselleri) eklendi. Tengri'de ornamentin alt frizi `[480,815,1185,941]` silindi: friz boncuğun altında kalıyor ve kilim bandıyla çakışıyordu. Geri açmak için `erase` silinir.
+- Tengri ornament efektleri (yıldırımlar gibi): `draw` uç boncukta [838,886], `faint` 0.3 / tekrar 0.5, açılış 2 sn; `flow` 0.2; `power` gain [0.75,1.25], glow 0.3.
+- Diğer tanrılarda da sırayla aynısı yapılacak: başlık + ornament `shield`, frizin `erase` kutusu, ornament efektleri.

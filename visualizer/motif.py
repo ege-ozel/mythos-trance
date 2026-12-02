@@ -125,7 +125,7 @@ class Motif:
     def __init__(self, features: AudioFeatures, clock: ColourClock, names: tuple,
                  bead: tuple, canvas: tuple, size: tuple, titles: np.ndarray | None = None,
                  height: float = 1.0):
-        """`titles`: canvas-sized RGBA lettering the band must leave untouched.
+        """`titles`: canvas-sized RGBA lettering, or a plain (H, W) mask, the band leaves untouched.
 
         `height` flattens the band, for a cover whose title sits low.
         """
@@ -150,7 +150,8 @@ class Motif:
         self._ground[:] = np.round(255 * ground)[:, None, None]
         self._lettering = None
         if titles is not None:
-            alpha = cv2.resize(titles[..., 3], size, interpolation=cv2.INTER_LINEAR)
+            mask = titles[..., 3] if titles.ndim == 3 else titles
+            alpha = cv2.resize(np.ascontiguousarray(mask), size, interpolation=cv2.INTER_LINEAR)
             self._lettering = cv2.merge([alpha[self._top:]] * 3)
 
     def apply(self, frame: np.ndarray, index: int) -> np.ndarray:

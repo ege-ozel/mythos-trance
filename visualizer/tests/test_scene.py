@@ -102,6 +102,26 @@ class SceneTests(unittest.TestCase):
         symbol = self.layer(scene, "symbols-1")
         self.assertEqual((symbol.scale, symbol.opacity), (1.5, 1.7))
 
+    def test_a_shield_layer_keeps_the_band_off_its_painting(self):
+        scene, _ = self.load()
+        self.assertEqual(scene.band_mask.shape, (180, 320))
+        self.assertEqual(scene.band_mask[70, 150], 0)
+        self.assertEqual(scene.band_mask[20, 160], scene.titles[20, 160, 3])
+
+        self.edit(lambda c: c["layers"][2].update(shield=True))
+        scene, _ = self.load()
+        # glow: its point (50, 50) sits at (160, 70); the disc spans x 132..188.
+        self.assertGreater(scene.band_mask[70, 150], 150)
+        self.assertEqual(scene.band_mask[170, 10], 0)
+        self.assertEqual(scene.band_mask[20, 160], scene.titles[20, 160, 3])
+
+    def test_erase_clears_parts_of_a_painting(self):
+        self.edit(lambda c: c["layers"][2].update(erase=[[40, 30, 100, 100]]))
+        scene, _ = self.load()
+        image = self.layer(scene, "glow").images[0]
+        self.assertEqual(image[30:, 40:].max(), 0)
+        self.assertGreater(image[50, 30, 3], 0)
+
     def test_optional_layers_are_skipped(self):
         (self.folder / "bird.png").unlink()
         (self.folder / "closed.png").unlink()

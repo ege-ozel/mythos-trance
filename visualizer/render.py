@@ -44,7 +44,8 @@ def iter_frames(engine, features: AudioFeatures, start: int, count: int) -> Iter
         clock = ColourClock(features, scene.colours)
         if scene.motif:
             motif = Motif(features, clock, scene.motif, scene.bead, scene.canvas, engine.size,
-                          scene.titles, scene.motif_height)
+                          scene.titles if scene.band_mask is None else scene.band_mask,
+                          scene.motif_height)
     sections = clock.sections if clock else find_sections(features)
     surge = surges(sections, features.frames, features.fps)
     layers = scene.layers if scene else ()

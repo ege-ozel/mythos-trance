@@ -815,7 +815,8 @@
       "target": [
         836,
         470
-      ]
+      ],
+      "shield": true
     },
     {
       "name": "ornament",
@@ -830,6 +831,53 @@
       "target": [
         836,
         470
+      ],
+      "shield": true,
+      "effects": {
+        "draw": {
+          "tip": [
+            838,
+            886
+          ],
+          "every_bars": 16,
+          "draw_bars": 4,
+          "faint": 0.3,
+          "faint_repeat": 0.5,
+          "opening": {
+            "seconds": 2.0,
+            "faint": 0.5
+          },
+          "entry": {
+            "bars": 2,
+            "faint": 0.6
+          }
+        },
+        "flow": {
+          "tip": [
+            838,
+            886
+          ],
+          "amount": 0.2
+        },
+        "power": {
+          "gain": [
+            0.75,
+            1.25
+          ],
+          "glow": 0.3,
+          "flow": [
+            0.3,
+            1.2
+          ]
+        }
+      },
+      "erase": [
+        [
+          480,
+          815,
+          1185,
+          941
+        ]
       ]
     }
   ],

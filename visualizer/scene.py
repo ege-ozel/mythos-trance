@@ -3,6 +3,7 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import cv2
 import numpy as np
 from PIL import Image
 
@@ -37,6 +38,7 @@ class Layer:
     effects: dict = field(default_factory=dict)
     tint: float = 0.0  # share of the song's hue shift this layer takes
     looks: dict | None = None  # its images are looks that follow the song, see looks.py
+    shield: bool = False  # the drawn band leaves this painting untouched
 
 
 @dataclass(frozen=True)
@@ -53,6 +55,7 @@ class Scene:
     motif: tuple = ()  # motif names of the drawn band, from the bead outwards
     motif_height: float = 1.0
     title_shadow: float = 0.0  # how dark the soft shadow around the titles is, 0..1
+    band_mask: np.ndarray | None = None  # (H, W) uint8: where the band must not draw
 
 
 def load_scene(config_path: Path, layers_dir: Path | None = None) -> Scene:
@@ -104,13 +107,36 @@ def load_scene(config_path: Path, layers_dir: Path | None = None) -> Scene:
             raise ValueError(f"anchor '{name}' is on unknown layer '{anchor['layer']}'")
         anchors[name] = (anchor["layer"], tuple(anchor["at"]))
 
-    return Scene(canvas=canvas, layers=layers,
-                 titles=extract_titles(cover, config["titles"]["boxes"]),
+    titles = extract_titles(cover, config["titles"]["boxes"])
+    return Scene(canvas=canvas, layers=layers, titles=titles, band_mask=_band_mask(titles, layers),
                  anchors=anchors, iris_radius=float(config["iris_radius"]),
                  bead=tuple(config["bead"]), spectrum=config["spectrum"],
                  accents=config["accents"], colours=colours,
                  motif=motif, motif_height=float(config.get("motif_height", 1.0)),
                  title_shadow=float(config["titles"].get("shadow", 0.0)))
+
+
+def _erased(image: np.ndarray, boxes) -> np.ndarray:
+    """`image` with these [x0, y0, x1, y1] boxes, in its own pixels, made clear."""
+    for x0, y0, x1, y1 in boxes:
+        image[max(y0, 0):y1, max(x0, 0):x1] = 0
+    return image
+
+
+def _band_mask(titles: np.ndarray, layers: list) -> np.ndarray:
+    """Where the band must not draw: the titles and every shield layer, at rest."""
+    height, width = titles.shape[:2]
+    mask = titles[..., 3].copy()
+    for layer in layers:
+        if not layer.shield or not layer.images:
+            continue
+        s = layer.scale
+        move = np.float32([[s, 0, layer.target[0] - s * layer.origin[0]],
+                           [0, s, layer.target[1] - s * layer.origin[1]]])
+        alpha = cv2.warpAffine(layer.images[0][..., 3], move, (width, height),
+                               flags=cv2.INTER_LINEAR, borderValue=0)
+        mask = np.maximum(mask, alpha)
+    return mask
 
 
 def _layers(entry: dict, folder: Path, cover: np.ndarray, config_name: str) -> list:
@@ -160,7 +186,7 @@ def _layers(entry: dict, folder: Path, cover: np.ndarray, config_name: str) -> l
         return []
     looks = entry.get("looks")
     if looks is None:
-        image = load_layer(path, need("key"))
+        image = _erased(load_layer(path, need("key")), entry.get("erase", ()))
     else:
         if kind != "image" or need("key") != "black" or "closed" in entry:
             raise ValueError(f"{config_name}: layer '{name}': looks need a plain image "
@@ -174,7 +200,7 @@ def _layers(entry: dict, folder: Path, cover: np.ndarray, config_name: str) -> l
                              f"needs {', '.join(_LOOK)}")
     common = dict(blend=entry.get("blend", "normal"), opacity=float(entry.get("opacity", 1.0)),
                   motions=entry.get("motions", []), follow=entry.get("follow"),
-                  tint=float(entry.get("tint", 0.0)))
+                  tint=float(entry.get("tint", 0.0)), shield=bool(entry.get("shield", False)))
 
     if kind == "flyer":
         sprites = split_sprites(image, need("sprites"), path.name, entry.get("heads"))
@@ -193,7 +219,7 @@ def _layers(entry: dict, folder: Path, cover: np.ndarray, config_name: str) -> l
                         tuple(need("origin")), tuple(need("target")),
                         dict(common, effects=entry.get("effects", {})))
 
-    images = load_looks(path, looks) if looks else [image]
+    images = [_erased(look, entry.get("erase", ())) for look in load_looks(path, looks)]         if looks else [image]
     if "morph" in entry:
         morph = entry["morph"]
         if kind != "image" or looks or "closed" in entry:
