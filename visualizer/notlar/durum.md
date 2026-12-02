@@ -244,3 +244,10 @@ Eski ayrıntılar: [v1](gecmis/v1-onizleme.md), [v2](gecmis/v2-deneme.md).
 - Erlik: `art/katmanlar/erlik/08-friz.png`, ornament-friz katmanı scale 0.49, origin [767,496] (madalyon), target [834,877]; kapağa Canny uyumu ile bulundu. Kollar eskisinden kısa, kullanıcı beğendi.
 - Tengri isteği aynı konuşmaya gönderildi (gümüş/mor, ortada nazar madalyonu, yeşil #00FF00 zemin), ama ChatGPT günlük görsel hakkı bitti ("wait for more tomorrow"). Yarın aynı mesajı yeniden dene. Referans: kapak 1.1.1Tengri.png, kırpım y 830-941, x 280-1392.
 - Erlik tam video (2026-12-02): `out/erlik/erlik_full.mp4`, 8:07, 1080p, kendi parçası `Erlik Han Project/Erlik Han.wav` (7 Nisan; .als 23 Nisan'da kaydedilmiş, yeni mix varsa yeniden çizilmeli). Telefon kopyası `erlik_full_telefon.mp4`.
+
+## Erlik ışık düzeltmeleri (2026-12-02, kullanıcı geri bildirimi)
+- Işıklar tek katman: `07-isik-taht.png` (tahtı izler) — üst rünler sütun yüzüne, alt rünler (0.6) bilezik altındaki sütun parçasına, Erlik'in gözleri (0.85, 837,216), kemer kafatası gözleri (1.35, 834,491), kılıç eski kaydırmayla. Eski `isik`, `isik-goz`, `isik-kilic` kopyaları kalktı.
+- İblis gözleri ayrı: `07-isik-iblis.png`, iblisler katmanının kendi pikselleriyle, `follow: iblisler` (kayıyor ve nefes alıyor). Eskiden yüzlerinden 80–145 px uzaktaydı.
+- Kara gezegen gökten ayrıldı: `01-gezegen.png` (yumuşak kenarlı disk) kendi merkezi (1321.5,249) etrafında döner (`spin` turn 90, müzikle hızlanır); gökteki yeri `01-gok-gezegensiz.png`'de dolduruldu.
+- Kule pencereleri: `02-kale-isik.png`, yalnız kapakta yanan sarı pencereler, screen + güç eğrisi. Pencere boşluklarını yakmak iblislerin arkasında leke yapıyordu, bırakıldı. Uzak köprü dokunulmadı.
+- Katmanları üreten betikler: `notlar/erlik/` (depo kökünden çalıştır).

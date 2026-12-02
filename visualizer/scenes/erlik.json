@@ -8,7 +8,7 @@
   "layers": [
     {
       "name": "gok",
-      "file": "01-gok.png",
+      "file": "01-gok-gezegensiz.png",
       "key": "opaque",
       "tint": 1.0,
       "scale": 1.12,
@@ -34,6 +34,39 @@
         836,
         470
       ]
+    },
+    {
+      "name": "gezegen",
+      "file": "01-gezegen.png",
+      "key": "green",
+      "tint": 1.0,
+      "scale": 1.12,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "pivot": [
+        1321.5,
+        249.0
+      ],
+      "follow": "gok",
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": 90,
+          "boost": 1.0,
+          "surge": 3
+        },
+        {
+          "kind": "energy_glow",
+          "amount": 0.1
+        }
+      ],
+      "effects": {}
     },
     {
       "name": "semboller",
@@ -247,6 +280,34 @@
       ]
     },
     {
+      "name": "kale-isik",
+      "file": "02-kale-isik.png",
+      "key": "black",
+      "blend": "screen",
+      "tint": 0.0,
+      "scale": 1.03,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "follow": "kale",
+      "motions": [],
+      "effects": {
+        "bass_glow": 0.3,
+        "power": {
+          "gain": [
+            0.6,
+            1.4
+          ],
+          "glow": 0.4
+        }
+      }
+    },
+    {
       "name": "iblisler",
       "file": "03-iblisler.png",
       "key": "green",
@@ -274,6 +335,34 @@
       ]
     },
     {
+      "name": "isik-iblis",
+      "file": "07-isik-iblis.png",
+      "key": "black",
+      "blend": "screen",
+      "tint": 0.0,
+      "scale": 1.08,
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        836,
+        941
+      ],
+      "follow": "iblisler",
+      "motions": [],
+      "effects": {
+        "bass_glow": 0.3,
+        "power": {
+          "gain": [
+            0.7,
+            1.4
+          ],
+          "glow": 0.5
+        }
+      }
+    },
+    {
       "name": "taht",
       "file": "04-taht.png",
       "key": "green",
@@ -297,7 +386,7 @@
     },
     {
       "name": "isik",
-      "file": "07-isik.png",
+      "file": "07-isik-taht.png",
       "key": "black",
       "blend": "screen",
       "tint": 0.0,
@@ -321,129 +410,7 @@
           ],
           "glow": 0.5
         }
-      },
-      "erase": [
-        [
-          535,
-          320,
-          645,
-          810
-        ],
-        [
-          785,
-          225,
-          890,
-          268
-        ]
-      ]
-    },
-    {
-      "name": "isik-goz",
-      "file": "07-isik.png",
-      "key": "black",
-      "blend": "screen",
-      "tint": 0.0,
-      "scale": 1.0,
-      "origin": [
-        836,
-        941
-      ],
-      "target": [
-        842,
-        911
-      ],
-      "follow": "taht",
-      "motions": [],
-      "effects": {
-        "bass_glow": 0.3,
-        "power": {
-          "gain": [
-            0.7,
-            1.4
-          ],
-          "glow": 0.5
-        }
-      },
-      "erase": [
-        [
-          0,
-          0,
-          1672,
-          225
-        ],
-        [
-          0,
-          268,
-          1672,
-          941
-        ],
-        [
-          0,
-          225,
-          785,
-          268
-        ],
-        [
-          890,
-          225,
-          1672,
-          268
-        ]
-      ]
-    },
-    {
-      "name": "isik-kilic",
-      "file": "07-isik.png",
-      "key": "black",
-      "blend": "screen",
-      "tint": 0.0,
-      "scale": 1.0,
-      "origin": [
-        836,
-        941
-      ],
-      "target": [
-        812,
-        926
-      ],
-      "follow": "taht",
-      "motions": [],
-      "effects": {
-        "bass_glow": 0.3,
-        "power": {
-          "gain": [
-            0.7,
-            1.4
-          ],
-          "glow": 0.5
-        }
-      },
-      "erase": [
-        [
-          0,
-          0,
-          1672,
-          320
-        ],
-        [
-          0,
-          810,
-          1672,
-          941
-        ],
-        [
-          0,
-          320,
-          535,
-          810
-        ],
-        [
-          645,
-          320,
-          1672,
-          810
-        ]
-      ]
+      }
     },
     {
       "name": "baslik",
