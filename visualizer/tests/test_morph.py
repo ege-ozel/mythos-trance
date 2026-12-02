@@ -60,6 +60,17 @@ class EyeClockTests(unittest.TestCase):
         self.assertEqual(EyeClock([], {"rest": 0.2, "flare": 1.8}).at(30.0), 0.2)
 
 
+    def test_a_breathing_glow_never_lets_the_eyes_go_dull(self):
+        # No sections: the glow sits at 0.6 of itself, breathing down by 0.5 of that.
+        clock = EyeClock([], {"rest": 1.0, "flare": 1.8, "glow": 0.5,
+                              "breath": {"period": 4.0, "depth": 0.5}})
+        for time, level in ((0.0, 1.3), (2.0, 1.15), (4.0, 1.3), (1.0, 1.225)):
+            self.assertAlmostEqual(clock.at(time), level, 6, time)
+
+    def test_the_glow_is_fullest_in_a_section(self):
+        clock = EyeClock(SECTIONS, {"rest": 1.0, "flare": 1.8, "glow": 0.5})
+        self.assertAlmostEqual(clock.at(18.0), 1.5, 6)
+
 class EyeEngineTests(unittest.TestCase):
     def test_the_eyes_go_out_and_flare_and_nothing_else_changes(self):
         face = solid(120, 60, (120, 100, 80))

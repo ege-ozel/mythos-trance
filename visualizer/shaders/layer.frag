@@ -25,6 +25,7 @@ uniform vec4 u_cloth;        // start y, right limit, amplitude, wavelength
 uniform float u_cloth_speed;
 uniform vec2 u_shimmer;      // below y, amount
 uniform bool u_shimmer_pale; // the water is white, not cyan
+uniform float u_windows;     // how much the warm lit windows flicker
 uniform vec3 u_wave;         // tip x, y, amount
 uniform float u_ripple;
 uniform float u_gain;        // dims or lifts what the layer ends up showing
@@ -205,6 +206,13 @@ void main() {
             water = smoothstep(0.55, 0.75, pure.b) * smoothstep(-0.28, -0.16, pure.b - pure.r);
         }
         light *= 1.0 + 2.0 * u_shimmer.y * glint * water * (0.5 + 0.5 * u_gate);
+    }
+    if (u_windows > 0.0) {
+        // Warm, bright light only: each window flickers on its own, like a flame.
+        vec3 pure = colour.rgb / max(colour.a, 0.001);
+        float lit = smoothstep(0.8, 0.95, pure.r) * smoothstep(0.18, 0.35, pure.r - pure.b);
+        float flame = noise(vec3(v_pixel.x / 7.0, v_pixel.y / 7.0, u_time * 1.5));
+        light *= 1.0 + u_windows * (2.0 * flame - 1.0) * lit * (0.5 + 0.5 * u_gate);
     }
     if (u_water != 1.0 && v_pixel.y > u_shimmer.x) {
         light *= mix(1.0, u_water, river(colour.rgb));

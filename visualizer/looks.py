@@ -155,9 +155,19 @@ class EyeClock:
                  morph: MorphClock | None = None):
         self._sections, self._morph = sections, morph
         self._rest, self._flare = config["rest"], config["flare"]
+        # A glow above the painted eyes: 0.6 of it in a break, all of it in a section,
+        # breathing down by `depth` of itself every `period` seconds.
+        self._glow, self._breath = config.get("glow", 0.0), config.get("breath")
 
     def at(self, time: float) -> float:
-        level = self._rest + (1 - self._rest) * liveliness(self._sections, time)
+        live = liveliness(self._sections, time)
+        level = self._rest + (1 - self._rest) * live
+        if self._glow:
+            glow = self._glow * (0.6 + 0.4 * live)
+            if self._breath:
+                turn = 2 * np.pi * time / self._breath["period"]
+                glow *= 1 - self._breath["depth"] * 0.5 * (1 - np.cos(turn))
+            level += glow
         if self._morph:
             level += (self._flare - 1) * self._morph.at(time)[2]
         return level

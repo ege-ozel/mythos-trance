@@ -183,3 +183,10 @@ Eski ayrıntılar: [v1](gecmis/v1-onizleme.md), [v2](gecmis/v2-deneme.md).
 - Katmanlara `erase: [[x0,y0,x1,y1], ...]` (katmanın kendi pikselleri) eklendi. Tengri'de ornamentin alt frizi `[480,815,1185,941]` silindi: friz boncuğun altında kalıyor ve kilim bandıyla çakışıyordu. Geri açmak için `erase` silinir.
 - Tengri ornament efektleri (yıldırımlar gibi): `draw` uç boncukta [838,886], `faint` 0.3 / tekrar 0.5, açılış 2 sn; `flow` 0.2; `power` gain [0.75,1.25], glow 0.3.
 - Diğer tanrılarda da sırayla aynısı yapılacak: başlık + ornament `shield`, frizin `erase` kutusu, ornament efektleri.
+
+## Yerleşim turu: Kayra Han (2026-12-02)
+
+- Başlık + ornament `shield`; alt friz `erase [[490,830,1180,941]]`; ornament efektleri Tengri'deki gibi (uç boncuk [836,889], akış rengi altın).
+- Gözler (not 1): sönüklüğün sebebi boyalı gözlerin gri-mavi olması, ışığın yalnız `06-taht-isikli` geçişinde gelmesiydi. `eyes` artık `glow` alıyor: boyalının üstüne hep eklenen ışık (molada 0.6'sı, bölümde tamamı), `breath: {period, depth}` ile nefes alıyor. Kayra: `rest 1.0, glow 0.45, breath 6 sn / 0.5`.
+- Ada ışığı (not 2, dönme yok): yeni `windows` efekti — katmanın sıcak, parlak pencere ışığını her pencere ayrı alev gibi titretir (gümüş şelaleye ve taşa dokunmaz); `power.windows` ile güçle büyür. Kayra adalar: `windows 0.5`, `power.windows [0.6,1.6]`.
+- Kuyaş'ın gözü/göğüs güneşi ve diğer tanrılar sırayla.

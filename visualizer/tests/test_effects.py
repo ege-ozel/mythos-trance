@@ -102,6 +102,16 @@ class EffectTests(unittest.TestCase):
         self.assertGreater(changed[30:150, 65:95].mean(), 8)
         self.assertEqual(changed[:, 120:].max(), 0)
 
+    def test_windows_flicker_and_leave_stone_and_falls_alone(self):
+        image = solid(320, 180, (110, 70, 55))  # stone
+        image[20:160, 60:100, :3] = (230, 215, 200)  # a waterfall
+        image[40:140, 200:260, :3] = (255, 196, 96)  # lit windows
+        engine = self.engine(grey({"windows": 0.6}, image=image))
+        changed = difference(engine.render(0.0, LOUD), engine.render(1.3, LOUD))
+        self.assertGreater(changed[45:135, 205:255].mean(), 6)
+        self.assertEqual(changed[:, :180].max(), 0)
+        self.assertEqual(changed[:, 280:].max(), 0)
+
     def test_light_wave_travels(self):
         engine = self.engine(grey({"light_wave": {"tip": [0, 90], "amount": 0.18}}))
         a, b = engine.render(0.0, QUIET), engine.render(1.0, QUIET)

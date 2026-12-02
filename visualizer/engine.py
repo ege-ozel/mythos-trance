@@ -18,7 +18,7 @@ _SPARK_TOP = 750 / 941  # sparks stay below this share of the height
 _MOST_PLANETS = 4  # as many as layer.frag holds
 _PLAIN = dict(u_mist=False, u_light=False, u_twinkle=0.0, u_iris=(0, 0, 0, 1), u_blink=0.0,
               u_blink_shape=(0, 0, 1, 1), u_cloth=(0, 0, 0, 1), u_cloth_speed=0.0,
-              u_shimmer=(0, 0), u_shimmer_pale=False, u_wave=(0, 0, 0), u_ripple=0.0, u_hue=0.0, u_halo=False,
+              u_shimmer=(0, 0), u_shimmer_pale=False, u_windows=0.0, u_wave=(0, 0, 0), u_ripple=0.0, u_hue=0.0, u_halo=False,
               u_mix=0.0, u_flow=(0, 0, 0), u_planet_count=0,
               u_water=1.0, u_gain=1.0, u_glow=0.0, u_flow_colour=(0.5, 0.75, 1.0),
               u_draw=(2.0, 1.0), u_tip_colour=(0.75, 0.94, 1.0),
@@ -221,6 +221,8 @@ class Engine:
         if "shimmer" in effects:
             uniforms["u_shimmer"] = (effects["shimmer"]["below_y"], effects["shimmer"]["amount"])
             uniforms["u_shimmer_pale"] = bool(effects["shimmer"].get("pale"))
+        if "windows" in effects:
+            uniforms["u_windows"] = effects["windows"]
         if "light_wave" in effects:
             wave = effects["light_wave"]
             uniforms["u_wave"] = (*wave["tip"], wave["amount"])
@@ -265,6 +267,8 @@ class Engine:
         if "shimmer" in config and "u_shimmer" in uniforms:
             below, amount = uniforms["u_shimmer"]
             uniforms["u_shimmer"] = (below, amount * response(level, config["shimmer"]))
+        if "windows" in config and "u_windows" in uniforms:
+            uniforms["u_windows"] *= response(level, config["windows"])
 
     def _draw_mist(self, layer: Layer) -> None:
         top, bottom = layer.effects["band"]
