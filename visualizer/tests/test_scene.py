@@ -132,6 +132,13 @@ class SceneTests(unittest.TestCase):
         self.assertGreater(shaded[50, 12, 3], 40)
         np.testing.assert_array_equal(shaded[..., :3], plain[..., :3])
 
+    def test_the_bead_circle_gives_its_radius(self):
+        scene, _ = self.load()
+        self.assertIsNone(scene.bead_radius)
+        self.edit(lambda c: c["titles"]["boxes"].append({"circle": [160, 165, 12]}))
+        scene, _ = self.load()
+        self.assertEqual(scene.bead_radius, 12.0)
+
     def test_optional_layers_are_skipped(self):
         (self.folder / "bird.png").unlink()
         (self.folder / "closed.png").unlink()

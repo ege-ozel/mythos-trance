@@ -56,6 +56,7 @@ class Scene:
     motif_height: float = 1.0
     title_shadow: float = 0.0  # how dark the soft shadow around the titles is, 0..1
     band_mask: np.ndarray | None = None  # (H, W) uint8: where the band must not draw
+    bead_radius: float | None = None  # radius of the bead's circle in the titles, if any
 
 
 def load_scene(config_path: Path, layers_dir: Path | None = None) -> Scene:
@@ -108,7 +109,9 @@ def load_scene(config_path: Path, layers_dir: Path | None = None) -> Scene:
         anchors[name] = (anchor["layer"], tuple(anchor["at"]))
 
     titles = extract_titles(cover, config["titles"]["boxes"])
+    circles = [box["circle"][2] for box in config["titles"]["boxes"] if isinstance(box, dict)]
     return Scene(canvas=canvas, layers=layers, titles=titles, band_mask=_band_mask(titles, layers),
+                 bead_radius=float(circles[0]) if circles else None,
                  anchors=anchors, iris_radius=float(config["iris_radius"]),
                  bead=tuple(config["bead"]), spectrum=config["spectrum"],
                  accents=config["accents"], colours=colours,

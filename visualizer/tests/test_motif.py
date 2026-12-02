@@ -172,6 +172,17 @@ class MotifTests(unittest.TestCase):
         np.testing.assert_array_equal(out[920:1040, 700:760], plain[920:1040, 700:760])
         self.assertLess(out[1079, 650, 0], 200)
 
+    def test_the_band_and_its_rings_fit_the_bead_circle(self):
+        wide = Motif(self.features, self.clock, NAMES, (960, 1017), (1920, 1080), (1920, 1080),
+                     bead_radius=112)
+        near = self.frame(25.0, level=0)[0][1007:1028, 960 + 70:960 + 112].astype(int)
+        far = self.frame(25.0, level=0, motif=wide)[0][1007:1028, 960 + 70:960 + 112].astype(int)
+        self.assertGreater(near.max(), 60)
+        self.assertLess(far.max(), 30)
+        # Along the bead's row nothing lights inside the circle's rim.
+        row = self.frame(25.0, level=0, motif=wide)[0][1017, 960:].max(axis=1)
+        self.assertGreaterEqual(np.nonzero(row > 60)[0].min(), 112)
+
     def test_a_silent_track_only_dims(self):
         features = song(10, [])
         motif = Motif(features, ColourClock(features, colour_config()), NAMES, (960, 1017),

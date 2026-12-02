@@ -11,6 +11,7 @@ from visualizer.colours import ColourClock, Section, loud_kicks, smooth
 
 _HALF = 44.0  # half height of the band
 _GAP, _CELL = 54.0, 162.0  # clear space at the bead, width of one motif's cell
+_BEAD = 46.0  # the painted bead's usual radius; the rings sit just outside it
 _LAG = 1.25  # a cell's last line is drawn this many cells after its first begins
 _ABOVE = 102.0  # the band's picture starts this far above the bead
 _DRAW_BARS, _FADE_BARS, _RETRACT_BARS = 4, 1, 8
@@ -93,11 +94,11 @@ MOTIFS = {"ram_horn": _ram_horn, "eye": _eye, "tree": _tree, "wolf_mouth": _wolf
 MOST_MOTIFS = 5  # more would not fit between the bead and the edge
 
 
-def _segments(names: tuple) -> np.ndarray:
+def _segments(names: tuple, gap: float = _GAP) -> np.ndarray:
     """Short pieces of one side: x0, v0, x1, v1, draw order, cell, is a link."""
     out = []
     for cell, motif in enumerate(MOTIFS[name]() for name in names):
-        left = _GAP + _CELL * cell
+        left = gap + _CELL * cell
         middle, right = left + _CELL / 2, left + _CELL
         paths = [[(middle + u * _CELL * 0.42, v) for u, v in path] for path in motif]
         links = [[(middle + _CELL * 0.42, 0), (right - 5, 0), (right, .14), (right + 5, 0),
@@ -124,10 +125,11 @@ class Motif:
 
     def __init__(self, features: AudioFeatures, clock: ColourClock, names: tuple,
                  bead: tuple, canvas: tuple, size: tuple, titles: np.ndarray | None = None,
-                 height: float = 1.0):
+                 height: float = 1.0, bead_radius: float | None = None):
         """`titles`: canvas-sized RGBA lettering, or a plain (H, W) mask, the band leaves untouched.
 
-        `height` flattens the band, for a cover whose title sits low.
+        `height` flattens the band, for a cover whose title sits low. `bead_radius`
+        is the painted bead's radius on the canvas: the rings and the band sit at its rim.
         """
         self._features, self._clock = features, clock
         self._half = _HALF * height
@@ -138,7 +140,9 @@ class Motif:
         self._cy = bead[1] * height / canvas[1]
         self._top = max(int(self._cy - _ABOVE * self._unit), 0)
         self._shape = (height - self._top, width, 3)
-        self._segments = _segments(names)
+        self._bead = _BEAD if bead_radius is None else bead_radius * 1920 / canvas[0]
+        self._gap = _GAP + self._bead - _BEAD
+        self._segments = _segments(names, self._gap)
         self._phase = np.cumsum(0.10 + 0.55 * clock.lively) / features.fps
         kicks = loud_kicks(features)
         self._kicks = np.array([time for time, _ in kicks])
@@ -176,7 +180,7 @@ class Motif:
         first, last = np.searchsorted(self._kicks, (time - _PULSE_LIFE, time), side="right")
         for number in range(first, last):
             age = time - self._kicks[number]
-            front = _GAP + age * _PULSE_SPEED
+            front = self._gap + age * _PULSE_SPEED
             light = (self._strengths[number] * (1 - age / _PULSE_LIFE)
                      * np.exp(-((distance - front) / _PULSE_WIDTH) ** 2))
             pulse += light
@@ -206,7 +210,7 @@ class Motif:
 
         def along(x: np.ndarray) -> np.ndarray:
             """The song's gradient at `x`, from the bead to the tip of the band."""
-            return self._clock.along(index, np.clip((x - _GAP) / span, 0, 1))
+            return self._clock.along(index, np.clip((x - self._gap) / span, 0, 1))
 
         colour = along(distance) * np.where(s[:, 6:7] > 0, _LINK_LIGHT, 1.0)
         wave = 0.5 + 0.5 * np.sin(distance / 55 - phase * 14)
@@ -253,9 +257,10 @@ class Motif:
         presence = min(share * 8, 1.0)
         latest = np.searchsorted(self._kicks, time, side="right") - 1
         outer = self._flashes[latest] if latest >= 0 else colours.main
-        # Both rings stay outside the painted bead (about 46 from its middle).
-        for radius, strength, tone in ((53 + 5 * kick, 0.55 + 0.45 * kick, colours.main),
-                                       (60 + 10 * kick, 0.7 * kick, outer)):
+        # Both rings stay just outside the painted bead.
+        rim = self._bead
+        for radius, strength, tone in ((rim + 7 + 5 * kick, 0.55 + 0.45 * kick, colours.main),
+                                       (rim + 14 + 10 * kick, 0.7 * kick, outer)):
             if strength > 0.03:
                 cv2.circle(layer, point(0, 0), int(round(radius * unit * 16)),
                            (tone * strength * presence).tolist(), thick(2), cv2.LINE_AA, 4)
