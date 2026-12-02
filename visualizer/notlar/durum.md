@@ -242,3 +242,4 @@ Eski ayrıntılar: [v1](gecmis/v1-onizleme.md), [v2](gecmis/v2-deneme.md).
 - Tüm friz istekleri tek ChatGPT konuşmasında: "Generate Erlik Frieze" (chatgpt.com/c/6b1034a4-cd78-83eb-a36c-e4771bf0db47).
 - İstek kalıbı: kapaktaki frizin kırpılmış hali referans, 1536x1024, tam simetrik, ortada madalyon, düz siyah zemin (parlayan friz) — yazı, zemin, duman yok.
 - Erlik: `art/katmanlar/erlik/08-friz.png`, ornament-friz katmanı scale 0.49, origin [767,496] (madalyon), target [834,877]; kapağa Canny uyumu ile bulundu. Kollar eskisinden kısa, kullanıcı beğendi.
+- Tengri isteği aynı konuşmaya gönderildi (gümüş/mor, ortada nazar madalyonu, yeşil #00FF00 zemin), ama ChatGPT günlük görsel hakkı bitti ("wait for more tomorrow"). Yarın aynı mesajı yeniden dene. Referans: kapak 1.1.1Tengri.png, kırpım y 830-941, x 280-1392.
