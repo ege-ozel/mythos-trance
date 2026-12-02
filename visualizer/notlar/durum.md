@@ -232,3 +232,4 @@ Eski ayrıntılar: [v1](gecmis/v1-onizleme.md), [v2](gecmis/v2-deneme.md).
 - Üst MYTHOS TRANCE silik çıkıyordu: başlık kesimi harflerin koyu bevel kenarlarını gökyüzü sayıp atıyordu. Yeni bölge biçimi `{"box": [...], "halo": 5}` harflerin 5 px çevresini kapaktan olduğu gibi alıyor; tüm üst kutulara verildi.
 - Halo yumuşatıldı (içi dolu, dışa doğru solar); sert kenar koyu leke bırakıyordu.
 - Yel Ana: figür 0.88'e küçüldü, target [828,470], normal blend + gölge 0.6 (fırtına şeffaf elbiseden sızmasın); ram_horn/swirl/spiral sembolleri kalktı; üst kutu y1=92 (S'nin altındaki bulut kıvrımı yazıya karışıyordu); boncuk [836,872] r43; başlık/ornament ortak düzen.
+- Mergen: figür katmanı kapağa göre 126 px yukarıdaydı; scale 1.04, target [836,1067]. ram_horn/swirl kalktı; boncuk [831,888] r44; başlık/ornament ortak düzen.
