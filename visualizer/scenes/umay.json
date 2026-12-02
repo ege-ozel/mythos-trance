@@ -309,16 +309,16 @@
       "key": "black",
       "tint": 0.0,
       "blend": "normal",
-      "scale": 1.0,
+      "scale": 0.52,
       "motions": [],
       "effects": {},
       "origin": [
-        836,
-        470
+        844,
+        675
       ],
       "target": [
-        836,
-        470
+        822,
+        791
       ],
       "shield": true,
       "shadow": 0.5

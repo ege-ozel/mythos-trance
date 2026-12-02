@@ -222,3 +222,7 @@ Eski ayrıntılar: [v1](gecmis/v1-onizleme.md), [v2](gecmis/v2-deneme.md).
 - Boncuk madalyonun merkezine çekildi: `bead [833,875]`, daire r=42 (önce 20 px aşağıdaydı). Kapaklarda Hough ile kaba kontrol: Tengri/Kayra/Ülgen/Kuyaş ≤5 px; Ay Ata, Yel Ana, Mergen, Tulpar sıraları gelince gözle bakılacak.
 - Başlık `normal` + `shadow 0.5` (beyaz kanat/elbise üstünde beyaz yazı); nefes ve renk kayması kapalı; `shield`; friz `erase [[475,805,1198,941]]`; ornament efektleri (soluk mavi akış).
 - Aya binen koçboynuzu ve karşısındaki girdap sembolleri kaldırıldı.
+
+## Yazı boyutları (2026-12-02)
+
+- ChatGPT Erlik, Umay ve Ay Ata'nın isim yazısını kapaktakinden çok büyük ve yüksek çizmişti. Kapağa şablon eşleştirmeyle (ölçek taraması) oturtuldu: Erlik `scale 0.72` (origin [847,730] → target [850,772]), Umay `0.52` ([844,675] → [822,791]), Ay Ata `0.54` ([838,634] → [814,788]). Kuyaş, Yel Ana, Mergen, Tulpar zaten kapaktaki boyutta.

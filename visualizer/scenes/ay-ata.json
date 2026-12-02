@@ -327,7 +327,7 @@
       "key": "black",
       "tint": 1.0,
       "blend": "screen",
-      "scale": 1.0,
+      "scale": 0.54,
       "motions": [
         {
           "kind": "breathe",
@@ -339,12 +339,12 @@
         "bass_glow": 0.25
       },
       "origin": [
-        836,
-        470
+        838,
+        634
       ],
       "target": [
-        836,
-        470
+        814,
+        788
       ]
     },
     {
