@@ -95,50 +95,6 @@
       "items": [
         {
           "at": [
-            518,
-            151
-          ],
-          "radius": 40,
-          "shape": "ram_horn",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 32,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 11.0,
-              "phase": 0.0
-            }
-          ]
-        },
-        {
-          "at": [
-            1154,
-            151
-          ],
-          "radius": 40,
-          "shape": "swirl",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": -32,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 11.6,
-              "phase": 0.37
-            }
-          ]
-        },
-        {
-          "at": [
             318,
             311
           ],
@@ -351,19 +307,11 @@
       "name": "baslik",
       "file": "07-baslik.png",
       "key": "black",
-      "tint": 1.0,
-      "blend": "screen",
+      "tint": 0.0,
+      "blend": "normal",
       "scale": 1.0,
-      "motions": [
-        {
-          "kind": "breathe",
-          "amount": 0.012,
-          "period": 11
-        }
-      ],
-      "effects": {
-        "bass_glow": 0.25
-      },
+      "motions": [],
+      "effects": {},
       "origin": [
         836,
         470
@@ -371,24 +319,60 @@
       "target": [
         836,
         470
-      ]
+      ],
+      "shield": true,
+      "shadow": 0.5
     },
     {
       "name": "ornament",
       "file": "08-ornament.png",
       "key": "black",
-      "tint": 1.0,
+      "tint": 0.0,
       "blend": "screen",
       "scale": 1.0,
-      "motions": [
-        {
-          "kind": "breathe",
-          "amount": 0.012,
-          "period": 11
-        }
-      ],
+      "motions": [],
       "effects": {
-        "bass_glow": 0.25
+        "draw": {
+          "tip": [
+            833,
+            875
+          ],
+          "every_bars": 16,
+          "draw_bars": 4,
+          "faint": 0.3,
+          "faint_repeat": 0.5,
+          "opening": {
+            "seconds": 2.0,
+            "faint": 0.5
+          },
+          "entry": {
+            "bars": 2,
+            "faint": 0.6
+          }
+        },
+        "flow": {
+          "tip": [
+            833,
+            875
+          ],
+          "amount": 0.2,
+          "colour": [
+            220,
+            225,
+            255
+          ]
+        },
+        "power": {
+          "gain": [
+            0.75,
+            1.25
+          ],
+          "glow": 0.3,
+          "flow": [
+            0.3,
+            1.2
+          ]
+        }
       },
       "origin": [
         836,
@@ -397,6 +381,15 @@
       "target": [
         836,
         470
+      ],
+      "shield": true,
+      "erase": [
+        [
+          475,
+          805,
+          1198,
+          941
+        ]
       ]
     }
   ],
@@ -411,9 +404,9 @@
       ],
       {
         "circle": [
-          836,
-          895,
-          44
+          833,
+          875,
+          42
         ]
       }
     ]
@@ -436,8 +429,8 @@
   },
   "iris_radius": 62,
   "bead": [
-    836,
-    895
+    833,
+    875
   ],
   "spectrum": {
     "inner": 0,

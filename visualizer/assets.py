@@ -65,12 +65,11 @@ def _key_green(rgb: np.ndarray, name: str) -> np.ndarray:
     # Pull the matte in by a hair so no screen-coloured rim survives.
     choked = cv2.GaussianBlur(cv2.erode(alpha, np.ones((3, 3))), (3, 3), 0)
     alpha = np.minimum(alpha, choked)
-    # What is left after removing the screen's share is the premultiplied colour.
-    if warm:  # remove only the screen that is really there, then fade with the matte
-        colour = np.clip(rgb - (1.0 - painted)[..., None] * background, 0, 255)
-        colour *= (alpha / np.maximum(painted, 1e-3))[..., None]
-    else:
-        colour = np.clip(rgb - (1.0 - alpha)[..., None] * background, 0, 255)
+    # Remove only the screen that is really there, then fade with the matte. Taking the
+    # choked matte's share instead would strip all green from thin lines and turn grey
+    # twigs pink.
+    colour = np.clip(rgb - (1.0 - painted)[..., None] * background, 0, 255)
+    colour *= (alpha / np.maximum(painted, 1e-3))[..., None]
     red, green, blue = colour[..., 0], colour[..., 1], colour[..., 2]
     near_edge = cv2.erode(alpha, np.ones((5, 5))) < 0.99
     strongest = np.maximum(red, blue)

@@ -215,3 +215,10 @@ Eski ayrıntılar: [v1](gecmis/v1-onizleme.md), [v2](gecmis/v2-deneme.md).
 - Erlik'in WAV'ı yok; kareler Tengri sesiyle.
 - Düzeltme: taht resmindeki yüz kapağa göre (+6, -30) kaymış; göz ışığı ayrı parça `isik-goz` (kutu [785,225,890,268], `target` [842,911]). Boncuk madalyonun merkezine çekildi: `bead [836,883]`, daire r=50 (önce 12 px aşağıdan kesiyordu).
 - Kilim bandının boncuk halkaları ve başlangıcı artık sahnedeki boncuk dairesinin yarıçapına göre (`Scene.bead_radius` → `Motif(bead_radius=)`); önce sabit 46'ya göreydi, Erlik'in büyük madalyonunda halka içeride kalıyordu.
+
+## Yerleşim turu: Umay (2026-12-02)
+
+- Mor-pembe saçaklar: yeşil perde temizliği ince çizgilerde (dal, yaprak, düş kapanı) perdenin payını boğulmuş matla fazla sayıp yeşili sıfırlıyordu. Artık her renkte altındaki gibi "gerçekte orada olan perde payı" çıkarılıyor (`_key_green`). Bütün yeşil katmanlarda pembe oran azaldı ya da aynı kaldı; Umay ağaçlar %10.6 → %0.3, Tengri şaman %3.6 → %1.8.
+- Boncuk madalyonun merkezine çekildi: `bead [833,875]`, daire r=42 (önce 20 px aşağıdaydı). Kapaklarda Hough ile kaba kontrol: Tengri/Kayra/Ülgen/Kuyaş ≤5 px; Ay Ata, Yel Ana, Mergen, Tulpar sıraları gelince gözle bakılacak.
+- Başlık `normal` + `shadow 0.5` (beyaz kanat/elbise üstünde beyaz yazı); nefes ve renk kayması kapalı; `shield`; friz `erase [[475,805,1198,941]]`; ornament efektleri (soluk mavi akış).
+- Aya binen koçboynuzu ve karşısındaki girdap sembolleri kaldırıldı.

@@ -61,6 +61,18 @@ class LayerKeyTests(unittest.TestCase):
         self.assertGreater((green / red).min(), 0.75)
         self.assertTrue(np.all(green <= np.maximum(red, blue) + 1))
 
+    def test_thin_grey_branches_stay_grey_instead_of_turning_pink(self):
+        image = Image.new("RGB", (100, 100), SCREEN)
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((10, 70, 90, 90), fill=(95, 98, 110))  # cool grey trunk
+        for x in range(14, 86, 9):  # twigs too thin to borrow a colour from inside
+            draw.line((x, 70, x + 6, 10), fill=(95, 98, 110), width=2)
+        a = load_layer(self.save("dal.png", image.filter(ImageFilter.GaussianBlur(0.8))), "green")
+        visible = a[a[..., 3] > 80].astype(float)
+        red, green, blue = visible[:, 0], visible[:, 1], visible[:, 2]
+        self.assertGreater((green / np.maximum(red, blue)).min(), 0.7)
+        self.assertTrue(np.all(green <= np.maximum(red, blue) + 1))
+
     def test_thin_shapes_survive(self):
         image = Image.new("RGB", (100, 100), SCREEN)
         ImageDraw.Draw(image).rectangle((20, 48, 80, 53), fill=(70, 40, 140))  # a thin fringe
