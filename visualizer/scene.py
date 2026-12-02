@@ -7,7 +7,7 @@ import cv2
 import numpy as np
 from PIL import Image
 
-from visualizer.assets import extract_symbols, extract_titles, load_layer,\
+from visualizer.assets import add_shadow, extract_symbols, extract_titles, load_layer,\
     inbetweens, load_looks, split_islands, split_sprites
 from visualizer.colours import STATES
 from visualizer.motif import MOST_MOTIFS, MOTIFS
@@ -186,7 +186,8 @@ def _layers(entry: dict, folder: Path, cover: np.ndarray, config_name: str) -> l
         return []
     looks = entry.get("looks")
     if looks is None:
-        image = _erased(load_layer(path, need("key")), entry.get("erase", ()))
+        image = add_shadow(_erased(load_layer(path, need("key")), entry.get("erase", ())),
+                           float(entry.get("shadow", 0.0)))
     else:
         if kind != "image" or need("key") != "black" or "closed" in entry:
             raise ValueError(f"{config_name}: layer '{name}': looks need a plain image "

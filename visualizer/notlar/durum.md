@@ -196,3 +196,13 @@ Eski ayrıntılar: [v1](gecmis/v1-onizleme.md), [v2](gecmis/v2-deneme.md).
 - Başlık + ornament `shield`; alt friz `erase [[470,815,1200,941]]`; ornament efektleri (uç boncuk [836,881], altın akış).
 - Gözler Kayra'daki gibi: `rest 1.0, glow 0.45, breath 6 sn / 0.5`.
 - Not: Ü'nün noktaları parlak tahtın önünde biraz kayboluyor; gerekirse başlığa hafif gölge (titles.shadow gibi) düşünülebilir.
+
+## Yerleşim turu: Kuyaş (2026-12-02)
+
+- Yeni katman ayarı `shadow`: yazı kapaktaki gibi yumuşak koyu kenar alır (yalnız `blend: normal` ile karartır).
+- Kuyaş figürü `blend: normal`: ışınların önünde katı duruyor, "KUYAŞ" artık okunuyor. Başlık `normal`, `shadow 0.35` (0.85 altın cüppeyi zeytin rengine koyulaştırıyordu).
+- Başlık/ornament: `breathe` hareketi ve renk kayması kaldırıldı (yazı sabit durmalı); `shield`; friz `erase [[335,820,1335,941]]`; ornament efektleri.
+- Gözler: `eyes` [814,280]/[844,280], `rest 1, glow 0.45, breath 6/0.5`.
+- Göğüs güneşi (kalp atışı): göz çapası göğse [826,382] taşındı; `iris_radius 45`, `kick_glow 0.8`, `ring_opacity 0.5`, `ring_speed 700`, `ring_reach 380` → her vuruşta göğüsten halka yayılır.
+- Semboller: karanlık güneşlerin üstüne düşen yıldız ve güneş kaldırıldı; koçboynuzu [392,150], girdap [1280,150].
+- Not: kilim bandının koyulaştırdığı yerde cüppe zeytin tonlu görünüyor.

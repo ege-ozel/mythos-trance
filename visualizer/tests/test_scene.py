@@ -122,6 +122,16 @@ class SceneTests(unittest.TestCase):
         self.assertEqual(image[30:, 40:].max(), 0)
         self.assertGreater(image[50, 30, 3], 0)
 
+    def test_a_shadow_darkens_around_a_painting(self):
+        scene, _ = self.load()
+        plain = self.layer(scene, "glow").images[0]
+        self.assertEqual(plain[50, 12, 3], 0)  # beside the disc
+        self.edit(lambda c: c["layers"][2].update(shadow=0.8))
+        scene, _ = self.load()
+        shaded = self.layer(scene, "glow").images[0]
+        self.assertGreater(shaded[50, 12, 3], 40)
+        np.testing.assert_array_equal(shaded[..., :3], plain[..., :3])
+
     def test_optional_layers_are_skipped(self):
         (self.folder / "bird.png").unlink()
         (self.folder / "closed.png").unlink()

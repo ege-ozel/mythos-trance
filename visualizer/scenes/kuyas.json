@@ -96,8 +96,8 @@
       "items": [
         {
           "at": [
-            518,
-            151
+            392,
+            150
           ],
           "radius": 40,
           "shape": "ram_horn",
@@ -118,8 +118,8 @@
         },
         {
           "at": [
-            1154,
-            151
+            1280,
+            150
           ],
           "radius": 40,
           "shape": "swirl",
@@ -225,50 +225,6 @@
               "phase": 0.85
             }
           ]
-        },
-        {
-          "at": [
-            217,
-            188
-          ],
-          "radius": 25,
-          "shape": "star",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 36,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 14.6,
-              "phase": 0.22
-            }
-          ]
-        },
-        {
-          "at": [
-            1455,
-            188
-          ],
-          "radius": 25,
-          "shape": "sun",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": -40,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 15.2,
-              "phase": 0.59
-            }
-          ]
         }
       ]
     },
@@ -303,8 +259,8 @@
       "name": "kuyas",
       "file": "05-kuyas.png",
       "key": "black",
-      "tint": 1.0,
-      "blend": "screen",
+      "tint": 0.0,
+      "blend": "normal",
       "scale": 1.0,
       "motions": [
         {
@@ -314,7 +270,30 @@
         }
       ],
       "effects": {
-        "bass_glow": 0.25
+        "bass_glow": 0.25,
+        "eyes": {
+          "at": [
+            [
+              814,
+              280
+            ],
+            [
+              844,
+              280
+            ]
+          ],
+          "radius": [
+            7,
+            5
+          ],
+          "rest": 1.0,
+          "flare": 1.6,
+          "glow": 0.45,
+          "breath": {
+            "period": 6.0,
+            "depth": 0.5
+          }
+        }
       },
       "origin": [
         836,
@@ -329,19 +308,11 @@
       "name": "baslik",
       "file": "06-baslik.png",
       "key": "black",
-      "tint": 1.0,
-      "blend": "screen",
+      "tint": 0.0,
+      "blend": "normal",
       "scale": 1.0,
-      "motions": [
-        {
-          "kind": "breathe",
-          "amount": 0.012,
-          "period": 11
-        }
-      ],
-      "effects": {
-        "bass_glow": 0.25
-      },
+      "motions": [],
+      "effects": {},
       "origin": [
         836,
         470
@@ -349,24 +320,60 @@
       "target": [
         836,
         470
-      ]
+      ],
+      "shadow": 0.35,
+      "shield": true
     },
     {
       "name": "ornament",
       "file": "07-ornament.png",
       "key": "black",
-      "tint": 1.0,
+      "tint": 0.0,
       "blend": "screen",
       "scale": 1.0,
-      "motions": [
-        {
-          "kind": "breathe",
-          "amount": 0.012,
-          "period": 11
-        }
-      ],
+      "motions": [],
       "effects": {
-        "bass_glow": 0.25
+        "draw": {
+          "tip": [
+            836,
+            885
+          ],
+          "every_bars": 16,
+          "draw_bars": 4,
+          "faint": 0.3,
+          "faint_repeat": 0.5,
+          "opening": {
+            "seconds": 2.0,
+            "faint": 0.5
+          },
+          "entry": {
+            "bars": 2,
+            "faint": 0.6
+          }
+        },
+        "flow": {
+          "tip": [
+            836,
+            885
+          ],
+          "amount": 0.2,
+          "colour": [
+            255,
+            214,
+            140
+          ]
+        },
+        "power": {
+          "gain": [
+            0.75,
+            1.25
+          ],
+          "glow": 0.3,
+          "flow": [
+            0.3,
+            1.2
+          ]
+        }
       },
       "origin": [
         836,
@@ -375,6 +382,15 @@
       "target": [
         836,
         470
+      ],
+      "shield": true,
+      "erase": [
+        [
+          335,
+          820,
+          1335,
+          941
+        ]
       ]
     }
   ],
@@ -392,21 +408,21 @@
   },
   "anchors": {
     "eye": {
-      "layer": "ornament",
+      "layer": "kuyas",
       "at": [
-        836,
-        290
+        826,
+        382
       ]
     },
     "staff": {
-      "layer": "ornament",
+      "layer": "kuyas",
       "at": [
-        836,
-        150
+        826,
+        382
       ]
     }
   },
-  "iris_radius": 62,
+  "iris_radius": 45,
   "bead": [
     836,
     885
@@ -417,10 +433,10 @@
     "half_height": 30
   },
   "accents": {
-    "kick_glow": 0.45,
-    "ring_speed": 900,
-    "ring_reach": 520,
-    "ring_opacity": 0.0,
+    "kick_glow": 0.8,
+    "ring_speed": 700,
+    "ring_reach": 380,
+    "ring_opacity": 0.5,
     "staff_glow": 0.0,
     "sparks": 0.0
   },
