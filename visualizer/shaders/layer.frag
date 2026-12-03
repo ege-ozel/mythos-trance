@@ -33,6 +33,7 @@ uniform float u_water;       // gain of the bright water while it takes its turn
 uniform sampler2D u_order;   // r when a pixel is drawn, g vein, b halo
 uniform vec2 u_draw;         // progress (past 1.1 whole), brightness of the undrawn
 uniform vec3 u_tip_colour;   // the light at the tip of a stroke being drawn
+uniform float u_tip;         // how lit that tip is: out where the stroke has stopped
 uniform vec3 u_flow;        // tip x, y, amount
 uniform vec3 u_flow_colour;  // what the streams add where the layer is already bright
 uniform float u_glow;        // a halo of the layer's own light around it
@@ -267,7 +268,7 @@ void main() {
         if (u_draw.x > 0.0) {
             // The light at the tip of each stroke.
             float front = (u_draw.x - order.r - 0.012) / 0.018;
-            float tip = exp(-front * front) * min(order.g + order.b, 1.0);
+            float tip = u_tip * exp(-front * front) * min(order.g + order.b, 1.0);
             light = mix(light, u_tip_colour, tip);
         }
     }

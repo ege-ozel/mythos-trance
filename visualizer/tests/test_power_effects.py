@@ -40,6 +40,28 @@ class PowerEngineTests(unittest.TestCase):
         self.assertGreater(full, 1.3 * painted)
         self.assertLess(full, 1.6 * painted)
 
+    def test_a_light_layer_shows_nothing_at_no_power(self):
+        for blend in ("screen", "add"):
+            engine = self.engine(Layer("art", "image", [solid(320, 180, (100, 100, 100))],
+                                       target=(0, 0), blend=blend,
+                                       effects={"power": {"gain": [0.5, 1.6]}}))
+            self.assertLess(self.shown(engine, 0.0)[FLAT].mean(), 1, blend)
+            self.assertGreater(self.shown(engine, 0.1)[FLAT].mean(), 10, blend)
+
+    def test_a_painted_layer_never_goes_dark_with_the_power(self):
+        engine = self.engine(Layer("art", "image", [solid(320, 180, (100, 100, 100))],
+                                   target=(0, 0), effects={"power": {"gain": [0.5, 1.6]}}))
+        self.assertGreater(self.shown(engine, 0.0)[FLAT].mean(), 40)
+
+    def test_a_layer_that_appears_is_invisible_at_first_and_whole_at_the_end(self):
+        engine = self.engine(Layer("art", "image", [solid(320, 180, (100, 100, 100))],
+                                   target=(0, 0), effects={"appear": {"bars": 8}}))
+        whole = self.shown(engine)[FLAT].mean()
+        self.assertLess(self.shown(engine, appear={"art": 0.0})[FLAT].mean(), 2)
+        half = self.shown(engine, appear={"art": 0.5})[FLAT].mean()
+        self.assertAlmostEqual(half, whole / 2, delta=3)
+        self.assertAlmostEqual(self.shown(engine, appear={"art": 1.0})[FLAT].mean(), whole, delta=1)
+
     def test_a_layer_without_the_effect_ignores_the_level(self):
         engine = self.engine(grey({}))
         np.testing.assert_array_equal(self.shown(engine, 0.0), self.shown(engine))

@@ -161,10 +161,17 @@ def _layers(entry: dict, folder: Path, cover: np.ndarray, config_name: str) -> l
             except ValueError as error:
                 raise ValueError(f"{config_name}: layer '{name}': {error}") from None
             half = (sprite.shape[1] // 2, sprite.shape[0] // 2)
+            effects = {"halo": True}
+            if "fades" in entry:  # each symbol a little after the one before
+                fades = dict(entry["fades"])
+                fades["offset_bars"] = (number - 1) * fades.pop("stagger_bars", 0)
+                effects["fades"] = fades
+            if "travel" in item:  # leaves its place for a point on another layer
+                effects["travel"] = item["travel"]
             out.append(Layer(f"{name}-{number}", "image", [sprite], origin=half, pivot=half,
                              target=tuple(item["at"]), blend="add", scale=scale,
                              opacity=float(entry.get("opacity", 1.0)),
-                             motions=item.get("motions", []), effects={"halo": True}))
+                             motions=item.get("motions", []), effects=effects))
         return out
 
     if entry.get("extract") == "symbols":

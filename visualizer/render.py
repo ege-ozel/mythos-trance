@@ -17,12 +17,153 @@ from PIL import Image
 
 from visualizer.assets import load_layer
 from visualizer.audio import AudioFeatures, analyze_file
-from visualizer.colours import ColourClock, find_sections
+from visualizer.colours import ColourClock, find_sections, smooth
 from visualizer.engine import Engine
 from visualizer.looks import EyeClock, LookClock, MorphClock, TurnClock
 from visualizer.motif import Motif
-from visualizer.motion import blink_closure, flight_at, flights, surges
+from visualizer.motion import blink_closure, flight_at, flights, frenzies, loudest, surges
 from visualizer.power import PowerClock, peak
+from visualizer.veins import _SPAN
+
+_TIP = (191, 240, 255)  # the light at a stroke's tip, when the drawing has no colours
+_STALL = 0.25  # seconds over which a stroke must move for its tip to stay lit
+
+
+def _unveils(strength, layer, at: float) -> bool:
+    """Is the layer opened by the bar now: through the intro, when it asks to be."""
+    return bool(layer.effects["power"].get("unveil")) and strength.in_intro(at)
+
+
+def _unveiled(strength, layer, at: float) -> float:
+    unveil = layer.effects["power"]["unveil"]
+    return strength.unveiled(at, unveil.get("bars") if isinstance(unveil, dict) else None)
+
+
+def _wake(strength, layer, at: float):
+    return None if _unveils(strength, layer, at) else layer.effects["power"].get("wake")
+
+
+def _opened(strength, layer, at: float) -> tuple:
+    """(how much is drawn now, how much a moment ago)."""
+    if _unveils(strength, layer, at):
+        return _unveiled(strength, layer, at), _unveiled(strength, layer, at - _STALL)
+    wake = layer.effects["power"]["wake"]
+    return strength.drawn(at, wake), strength.drawn(max(at - _STALL, 0.0), wake)
+
+
+def _tip_light(before: float, now: float) -> float:
+    """The tip shines while the stroke moves and goes out where it stops."""
+    return float(min(max((now - before) / 0.005, 0.0), 1.0))
+
+
+def _yields(config: dict, draw, sections, frames: int, fps: int) -> np.ndarray:
+    """Per frame, how much of a layer that gives way to a drawn layer is shown (0..1).
+
+    While the drawn layer is whole in a section it goes out over `out_seconds`; when the
+    drawing pales away it comes back over `in_seconds`. `pattern` (default [true]) says,
+    drawing by drawing in turn, whether it gives way; with `hold`, between two drawings that
+    both do it stays out.
+    """
+    pattern, hold = config.get("pattern", [True]), config.get("hold", False)
+    starts = [start for start, *_ in draw._drawings]
+    times = np.arange(frames) / fps
+    lit = np.zeros(frames)
+    for index, at in enumerate(times):
+        progress, level = draw.at(at)[:2]
+        shown_now = 1.0 if progress >= _SPAN else (level if progress < 0 else progress / _SPAN)
+        number = int(np.searchsorted(starts, at, side="right")) - 1  # the latest drawing begun
+        if progress < 0:  # paling before the next drawing
+            gives = pattern[number % len(pattern)] if number >= 0 else False
+            if hold and gives and pattern[(number + 1) % len(pattern)]:
+                shown_now = 1.0
+            elif not gives:
+                shown_now = 0.0
+        elif number >= 0 and not pattern[number % len(pattern)]:
+            shown_now = 0.0
+        elif (hold and number >= 1 and pattern[(number - 1) % len(pattern)]
+              and progress < _SPAN):
+            shown_now = 1.0  # out since the drawing before: stays out while this one runs
+        lit[index] = shown_now
+    inside = np.zeros(frames)
+    for section in sections:  # in over the bar before a section, out over the bar after
+        inside = np.maximum(inside, smooth((times - section.start) / section.bar + 1)
+                            * smooth((section.end - times) / section.bar + 1))
+    want = 1.0 - lit * inside
+    out_step, in_step = 1.0 / (config["out_seconds"] * fps), 1.0 / (config["in_seconds"] * fps)
+    shown, now = np.empty(frames), 1.0
+    for index in range(frames):
+        now = max(now - out_step, want[index]) if want[index] < now else min(now + in_step, want[index])
+        shown[index] = now
+    return shown
+
+
+def _appeared(strength, appear: dict, at: float) -> float:
+    """How far a layer has come out of nothing: from the first sound, or `after_bars` later."""
+    after = appear.get("after_bars")
+    if after is None:
+        return strength.unveiled(at, appear["bars"])
+    start = strength.begun + after * strength.bar
+    return float(np.clip((at - start) / (appear["bars"] * strength.bar), 0.0, 1.0))
+
+
+def _swelled(swell: dict, sections: list, at: float) -> float:
+    """0..1: grown over `up_bars` as each section comes in, back over `down_bars`.
+
+    With `every_bars` it grows again every so many bars of the section and stays grown
+    until `hold_bars` from the start of each turn.
+    """
+    if "every_bars" in swell:
+        for section in sections:
+            bar = section.bar
+            up, hold = swell.get("up_bars", 0.5) * bar, swell["hold_bars"] * bar
+            down = swell.get("down_bars", 1) * bar
+            since = at - section.start
+            if 0.0 <= since and at < section.end + hold + down:
+                place = since % (swell["every_bars"] * bar)
+                if place < up:
+                    return float(smooth(place / up))
+                if place < hold:
+                    return 1.0
+                if place < hold + down:
+                    return 1.0 - float(smooth((place - hold) / down))
+        return 0.0
+    level = 0.0
+    for section in sections:
+        up, down = swell.get("up_bars", 0.5) * section.bar, swell.get("down_bars", 2) * section.bar
+        since = at - section.start
+        if 0.0 <= since < up + down:
+            level = max(level, float(smooth(since / up)) if since < up
+                        else 1.0 - float(smooth((since - up) / down)))
+    return level
+
+
+def _travel(travel: dict, top, at: float) -> tuple:
+    """(how far along, flash) of a layer leaving when the loudest section ends."""
+    span = travel.get("bars", 2) * top.bar
+    since = at - top.end
+    share = float(smooth(since / span))
+    landed = since - span
+    flash = travel.get("flash", 3.0) * float(np.exp(-(landed / 0.3) ** 2))
+    return share, flash + travel.get("glow", 0.5) * share
+
+
+def _faded(fades: dict, strength, at: float) -> float:
+    """Shown, then gone and back now and then: out over `out_bars`, back over `in_bars`."""
+    bar = strength.bar
+    every = fades["every_bars"] * bar
+    out, gone, back = (fades.get(key, default) * bar for key, default in
+                       (("out_bars", 2), ("hidden_bars", 2), ("in_bars", 4)))
+    since = at - strength.begun - fades.get("offset_bars", 0) * bar
+    if since < 0:
+        return 1.0
+    place = since % every - (every - out - gone - back)
+    if place < 0:
+        return 1.0
+    if place < out:
+        return 1.0 - place / out
+    if place < out + gone:
+        return 0.0
+    return min((place - out - gone) / back, 1.0)
 from visualizer.scene import load_scene
 from visualizer.veins import DrawClock
 
@@ -48,6 +189,8 @@ def iter_frames(engine, features: AudioFeatures, start: int, count: int) -> Iter
                           scene.motif_height, scene.bead_radius)
     sections = clock.sections if clock else find_sections(features)
     surge = surges(sections, features.frames, features.fps)
+    frenzy = frenzies(sections, features)
+    top = loudest(sections, features)
     layers = scene.layers if scene else ()
     looks = {layer.name: (LookClock if "variants" in layer.looks else MorphClock)(
                  sections, layer.looks)
@@ -63,11 +206,21 @@ def iter_frames(engine, features: AudioFeatures, start: int, count: int) -> Iter
     turns = {layer.name: TurnClock(sections, layer.effects["turns"])
              for layer in layers if "turns" in layer.effects}
     powered = [layer for layer in layers if "power" in layer.effects]
-    strength = PowerClock(features, sections) if powered else None
+    appearing = [layer for layer in layers if "appear" in layer.effects]
+    fading = [layer for layer in layers if "fades" in layer.effects]
+    swelling = [layer for layer in layers if "swell" in layer.effects]
+    travelling = [layer for layer in layers if "travel" in layer.effects] if top else []
+    # "yields": shown less while another layer's drawing is whole; "through" shows the rest.
+    yielding = {layer.name: (_yields(layer.effects["yields"], draws[layer.effects["yields"]["to"]],
+                                     sections, features.frames, features.fps),
+                             layer.effects["yields"].get("low", 0.0),
+                             layer.effects["yields"].get("through", False))
+                for layer in layers if "yields" in layer.effects}
+    strength = PowerClock(features, sections) if powered or appearing or fading else None
     for index in range(start, start + count):
         at = index / features.fps
         outro = min(max((at - (duration - _OUTRO_SECONDS)) / _OUTRO_SECONDS, 0.0), 1.0)
-        heard = replace(features.at(index), surge=float(surge[index]))
+        heard = replace(features.at(index), surge=float(surge[index]), frenzy=float(frenzy[index]))
         shown = dict(looks={name: look.at(at) for name, look in looks.items()},
                      eyes={name: shine.at(at) for name, shine in eyes.items()},
                      draws={name: draw.at(at) for name, draw in draws.items()},
@@ -76,8 +229,41 @@ def iter_frames(engine, features: AudioFeatures, start: int, count: int) -> Iter
             level = strength.at(at)
             for layer in powered:
                 _at_its_strongest(layer, peak(level), shown)
-            shown.update(power={layer.name: level for layer in powered},
-                         pulses=strength.pulses(at))
+            for layer in powered:  # a waking layer is drawn out of nothing
+                wake = layer.effects["power"].get("wake")
+                if wake is not None and layer.name in shown["draws"]:
+                    part, before = _opened(strength, layer, at)
+                    if part < 1.0:
+                        colour = (draws[layer.name].at(at)[2:] or (_TIP,))[0]
+                        shown["draws"][layer.name] = (part * _SPAN, 0.0, colour,
+                                                      _tip_light(before, part))
+                    elif _unveils(strength, layer, at):  # opened: whole until the entry
+                        shown["draws"][layer.name] = (2.0, 1.0)
+            shown.update(power={layer.name: strength.for_layer(
+                                    at, _wake(strength, layer, at),
+                                    layer.effects["power"].get("keep", 0.0))
+                                for layer in powered},
+                         pulses=strength.pulses(at),
+                         appear={layer.name: float(smooth(_appeared(  # out of nothing
+                                     strength, layer.effects["appear"], at)))
+                                 for layer in appearing})
+            for layer in fading:
+                if layer in travelling and at >= top.start:
+                    continue  # on its way, and then for good, it stays in sight
+                shown["appear"][layer.name] = (shown["appear"].get(layer.name, 1.0)
+                                               * float(smooth(_faded(layer.effects["fades"],
+                                                                     strength, at))))
+        if yielding:
+            shown.setdefault("appear", {})
+            for name, (share, low, through) in yielding.items():
+                part = share[index] if not through else 1.0 - share[index]
+                shown["appear"][name] = shown["appear"].get(name, 1.0) * (low + (1.0 - low) * part)
+        if swelling:
+            shown["swell"] = {layer.name: _swelled(layer.effects["swell"], sections, at)
+                              for layer in swelling}
+        if travelling:
+            shown["travel"] = {layer.name: _travel(layer.effects["travel"], top, at)
+                               for layer in travelling}
         frame = engine.render(at, heard, outro, blink=float(closure[index]),
                               flight=flight_at(passes, at),
                               colours=clock.at(index) if clock else None, **shown)

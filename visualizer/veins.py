@@ -81,15 +81,17 @@ class DrawClock:
         self._colours = config.get("tip_colours")
         self._opening = config.get("opening")
         entry = config.get("entry")
-        self._drawings = []  # (start s, length s, bar s, faint)
+        self._drawings = []  # (start s, length s, paling s, faint)
         for section, full in zip(sections, full_entries(sections)):
             usual = config["draw_bars"] * section.bar
             length, faint = usual, config["faint"]
             if full and entry:
                 length, faint = entry["bars"] * section.bar, entry["faint"]
             mark = section.start
+            pale = config.get("pale_bars", 1) * section.bar  # how slowly it pales before
             while mark + length <= section.end + section.bar:
-                self._drawings.append((mark, length, section.bar, faint))
+                if not (config.get("skip_first") and mark == sections[0].start):
+                    self._drawings.append((mark, length, pale, faint))
                 length, faint = usual, config.get("faint_repeat", config["faint"])
                 mark += config["every_bars"] * section.bar
 
@@ -102,9 +104,9 @@ class DrawClock:
         """
         if self._opening and time < self._opening["seconds"]:
             return self._drawing(0, time / self._opening["seconds"], self._opening["faint"])
-        for number, (start, length, bar, faint) in enumerate(self._drawings):
-            if start - bar < time < start:
-                part = float(smooth((time - start) / bar + 1))
+        for number, (start, length, pale, faint) in enumerate(self._drawings):
+            if start - pale < time < start:
+                part = float(smooth((time - start) / pale + 1))
                 return -0.1, 1.0 - (1.0 - faint) * part
             if start <= time < start + length:
                 return self._drawing(number, (time - start) / length, faint)

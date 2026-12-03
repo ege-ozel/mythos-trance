@@ -10,7 +10,12 @@ from scipy.ndimage import uniform_filter1d
 from visualizer.audio import AudioFeatures
 from visualizer.colours import Section, smooth
 
-_OPENING, _DRAWN_BACK = 3.0, 6.0  # seconds at full force, then seconds to come down
+_RISE, _OPENING, _DRAWN_BACK = 6.0, 7.0, 6.0  # slowly up from nothing, full until, then down
+_HEARD = 0.005  # share of the loudest sound that counts as the track having begun
+_STORY = 0.15, 0.6  # the levels at which nothing and everything is awake
+_WAKING = 0.1
+_UNVEIL_BARS = 8  # bars from the first sound in which an unveiled layer opens half way  # how much of the story a layer takes to come fully awake
+_DRAWING = 0.4  # how much of the story a waking layer takes to be drawn whole
 _BORN_UNTIL = 6.0  # the last second at which the opening starts a pulse
 _PULSE_LIFE = 6.0  # seconds after which a pulse has long left the picture
 _BEAT = 0.44  # when the track has no section to take it from
@@ -30,6 +35,11 @@ def full_entries(sections: list[Section]) -> list[bool]:
 def peak(level: float) -> float:
     """The share of the effects saved for full force: eyes, the lit throne."""
     return float(smooth((level - 0.9) / 0.1))
+
+
+def presence(level: float) -> float:
+    """How much of a layer's light shows at all: none at no power."""
+    return float(smooth(level / _ASIDE[0]))
 
 
 def drive(level: float) -> float:
@@ -57,7 +67,8 @@ class PowerClock:
         self._beat = sections[0].beat if sections else _BEAT
         loud = _loudness(features, 2 * bar)
 
-        level = 0.2 + 0.25 * loud  # the intro
+        first = sections[0].start if sections else times[-1] + 1.0
+        level = 0.15 + 0.4 * np.clip(times / first, 0, 1) + 0.1 * loud  # the intro climbs
         for section in sections:
             inside = (times >= section.start) & (times <= section.end)
             level[inside] = 0.6 + 0.3 * loud[inside]
@@ -84,18 +95,73 @@ class PowerClock:
                                    / (2 * section.bar))))
             level = level + (np.maximum(top, level) - level) * share
 
-        opening = 1 - smooth((times - _OPENING) / _DRAWN_BACK)
-        self._level = level + (1 - level) * opening
+        begun = self.begun = _first_sound(features)
+        self.bar = self._bar = bar
+        self._first = first
+        rise = smooth((times - begun) / _RISE)
+        opening = 1 - smooth((times - begun - _OPENING) / _DRAWN_BACK)
+        self._level = rise * (level + (1 - level) * opening)
 
     def at(self, time: float) -> float:
         index = min(max(round(time * self._fps), 0), len(self._level) - 1)
         return float(self._level[index])
+
+    def for_layer(self, time: float, wake: float | None = None, keep: float = 0.0) -> float:
+        """The level for a layer that wakes at `wake` (0 first, 1 last) of the story.
+
+        The story follows the level, so layers wake in order as the intro climbs and
+        sleep in reverse through a break. A layer never falls below `keep`.
+        """
+        level = self.at(time)
+        if wake is not None:
+            level *= float(smooth((self._story(level) - wake) / _WAKING))
+        return max(level, keep)
+
+    def drawn(self, time: float, wake: float) -> float:
+        """How much of a layer waking at `wake` is drawn: 0 nothing, 1 whole.
+
+        It is drawn as it wakes, slowly enough to watch, and undrawn as it sleeps.
+        """
+        return float(np.clip((self._story(self.at(time)) - wake) / _DRAWING, 0.0, 1.0))
+
+    def in_intro(self, time: float) -> bool:
+        return time < self._first
+
+    def unveiled(self, time: float, bars: float | None = None) -> float:
+        """How much of a layer opened by the bar through the intro is drawn: 0 to 1.
+
+        Half in the first eight bars from the first sound, the rest slowly until the
+        first entry (half way to the entry when the intro is shorter than that).
+        Given `bars`, it opens evenly in that many bars instead.
+        """
+        span = self._first - self.begun
+        if span <= 0 or time >= self._first:
+            return 1.0
+        if bars:
+            return float(np.clip((time - self.begun) / (bars * self._bar), 0.0, 1.0))
+        half = min(_UNVEIL_BARS * self._bar, span / 2)
+        since = time - self.begun
+        if since <= half:
+            return float(max(since, 0.0) / half / 2)
+        return float(0.5 + 0.5 * (since - half) / (span - half))
+
+    @staticmethod
+    def _story(level: float) -> float:
+        return (level - _STORY[0]) / (_STORY[1] - _STORY[0])
 
     def pulses(self, time: float) -> tuple:
         """Ages of the pulses the opening sends out on the beat, newest first."""
         born = np.arange(0.0, _BORN_UNTIL + 1e-6, self._beat)
         ages = time - born[born <= time + 0.5 / self._fps]
         return tuple(float(max(age, 0.0)) for age in ages[::-1] if age < _PULSE_LIFE)
+
+
+def _first_sound(features: AudioFeatures) -> float:
+    """The second at which the track is first heard."""
+    heard = features.energy if features.loudness is None else features.loudness
+    heard = np.asarray(heard, float)
+    loud = np.flatnonzero(heard > _HEARD * max(np.percentile(heard, 98), 1e-9))
+    return float(loud[0]) / features.fps if len(loud) else 0.0
 
 
 def _loudness(features: AudioFeatures, window: float) -> np.ndarray:

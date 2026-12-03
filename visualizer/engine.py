@@ -8,7 +8,7 @@ from visualizer.assets import add_shadow
 from visualizer.audio import PULSES, FrameFeatures, gate
 from visualizer.colours import Colours
 from visualizer.motion import Flight, Pose, pose
-from visualizer.power import drive, halo, response
+from visualizer.power import drive, halo, presence, response
 from visualizer.scene import Layer, Scene
 from visualizer.stars import star_map
 from visualizer.veins import drawing_order
@@ -21,7 +21,7 @@ _PLAIN = dict(u_mist=False, u_light=False, u_twinkle=0.0, u_iris=(0, 0, 0, 1), u
               u_shimmer=(0, 0), u_shimmer_pale=False, u_windows=0.0, u_wave=(0, 0, 0), u_ripple=0.0, u_hue=0.0, u_halo=False,
               u_mix=0.0, u_flow=(0, 0, 0), u_planet_count=0,
               u_water=1.0, u_gain=1.0, u_glow=0.0, u_flow_colour=(0.5, 0.75, 1.0),
-              u_draw=(2.0, 1.0), u_tip_colour=(0.75, 0.94, 1.0),
+              u_draw=(2.0, 1.0), u_tip_colour=(0.75, 0.94, 1.0), u_tip=1.0,
               u_eyes=(0, 0, 0, 0), u_eye_size=(0, 0), u_eye_level=1.0)
 _HALO = (150, 175, 255)  # when the scene has no colours of its own
 _BLEND = {
@@ -169,7 +169,8 @@ class Engine:
                              for channel in colours.ramp.T])
         return tuple(float(part) / 255 for part in tone)
 
-    def _matrices(self, time: float, features: FrameFeatures):
+    def _matrices(self, time: float, features: FrameFeatures, travel: dict | None = None,
+                  swell: dict | None = None):
         """Per layer: layer pixels -> canvas, and the pose that got it there."""
         poses = {layer.name: pose(layer.motions, time, features) for layer in self._scene.layers}
         matrices = {}
@@ -178,14 +179,35 @@ class Engine:
             if layer.follow:
                 leader = self._by_name[layer.follow]
                 matrix = _motion(leader, poses[leader.name]) @ matrix
+            gone = (travel or {}).get(layer.name)
+            if gone and gone[0] > 0.0:
+                matrix = self._travelled(layer, matrix, matrices, gone[0])
+            grown = (swell or {}).get(layer.name, 0.0)
+            if grown > 0.0:  # swells about its own origin
+                size = 1.0 + grown * (layer.effects["swell"]["size"] - 1.0)
+                x, y, _ = matrix @ (*layer.origin, 1.0)
+                matrix = _shift(x, y) @ _stretch(size, size) @ _shift(-x, -y) @ matrix
             matrices[layer.name] = matrix
         return matrices, poses
+
+    def _travelled(self, layer: Layer, matrix: np.ndarray, matrices: dict,
+                   share: float) -> np.ndarray:
+        """Carry a layer's centre `share` of the way to a point on another layer, shrinking it."""
+        travel = layer.effects["travel"]
+        here = matrix @ (*layer.origin, 1.0)
+        there = matrices[travel["layer"]] @ (*travel["to"], 1.0)
+        centre = here[:2] + share * (there[:2] - here[:2])
+        size = 1.0 + share * (travel.get("size", 0.5) - 1.0)
+        move = np.array([[size, 0.0, centre[0] - size * here[0]],
+                         [0.0, size, centre[1] - size * here[1]],
+                         [0.0, 0.0, 1.0]])
+        return move @ matrix
 
     def _draw(self, layer: Layer, matrix: np.ndarray, image: int, brightness: float,
               blink: float = 0.0, hue: float = 0.0, look: tuple | None = None,
               shine: float = 1.0, drawn: tuple = (2.0, 1.0), turn: float = 1.0,
-              level: float | None = None) -> None:
-        mix, opacity = 0.0, layer.opacity
+              level: float | None = None, appear: float = 1.0) -> None:
+        mix, opacity = 0.0, layer.opacity * appear
         if look:
             image, other, mix, shown = look
             opacity *= shown
@@ -235,6 +257,7 @@ class Engine:
             uniforms["u_draw"] = drawn[:2]
             if len(drawn) > 2:  # this drawing has a tip colour of its own
                 uniforms["u_tip_colour"] = tuple(part / 255 for part in drawn[2])
+            uniforms["u_tip"] = drawn[3] if len(drawn) > 3 else 1.0
             self._orders[layer.name].use(location=3)
         if "flow" in effects:
             flow = effects["flow"]
@@ -251,15 +274,20 @@ class Engine:
         if "ripple" in effects:
             uniforms["u_ripple"] = effects["ripple"]
         if "power" in effects and level is not None:
-            self._empower(uniforms, effects["power"], level)
+            self._empower(uniforms, effects["power"], level, layer.blend)
         texture.use(location=0)
         self._paint(layer.blend, self._to_output @ matrix, uniforms)
 
-    def _empower(self, uniforms: dict, config: dict, level: float) -> None:
-        """Fit a layer's light to how strongly the effects show now (power.py)."""
+    def _empower(self, uniforms: dict, config: dict, level: float, blend: str) -> None:
+        """Fit a layer's light to how strongly the effects show now (power.py).
+
+        A layer of light (screen, add) fades out entirely at no power; a painted one stays.
+        """
         uniforms["u_gate"] = max(self._loud, drive(level))
         if "gain" in config:
             uniforms["u_gain"] *= response(level, config["gain"])
+        if blend in ("screen", "add"):
+            uniforms["u_gain"] *= presence(level)
         uniforms["u_glow"] = config.get("glow", 0.0) * halo(level)
         if "flow" in config and "u_flow" in uniforms:
             x, y, amount = uniforms["u_flow"]
@@ -304,9 +332,10 @@ class Engine:
                colours: Colours | None = None, looks: dict | None = None,
                eyes: dict | None = None, draws: dict | None = None,
                turns: dict | None = None, power: dict | None = None,
-               pulses: tuple = ()) -> np.ndarray:
+               pulses: tuple = (), appear: dict | None = None,
+               travel: dict | None = None, swell: dict | None = None) -> np.ndarray:
         """Return the frame at `time` as (H, W, 3) uint8, top row first."""
-        matrices, poses = self._matrices(time, features)
+        matrices, poses = self._matrices(time, features, travel, swell)
         hue = colours.hue if colours else 0.0
         self._colours = colours
         with self._ctx:
@@ -322,6 +351,7 @@ class Engine:
             for layer in self._scene.layers:
                 brightness = poses[layer.name].brightness
                 brightness *= 1.0 + layer.effects.get("bass_glow", 0.0) * features.bass * loud
+                brightness *= 1.0 + (travel or {}).get(layer.name, (0.0, 0.0))[1]  # its flash
                 if layer.kind == "image":
                     look = None
                     if layer.looks:
@@ -330,7 +360,8 @@ class Engine:
                                (eyes or {}).get(layer.name, 1.0),
                                (draws or {}).get(layer.name, (2.0, 1.0)),
                                (turns or {}).get(layer.name, 1.0),
-                               (power or {}).get(layer.name))
+                               (power or {}).get(layer.name),
+                               (appear or {}).get(layer.name, 1.0))
                 elif layer.kind == "mist":
                     self._draw_mist(layer)
                 elif layer.kind == "flyer" and flight is not None:

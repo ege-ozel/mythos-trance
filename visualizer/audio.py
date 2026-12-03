@@ -28,6 +28,7 @@ class FrameFeatures:
     spectrum: np.ndarray
     drive: float = 0.0  # seconds of loud music so far
     surge: float = 0.0  # seconds of eight bar surges so far (motion.surges)
+    frenzy: float = 0.0  # beats of the most energetic section so far (motion.frenzies)
     earlier_kicks: tuple = ()  # ages of the kicks before the latest, newest first
 
 

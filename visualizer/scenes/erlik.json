@@ -8,7 +8,7 @@
   "layers": [
     {
       "name": "gok",
-      "file": "01-gok-gezegensiz.png",
+      "file": "01-gok-koyu.png",
       "key": "opaque",
       "tint": 1.0,
       "scale": 1.12,
@@ -24,7 +24,7 @@
         }
       ],
       "effects": {
-        "twinkle": 0.35
+        "twinkle": 0.6
       },
       "origin": [
         836,
@@ -36,9 +36,530 @@
       ]
     },
     {
+      "name": "gok-kafasiz",
+      "file": "01-gok-kafasiz.png",
+      "key": "black",
+      "tint": 1.0,
+      "scale": 1.12,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "follow": "gok",
+      "motions": [],
+      "effects": {
+        "yields": {
+          "to": "simsek",
+          "out_seconds": 6.0,
+          "in_seconds": 1.0,
+          "through": true,
+          "pattern": [
+            false,
+            true,
+            true
+          ],
+          "hold": true
+        }
+      }
+    },
+    {
+      "name": "aura-sol",
+      "file": "01-gok-aura-sol.png",
+      "key": "black",
+      "blend": "add",
+      "tint": 1.0,
+      "scale": 1.12,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "follow": "gok",
+      "motions": [],
+      "effects": {
+        "draw": {
+          "tip": [
+            340,
+            240
+          ],
+          "every_bars": 16,
+          "draw_bars": 4,
+          "faint": 0.12,
+          "faint_repeat": 0.5,
+          "entry": {
+            "bars": 2,
+            "faint": 0.6
+          },
+          "tip_colours": [
+            [
+              230,
+              255,
+              160
+            ],
+            [
+              150,
+              255,
+              235
+            ],
+            [
+              255,
+              235,
+              140
+            ]
+          ]
+        },
+        "flow": {
+          "tip": [
+            340,
+            240
+          ],
+          "amount": 0.3,
+          "colour": [
+            220,
+            255,
+            170
+          ]
+        },
+        "turns": {
+          "every_bars": 8,
+          "fade_bars": 1,
+          "gains": [
+            1.0,
+            0.6
+          ]
+        },
+        "light_wave": {
+          "tip": [
+            340,
+            240
+          ],
+          "amount": 0.12
+        },
+        "twinkle": 0.5,
+        "bass_glow": 0.2,
+        "power": {
+          "wake": 0.15,
+          "gain": [
+            0.3,
+            0.75
+          ],
+          "glow": 0.1,
+          "flow": [
+            0.3,
+            1.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "aura-kafa",
+      "file": "01-gok-aura-kafa.png",
+      "key": "black",
+      "blend": "add",
+      "tint": 1.0,
+      "scale": 1.12,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "follow": "gok",
+      "motions": [],
+      "effects": {
+        "draw": {
+          "tip": [
+            350,
+            40
+          ],
+          "every_bars": 16,
+          "draw_bars": 8,
+          "faint": 0.12,
+          "faint_repeat": 0.5,
+          "entry": {
+            "bars": 4,
+            "faint": 0.6
+          },
+          "tip_colours": [
+            [
+              230,
+              255,
+              160
+            ],
+            [
+              150,
+              255,
+              235
+            ],
+            [
+              255,
+              235,
+              140
+            ]
+          ]
+        },
+        "flow": {
+          "tip": [
+            350,
+            40
+          ],
+          "amount": 0.4,
+          "colour": [
+            200,
+            255,
+            190
+          ]
+        },
+        "turns": {
+          "every_bars": 8,
+          "fade_bars": 2,
+          "gains": [
+            1.2,
+            0.7
+          ]
+        },
+        "light_wave": {
+          "tip": [
+            300,
+            215
+          ],
+          "amount": 0.2
+        },
+        "twinkle": 0.5,
+        "bass_glow": 0.35,
+        "power": {
+          "wake": 0.2,
+          "gain": [
+            0.3,
+            0.85
+          ],
+          "glow": 0.15,
+          "flow": [
+            0.3,
+            1.4
+          ]
+        },
+        "yields": {
+          "to": "simsek",
+          "out_seconds": 6.0,
+          "in_seconds": 1.0,
+          "low": 0.0,
+          "pattern": [
+            false,
+            true,
+            true
+          ],
+          "hold": true
+        }
+      }
+    },
+    {
+      "name": "aura-sag",
+      "file": "01-gok-aura-sag.png",
+      "key": "black",
+      "blend": "add",
+      "tint": 1.0,
+      "scale": 1.12,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "follow": "gok",
+      "motions": [],
+      "effects": {
+        "draw": {
+          "tip": [
+            1321,
+            249
+          ],
+          "every_bars": 16,
+          "draw_bars": 4,
+          "faint": 0.12,
+          "faint_repeat": 0.5,
+          "entry": {
+            "bars": 2,
+            "faint": 0.6
+          },
+          "tip_colours": [
+            [
+              230,
+              255,
+              160
+            ],
+            [
+              150,
+              255,
+              235
+            ],
+            [
+              255,
+              235,
+              140
+            ]
+          ]
+        },
+        "flow": {
+          "tip": [
+            1321,
+            249
+          ],
+          "amount": 0.3,
+          "colour": [
+            220,
+            255,
+            170
+          ]
+        },
+        "turns": {
+          "every_bars": 8,
+          "fade_bars": 1,
+          "gains": [
+            0.6,
+            1.0
+          ]
+        },
+        "light_wave": {
+          "tip": [
+            1321,
+            249
+          ],
+          "amount": 0.12
+        },
+        "twinkle": 0.5,
+        "bass_glow": 0.2,
+        "power": {
+          "wake": 0.25,
+          "gain": [
+            0.3,
+            0.75
+          ],
+          "glow": 0.1,
+          "flow": [
+            0.3,
+            1.25
+          ]
+        }
+      }
+    },
+    {
+      "name": "gok-goz-nokta-sol",
+      "file": "18-gok-goz-nokta-sol.png",
+      "key": "black",
+      "blend": "screen",
+      "tint": 1.0,
+      "scale": 1.12,
+      "origin": [
+        300,
+        219
+      ],
+      "target": [
+        235.68,
+        188.88
+      ],
+      "follow": "gok",
+      "motions": [],
+      "effects": {
+        "bass_glow": 0.5,
+        "power": {
+          "wake": 0.0,
+          "gain": [
+            0.0,
+            1.2
+          ]
+        },
+        "yields": {
+          "to": "simsek",
+          "out_seconds": 6.0,
+          "in_seconds": 1.0,
+          "pattern": [
+            false,
+            true,
+            true
+          ],
+          "hold": true
+        }
+      }
+    },
+    {
+      "name": "gok-goz-nokta-sag",
+      "file": "18-gok-goz-nokta-sag.png",
+      "key": "black",
+      "blend": "screen",
+      "tint": 1.0,
+      "scale": 1.12,
+      "origin": [
+        405,
+        235
+      ],
+      "target": [
+        353.28,
+        206.8
+      ],
+      "follow": "gok",
+      "motions": [],
+      "effects": {
+        "bass_glow": 0.5,
+        "power": {
+          "wake": 0.0,
+          "gain": [
+            0.0,
+            1.2
+          ]
+        },
+        "yields": {
+          "to": "simsek",
+          "out_seconds": 6.0,
+          "in_seconds": 1.0,
+          "pattern": [
+            false,
+            true,
+            true
+          ],
+          "hold": true
+        }
+      }
+    },
+    {
+      "name": "simsek",
+      "file": "14-simsek-kafa-arkasi.png",
+      "key": "black",
+      "blend": "screen",
+      "tint": 1.0,
+      "scale": 1.12,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "follow": "gok",
+      "motions": [],
+      "effects": {
+        "draw": {
+          "tip": [
+            836,
+            120
+          ],
+          "every_bars": 8,
+          "draw_bars": 2,
+          "faint": 0.0,
+          "faint_repeat": 0.0,
+          "tip_colours": [
+            [
+              230,
+              255,
+              160
+            ],
+            [
+              150,
+              255,
+              235
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        "bass_glow": 0.5,
+        "power": {
+          "wake": 0.5,
+          "gain": [
+            0.45,
+            1.1
+          ],
+          "glow": 0.3
+        }
+      }
+    },
+    {
+      "name": "simsek-kafa-ici",
+      "file": "14-simsek-kafa-ici.png",
+      "key": "black",
+      "blend": "screen",
+      "tint": 1.0,
+      "scale": 1.12,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "follow": "gok",
+      "motions": [],
+      "effects": {
+        "draw": {
+          "tip": [
+            836,
+            120
+          ],
+          "every_bars": 8,
+          "draw_bars": 2,
+          "faint": 0.0,
+          "faint_repeat": 0.0,
+          "tip_colours": [
+            [
+              230,
+              255,
+              160
+            ],
+            [
+              150,
+              255,
+              235
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ]
+        },
+        "bass_glow": 0.5,
+        "power": {
+          "wake": 0.5,
+          "gain": [
+            0.45,
+            1.1
+          ],
+          "glow": 0.3
+        },
+        "yields": {
+          "to": "simsek",
+          "out_seconds": 6.0,
+          "in_seconds": 1.0,
+          "through": true,
+          "pattern": [
+            false,
+            true,
+            true
+          ],
+          "hold": true
+        }
+      }
+    },
+    {
       "name": "gezegen",
-      "file": "01-gezegen.png",
-      "key": "green",
+      "file": "01-gezegen-hale.png",
+      "key": "black",
       "tint": 1.0,
       "scale": 1.12,
       "origin": [
@@ -57,204 +578,69 @@
       "motions": [
         {
           "kind": "spin",
-          "turn": 90,
-          "boost": 1.0,
-          "surge": 3
+          "turn": 60,
+          "boost": 1.5,
+          "surge": 4
         },
         {
           "kind": "energy_glow",
-          "amount": 0.1
+          "amount": 0.2
         }
       ],
+      "effects": {},
+      "blend": "screen"
+    },
+    {
+      "name": "gezegen-cekirdek",
+      "file": "01-gezegen-cekirdek.png",
+      "key": "black",
+      "tint": 1.0,
+      "scale": 1.12,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "follow": "gok",
+      "motions": [],
       "effects": {}
     },
     {
-      "name": "semboller",
-      "draw": "symbols",
-      "scale": 1.1,
-      "opacity": 0.72,
-      "items": [
-        {
-          "at": [
-            518,
-            151
+      "name": "gezegen-isik",
+      "file": "01-gezegen-isik.png",
+      "key": "black",
+      "blend": "screen",
+      "tint": 1.0,
+      "scale": 1.12,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "follow": "gezegen",
+      "motions": [],
+      "effects": {
+        "bass_glow": 0.14,
+        "power": {
+          "wake": 0.75,
+          "gain": [
+            0.4,
+            0.7
           ],
-          "radius": 40,
-          "shape": "ram_horn",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 32,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 11.0,
-              "phase": 0.0
-            }
-          ]
+          "glow": 0.14
         },
-        {
-          "at": [
-            1154,
-            151
-          ],
-          "radius": 40,
-          "shape": "swirl",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": -32,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 11.6,
-              "phase": 0.37
-            }
-          ]
-        },
-        {
-          "at": [
-            318,
-            311
-          ],
-          "radius": 32,
-          "shape": "drum",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 28,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 12.2,
-              "phase": 0.74
-            }
-          ]
-        },
-        {
-          "at": [
-            1354,
-            311
-          ],
-          "radius": 32,
-          "shape": "spiral",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": -24,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 12.8,
-              "phase": 0.11
-            }
-          ]
-        },
-        {
-          "at": [
-            568,
-            470
-          ],
-          "radius": 28,
-          "shape": "tree",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 26,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 13.4,
-              "phase": 0.48
-            }
-          ]
-        },
-        {
-          "at": [
-            1104,
-            470
-          ],
-          "radius": 28,
-          "shape": "wolf_mouth",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": -30,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 14.0,
-              "phase": 0.85
-            }
-          ]
-        },
-        {
-          "at": [
-            217,
-            188
-          ],
-          "radius": 25,
-          "shape": "star",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 36,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 14.6,
-              "phase": 0.22
-            }
-          ]
-        },
-        {
-          "at": [
-            1455,
-            188
-          ],
-          "radius": 25,
-          "shape": "sun",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": -40,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 15.2,
-              "phase": 0.59
-            }
-          ]
-        }
-      ]
+        "ripple": 3.0
+      }
     },
     {
       "name": "kale",
-      "file": "02-kale.png",
+      "file": "13-kale-k.png",
       "key": "green",
       "tint": 0.4,
       "scale": 1.03,
@@ -281,10 +667,10 @@
     },
     {
       "name": "kale-isik",
-      "file": "02-kale-isik.png",
+      "file": "16-kale-isik.png",
       "key": "black",
       "blend": "screen",
-      "tint": 0.0,
+      "tint": 1.0,
       "scale": 1.03,
       "origin": [
         836,
@@ -297,31 +683,40 @@
       "follow": "kale",
       "motions": [],
       "effects": {
-        "bass_glow": 0.3,
+        "bass_glow": 0.4,
         "power": {
+          "wake": 0.6,
           "gain": [
+            0.5,
+            1.6
+          ],
+          "glow": 0.5
+        },
+        "turns": {
+          "every_bars": 8,
+          "fade_bars": 1,
+          "gains": [
             0.6,
             1.4
-          ],
-          "glow": 0.4
+          ]
         }
       }
     },
     {
       "name": "iblisler",
-      "file": "03-iblisler.png",
+      "file": "12-ordu-k.png",
       "key": "green",
       "tint": 0.3,
       "scale": 1.08,
       "motions": [
         {
           "kind": "drift",
-          "x": 16,
+          "x": 32,
           "period": 31
         },
         {
           "kind": "breathe",
-          "amount": 0.015,
+          "amount": 0.03,
           "period": 43
         }
       ],
@@ -332,14 +727,19 @@
       "target": [
         836,
         941
-      ]
+      ],
+      "effects": {
+        "appear": {
+          "bars": 12
+        }
+      }
     },
     {
       "name": "isik-iblis",
-      "file": "07-isik-iblis.png",
+      "file": "16-ordu-isik.png",
       "key": "black",
       "blend": "screen",
-      "tint": 0.0,
+      "tint": 1.0,
       "scale": 1.08,
       "origin": [
         836,
@@ -352,27 +752,37 @@
       "follow": "iblisler",
       "motions": [],
       "effects": {
-        "bass_glow": 0.3,
+        "bass_glow": 0.4,
         "power": {
+          "wake": 0.1,
+          "keep": 0.5,
           "gain": [
             0.7,
-            1.4
+            1.6
           ],
-          "glow": 0.5
+          "glow": 0.6
+        },
+        "appear": {
+          "bars": 12
         }
       }
     },
     {
       "name": "taht",
-      "file": "04-taht.png",
+      "file": "10-taht-sonuk-k.png",
       "key": "green",
       "tint": 0.0,
       "scale": 1.0,
       "motions": [
         {
           "kind": "breathe",
-          "amount": 0.006,
+          "amount": 0.012,
           "period": 13
+        },
+        {
+          "kind": "drift",
+          "x": 8,
+          "period": 29
         }
       ],
       "origin": [
@@ -380,35 +790,232 @@
         941
       ],
       "target": [
-        836,
-        941
+        840,
+        938
       ]
     },
     {
-      "name": "isik",
-      "file": "07-isik-taht.png",
+      "name": "isik-goz",
+      "file": "15-isik-goz.png",
       "key": "black",
       "blend": "screen",
-      "tint": 0.0,
+      "tint": 1.0,
       "scale": 1.0,
       "origin": [
         836,
         941
       ],
       "target": [
+        840,
+        938
+      ],
+      "follow": "taht",
+      "motions": [],
+      "effects": {
+        "bass_glow": 0.4,
+        "power": {
+          "wake": 0.0,
+          "keep": 0.8,
+          "gain": [
+            0.8,
+            1.7
+          ],
+          "glow": 0.6
+        }
+      }
+    },
+    {
+      "name": "isik-diz",
+      "file": "17-diz-isik.png",
+      "key": "black",
+      "blend": "screen",
+      "tint": 1.0,
+      "scale": 1.0,
+      "origin": [
         836,
         941
+      ],
+      "target": [
+        840,
+        938
+      ],
+      "follow": "taht",
+      "motions": [],
+      "effects": {
+        "bass_glow": 0.6,
+        "appear": {
+          "bars": 0.25,
+          "after_bars": 32
+        }
+      },
+      "opacity": 0.8
+    },
+    {
+      "name": "isik-run",
+      "file": "15-isik-run.png",
+      "key": "black",
+      "blend": "screen",
+      "tint": 1.0,
+      "scale": 1.0,
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        840,
+        938
       ],
       "follow": "taht",
       "motions": [],
       "effects": {
         "bass_glow": 0.3,
-        "power": {
-          "gain": [
-            0.7,
-            1.4
+        "flow": {
+          "tip": [
+            836,
+            300
           ],
-          "glow": 0.5
+          "amount": 0.3,
+          "colour": [
+            170,
+            255,
+            230
+          ]
+        },
+        "power": {
+          "wake": 0.3,
+          "gain": [
+            0.5,
+            1.6
+          ],
+          "glow": 0.5,
+          "flow": [
+            0.3,
+            1.3
+          ]
+        },
+        "light_wave": {
+          "tip": [
+            836,
+            300
+          ],
+          "amount": 0.25
+        },
+        "draw": {
+          "tip": [
+            836,
+            200
+          ],
+          "every_bars": 16,
+          "draw_bars": 4,
+          "faint": 0.3,
+          "faint_repeat": 0.5,
+          "entry": {
+            "bars": 2,
+            "faint": 0.6
+          },
+          "tip_colours": [
+            [
+              230,
+              255,
+              160
+            ],
+            [
+              150,
+              255,
+              235
+            ],
+            [
+              255,
+              235,
+              140
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "isik-kilic",
+      "file": "15-isik-kilic.png",
+      "key": "black",
+      "blend": "screen",
+      "tint": 1.0,
+      "scale": 1.0,
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        840,
+        938
+      ],
+      "follow": "taht",
+      "motions": [],
+      "effects": {
+        "bass_glow": 0.2,
+        "flow": {
+          "tip": [
+            559,
+            879
+          ],
+          "amount": 0.2,
+          "colour": [
+            170,
+            255,
+            230
+          ]
+        },
+        "power": {
+          "wake": 0.45,
+          "gain": [
+            0.45,
+            0.85
+          ],
+          "glow": 0.15,
+          "flow": [
+            0.3,
+            1.3
+          ],
+          "unveil": {
+            "bars": 8
+          }
+        },
+        "light_wave": {
+          "tip": [
+            559,
+            879
+          ],
+          "amount": 0.12
+        },
+        "draw": {
+          "tip": [
+            559,
+            879
+          ],
+          "every_bars": 16,
+          "draw_bars": 8,
+          "faint": 0.3,
+          "faint_repeat": 0.5,
+          "entry": {
+            "bars": 4,
+            "faint": 0.6
+          },
+          "tip_colours": [
+            [
+              230,
+              255,
+              160
+            ],
+            [
+              150,
+              255,
+              235
+            ],
+            [
+              255,
+              235,
+              140
+            ]
+          ]
         }
       }
     },
@@ -435,7 +1042,7 @@
       "name": "ornament",
       "file": "06-ornament.png",
       "key": "black",
-      "tint": 0.0,
+      "tint": 1.0,
       "blend": "screen",
       "scale": 1.0,
       "motions": [],
@@ -443,20 +1050,33 @@
         "draw": {
           "tip": [
             836,
-            883
+            20
           ],
           "every_bars": 16,
-          "draw_bars": 4,
-          "faint": 0.3,
-          "faint_repeat": 0.5,
-          "opening": {
-            "seconds": 2.0,
-            "faint": 0.5
-          },
+          "draw_bars": 8,
+          "faint": 0.55,
+          "faint_repeat": 0.75,
           "entry": {
-            "bars": 2,
-            "faint": 0.6
-          }
+            "bars": 4,
+            "faint": 0.7
+          },
+          "tip_colours": [
+            [
+              230,
+              255,
+              160
+            ],
+            [
+              150,
+              255,
+              235
+            ],
+            [
+              255,
+              235,
+              140
+            ]
+          ]
         },
         "flow": {
           "tip": [
@@ -465,9 +1085,9 @@
           ],
           "amount": 0.2,
           "colour": [
-            150,
+            170,
             255,
-            150
+            230
           ]
         },
         "power": {
@@ -479,7 +1099,9 @@
           "flow": [
             0.3,
             1.2
-          ]
+          ],
+          "wake": 0.85,
+          "unveil": true
         }
       },
       "origin": [
@@ -505,7 +1127,7 @@
       "name": "ornament-friz",
       "file": "08-friz.png",
       "key": "black",
-      "tint": 0.0,
+      "tint": 1.0,
       "blend": "normal",
       "scale": 0.49,
       "motions": [],
@@ -516,40 +1138,59 @@
             883
           ],
           "every_bars": 16,
-          "draw_bars": 4,
-          "faint": 0.3,
-          "faint_repeat": 0.5,
-          "opening": {
-            "seconds": 2.0,
-            "faint": 0.5
-          },
+          "draw_bars": 8,
+          "faint": 0.15,
+          "faint_repeat": 0.15,
           "entry": {
-            "bars": 2,
-            "faint": 0.6
-          }
+            "bars": 8,
+            "faint": 0.15
+          },
+          "tip_colours": [
+            [
+              230,
+              255,
+              160
+            ],
+            [
+              150,
+              255,
+              235
+            ],
+            [
+              255,
+              235,
+              140
+            ]
+          ],
+          "pale_bars": 4,
+          "skip_first": true
         },
         "flow": {
           "tip": [
             836,
             883
           ],
-          "amount": 0.05,
+          "amount": 0.2,
           "colour": [
-            150,
+            170,
             255,
-            150
+            230
           ]
         },
         "power": {
+          "wake": 0.9,
           "gain": [
-            0.6,
-            1.0
+            0.7,
+            1.3
           ],
-          "glow": 0.0,
+          "glow": 0.3,
           "flow": [
-            0.2,
-            0.8
-          ]
+            0.3,
+            1.2
+          ],
+          "unveil": {
+            "bars": 12
+          }
         }
       },
       "origin": [
@@ -613,7 +1254,7 @@
     "half_height": 30
   },
   "accents": {
-    "kick_glow": 0.45,
+    "kick_glow": 0.0,
     "ring_speed": 900,
     "ring_reach": 520,
     "ring_opacity": 0.0,
@@ -670,11 +1311,11 @@
     "flash_bars": 4,
     "hue": {
       "calm": 0,
-      "ice": 0,
-      "violet": 8
+      "ice": -22,
+      "violet": 30
     },
     "fade": 0.9,
-    "hue_fade_bars": 1,
+    "hue_fade_bars": 2,
     "release_bars": 1,
     "gap_beats": 8
   }

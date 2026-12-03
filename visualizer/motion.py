@@ -50,6 +50,8 @@ def pose(motions: list[dict], time: float, features: FrameFeatures) -> Pose:
             # "surge" is how many times faster than in a loud passage it turns at the peak.
             extra = (motion.get("surge", 1.0) - 1.0) * (1.0 + boost) * features.surge
             angle += 360.0 * (time + boost * features.drive + extra) / motion["turn"]
+            # "frenzy": whole turns a beat through the song's most energetic section.
+            angle += 360.0 * motion.get("frenzy", 0.0) * features.frenzy
         elif kind == "flip":
             extra = (motion.get("surge", 1.0) - 1.0) * features.surge
             width = np.cos(turn + _TAU * extra / motion.get("period", 1.0))
@@ -86,6 +88,27 @@ def surges(sections: list[Section], frames: int, fps: int) -> np.ndarray:
             fall = 1 - smooth(since / (_SURGE_DOWN * section.beat))
             level = np.maximum(level, np.where(since < 0, rise, fall))
     return np.cumsum(level) / fps
+
+
+def loudest(sections: list[Section], features: AudioFeatures) -> Section | None:
+    """The section with the highest mean energy."""
+    if not sections:
+        return None
+    fps = features.fps
+    loudness = [float(features.energy[int(s.start * fps):max(int(s.end * fps), int(s.start * fps) + 1)]
+                      .mean()) for s in sections]
+    return sections[int(np.argmax(loudness))]
+
+
+def frenzies(sections: list[Section], features: AudioFeatures) -> np.ndarray:
+    """Per frame, the beats of frenzy so far: through the loudest section, in and out over a bar."""
+    frames, fps = features.frames, features.fps
+    top = loudest(sections, features)
+    if top is None:
+        return np.zeros(frames)
+    times = np.arange(frames) / fps
+    level = smooth((times - top.start) / top.bar) * (1 - smooth((times - top.end) / top.bar))
+    return np.cumsum(level / top.beat) / fps
 
 
 def blink_closure(features: AudioFeatures, min_gap: float = 12.0) -> np.ndarray:
