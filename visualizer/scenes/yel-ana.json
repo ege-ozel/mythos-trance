@@ -24,7 +24,14 @@
         }
       ],
       "effects": {
-        "twinkle": 0.35
+        "twinkle": 0.6,
+        "power": {
+          "gain": [
+            0.85,
+            1.6
+          ],
+          "glow": 0.5
+        }
       },
       "origin": [
         836,
@@ -46,12 +53,30 @@
       "motions": [
         {
           "kind": "drift",
-          "x": 28,
-          "period": 53
+          "x": 60,
+          "period": 41
+        },
+        {
+          "kind": "drift",
+          "y": 12,
+          "period": 23
+        },
+        {
+          "kind": "breathe",
+          "amount": 0.02,
+          "period": 17
         }
       ],
       "effects": {
-        "ripple": 3.0
+        "ripple": 3.0,
+        "bass_glow": 0.25,
+        "power": {
+          "gain": [
+            0.7,
+            1.7
+          ],
+          "glow": 0.5
+        }
       },
       "origin": [
         836,
@@ -69,15 +94,44 @@
       "tint": 1.0,
       "blend": "screen",
       "scale": 1.0,
-      "motions": [
-        {
-          "kind": "breathe",
-          "amount": 0.012,
-          "period": 11
-        }
-      ],
+      "motions": [],
       "effects": {
-        "bass_glow": 0.25
+        "bass_glow": 0.4,
+        "draw": {
+          "tip": [
+            1343,
+            330
+          ],
+          "every_bars": 8,
+          "draw_bars": 2,
+          "faint": 0.25,
+          "faint_repeat": 0.25,
+          "tip_colours": [
+            [
+              170,
+              205,
+              255
+            ],
+            [
+              110,
+              170,
+              255
+            ],
+            [
+              220,
+              235,
+              255
+            ]
+          ]
+        },
+        "power": {
+          "wake": 0.2,
+          "gain": [
+            0.5,
+            2.3
+          ],
+          "glow": 0.8
+        }
       },
       "origin": [
         836,
@@ -231,7 +285,24 @@
       "target": [
         836,
         470
-      ]
+      ],
+      "effects": {
+        "shimmer": {
+          "below_y": 0,
+          "amount": 0.5
+        },
+        "power": {
+          "gain": [
+            0.85,
+            1.5
+          ],
+          "glow": 0.35,
+          "shimmer": [
+            0.6,
+            2.6
+          ]
+        }
+      }
     },
     {
       "name": "yelana",
@@ -239,26 +310,138 @@
       "key": "black",
       "tint": 0.0,
       "blend": "normal",
-      "scale": 0.88,
-      "motions": [
-        {
-          "kind": "breathe",
-          "amount": 0.012,
-          "period": 11
-        }
-      ],
+      "scale": 0.92,
+      "motions": [],
       "effects": {
-        "bass_glow": 0.25
+        "power": {
+          "gain": [
+            0.9,
+            1.3
+          ],
+          "glow": 0.3
+        }
       },
       "origin": [
-        836,
-        470
+        850,
+        410
       ],
       "target": [
-        828,
-        470
+        845,
+        423
       ],
       "shadow": 0.6
+    },
+    {
+      "name": "parlama-alin",
+      "file": "08-parlama-alin.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 0.92,
+      "origin": [
+        850,
+        410
+      ],
+      "target": [
+        845,
+        423
+      ],
+      "follow": "yelana",
+      "motions": [],
+      "effects": {
+        "power": {
+          "wake": 0.3,
+          "gain": [
+            0.4,
+            2.6
+          ],
+          "glow": 0.9
+        }
+      }
+    },
+    {
+      "name": "parlama-kupe",
+      "file": "08-parlama-kupe.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 0.92,
+      "origin": [
+        850,
+        410
+      ],
+      "target": [
+        845,
+        423
+      ],
+      "follow": "yelana",
+      "motions": [],
+      "effects": {
+        "power": {
+          "wake": 0.3,
+          "gain": [
+            0.1,
+            1.0
+          ],
+          "glow": 0.3
+        }
+      }
+    },
+    {
+      "name": "parlama-kolye",
+      "file": "08-parlama-kolye.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 0.92,
+      "origin": [
+        850,
+        410
+      ],
+      "target": [
+        845,
+        423
+      ],
+      "follow": "yelana",
+      "motions": [],
+      "effects": {
+        "power": {
+          "wake": 0.3,
+          "gain": [
+            0.2,
+            1.6
+          ],
+          "glow": 0.5
+        }
+      }
+    },
+    {
+      "name": "parlama-kemer",
+      "file": "08-parlama-kemer.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 0.92,
+      "origin": [
+        850,
+        410
+      ],
+      "target": [
+        845,
+        423
+      ],
+      "follow": "yelana",
+      "motions": [],
+      "effects": {
+        "power": {
+          "wake": 0.25,
+          "gain": [
+            0.25,
+            1.8
+          ],
+          "glow": 0.6
+        }
+      }
     },
     {
       "name": "baslik",
@@ -266,16 +449,16 @@
       "key": "black",
       "tint": 0.0,
       "blend": "normal",
-      "scale": 1.079,
+      "scale": 1.01,
       "motions": [],
       "effects": {},
       "origin": [
         836,
-        845
+        781
       ],
       "target": [
         836,
-        840
+        775
       ],
       "shield": true,
       "shadow": 0.5
@@ -305,7 +488,24 @@
           "entry": {
             "bars": 2,
             "faint": 0.6
-          }
+          },
+          "tip_colours": [
+            [
+              170,
+              205,
+              255
+            ],
+            [
+              110,
+              170,
+              255
+            ],
+            [
+              220,
+              235,
+              255
+            ]
+          ]
         },
         "flow": {
           "tip": [
@@ -322,9 +522,9 @@
         "power": {
           "gain": [
             0.75,
-            1.25
+            1.7
           ],
-          "glow": 0.3,
+          "glow": 0.6,
           "flow": [
             0.3,
             1.2
@@ -340,6 +540,34 @@
         470
       ],
       "shield": true
+    },
+    {
+      "name": "madalyon",
+      "file": "07-madalyon.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [],
+      "effects": {
+        "bass_glow": 0.3,
+        "power": {
+          "wake": 0.3,
+          "gain": [
+            0.0,
+            1.1
+          ],
+          "glow": 0.35
+        }
+      }
     }
   ],
   "titles": {
@@ -390,7 +618,7 @@
     "half_height": 30
   },
   "accents": {
-    "kick_glow": 0.45,
+    "kick_glow": 0.0,
     "ring_speed": 900,
     "ring_reach": 520,
     "ring_opacity": 0.0,
