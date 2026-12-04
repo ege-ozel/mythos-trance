@@ -461,13 +461,7 @@
       "key": "green",
       "tint": 0.0,
       "scale": 0.92,
-      "motions": [
-        {
-          "kind": "breathe",
-          "amount": 0.006,
-          "period": 13
-        }
-      ],
+      "motions": [],
       "origin": [
         836,
         941
@@ -494,7 +488,6 @@
       ],
       "motions": [],
       "effects": {
-        "bass_glow": 0.6,
         "power": {
           "wake": 0.25,
           "gain": [
@@ -553,7 +546,6 @@
       ],
       "motions": [],
       "effects": {
-        "bass_glow": 0.45,
         "power": {
           "wake": 0.3,
           "gain": [
@@ -752,7 +744,7 @@
     "half_height": 30
   },
   "accents": {
-    "kick_glow": 0.45,
+    "kick_glow": 0.0,
     "ring_speed": 900,
     "ring_reach": 520,
     "ring_opacity": 0.0,
