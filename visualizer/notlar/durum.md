@@ -257,3 +257,23 @@ Eski ayrıntılar: [v1](gecmis/v1-onizleme.md), [v2](gecmis/v2-deneme.md).
 - Avuçlardaki ışık küreleri (kapakta var, figürde yoktu): `09-kureler.png`, figürü izler, kick ve bas ile parlar. Betik: `notlar/umay/kureler.py`.
 - Çadır kapı/pencere ışıkları: `04-manzara-isik.png`, manzarayı izler, güç eğrisiyle. Betik: `notlar/umay/cadir_isik.py`.
 - Tam video: `out/umay/umay_full.mp4` (5.Umay.wav).
+
+## Erlik son hali ve temizlik (2026-12-04)
+- Yıldırım kafatasının arkasından geçer (`14-simsek-kafa-arkasi.png`); kafatası `yields` efektiyle bir yıldırımda kalır, sonraki iki yıldırımda tamamen kaybolur (`pattern [false,true,true]`, `hold`), altında kafatasız gök yaması `01-gok-kafasiz.png`. Betik: `notlar/erlik/simsek_kafa_arkasi.py`.
+- Gezegen ikiye ayrıldı: dönen ışık halesi (screen) + sabit kara küre (`notlar/erlik/gezegen_ayir.py`). Kılıç ışığındaki siyah dikiş `kapak_katmanlari.split()` içinde dolduruluyor.
+- Kod amblemleri ve sancak denemeleri Erlik'ten kaldırıldı. Tam video: `out/erlik/erlik_full.mp4`.
+- Temizlik: `_guc-oncesi` yedekleri, loglar ve telefon kopyası kalıcı silindi (kullanıcı isteği); `out/` içinde her tanrının yalnız son tam videosu var.
+
+## Kuyaş (2026-12-04)
+- Figür: sönük hâl ana katman (`05-kuyas-sonuk.png`), parlak figür güçle screen olarak yanar; figürde nabız yok, kick halkası kapalı.
+- Hale ikiye ayrıldı (`notlar/kuyas/hale_ayir.py`): iç halka hep görünür ve yavaş döner, dış runik halka ters döner, güçle uyanır, nabız onda.
+- Huzme (`10-huzme.png`) ve 4 bar sonra parlayan ikinci kat; arka yıldırım (`08-isima.png`) 2 bar kaymalı. Uç ışıkları turuncu.
+- Ön bulut sağ/sol ikiye bölündü (`notlar/kuyas/on_bulut_ikiye.py`), figürün arkasında perde gibi açılır. Arka bulutlar dağılıp geri gelir, gezegenler kendi etrafında döner.
+- Ara bölüm (2:02–2:33): hale tersine söner ve sönük kalır, `isima-ara` her 4 barda arka yıldırımı çizer, 2:33'te hale yeniden çizilir. Kod: `DrawClock` `offset_bars`, `leave`, `gaps`.
+- Tam video: `out/kuyas/kuyas_full.mp4`.
+
+## Ay Ata (2026-12-04)
+- Yeni katmanlar: hilal (`08-hilal.png`, gökteki ayın üstüne oturtuldu), yıldız ve ay ışığı huzmeleri (`09-yildiz.png`), şehir ışıkları (`10-sehir-isik.png`, şehir katmanından: `notlar/ay-ata/sehir_isiklari.py`), asa/taç/kemer parlamaları (`11-parlama-*.png`, `notlar/ay-ata/parlamalari_yerlestir.py`).
+- Alt friz kapaktan alındı, altına gölge (`07-ornament-duz.png`, `07-friz-golge.png`; `notlar/ay-ata/alt_friz_kapaktan.py`); kapaktan kesilen madalyon kutusu kaldırıldı. Madalyon ayrı katman (`07-madalyon.png`), tam güçte deseni görünecek kadar parlak.
+- Efektler: halkalar ve yıldızlar çizimle (2 bar arayla), hilal/asa/kemer güç ve basla, taç yalnız tam güçte; tam güçte gök, bulut, şehir ve yıldızlar belirgin parlar. Binalar, bulutlar, yıldızlar sağa sola kayar.
+- Küçük yıldız çemberlerinde `planets` denendi, çizgileri buğuladı; kaldırıldı.
