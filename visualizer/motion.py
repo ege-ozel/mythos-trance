@@ -21,6 +21,7 @@ class Pose:
     angle: float = 0.0  # degrees, clockwise on screen
     squeeze: float = 1.0  # horizontal, for turning charms
     brightness: float = 1.0
+    tilt: float = 1.0  # height of the turning plane over its width: a tilted disc spins along its ellipse
 
 
 @dataclass(frozen=True)
@@ -33,7 +34,7 @@ class Flight:
 def pose(motions: list[dict], time: float, features: FrameFeatures) -> Pose:
     """Combine a layer's motions: offsets and angles add, scales multiply."""
     dx = dy = angle = 0.0
-    scale = squeeze = brightness = 1.0
+    scale = squeeze = brightness = tilt = 1.0
     loud = float(gate(features.energy))
     for motion in motions:
         kind = motion.get("kind")
@@ -52,6 +53,7 @@ def pose(motions: list[dict], time: float, features: FrameFeatures) -> Pose:
             angle += 360.0 * (time + boost * features.drive + extra) / motion["turn"]
             # "frenzy": whole turns a beat through the song's most energetic section.
             angle += 360.0 * motion.get("frenzy", 0.0) * features.frenzy
+            tilt = motion.get("tilt", tilt)
         elif kind == "flip":
             extra = (motion.get("surge", 1.0) - 1.0) * features.surge
             width = np.cos(turn + _TAU * extra / motion.get("period", 1.0))
@@ -67,7 +69,8 @@ def pose(motions: list[dict], time: float, features: FrameFeatures) -> Pose:
             brightness *= 1.0 + motion["amount"] * loud
         else:
             raise ValueError(f"unknown motion kind '{kind}'")
-    return Pose(float(dx), float(dy), float(scale), float(angle), float(squeeze), float(brightness))
+    return Pose(float(dx), float(dy), float(scale), float(angle), float(squeeze), float(brightness),
+                float(tilt))
 
 
 def surges(sections: list[Section], frames: int, fps: int) -> np.ndarray:

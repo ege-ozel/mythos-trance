@@ -250,10 +250,14 @@ def _layers(entry: dict, folder: Path, cover: np.ndarray, config_name: str) -> l
             images.append(load_layer(closed, entry["key"]))
         else:
             print(f"isteğe bağlı katman yok, atlanıyor: {closed.name}")
+    effects = entry.get("effects", {})
+    for planet in effects.get("planets", ()):
+        if "surface" in planet:  # a flat map of the whole globe, wrapped round it
+            planet["surface_pixels"] = load_layer(folder / planet["surface"], "opaque")
     origin = tuple(need("origin"))
     return [Layer(name, kind, images, scale=float(need("scale")), origin=origin,
                   target=tuple(need("target")), pivot=tuple(entry.get("pivot", origin)),
-                  effects=entry.get("effects", {}), looks=looks, **common)]
+                  effects=effects, looks=looks, **common)]
 
 
 def _islands(name: str, image: np.ndarray, config: dict, scale: float, origin: tuple,

@@ -8,7 +8,7 @@
   "layers": [
     {
       "name": "gok",
-      "file": "01-gok.png",
+      "file": "01-gok-aysiz.png",
       "key": "opaque",
       "tint": 1.0,
       "scale": 1.12,
@@ -24,7 +24,53 @@
         }
       ],
       "effects": {
-        "twinkle": 0.35
+        "twinkle": 0.5,
+        "planets": [
+          {
+            "at": [
+              1397,
+              592
+            ],
+            "radius": 95,
+            "period": -18,
+            "surface": "08-gezegen-harita.png"
+          },
+          {
+            "at": [
+              287,
+              383
+            ],
+            "radius": 79,
+            "period": -20,
+            "painted": true
+          },
+          {
+            "at": [
+              1474,
+              453
+            ],
+            "radius": 19,
+            "period": -12,
+            "painted": true
+          }
+        ],
+        "power": {
+          "gain": [
+            0.85,
+            1.5
+          ],
+          "glow": 0.45
+        },
+        "galaxy": {
+          "at": [
+            1412,
+            351
+          ],
+          "radius": 112,
+          "period": 45,
+          "tilt": 0.5,
+          "axis": -45
+        }
       },
       "origin": [
         836,
@@ -36,6 +82,32 @@
       ]
     },
     {
+      "name": "gok-ay",
+      "file": "01-gok-ay.png",
+      "key": "green",
+      "tint": 1.0,
+      "scale": 1.12,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "follow": "gok",
+      "motions": [],
+      "effects": {
+        "power": {
+          "gain": [
+            0.85,
+            1.5
+          ],
+          "glow": 0.45
+        }
+      }
+    },
+    {
       "name": "takimyildiz",
       "file": "02-takimyildiz.png",
       "key": "black",
@@ -44,13 +116,47 @@
       "scale": 1.0,
       "motions": [
         {
-          "kind": "breathe",
-          "amount": 0.012,
-          "period": 11
+          "kind": "spin",
+          "turn": 240,
+          "tilt": 0.75
         }
       ],
       "effects": {
-        "bass_glow": 0.25
+        "bass_glow": 0.3,
+        "draw": {
+          "tip": [
+            851,
+            403
+          ],
+          "every_bars": 8,
+          "draw_bars": 4,
+          "faint": 0.4,
+          "faint_repeat": 0.5,
+          "tip_colours": [
+            [
+              190,
+              170,
+              255
+            ],
+            [
+              150,
+              120,
+              255
+            ],
+            [
+              220,
+              210,
+              255
+            ]
+          ]
+        },
+        "power": {
+          "gain": [
+            0.5,
+            2.0
+          ],
+          "glow": 0.6
+        }
       },
       "origin": [
         836,
@@ -59,6 +165,10 @@
       "target": [
         836,
         470
+      ],
+      "pivot": [
+        833,
+        385
       ]
     },
     {
@@ -210,13 +320,18 @@
       "motions": [
         {
           "kind": "drift",
-          "y": 7,
-          "period": 19
+          "y": 12,
+          "period": 17
         },
         {
           "kind": "drift",
-          "x": 6,
-          "period": 47
+          "x": 10,
+          "period": 43
+        },
+        {
+          "kind": "drift",
+          "y": 4,
+          "period": 7.1
         }
       ],
       "origin": [
@@ -226,7 +341,16 @@
       "target": [
         836,
         470
-      ]
+      ],
+      "effects": {
+        "power": {
+          "gain": [
+            0.85,
+            1.35
+          ],
+          "glow": 0.3
+        }
+      }
     },
     {
       "name": "mergen",
@@ -234,13 +358,7 @@
       "key": "green",
       "tint": 0.0,
       "scale": 1.04,
-      "motions": [
-        {
-          "kind": "breathe",
-          "amount": 0.006,
-          "period": 13
-        }
-      ],
+      "motions": [],
       "origin": [
         836,
         941
@@ -248,7 +366,72 @@
       "target": [
         836,
         1067
-      ]
+      ],
+      "effects": {
+        "power": {
+          "gain": [
+            0.9,
+            1.25
+          ],
+          "glow": 0.25
+        }
+      }
+    },
+    {
+      "name": "parlama-migfer",
+      "file": "07-parlama-migfer.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 1.04,
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        836,
+        1067
+      ],
+      "follow": "mergen",
+      "motions": [],
+      "effects": {
+        "power": {
+          "wake": 0.3,
+          "gain": [
+            0.2,
+            1.8
+          ],
+          "glow": 0.6
+        }
+      }
+    },
+    {
+      "name": "parlama-ok",
+      "file": "07-parlama-ok.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 1.04,
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        836,
+        1067
+      ],
+      "follow": "mergen",
+      "motions": [],
+      "effects": {
+        "power": {
+          "wake": 0.3,
+          "gain": [
+            0.3,
+            2.2
+          ],
+          "glow": 0.8
+        }
+      }
     },
     {
       "name": "baslik",
@@ -256,16 +439,16 @@
       "key": "black",
       "tint": 0.0,
       "blend": "normal",
-      "scale": 1.049,
+      "scale": 0.976,
       "motions": [],
       "effects": {},
       "origin": [
-        848,
-        869
+        850,
+        806
       ],
       "target": [
-        831,
-        856
+        836,
+        787
       ],
       "shield": true,
       "shadow": 0.5
@@ -295,7 +478,24 @@
           "entry": {
             "bars": 2,
             "faint": 0.6
-          }
+          },
+          "tip_colours": [
+            [
+              190,
+              170,
+              255
+            ],
+            [
+              150,
+              120,
+              255
+            ],
+            [
+              220,
+              210,
+              255
+            ]
+          ]
         },
         "flow": {
           "tip": [
@@ -312,9 +512,9 @@
         "power": {
           "gain": [
             0.75,
-            1.25
+            1.7
           ],
-          "glow": 0.3,
+          "glow": 0.6,
           "flow": [
             0.3,
             1.2
@@ -330,6 +530,34 @@
         470
       ],
       "shield": true
+    },
+    {
+      "name": "madalyon",
+      "file": "06-madalyon.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [],
+      "effects": {
+        "bass_glow": 0.3,
+        "power": {
+          "wake": 0.3,
+          "gain": [
+            0.0,
+            1.1
+          ],
+          "glow": 0.35
+        }
+      }
     }
   ],
   "titles": {
@@ -380,7 +608,7 @@
     "half_height": 30
   },
   "accents": {
-    "kick_glow": 0.45,
+    "kick_glow": 0.0,
     "ring_speed": 900,
     "ring_reach": 520,
     "ring_opacity": 0.0,

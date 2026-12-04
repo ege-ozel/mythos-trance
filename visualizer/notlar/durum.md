@@ -286,3 +286,11 @@ Eski ayrıntılar: [v1](gecmis/v1-onizleme.md), [v2](gecmis/v2-deneme.md).
 - Efektler: fırtına rüzgâr gibi kayar, şimşek sağdaki merkezden 8 barda bir çizilir (mavi uç), nehirler pırıldar; tam güçte hepsi belirgin parlar. Alt madalyon ayrı katman.
 - Figür parlamaları (alın, küpe, kolye, kemer): `08-parlama-*.png`, GPT görselinden `notlar/yel-ana/parlamalari_yerlestir.py` ile; yalnız güçle, figürü izler. Küpe kısık.
 - Tam video: `out/yel-ana/yel-ana_full.mp4`.
+
+## Mergen (2026-12-04, beklemede)
+- Bekleme: bitmiş Mergen WAV'ı gelene kadar durdu (kullanıcı). Şimdilik ham Suno çıktısı: `0.Claude Prompt outs/MYTHOS - 8. MERGEN HAN.wav`. Sırada: bitmiş sesle kareler/önizleme, sonra tam render.
+- Figür parlamaları (miğfer taşı, ok ucu): `07-parlama-*.png`, `notlar/mergen/parlamalari_yerlestir.py`; yalnız güçle.
+- Takımyıldız çemberi kendi elipsinde döner: `spin` hareketine `tilt` (0.75, pivot [833,385]); motor `_motion` daireye açıp döndürür, geri basar.
+- Galaksi: yeni `galaxy` efekti (eğik disk kendi düzleminde döner; `tilt`, `axis`).
+- Gezegenler: `planets` girişine `painted` (çizili yüzeyi döndürür) ve `surface` (düz yüzey haritasını küreye sarar; ışık resimden) eklendi. Sağ gezegen GPT haritasıyla (`08-gezegen-harita.png`). Disklerin yeri gezegenin üstüne tam oturmalı; 30 px kayınca dönüş görünmüyordu.
+- Sol gezegenin önündeki ay ayrı katman (`01-gok-ay.png`, `notlar/mergen/ay_kes.py`); gök, ayı silinmiş kopyayı kullanır (`01-gok-aysiz.png`, `notlar/mergen/aysiz_gok.py`).

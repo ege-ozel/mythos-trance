@@ -16,7 +16,8 @@ from visualizer.veins import drawing_order
 _SHADERS = Path(__file__).parent / "shaders"
 _SPARK_TOP = 750 / 941  # sparks stay below this share of the height
 _MOST_PLANETS = 4  # as many as layer.frag holds
-_PLAIN = dict(u_mist=False, u_light=False, u_twinkle=0.0, u_iris=(0, 0, 0, 1), u_blink=0.0,
+_PLAIN = dict(u_mist=False, u_light=False, u_twinkle=0.0, u_iris=(0, 0, 0, 1), u_galaxy=(0, 0, 0, 1),
+              u_galaxy_shape=(1, 0), u_blink=0.0,
               u_blink_shape=(0, 0, 1, 1), u_cloth=(0, 0, 0, 1), u_cloth_speed=0.0,
               u_shimmer=(0, 0), u_shimmer_pale=False, u_windows=0.0, u_wave=(0, 0, 0), u_ripple=0.0, u_hue=0.0, u_halo=False,
               u_mix=0.0, u_flow=(0, 0, 0), u_planet_count=0,
@@ -53,8 +54,10 @@ def _placement(layer: Layer) -> np.ndarray:
 def _motion(layer: Layer, move: Pose) -> np.ndarray:
     """What a pose does on the canvas, around the layer's pivot."""
     x, y, _ = _placement(layer) @ (*layer.pivot, 1.0)
-    return (_shift(x + move.dx, y + move.dy) @ _turn(move.angle)
-            @ _stretch(move.scale * move.squeeze, move.scale) @ _shift(-x, -y))
+    # A tilted plane turns along its ellipse: opened out to a circle, turned, pressed back.
+    return (_shift(x + move.dx, y + move.dy) @ _stretch(1.0, move.tilt) @ _turn(move.angle)
+            @ _stretch(1.0, 1.0 / move.tilt) @ _stretch(move.scale * move.squeeze, move.scale)
+            @ _shift(-x, -y))
 
 
 class Engine:
@@ -84,6 +87,13 @@ class Engine:
                 layer.name: self._texture(
                     drawing_order(layer.images[0], layer.effects["draw"]["tip"]), mipmaps=False)
                 for layer in scene.layers if "draw" in layer.effects}
+            self._surfaces = {}  # per layer: the one planet map it wraps (planets.surface)
+            for layer in scene.layers:
+                for planet in layer.effects.get("planets", ()):
+                    if "surface_pixels" in planet:
+                        surface = self._texture(planet["surface_pixels"])
+                        surface.repeat_x = True
+                        self._surfaces[layer.name] = surface
             self._titles = self._texture(add_shadow(scene.titles, scene.title_shadow),
                                          mipmaps=False)
 
@@ -139,7 +149,7 @@ class Engine:
     def _set_scene_uniforms(self) -> None:
         scene, (width, height) = self._scene, self._size
         sx, sy = width / scene.canvas[0], height / scene.canvas[1]
-        self._set(self._layer_program, u_image=0, u_closed=1, u_stars=2, u_order=3, u_output=self._size)
+        self._set(self._layer_program, u_image=0, u_closed=1, u_stars=2, u_order=3, u_surface=4, u_output=self._size)
         self._set(self._post_program, u_composite=0, u_titles=1, u_resolution=self._size,
                   u_unit=width / 1920, u_bead=(scene.bead[0] * sx, scene.bead[1] * sy),
                   u_iris=scene.iris_radius * sx,
@@ -264,6 +274,10 @@ class Engine:
             uniforms["u_flow"] = (*flow["tip"], flow["amount"])
             if "colour" in flow:
                 uniforms["u_flow_colour"] = tuple(part / 255 for part in flow["colour"])
+        if "galaxy" in effects:
+            galaxy = effects["galaxy"]
+            uniforms["u_galaxy"] = (*galaxy["at"], galaxy["radius"], galaxy["period"])
+            uniforms["u_galaxy_shape"] = (galaxy.get("tilt", 1.0), np.radians(galaxy.get("axis", 0.0)))
         if "planets" in effects:
             planets = effects["planets"][:_MOST_PLANETS]
             uniforms["u_planet_count"] = len(planets)
@@ -271,6 +285,12 @@ class Engine:
             for number, planet in enumerate(planets):
                 packed[number] = (*planet["at"], planet["radius"], planet["period"])
             self._layer_program["u_planets"].write(packed.tobytes())
+            painted = np.zeros(_MOST_PLANETS, "f4")
+            painted[:len(planets)] = [2.0 if "surface_pixels" in planet else
+                                      float(planet.get("painted", False)) for planet in planets]
+            if layer.name in self._surfaces:
+                self._surfaces[layer.name].use(location=4)
+            self._layer_program["u_planet_painted"].write(painted.tobytes())
         if "ripple" in effects:
             uniforms["u_ripple"] = effects["ripple"]
         if "power" in effects and level is not None:

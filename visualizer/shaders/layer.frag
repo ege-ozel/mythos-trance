@@ -4,6 +4,7 @@
 // effect is switched off by leaving its uniform at zero.
 
 const float TAU = 6.28318530718;
+const float PI = 3.14159265359;
 
 uniform sampler2D u_image;   // premultiplied
 uniform sampler2D u_closed;  // second picture: shut eyes, or the look coming in
@@ -19,6 +20,8 @@ uniform bool u_light;          // screen or add: the layer is light, not paint
 
 uniform float u_twinkle;
 uniform vec4 u_iris;         // centre x, y, radius, seconds per turn
+uniform vec4 u_galaxy;       // centre x, y, long radius, seconds per turn
+uniform vec2 u_galaxy_shape; // short over long radius, long axis angle (radians)
 uniform float u_blink;       // 0 open, 1 closed
 uniform vec4 u_blink_shape;  // ellipse centre x, y, radius x, y
 uniform vec4 u_cloth;        // start y, right limit, amplitude, wavelength
@@ -40,6 +43,8 @@ uniform float u_glow;        // a halo of the layer's own light around it
 uniform float u_kick_ages[6]; // seconds since each of the last kicks
 uniform vec4 u_planets[4];   // centre x, y, radius, seconds per turn
 uniform int u_planet_count;
+uniform float u_planet_painted[4];  // 1: turn the painted surface itself; 2: wrap u_surface
+uniform sampler2D u_surface; // flat map of a whole planet (longitude across, latitude down)
 uniform float u_hue;         // radians the hue turns
 uniform bool u_halo;         // a drawn symbol: red is its line, alpha its halo
 uniform vec3 u_halo_colour;
@@ -100,9 +105,15 @@ vec3 eye(vec3 light, vec2 centre, float cover) {
     return 1.0 - (1.0 - light) * (1.0 - add * cover);
 }
 
+// Sample at a moved position, filtered as if it had not moved.
+vec4 fetch(sampler2D picture, vec2 at) {
+    vec2 uv = v_pixel / u_size;
+    return textureGrad(picture, at / u_size, dFdx(uv), dFdy(uv));
+}
+
 // A planet turning under its painted light: the soft light stays put, and a
 // surface made on the sphere itself travels across it, so it never smears.
-vec3 planet(vec3 light, vec4 body) {
+vec3 planet(vec3 light, vec4 body, float painted) {
     vec2 p = (v_pixel - body.xy) / body.z;
     float r = length(p);
     if (r >= 1.0) {
@@ -114,19 +125,46 @@ vec3 planet(vec3 light, vec4 body) {
     float angle = TAU * u_time / body.w;
     vec3 at = vec3(normal.x * cos(angle) + normal.z * sin(angle), normal.y,
                    normal.z * cos(angle) - normal.x * sin(angle));
+    vec3 soft_here = textureLod(u_image, v_pixel / u_size, log2(max(body.z / 5.0, 1.0))).rgb;
+    if (painted > 1.5) {
+        // The map wrapped round the globe, lit by the painting's own light and shade.
+        vec2 uv = vec2(atan(at.x, at.z) / TAU + 0.5, asin(clamp(at.y, -1.0, 1.0)) / PI + 0.5);
+        float detail = log2(max(float(textureSize(u_surface, 0).x) / (TAU * body.z), 1.0));
+        vec3 map = textureLod(u_surface, uv, detail).rgb;
+        vec3 mean = textureLod(u_surface, vec2(0.5), 20.0).rgb;
+        // Only the light comes from the painting (blurred past its plates), so nothing
+        // painted stays put on the turning surface, right out to the rim.
+        vec3 lit = textureLod(u_image, v_pixel / u_size, log2(max(body.z / 3.0, 1.0))).rgb;
+        vec3 wrapped = lit * clamp(map / max(mean, vec3(0.02)), 0.0, 3.0);
+        return mix(light, wrapped, 1.0 - smoothstep(0.95, 1.0, r));
+    }
+    if (painted > 0.5) {
+        // The painted surface travels round the globe; the painted light and shade stay.
+        // Three copies a third of a turn apart, each weighted by how squarely it faces us,
+        // so no point is ever taken from the squeezed edge of the painting.
+        vec3 sum = vec3(0.0);
+        float weights = 0.0;
+        for (int k = 0; k < 3; k++) {
+            float a = angle + TAU * float(k) / 3.0;
+            vec3 on = vec3(normal.x * cos(a) + normal.z * sin(a), normal.y,
+                           normal.z * cos(a) - normal.x * sin(a));
+            float w = pow(max(on.z, 0.0), 4.0);
+            vec2 from = mat2(cos(tilt), sin(tilt), -sin(tilt), cos(tilt)) * on.xy;
+            vec2 source = body.xy + from * body.z;
+            vec3 shade = textureLod(u_image, source / u_size, log2(max(body.z / 5.0, 1.0))).rgb;
+            sum += w * clamp(fetch(u_image, source).rgb / max(shade, vec3(0.02)), 0.0, 3.0);
+            weights += w;
+        }
+        vec3 turned = soft_here * sum / max(weights, 1e-4);
+        return mix(light, turned, 1.0 - smoothstep(0.80, 0.98, r));
+    }
     vec3 seed = at * 2.6 + body.x * 0.013;
     float land = noise(seed) + 0.5 * noise(seed * 2.3 + 7.1) + 0.25 * noise(seed * 5.1 + 3.7);
     float vein = pow(1.0 - abs(2.0 * noise(seed * 1.9 + 11.3) - 1.0), 7.0);
-    vec3 soft = textureLod(u_image, v_pixel / u_size, log2(max(body.z / 5.0, 1.0))).rgb;
+    vec3 soft = soft_here;
     vec3 turned_surface = soft * (0.35 + 0.75 * land) + soft * vec3(1.5, 1.15, 0.7) * vein;
     // The painted bright rim stays as it is.
     return mix(light, turned_surface, 1.0 - smoothstep(0.72, 0.98, r));
-}
-
-// Sample at a moved position, filtered as if it had not moved.
-vec4 fetch(sampler2D picture, vec2 at) {
-    vec2 uv = v_pixel / u_size;
-    return textureGrad(picture, at / u_size, dFdx(uv), dFdy(uv));
 }
 
 vec4 mist() {
@@ -175,6 +213,18 @@ void main() {
         // Turned clockwise on screen: look up the point it came from.
         mat2 back = mat2(cos(angle), -sin(angle), sin(angle), cos(angle));
         colour = mix(colour, fetch(u_image, u_iris.xy + back * arm), inside);
+    }
+    if (u_galaxy.z > 0.0) {
+        // A tilted disc turning on its own plane: opened to a circle, turned, pressed back,
+        // so its outline stays where it was painted.
+        float c = cos(u_galaxy_shape.y), s = sin(u_galaxy_shape.y);
+        vec2 arm = mat2(c, -s, s, c) * (v_pixel - u_galaxy.xy);  // long axis along x
+        arm.y /= u_galaxy_shape.x;
+        float inside = 1.0 - smoothstep(0.55, 1.0, length(arm) / u_galaxy.z);
+        float angle = TAU * u_time / u_galaxy.w;
+        arm = mat2(cos(angle), -sin(angle), sin(angle), cos(angle)) * arm;
+        arm.y *= u_galaxy_shape.x;
+        colour = mix(colour, fetch(u_image, u_galaxy.xy + mat2(c, s, -s, c) * arm), inside);
     }
     if (u_blink > 0.0) {
         vec2 e = (v_pixel - u_blink_shape.xy) / u_blink_shape.zw;
@@ -233,7 +283,7 @@ void main() {
     }
 
     for (int i = 0; i < u_planet_count; i++) {
-        light = planet(light, u_planets[i]);
+        light = planet(light, u_planets[i], u_planet_painted[i]);
     }
     if (u_flow.z > 0.0) {
         float out_ = distance(v_pixel, u_flow.xy);
