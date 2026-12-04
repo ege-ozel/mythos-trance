@@ -277,3 +277,12 @@ Eski ayrıntılar: [v1](gecmis/v1-onizleme.md), [v2](gecmis/v2-deneme.md).
 - Alt friz kapaktan alındı, altına gölge (`07-ornament-duz.png`, `07-friz-golge.png`; `notlar/ay-ata/alt_friz_kapaktan.py`); kapaktan kesilen madalyon kutusu kaldırıldı. Madalyon ayrı katman (`07-madalyon.png`), tam güçte deseni görünecek kadar parlak.
 - Efektler: halkalar ve yıldızlar çizimle (2 bar arayla), hilal/asa/kemer güç ve basla, taç yalnız tam güçte; tam güçte gök, bulut, şehir ve yıldızlar belirgin parlar. Binalar, bulutlar, yıldızlar sağa sola kayar.
 - Küçük yıldız çemberlerinde `planets` denendi, çizgileri buğuladı; kaldırıldı.
+
+## Karakterde atış yok (2026-12-04, kullanıcı)
+- İkinci bir söze kadar tanrı figürlerinde kick/bas/nefes atışı yok (`accents.kick_glow` 0, figürde ve figür üstü parlamalarda `bass_glow` ve `breathe` yok). Ay Ata'dan kaldırıldı, tam video yeniden alındı.
+
+## Yel Ana (2026-12-04)
+- Ses: `7.Yel Ana.wav` (bitmiş hâli). Figür ve başlık kapağa/diğer tanrılara hizalandı: başlık harf boyu ~180 px, Erlik/Ay Ata/Kayra ile aynı hizada.
+- Efektler: fırtına rüzgâr gibi kayar, şimşek sağdaki merkezden 8 barda bir çizilir (mavi uç), nehirler pırıldar; tam güçte hepsi belirgin parlar. Alt madalyon ayrı katman.
+- Figür parlamaları (alın, küpe, kolye, kemer): `08-parlama-*.png`, GPT görselinden `notlar/yel-ana/parlamalari_yerlestir.py` ile; yalnız güçle, figürü izler. Küpe kısık.
+- Tam video: `out/yel-ana/yel-ana_full.mp4`.
