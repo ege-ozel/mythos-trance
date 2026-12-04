@@ -24,7 +24,14 @@
         }
       ],
       "effects": {
-        "twinkle": 0.35
+        "twinkle": 0.5,
+        "power": {
+          "gain": [
+            0.85,
+            1.35
+          ],
+          "glow": 0.35
+        }
       },
       "origin": [
         836,
@@ -34,6 +41,102 @@
         836,
         470
       ]
+    },
+    {
+      "name": "yildiz",
+      "file": "09-yildiz.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [
+        {
+          "kind": "drift",
+          "x": 18,
+          "period": 61
+        },
+        {
+          "kind": "drift",
+          "y": 9,
+          "period": 37
+        }
+      ],
+      "effects": {
+        "draw": {
+          "tip": [
+            836,
+            700
+          ],
+          "every_bars": 8,
+          "draw_bars": 3,
+          "offset_bars": 2,
+          "faint": 0.35,
+          "faint_repeat": 0.35,
+          "tip_colours": [
+            [
+              170,
+              205,
+              255
+            ],
+            [
+              120,
+              180,
+              255
+            ],
+            [
+              220,
+              235,
+              255
+            ]
+          ]
+        },
+        "power": {
+          "wake": 0.2,
+          "gain": [
+            0.3,
+            2.3
+          ],
+          "glow": 0.7
+        }
+      },
+      "opacity": 0.6
+    },
+    {
+      "name": "hilal",
+      "file": "08-hilal.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 0.8,
+      "origin": [
+        834,
+        441
+      ],
+      "target": [
+        839,
+        344
+      ],
+      "motions": [],
+      "effects": {
+        "bass_glow": 0.3,
+        "power": {
+          "wake": 0.2,
+          "gain": [
+            0.1,
+            2.0
+          ],
+          "glow": 0.6
+        }
+      },
+      "opacity": 0.5
     },
     {
       "name": "halkalar",
@@ -50,7 +153,41 @@
         }
       ],
       "effects": {
-        "bass_glow": 0.25
+        "bass_glow": 0.3,
+        "draw": {
+          "tip": [
+            836,
+            360
+          ],
+          "every_bars": 8,
+          "draw_bars": 4,
+          "faint": 0.45,
+          "faint_repeat": 0.55,
+          "tip_colours": [
+            [
+              170,
+              205,
+              255
+            ],
+            [
+              120,
+              180,
+              255
+            ],
+            [
+              220,
+              235,
+              255
+            ]
+          ]
+        },
+        "power": {
+          "gain": [
+            0.55,
+            1.35
+          ],
+          "glow": 0.4
+        }
       },
       "origin": [
         836,
@@ -72,12 +209,29 @@
       "motions": [
         {
           "kind": "drift",
-          "x": 28,
+          "x": 60,
           "period": 53
+        },
+        {
+          "kind": "drift",
+          "y": 14,
+          "period": 29
+        },
+        {
+          "kind": "breathe",
+          "amount": 0.02,
+          "period": 31
         }
       ],
       "effects": {
-        "ripple": 3.0
+        "ripple": 3.0,
+        "power": {
+          "gain": [
+            0.85,
+            1.4
+          ],
+          "glow": 0.4
+        }
       },
       "origin": [
         836,
@@ -237,13 +391,18 @@
       "motions": [
         {
           "kind": "drift",
+          "x": 24,
+          "period": 43
+        },
+        {
+          "kind": "drift",
           "y": 7,
           "period": 19
         },
         {
           "kind": "drift",
           "x": 6,
-          "period": 47
+          "period": 11.3
         }
       ],
       "origin": [
@@ -253,7 +412,48 @@
       "target": [
         836,
         470
-      ]
+      ],
+      "effects": {
+        "power": {
+          "gain": [
+            0.85,
+            1.35
+          ],
+          "glow": 0.35
+        }
+      }
+    },
+    {
+      "name": "sehir-isik",
+      "file": "10-sehir-isik.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 1.03,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [],
+      "effects": {
+        "windows": 0.6,
+        "power": {
+          "gain": [
+            0.5,
+            2.0
+          ],
+          "glow": 0.5,
+          "windows": [
+            0.6,
+            1.8
+          ]
+        }
+      },
+      "follow": "sehir"
     },
     {
       "name": "taht",
@@ -278,6 +478,95 @@
       ]
     },
     {
+      "name": "parlama-asa",
+      "file": "11-parlama-asa.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 0.92,
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        830,
+        983
+      ],
+      "motions": [],
+      "effects": {
+        "bass_glow": 0.6,
+        "power": {
+          "wake": 0.25,
+          "gain": [
+            0.15,
+            2.3
+          ],
+          "glow": 0.8
+        }
+      },
+      "follow": "taht",
+      "opacity": 0.8
+    },
+    {
+      "name": "parlama-tac",
+      "file": "11-parlama-tac.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 0.92,
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        830,
+        983
+      ],
+      "motions": [],
+      "effects": {
+        "power": {
+          "wake": 0.5,
+          "gain": [
+            0.0,
+            1.6
+          ],
+          "glow": 0.5
+        }
+      },
+      "follow": "taht",
+      "opacity": 0.8
+    },
+    {
+      "name": "parlama-kemer",
+      "file": "11-parlama-kemer.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 0.92,
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        830,
+        983
+      ],
+      "motions": [],
+      "effects": {
+        "bass_glow": 0.45,
+        "power": {
+          "wake": 0.3,
+          "gain": [
+            0.2,
+            1.4
+          ],
+          "glow": 0.4
+        }
+      },
+      "follow": "taht",
+      "opacity": 0.8
+    },
+    {
       "name": "baslik",
       "file": "06-baslik.png",
       "key": "black",
@@ -298,8 +587,26 @@
       "shadow": 0.5
     },
     {
+      "name": "friz-golge",
+      "file": "07-friz-golge.png",
+      "blend": "normal",
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [],
+      "effects": {},
+      "key": "green",
+      "tint": 0.0
+    },
+    {
       "name": "ornament",
-      "file": "07-ornament.png",
+      "file": "07-ornament-duz.png",
       "key": "black",
       "tint": 0.0,
       "blend": "screen",
@@ -322,7 +629,24 @@
           "entry": {
             "bars": 2,
             "faint": 0.6
-          }
+          },
+          "tip_colours": [
+            [
+              170,
+              205,
+              255
+            ],
+            [
+              120,
+              180,
+              255
+            ],
+            [
+              220,
+              235,
+              255
+            ]
+          ]
         },
         "flow": {
           "tip": [
@@ -339,9 +663,9 @@
         "power": {
           "gain": [
             0.75,
-            1.25
+            1.7
           ],
-          "glow": 0.3,
+          "glow": 0.6,
           "flow": [
             0.3,
             1.2
@@ -357,6 +681,34 @@
         470
       ],
       "shield": true
+    },
+    {
+      "name": "madalyon",
+      "file": "07-madalyon.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [],
+      "effects": {
+        "bass_glow": 0.3,
+        "power": {
+          "wake": 0.3,
+          "gain": [
+            0.0,
+            1.1
+          ],
+          "glow": 0.35
+        }
+      }
     }
   ],
   "titles": {
@@ -370,13 +722,6 @@
           100
         ],
         "halo": 5
-      },
-      {
-        "circle": [
-          836,
-          887,
-          40
-        ]
       }
     ]
   },
