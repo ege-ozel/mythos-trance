@@ -1,0 +1,147 @@
+{
+  "slug": "asena",
+  "name": "Asena",
+  "cover": "art/kapaklar/10.Asena.png",
+  "canvas": [
+    1672,
+    941
+  ],
+  "layers": [
+    {
+      "role": "gok",
+      "name": "gok",
+      "what": "the sky only. Deep navy-black cosmic night sky with countless fine silver and blue stars, the large bright full moon on the right behind where the wolf's head is, and the long glowing blue star streams arching down the far left and far right sides, in the same positions and sizes as in the reference, filling the entire image edge to edge. Complete the moon fully round.",
+      "avoid": "Remove the wolf, the ghost warrior, the blue lightning mist, the wolf constellation, the clouds, the mountains, the ground, the yurts, the banners, the ornaments and the titles. Calm and even, with no central object."
+    },
+    {
+      "role": "isik",
+      "name": "takimyildiz",
+      "what": "only the glowing wolf-head constellation at the top left: its thin dotted star lines and bright blue stars, traced closely from the reference, in the same position, size and soft brightness.",
+      "avoid": "No wolf, no warrior, no moon, no clouds, no mountains, no text. Everything except this constellation stays completely black."
+    },
+    {
+      "role": "bulut",
+      "name": "bulutlar",
+      "what": "only the dark blue billowing clouds on the left and on the right of the picture with their silver-lit edges, in the same positions, sizes and shapes as in the reference.",
+      "avoid": "No wolf, no warrior, no moon, no stars, no constellation, no mountains, no ground, no text. The centre and the lower quarter of the image stay completely black."
+    },
+    {
+      "role": "uzak",
+      "name": "manzara",
+      "what": "only the distant landscape: the dark snowy mountain ranges on the left and right and far in the centre, the dark steppe plain, the small yurts with warm lights at the bottom left, the dark banners on poles at the right, and the dark rocky mound in the centre where the wolf stands, in the same positions, sizes and shapes as in the reference, down to the bottom edge.",
+      "avoid": "No wolf, no warrior, no sky, no stars, no moon, no clouds, no title lettering, no ornaments."
+    },
+    {
+      "role": "isik",
+      "name": "ruh",
+      "what": "only the translucent ghostly warrior spirit behind the wolf: the bearded warrior in helmet and ornate armour with his long hair blowing to the right, together with the glowing blue electric lightning mist and energy veins swirling around him and behind the wolf's back, in the same position, size and shape as in the reference. Complete the parts hidden behind the wolf.",
+      "avoid": "No wolf, no moon, no stars, no clouds, no mountains, no ground, no text."
+    },
+    {
+      "role": "ana",
+      "name": "asena",
+      "what": "only Asena the great wolf herself standing on all four legs and looking to the right: dark silver-blue fur with glowing blue eyes, the glowing blue rune circles and symbols on her body and legs, the thin blue light crackling at the edges of her fur and her long bushy tail, exactly as in the reference, in the same position and size.",
+      "avoid": "No warrior, no moon, no sky, no stars, no rock, no ground, no mountains, no title lettering."
+    },
+    {
+      "role": "isik",
+      "name": "baslik",
+      "what": "only the two title texts exactly as in the reference: the \"MYTHOS TRANCE\" lettering at the top centre and the huge \"ASENA\" lettering at the bottom centre, with their silver letter shapes, small glowing blue stars and soft glow, in the same positions, sizes and letter shapes as in the reference. Every letter must be complete and uncut.",
+      "avoid": "No wolf, no sky, no ornaments, no branches, no medallion, no other symbols. The rest of the image stays completely black."
+    },
+    {
+      "role": "isik",
+      "name": "ornament",
+      "what": "only the decorative ornaments exactly as in the reference: the two ornate silver filigree emblems with their long thin horizontal lines at the top left and top right beside the title, and the glowing silver branch frieze at the bottom centre with the glowing blue star medallion in its middle. Every ornament must be complete and uncut, in the same positions and sizes as in the reference.",
+      "avoid": "No title lettering, no letters, no wolf, no sky, no landscape. The rest of the image stays completely black."
+    }
+  ],
+  "scene": {
+    "bead": [
+      836,
+      893
+    ],
+    "iris_radius": 62,
+    "anchors": {
+      "eye": [
+        1128,
+        228
+      ],
+      "staff": [
+        836,
+        130
+      ]
+    },
+    "titles": {
+      "shadow": 0.85,
+      "boxes": [
+        {
+          "circle": [
+            836,
+            893,
+            30
+          ]
+        }
+      ]
+    },
+    "accents": {
+      "kick_glow": 0.0,
+      "staff_glow": 0.0,
+      "sparks": 0.0
+    },
+    "motif": [],
+    "motif_height": 0.75,
+    "colours": {
+      "calm": [
+        [
+          100,
+          120,
+          200
+        ],
+        [
+          35,
+          50,
+          120
+        ]
+      ],
+      "ice": [
+        180,
+        205,
+        255
+      ],
+      "violet": [
+        120,
+        150,
+        255
+      ],
+      "flash": [
+        [
+          225,
+          235,
+          255
+        ],
+        [
+          110,
+          170,
+          255
+        ],
+        [
+          150,
+          140,
+          255
+        ],
+        [
+          110,
+          170,
+          255
+        ]
+      ],
+      "hue": {
+        "calm": 0,
+        "ice": 0,
+        "violet": 6
+      },
+      "gap_beats": 8
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "slug": "kizagan",
+  "name": "Kızağan Han",
+  "cover": "art/kapaklar/11.Kızagan.png",
+  "canvas": [
+    1672,
+    941
+  ],
+  "layers": [
+    {
+      "role": "gok",
+      "name": "gok",
+      "what": "the sky only. Dark blood-red stormy war sky with heavy swirling dark red and black clouds, glowing red edges and faint red sparks, calm and mostly dark, filling the entire image edge to edge.",
+      "avoid": "Remove the warrior god, his axe, the skull face in the clouds, the lightning bolts, the army, the banners, the shields, the ground, the side rune columns, the ornaments and the titles. Calm and even, with no central object."
+    },
+    {
+      "role": "isik",
+      "name": "simsek",
+      "what": "only the bright red forked lightning bolts on the upper left and upper right of the sky, in the same positions, sizes and shapes as in the reference.",
+      "avoid": "No warrior, no skull, no clouds, no army, no banners, no ground, no text. The centre and the lower half of the image stay completely black."
+    },
+    {
+      "role": "isik",
+      "name": "kurukafa",
+      "what": "only the huge ghostly skull face formed in the clouds at the upper right, with its dark eye sockets and teeth, glowing faintly red, in the same position, size and shape as in the reference.",
+      "avoid": "No warrior, no lightning, no other clouds, no army, no banners, no ground, no text. Everything except the skull stays completely black."
+    },
+    {
+      "role": "uzak",
+      "name": "ordu",
+      "what": "only the battlefield: the marching army of dark armoured warriors with helmets, spears and round shields on the left and the right, the tattered dark war banners with red emblems on tall poles, and the dark ground with glowing red embers, in the same positions, sizes and shapes as in the reference, down to the bottom edge. Complete the parts hidden behind the god.",
+      "avoid": "No god in the centre, no axe, no sky, no clouds, no lightning, no skull, no title lettering, no ornaments, no rune columns."
+    },
+    {
+      "role": "ana",
+      "name": "kizagan",
+      "what": "only Kızağan Han himself: the huge armoured war god with spiked helmet, long black hair and beard, dark red ornate scale armour and fur, holding the giant glowing red battle axe across his body with both hands, exactly as in the reference, in the same position and size.",
+      "avoid": "No army, no banners, no sky, no lightning, no skull, no ground, no title lettering."
+    },
+    {
+      "role": "isik",
+      "name": "baslik",
+      "what": "only the two title texts exactly as in the reference: the \"MYTHOS TRANCE\" lettering at the top centre and the huge \"KIZAGAN HAN\" lettering at the bottom, with their silver-red filigree letter shapes and soft red glow, in the same positions, sizes and letter shapes as in the reference. Every letter must be complete and uncut.",
+      "avoid": "No warrior, no sky, no ornaments, no medallion, no rune columns, no other symbols. The rest of the image stays completely black."
+    },
+    {
+      "role": "isik",
+      "name": "ornament",
+      "what": "only the decorative ornaments exactly as in the reference: the two ornate red filigree emblems with their long thin horizontal lines at the top left and top right beside the title, the ornate vine-like frieze at the bottom centre with the glowing red star medallion in its middle, and the two tall columns of small red runes along the far left and far right edges. Every ornament must be complete and uncut, in the same positions and sizes as in the reference.",
+      "avoid": "No title lettering, no letters, no warrior, no sky, no army. The rest of the image stays completely black."
+    }
+  ],
+  "scene": {
+    "bead": [
+      836,
+      895
+    ],
+    "iris_radius": 62,
+    "anchors": {
+      "eye": [
+        815,
+        200
+      ],
+      "staff": [
+        836,
+        130
+      ]
+    },
+    "titles": {
+      "shadow": 0.85,
+      "boxes": []
+    },
+    "accents": {
+      "kick_glow": 0.0,
+      "staff_glow": 0.0,
+      "sparks": 0.0
+    },
+    "motif": [],
+    "motif_height": 0.75,
+    "colours": {
+      "calm": [
+        [
+          200,
+          90,
+          80
+        ],
+        [
+          110,
+          30,
+          30
+        ]
+      ],
+      "ice": [
+        255,
+        120,
+        100
+      ],
+      "violet": [
+        220,
+        60,
+        60
+      ],
+      "flash": [
+        [
+          255,
+          210,
+          190
+        ],
+        [
+          255,
+          90,
+          70
+        ],
+        [
+          220,
+          40,
+          50
+        ],
+        [
+          255,
+          90,
+          70
+        ]
+      ],
+      "hue": {
+        "calm": 0,
+        "ice": 0,
+        "violet": -6
+      },
+      "gap_beats": 8
+    }
+  }
+}

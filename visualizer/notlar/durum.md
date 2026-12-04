@@ -301,3 +301,23 @@ Eski ayrıntılar: [v1](gecmis/v1-onizleme.md), [v2](gecmis/v2-deneme.md).
 - Kanatlar açılışta yoktan kökten uca çizilir (`draw.only_opening`, `opening.after` 2 sn, `opening.bars` 4). Kanat ışığı (`04-kanat-isik.png`, `notlar/tulpar/kanat_isigi.py`) pasajlarda 8 barda bir kökten uca yanar, 5 barda söner. Kanat ışığında `power.wake` olmamalı: uyanma kendi çizimini yapıp açılışı eziyordu (0:02'de hayalet kanat).
 - Pusula çarkı ayrı katman (`02-pusula.png`, `notlar/tulpar/pusula_ayir.py`); her pasaj girişinde çeyrek tur döner (`spin.passage` 90, `passages` özelliği).
 - Galaksi `galaxy` efektiyle döner; iri ön plan yıldızları sabit katmanda (`01-gok-yildiz.png`, `notlar/tulpar/galaksi_yildizlari.py`). Dönen alan kolların tamamını kapsamalı (iç kısım 0,72'ye kadar tam), yoksa dış kollar çift görünüyor.
+
+## Asena (kapak 10, 2026-12-04)
+
+- `series/gods/asena.json`: 8 katman (gök+ay, kurt takımyıldızı, bulutlar, manzara, savaşçı ruhu, Asena, başlık, ornament). Hepsi ilk denemede kabul; ChatGPT'deki tek sohbette istendi, sayfadan JS ile `Downloads/asena-*.png` olarak indirildi, `intake --map` ile alındı.
+- `scenes/asena.json` Tulpar düzeninden elle yazıldı (`series scene` şablonu yerine): kurt `scale 0.75`, patiler tümseğe oturur; semboller üçe indi (davul, yıldız, güneş); takımyıldız ve ruh 8 barda bir çizilir; ornament Tulpar'daki gibi; karakterde atış yok.
+- Kurdun kenarında yeşil zeminle karışmış camgöbeği hale vardı: `notlar/asena/kurt_yesil_temizle.py` (kaynak `06-asena-gpt.png`).
+- Parça henüz taslak: `0.Claude Prompt outs/MYTHOS - 10. ASENA.wav` (7:59). Final WAV gelince tam render.
+- Alt süs düzeltmesi: `titles.boxes` içindeki kapak madalyonu kaldırıldı (ornament katmanının madalyonuyla 15 px kaymış çift halka yapıyordu). Ornament ikiye ayrıldı: `ornament-ust` (üst amblemler) ve `ornament` (alt dal süsü, `origin [828,878]` → `target [836,895]`, harflerin altına iner).
+- Parçada vokalli bir kısım var (yaklaşık 4:00–4:20); kullanıcı çıkaracak, final WAV gelince tam render.
+
+## Kızağan Han (kapak 11, 2026-12-04)
+
+- `series/gods/kizagan.json`: 7 katman (gök, şimşek, kurukafa, ordu, Kızağan, başlık, ornament); hepsi ilk denemede kabul, aynı ChatGPT sohbetinden.
+- `scenes/kizagan.json` Asena düzeninden: figür `scale 0.82`, `origin [398,19]` → `target [454,108]` (kapağa şablon eşlemesiyle bulundu); kurukafa sağa 60 px kaydırıldı ve güçle uyanır (`wake`); şimşek 4 barda bir çizilir; kırmızı uç renkleri; karakterde atış yok.
+- WAV yok: kareler ve önizleme geçici olarak Albastı taslağıyla (`MYTHOS - 12. ALBASTI - remix.wav`) alındı.
+- Askerler ayrı katman (kullanıcı isteği): `04-ordu.png` yerine `04-zemin.png` (zemin, korlar, sancaklar; dumandaki yeşil `notlar/kizagan/zemin_yesil_temizle.py` ile temizlendi, kaynak `04-zemin-gpt.png`) ve `04-askerler.png`. Askerler iki katmanda: `askerler-sol` (`scale 0.84`, [333,488]→[330,478]) ve `askerler-sag` (`scale 0.83`, [1350,520]→[1237,515]); GPT sağ grubu kapaktakinden dışarıda çizmişti.
+- Askerlere yürüyüş salınımı (kullanıcı isteği): yana 4 px (1,8 sn), adım zıplaması 3 px (0,9 sn), ayak noktasından 0,5° sallanma; sol ve sağ grup ters fazda.
+- Kullanıcı geri bildirimi: askerlerin yürüyüşü kaldırıldı, yerine diğer videolardaki gibi yavaş süzülme (y 5 px / 19 sn, x 5 px / 47 sn). Figür yeniden alındı (sol el sapı kavramıyordu): `05-kizagan.png` yeni, eskisi `05-kizagan-ilk.png`; `scale 0.84`, [404,19]→[449,105]. Göz ve balta ışığı GPT'den yeni figür referans verilerek tek görselde alındı (`08-parlama-gpt.png`), `notlar/kizagan/parlamalari_ayir.py` ile `08-parlama-goz.png` ve `08-parlama-balta.png` (balta); figürle aynı ölçek, `follow: kizagan`, yalnız güç.
+- Göz ışığı: GPT denemeleri (geniş, sonra badem biçimli `09-goz-gpt.png`) beğenilmedi; kullanıcı yuvarlak istedi. `09-goz.png` artık figürün kendi kırmızı göz noktalarından (822,124) ve (846,125) kodla üretiliyor: küçük sıcak çekirdek + dar kırmızı hale (`notlar/kizagan/parlamalari_ayir.py`). Balta ışığı aynı kaldı.
+- Kullanıcı kararı: kırmızı göz ışığı tamamen kaldırıldı (`parlama-goz` sahnede yok; figürün kendi kırmızı gözleri kalır). Sancağın arkasında kalan davul sembolü de çıkarıldı.

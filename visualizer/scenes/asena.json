@@ -1,0 +1,585 @@
+{
+  "canvas": [
+    1672,
+    941
+  ],
+  "layers_dir": "../../art/katmanlar/asena",
+  "cover": "../../art/kapaklar/10.Asena.png",
+  "titles": {
+    "shadow": 0.85,
+    "boxes": []
+  },
+  "anchors": {
+    "eye": {
+      "layer": "asena",
+      "at": [
+        1232,
+        186
+      ]
+    },
+    "staff": {
+      "layer": "asena",
+      "at": [
+        836,
+        130
+      ]
+    }
+  },
+  "iris_radius": 62,
+  "bead": [
+    836,
+    880
+  ],
+  "spectrum": {
+    "inner": 0,
+    "outer": 0,
+    "half_height": 30
+  },
+  "accents": {
+    "kick_glow": 0.0,
+    "ring_speed": 900,
+    "ring_reach": 520,
+    "ring_opacity": 0.0,
+    "staff_glow": 0.0,
+    "sparks": 0.0
+  },
+  "motif": [],
+  "motif_height": 0.75,
+  "colours": {
+    "calm": [
+      [
+        100,
+        120,
+        200
+      ],
+      [
+        35,
+        50,
+        120
+      ]
+    ],
+    "ice": [
+      180,
+      205,
+      255
+    ],
+    "violet": [
+      120,
+      150,
+      255
+    ],
+    "flash": [
+      [
+        225,
+        235,
+        255
+      ],
+      [
+        110,
+        170,
+        255
+      ],
+      [
+        150,
+        140,
+        255
+      ],
+      [
+        110,
+        170,
+        255
+      ]
+    ],
+    "flash_bars": 4,
+    "hue": {
+      "calm": 0,
+      "ice": 0,
+      "violet": 6
+    },
+    "fade": 0.9,
+    "hue_fade_bars": 1,
+    "release_bars": 1,
+    "gap_beats": 8
+  },
+  "layers": [
+    {
+      "name": "gok",
+      "file": "01-gok.png",
+      "key": "opaque",
+      "tint": 1.0,
+      "scale": 1.12,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [
+        {
+          "kind": "sway",
+          "degrees": 2,
+          "period": 120
+        },
+        {
+          "kind": "energy_glow",
+          "amount": 0.1
+        }
+      ],
+      "effects": {
+        "twinkle": 0.5,
+        "power": {
+          "gain": [
+            0.85,
+            1.25
+          ],
+          "glow": 0.3
+        }
+      }
+    },
+    {
+      "name": "takimyildiz",
+      "file": "02-takimyildiz.png",
+      "key": "black",
+      "tint": 1.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [],
+      "effects": {
+        "draw": {
+          "tip": [
+            175,
+            72
+          ],
+          "every_bars": 8,
+          "draw_bars": 4,
+          "faint": 0.4,
+          "faint_repeat": 0.5,
+          "tip_colours": [
+            [
+              180,
+              205,
+              255
+            ],
+            [
+              110,
+              170,
+              255
+            ],
+            [
+              220,
+              235,
+              255
+            ]
+          ]
+        },
+        "power": {
+          "gain": [
+            0.5,
+            2.0
+          ],
+          "glow": 0.6
+        }
+      }
+    },
+    {
+      "name": "bulutlar",
+      "file": "03-bulutlar.png",
+      "key": "black",
+      "tint": 0.7,
+      "blend": "screen",
+      "opacity": 0.85,
+      "scale": 1.08,
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        836,
+        941
+      ],
+      "motions": [
+        {
+          "kind": "drift",
+          "x": 28,
+          "period": 53
+        }
+      ],
+      "effects": {
+        "power": {
+          "gain": [
+            0.85,
+            1.4
+          ],
+          "glow": 0.3
+        }
+      }
+    },
+    {
+      "name": "semboller",
+      "draw": "symbols",
+      "scale": 1.1,
+      "opacity": 0.72,
+      "items": [
+        {
+          "at": [
+            318,
+            311
+          ],
+          "radius": 32,
+          "shape": "drum",
+          "motions": [
+            {
+              "kind": "spin",
+              "turn": 28,
+              "boost": 1.5,
+              "surge": 4
+            },
+            {
+              "kind": "drift",
+              "y": 4,
+              "period": 12.2,
+              "phase": 0.74
+            }
+          ]
+        },
+        {
+          "at": [
+            217,
+            188
+          ],
+          "radius": 25,
+          "shape": "star",
+          "motions": [
+            {
+              "kind": "spin",
+              "turn": 36,
+              "boost": 1.5,
+              "surge": 4
+            },
+            {
+              "kind": "drift",
+              "y": 4,
+              "period": 14.6,
+              "phase": 0.22
+            }
+          ]
+        },
+        {
+          "at": [
+            1455,
+            188
+          ],
+          "radius": 25,
+          "shape": "sun",
+          "motions": [
+            {
+              "kind": "spin",
+              "turn": -40,
+              "boost": 1.5,
+              "surge": 4
+            },
+            {
+              "kind": "drift",
+              "y": 4,
+              "period": 15.2,
+              "phase": 0.59
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "manzara",
+      "file": "04-manzara.png",
+      "key": "green",
+      "tint": 0.4,
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [],
+      "effects": {
+        "windows": 0.6,
+        "power": {
+          "gain": [
+            0.85,
+            1.35
+          ],
+          "glow": 0.3,
+          "windows": [
+            0.6,
+            1.8
+          ]
+        }
+      }
+    },
+    {
+      "name": "ruh",
+      "file": "05-ruh.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [],
+      "effects": {
+        "draw": {
+          "tip": [
+            640,
+            420
+          ],
+          "every_bars": 8,
+          "draw_bars": 4,
+          "faint": 0.45,
+          "faint_repeat": 0.5,
+          "tip_colours": [
+            [
+              180,
+              205,
+              255
+            ],
+            [
+              110,
+              170,
+              255
+            ],
+            [
+              220,
+              235,
+              255
+            ]
+          ]
+        },
+        "power": {
+          "gain": [
+            0.6,
+            1.5
+          ],
+          "glow": 0.5
+        }
+      }
+    },
+    {
+      "name": "asena",
+      "file": "06-asena.png",
+      "key": "green",
+      "tint": 0.0,
+      "scale": 0.75,
+      "origin": [
+        1100,
+        905
+      ],
+      "target": [
+        1040,
+        740
+      ],
+      "motions": [],
+      "effects": {
+        "power": {
+          "gain": [
+            0.9,
+            1.25
+          ],
+          "glow": 0.25
+        }
+      }
+    },
+    {
+      "name": "baslik-ust",
+      "file": "07-baslik.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [],
+      "effects": {},
+      "erase": [
+        [
+          0,
+          300,
+          1672,
+          941
+        ]
+      ]
+    },
+    {
+      "name": "baslik",
+      "file": "07-baslik.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [],
+      "effects": {},
+      "erase": [
+        [
+          0,
+          0,
+          1672,
+          300
+        ]
+      ],
+      "shield": true,
+      "shadow": 0.5
+    },
+    {
+      "name": "ornament-ust",
+      "file": "08-ornament.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [],
+      "shield": true,
+      "effects": {
+        "power": {
+          "gain": [
+            0.75,
+            1.7
+          ],
+          "glow": 0.6
+        }
+      },
+      "erase": [
+        [
+          0,
+          300,
+          1672,
+          941
+        ]
+      ]
+    },
+    {
+      "name": "ornament",
+      "file": "08-ornament.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "origin": [
+        828,
+        878
+      ],
+      "target": [
+        836,
+        895
+      ],
+      "motions": [],
+      "shield": true,
+      "effects": {
+        "draw": {
+          "tip": [
+            828,
+            878
+          ],
+          "every_bars": 16,
+          "draw_bars": 4,
+          "faint": 0.3,
+          "faint_repeat": 0.5,
+          "opening": {
+            "seconds": 2.0,
+            "faint": 0.5
+          },
+          "entry": {
+            "bars": 2,
+            "faint": 0.6
+          },
+          "tip_colours": [
+            [
+              180,
+              205,
+              255
+            ],
+            [
+              110,
+              170,
+              255
+            ],
+            [
+              220,
+              235,
+              255
+            ]
+          ]
+        },
+        "flow": {
+          "tip": [
+            828,
+            878
+          ],
+          "amount": 0.2,
+          "colour": [
+            200,
+            220,
+            255
+          ]
+        },
+        "power": {
+          "gain": [
+            0.75,
+            1.7
+          ],
+          "glow": 0.6,
+          "flow": [
+            0.3,
+            1.2
+          ]
+        }
+      },
+      "erase": [
+        [
+          0,
+          0,
+          1672,
+          300
+        ]
+      ]
+    }
+  ]
+}
