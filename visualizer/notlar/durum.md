@@ -294,3 +294,10 @@ Eski ayrıntılar: [v1](gecmis/v1-onizleme.md), [v2](gecmis/v2-deneme.md).
 - Galaksi: yeni `galaxy` efekti (eğik disk kendi düzleminde döner; `tilt`, `axis`).
 - Gezegenler: `planets` girişine `painted` (çizili yüzeyi döndürür) ve `surface` (düz yüzey haritasını küreye sarar; ışık resimden) eklendi. Sağ gezegen GPT haritasıyla (`08-gezegen-harita.png`). Disklerin yeri gezegenin üstüne tam oturmalı; 30 px kayınca dönüş görünmüyordu.
 - Sol gezegenin önündeki ay ayrı katman (`01-gok-ay.png`, `notlar/mergen/ay_kes.py`); gök, ayı silinmiş kopyayı kullanır (`01-gok-aysiz.png`, `notlar/mergen/aysiz_gok.py`).
+
+## Tulpar (2026-12-04)
+- Ses: `9.Tulpar.wav` (bitmiş hâli). Tam video: `out/tulpar/tulpar_full.mp4`.
+- Atta ve kanatlarda atış yok; at taşlarında parlama (alın, göğüs, kalça): `08-parlama-*.png`, `notlar/tulpar/parlamalari_yerlestir.py`.
+- Kanatlar açılışta yoktan kökten uca çizilir (`draw.only_opening`, `opening.after` 2 sn, `opening.bars` 4). Kanat ışığı (`04-kanat-isik.png`, `notlar/tulpar/kanat_isigi.py`) pasajlarda 8 barda bir kökten uca yanar, 5 barda söner. Kanat ışığında `power.wake` olmamalı: uyanma kendi çizimini yapıp açılışı eziyordu (0:02'de hayalet kanat).
+- Pusula çarkı ayrı katman (`02-pusula.png`, `notlar/tulpar/pusula_ayir.py`); her pasaj girişinde çeyrek tur döner (`spin.passage` 90, `passages` özelliği).
+- Galaksi `galaxy` efektiyle döner; iri ön plan yıldızları sabit katmanda (`01-gok-yildiz.png`, `notlar/tulpar/galaksi_yildizlari.py`). Dönen alan kolların tamamını kapsamalı (iç kısım 0,72'ye kadar tam), yoksa dış kollar çift görünüyor.

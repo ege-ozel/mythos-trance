@@ -220,7 +220,8 @@ void main() {
         float c = cos(u_galaxy_shape.y), s = sin(u_galaxy_shape.y);
         vec2 arm = mat2(c, -s, s, c) * (v_pixel - u_galaxy.xy);  // long axis along x
         arm.y /= u_galaxy_shape.x;
-        float inside = 1.0 - smoothstep(0.55, 1.0, length(arm) / u_galaxy.z);
+        // Whole while the galaxy lasts, fading only in the dark sky beyond its arms.
+        float inside = 1.0 - smoothstep(0.72, 1.0, length(arm) / u_galaxy.z);
         float angle = TAU * u_time / u_galaxy.w;
         arm = mat2(cos(angle), -sin(angle), sin(angle), cos(angle)) * arm;
         arm.y *= u_galaxy_shape.x;

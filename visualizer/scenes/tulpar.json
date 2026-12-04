@@ -8,7 +8,7 @@
   "layers": [
     {
       "name": "gok",
-      "file": "01-gok.png",
+      "file": "01-gok-yildizsiz.png",
       "key": "opaque",
       "tint": 1.0,
       "scale": 1.12,
@@ -24,7 +24,24 @@
         }
       ],
       "effects": {
-        "twinkle": 0.35
+        "twinkle": 0.5,
+        "galaxy": {
+          "at": [
+            296,
+            476
+          ],
+          "radius": 230,
+          "period": 45,
+          "tilt": 0.92,
+          "axis": 0
+        },
+        "power": {
+          "gain": [
+            0.85,
+            1.5
+          ],
+          "glow": 0.45
+        }
       },
       "origin": [
         836,
@@ -36,8 +53,36 @@
       ]
     },
     {
+      "name": "gok-yildiz",
+      "file": "01-gok-yildiz.png",
+      "key": "black",
+      "tint": 1.0,
+      "scale": 1.12,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "follow": "gok",
+      "motions": [],
+      "effects": {
+        "twinkle": 0.5,
+        "power": {
+          "gain": [
+            0.85,
+            1.5
+          ],
+          "glow": 0.45
+        }
+      },
+      "blend": "screen"
+    },
+    {
       "name": "takimyildiz",
-      "file": "02-takimyildiz.png",
+      "file": "02-takimyildiz-pusulasiz.png",
       "key": "black",
       "tint": 1.0,
       "blend": "screen",
@@ -50,7 +95,41 @@
         }
       ],
       "effects": {
-        "bass_glow": 0.25
+        "bass_glow": 0.3,
+        "draw": {
+          "tip": [
+            1260,
+            474
+          ],
+          "every_bars": 8,
+          "draw_bars": 4,
+          "faint": 0.4,
+          "faint_repeat": 0.5,
+          "tip_colours": [
+            [
+              180,
+              205,
+              255
+            ],
+            [
+              110,
+              170,
+              255
+            ],
+            [
+              220,
+              235,
+              255
+            ]
+          ]
+        },
+        "power": {
+          "gain": [
+            0.5,
+            2.0
+          ],
+          "glow": 0.6
+        }
       },
       "origin": [
         836,
@@ -60,6 +139,70 @@
         836,
         470
       ]
+    },
+    {
+      "name": "pusula",
+      "file": "02-pusula.png",
+      "key": "black",
+      "tint": 1.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "pivot": [
+        1258,
+        478
+      ],
+      "follow": "takimyildiz",
+      "motions": [
+        {
+          "kind": "spin",
+          "passage": 90
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.3,
+        "draw": {
+          "tip": [
+            1258,
+            478
+          ],
+          "every_bars": 8,
+          "draw_bars": 4,
+          "faint": 0.4,
+          "faint_repeat": 0.5,
+          "tip_colours": [
+            [
+              180,
+              205,
+              255
+            ],
+            [
+              110,
+              170,
+              255
+            ],
+            [
+              220,
+              235,
+              255
+            ]
+          ]
+        },
+        "power": {
+          "gain": [
+            0.5,
+            2.0
+          ],
+          "glow": 0.6
+        }
+      }
     },
     {
       "name": "semboller",
@@ -204,7 +347,21 @@
       "target": [
         836,
         470
-      ]
+      ],
+      "effects": {
+        "windows": 0.6,
+        "power": {
+          "gain": [
+            0.85,
+            1.35
+          ],
+          "glow": 0.3,
+          "windows": [
+            0.6,
+            1.8
+          ]
+        }
+      }
     },
     {
       "name": "kanatlar",
@@ -213,15 +370,45 @@
       "tint": 1.0,
       "blend": "screen",
       "scale": 0.72,
-      "motions": [
-        {
-          "kind": "breathe",
-          "amount": 0.012,
-          "period": 11
-        }
-      ],
+      "motions": [],
       "effects": {
-        "bass_glow": 0.25
+        "power": {
+          "gain": [
+            0.85,
+            1.6
+          ],
+          "glow": 0.5
+        },
+        "draw": {
+          "tip": [
+            975,
+            445
+          ],
+          "only_opening": true,
+          "faint": 0.0,
+          "opening": {
+            "after": 2.0,
+            "bars": 4,
+            "faint": 0.0
+          },
+          "tip_colours": [
+            [
+              180,
+              205,
+              255
+            ],
+            [
+              110,
+              170,
+              255
+            ],
+            [
+              220,
+              235,
+              255
+            ]
+          ]
+        }
       },
       "origin": [
         836,
@@ -233,18 +420,71 @@
       ]
     },
     {
+      "name": "kanat-isik",
+      "file": "04-kanat-isik.png",
+      "key": "black",
+      "tint": 1.0,
+      "blend": "screen",
+      "scale": 0.72,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        788,
+        402
+      ],
+      "follow": "kanatlar",
+      "motions": [],
+      "effects": {
+        "draw": {
+          "tip": [
+            975,
+            445
+          ],
+          "every_bars": 8,
+          "draw_bars": 2,
+          "pale_bars": 5,
+          "faint": 0.0,
+          "tip_colours": [
+            [
+              180,
+              205,
+              255
+            ],
+            [
+              110,
+              170,
+              255
+            ],
+            [
+              220,
+              235,
+              255
+            ]
+          ],
+          "opening": {
+            "after": 2.0,
+            "bars": 4,
+            "faint": 0.0
+          }
+        },
+        "power": {
+          "gain": [
+            0.4,
+            1.6
+          ],
+          "glow": 0.6
+        }
+      }
+    },
+    {
       "name": "tulpar",
       "file": "05-tulpar.png",
       "key": "green",
       "tint": 0.0,
       "scale": 0.8,
-      "motions": [
-        {
-          "kind": "breathe",
-          "amount": 0.006,
-          "period": 13
-        }
-      ],
+      "motions": [],
       "origin": [
         836,
         941
@@ -252,7 +492,100 @@
       "target": [
         820,
         821
-      ]
+      ],
+      "effects": {
+        "power": {
+          "gain": [
+            0.9,
+            1.25
+          ],
+          "glow": 0.25
+        }
+      }
+    },
+    {
+      "name": "parlama-alin",
+      "file": "08-parlama-alin.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 0.8,
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        820,
+        821
+      ],
+      "follow": "tulpar",
+      "motions": [],
+      "effects": {
+        "power": {
+          "wake": 0.3,
+          "gain": [
+            0.2,
+            1.8
+          ],
+          "glow": 0.6
+        }
+      }
+    },
+    {
+      "name": "parlama-gogus",
+      "file": "08-parlama-gogus.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 0.8,
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        820,
+        821
+      ],
+      "follow": "tulpar",
+      "motions": [],
+      "effects": {
+        "power": {
+          "wake": 0.3,
+          "gain": [
+            0.3,
+            2.2
+          ],
+          "glow": 0.8
+        }
+      }
+    },
+    {
+      "name": "parlama-kalca",
+      "file": "08-parlama-kalca.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 0.8,
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        820,
+        821
+      ],
+      "follow": "tulpar",
+      "motions": [],
+      "effects": {
+        "power": {
+          "wake": 0.3,
+          "gain": [
+            0.25,
+            1.8
+          ],
+          "glow": 0.6
+        }
+      }
     },
     {
       "name": "baslik-ust",
@@ -333,7 +666,24 @@
           "entry": {
             "bars": 2,
             "faint": 0.6
-          }
+          },
+          "tip_colours": [
+            [
+              180,
+              205,
+              255
+            ],
+            [
+              110,
+              170,
+              255
+            ],
+            [
+              220,
+              235,
+              255
+            ]
+          ]
         },
         "flow": {
           "tip": [
@@ -350,9 +700,9 @@
         "power": {
           "gain": [
             0.75,
-            1.25
+            1.7
           ],
-          "glow": 0.3,
+          "glow": 0.6,
           "flow": [
             0.3,
             1.2
@@ -409,7 +759,7 @@
     "half_height": 30
   },
   "accents": {
-    "kick_glow": 0.45,
+    "kick_glow": 0.0,
     "ring_speed": 900,
     "ring_reach": 520,
     "ring_opacity": 0.0,

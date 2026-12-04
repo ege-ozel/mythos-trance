@@ -73,7 +73,7 @@ class DrawClock:
     Over the bar before, it pales to `faint`; then the drawing runs. The repeats
     within a section pale only to `faint_repeat`, when that is given. With
     `tip_colours`, the light at the tip takes them in turn, drawing by drawing.
-    `opening` draws it once as the video starts, and `entry` gives the drawing of
+    `opening` draws it once as the video starts (after `after` seconds, over `seconds` or `bars`), and `entry` gives the drawing of
     a full entry (power.full_entries) its own length and paling. `offset_bars` starts
     each section's drawings that many bars late, so two layers can take turns.
 
@@ -87,9 +87,14 @@ class DrawClock:
     def __init__(self, sections: list[Section], config: dict):
         self._colours = config.get("tip_colours")
         self._opening = config.get("opening")
+        if self._opening:  # waits `after` seconds, then draws over `seconds` (or `bars`)
+            bar = sections[0].bar if sections else 2.0
+            self._opening_wait = self._opening.get("after", 0.0)
+            self._opening_length = self._opening.get("seconds") or self._opening["bars"] * bar
         entry = config.get("entry")
         self._drawings = []  # (start s, length s, paling s, faint)
-        for section, full in zip(sections, full_entries(sections)):
+        only_opening = config.get("only_opening", False)  # drawn once as the video starts
+        for section, full in zip([] if only_opening else sections, full_entries(sections)):
             usual = config["draw_bars"] * section.bar
             length, faint = usual, config["faint"]
             if full and entry:
@@ -126,8 +131,11 @@ class DrawClock:
         past 1.1 the painting is whole. While a drawing with `tip_colours` runs,
         its colour (r, g, b of 0..255) comes third.
         """
-        if self._opening and time < self._opening["seconds"]:
-            return self._drawing(0, time / self._opening["seconds"], self._opening["faint"])
+        if self._opening and time < self._opening_wait:
+            return -0.1, self._opening["faint"]
+        if self._opening and time < self._opening_wait + self._opening_length:
+            return self._drawing(0, (time - self._opening_wait) / self._opening_length,
+                                 self._opening["faint"])
         for start, length, faint, until in self._leaves:
             if start <= time < start + length:  # undrawn back to the tip
                 return self._drawing(0, 1.0 - (time - start) / length, faint)

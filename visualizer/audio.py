@@ -29,6 +29,7 @@ class FrameFeatures:
     drive: float = 0.0  # seconds of loud music so far
     surge: float = 0.0  # seconds of eight bar surges so far (motion.surges)
     frenzy: float = 0.0  # beats of the most energetic section so far (motion.frenzies)
+    passages: float = 0.0  # section starts passed so far, each eased over the bar before it
     earlier_kicks: tuple = ()  # ages of the kicks before the latest, newest first
 
 

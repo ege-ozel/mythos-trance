@@ -50,9 +50,12 @@ def pose(motions: list[dict], time: float, features: FrameFeatures) -> Pose:
             boost = motion.get("boost", 0.0)
             # "surge" is how many times faster than in a loud passage it turns at the peak.
             extra = (motion.get("surge", 1.0) - 1.0) * (1.0 + boost) * features.surge
-            angle += 360.0 * (time + boost * features.drive + extra) / motion["turn"]
+            if "turn" in motion:  # seconds a turn; without it only the passage turns count
+                angle += 360.0 * (time + boost * features.drive + extra) / motion["turn"]
             # "frenzy": whole turns a beat through the song's most energetic section.
             angle += 360.0 * motion.get("frenzy", 0.0) * features.frenzy
+            # "passage": degrees it turns at every section start, over the bar before it.
+            angle += motion.get("passage", 0.0) * features.passages
             tilt = motion.get("tilt", tilt)
         elif kind == "flip":
             extra = (motion.get("surge", 1.0) - 1.0) * features.surge
@@ -91,6 +94,15 @@ def surges(sections: list[Section], frames: int, fps: int) -> np.ndarray:
             fall = 1 - smooth(since / (_SURGE_DOWN * section.beat))
             level = np.maximum(level, np.where(since < 0, rise, fall))
     return np.cumsum(level) / fps
+
+
+def passages(sections: list[Section], frames: int, fps: int) -> np.ndarray:
+    """Per frame, how many sections have begun: each counts in over the bar before its start."""
+    times = np.arange(frames) / fps
+    count = np.zeros(frames)
+    for section in sections:
+        count += smooth((times - section.start) / section.bar + 1)
+    return count
 
 
 def loudest(sections: list[Section], features: AudioFeatures) -> Section | None:
