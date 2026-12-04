@@ -24,7 +24,25 @@
         }
       ],
       "effects": {
-        "twinkle": 0.35
+        "twinkle": 0.35,
+        "planets": [
+          {
+            "at": [
+              275,
+              247
+            ],
+            "radius": 49,
+            "period": 34
+          },
+          {
+            "at": [
+              1369,
+              246
+            ],
+            "radius": 49,
+            "period": 40
+          }
+        ]
       },
       "origin": [
         836,
@@ -36,22 +54,13 @@
       ]
     },
     {
-      "name": "hale",
-      "file": "02-hale.png",
+      "name": "isima",
+      "file": "08-isima.png",
       "key": "black",
-      "tint": 1.0,
+      "tint": 0.0,
       "blend": "screen",
+      "opacity": 0.6,
       "scale": 1.0,
-      "motions": [
-        {
-          "kind": "breathe",
-          "amount": 0.012,
-          "period": 11
-        }
-      ],
-      "effects": {
-        "bass_glow": 0.25
-      },
       "origin": [
         836,
         470
@@ -59,25 +68,407 @@
       "target": [
         836,
         470
-      ]
+      ],
+      "motions": [
+        {
+          "kind": "breathe",
+          "amount": 0.015,
+          "period": 17
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.2,
+        "draw": {
+          "tip": [
+            829,
+            315
+          ],
+          "every_bars": 8,
+          "draw_bars": 3,
+          "offset_bars": 2,
+          "faint": 0.35,
+          "faint_repeat": 0.35,
+          "tip_colours": [
+            [
+              255,
+              170,
+              60
+            ],
+            [
+              255,
+              135,
+              35
+            ],
+            [
+              255,
+              195,
+              90
+            ]
+          ]
+        },
+        "power": {
+          "gain": [
+            0.6,
+            1.3
+          ],
+          "glow": 0.3
+        }
+      }
+    },
+    {
+      "name": "isima-ara",
+      "file": "08-isima.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "opacity": 1.0,
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [
+        {
+          "kind": "breathe",
+          "amount": 0.015,
+          "period": 17
+        }
+      ],
+      "effects": {
+        "draw": {
+          "tip": [
+            829,
+            315
+          ],
+          "every_bars": 4,
+          "draw_bars": 3,
+          "faint": 0.0,
+          "gaps": {
+            "every_bars": 4,
+            "draw_bars": 3,
+            "faint": 0.0,
+            "min_bars": 8,
+            "only": true
+          },
+          "tip_colours": [
+            [
+              255,
+              170,
+              60
+            ],
+            [
+              255,
+              135,
+              35
+            ],
+            [
+              255,
+              195,
+              90
+            ]
+          ]
+        },
+        "bass_glow": 0.3
+      }
+    },
+    {
+      "name": "hale-ic",
+      "file": "02-hale-ic.png",
+      "key": "black",
+      "tint": 1.0,
+      "blend": "screen",
+      "scale": 0.72,
+      "origin": [
+        834,
+        460
+      ],
+      "target": [
+        830,
+        338
+      ],
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": 150
+        },
+        {
+          "kind": "breathe",
+          "amount": 0.01,
+          "period": 11
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.25,
+        "power": {
+          "gain": [
+            0.7,
+            1.35
+          ],
+          "glow": 0.45
+        },
+        "draw": {
+          "tip": [
+            834,
+            460
+          ],
+          "every_bars": 1000,
+          "draw_bars": 4,
+          "faint": 0.5,
+          "skip_first": true,
+          "entry": {
+            "bars": 6,
+            "faint": 0.12
+          },
+          "leave": {
+            "bars": 6,
+            "faint": 0.12,
+            "min_bars": 8
+          },
+          "tip_colours": [
+            [
+              255,
+              170,
+              60
+            ],
+            [
+              255,
+              135,
+              35
+            ],
+            [
+              255,
+              195,
+              90
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "hale-dis",
+      "file": "02-hale-dis.png",
+      "key": "black",
+      "tint": 1.0,
+      "blend": "screen",
+      "scale": 0.72,
+      "origin": [
+        834,
+        460
+      ],
+      "target": [
+        830,
+        338
+      ],
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": -220,
+          "boost": 0.5,
+          "surge": 2
+        },
+        {
+          "kind": "breathe",
+          "amount": 0.02,
+          "period": 11
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.5,
+        "power": {
+          "wake": 0.3,
+          "gain": [
+            0.4,
+            1.4
+          ],
+          "glow": 0.5
+        },
+        "draw": {
+          "tip": [
+            834,
+            460
+          ],
+          "every_bars": 1000,
+          "draw_bars": 4,
+          "faint": 0.5,
+          "skip_first": true,
+          "entry": {
+            "bars": 6,
+            "faint": 0.12
+          },
+          "leave": {
+            "bars": 6,
+            "faint": 0.12,
+            "min_bars": 8
+          },
+          "tip_colours": [
+            [
+              255,
+              170,
+              60
+            ],
+            [
+              255,
+              135,
+              35
+            ],
+            [
+              255,
+              195,
+              90
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "huzme",
+      "file": "10-huzme.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "opacity": 1.0,
+      "scale": 0.66,
+      "origin": [
+        836,
+        344
+      ],
+      "target": [
+        830,
+        330
+      ],
+      "motions": [],
+      "effects": {
+        "draw": {
+          "tip": [
+            836,
+            344
+          ],
+          "every_bars": 8,
+          "draw_bars": 2,
+          "faint": 0.25,
+          "faint_repeat": 0.25,
+          "tip_colours": [
+            [
+              255,
+              170,
+              60
+            ],
+            [
+              255,
+              135,
+              35
+            ],
+            [
+              255,
+              195,
+              90
+            ]
+          ]
+        },
+        "bass_glow": 0.4,
+        "power": {
+          "gain": [
+            0.6,
+            1.4
+          ],
+          "glow": 0.4
+        }
+      }
+    },
+    {
+      "name": "huzme-parlak",
+      "file": "10-huzme.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "opacity": 1.0,
+      "scale": 0.66,
+      "origin": [
+        836,
+        344
+      ],
+      "target": [
+        830,
+        330
+      ],
+      "motions": [],
+      "effects": {
+        "draw": {
+          "tip": [
+            836,
+            344
+          ],
+          "every_bars": 8,
+          "draw_bars": 1,
+          "faint": 0.0,
+          "faint_repeat": 0.0,
+          "tip_colours": [
+            [
+              255,
+              170,
+              60
+            ],
+            [
+              255,
+              135,
+              35
+            ],
+            [
+              255,
+              195,
+              90
+            ]
+          ],
+          "offset_bars": 4
+        },
+        "bass_glow": 0.5,
+        "power": {
+          "wake": 0.3,
+          "gain": [
+            0.5,
+            1.5
+          ],
+          "glow": 0.5
+        }
+      }
     },
     {
       "name": "bulutlar",
       "file": "03-bulutlar.png",
       "key": "black",
-      "tint": 0.7,
+      "tint": 1.0,
       "blend": "screen",
-      "opacity": 0.85,
+      "opacity": 1.0,
       "scale": 1.08,
       "motions": [
         {
           "kind": "drift",
-          "x": 28,
+          "x": 70,
           "period": 53
+        },
+        {
+          "kind": "drift",
+          "y": 16,
+          "period": 29
+        },
+        {
+          "kind": "breathe",
+          "amount": 0.025,
+          "period": 31
         }
       ],
       "effects": {
-        "ripple": 3.0
+        "ripple": 3.0,
+        "fades": {
+          "every_bars": 16,
+          "out_bars": 4,
+          "hidden_bars": 2,
+          "in_bars": 4
+        }
       },
       "origin": [
         836,
@@ -86,146 +477,6 @@
       "target": [
         836,
         941
-      ]
-    },
-    {
-      "name": "semboller",
-      "draw": "symbols",
-      "scale": 1.1,
-      "opacity": 0.72,
-      "items": [
-        {
-          "at": [
-            392,
-            150
-          ],
-          "radius": 40,
-          "shape": "ram_horn",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 32,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 11.0,
-              "phase": 0.0
-            }
-          ]
-        },
-        {
-          "at": [
-            1280,
-            150
-          ],
-          "radius": 40,
-          "shape": "swirl",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": -32,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 11.6,
-              "phase": 0.37
-            }
-          ]
-        },
-        {
-          "at": [
-            318,
-            311
-          ],
-          "radius": 32,
-          "shape": "drum",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 28,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 12.2,
-              "phase": 0.74
-            }
-          ]
-        },
-        {
-          "at": [
-            1354,
-            311
-          ],
-          "radius": 32,
-          "shape": "spiral",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": -24,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 12.8,
-              "phase": 0.11
-            }
-          ]
-        },
-        {
-          "at": [
-            568,
-            470
-          ],
-          "radius": 28,
-          "shape": "tree",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 26,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 13.4,
-              "phase": 0.48
-            }
-          ]
-        },
-        {
-          "at": [
-            1104,
-            470
-          ],
-          "radius": 28,
-          "shape": "wolf_mouth",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": -30,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 14.0,
-              "phase": 0.85
-            }
-          ]
-        }
       ]
     },
     {
@@ -237,13 +488,23 @@
       "motions": [
         {
           "kind": "drift",
-          "y": 7,
+          "y": 22,
           "period": 19
         },
         {
           "kind": "drift",
-          "x": 6,
+          "x": 30,
           "period": 47
+        },
+        {
+          "kind": "breathe",
+          "amount": 0.015,
+          "period": 23
+        },
+        {
+          "kind": "sway",
+          "degrees": 0.6,
+          "period": 37
         }
       ],
       "origin": [
@@ -256,30 +517,95 @@
       ]
     },
     {
-      "name": "kuyas",
-      "file": "05-kuyas.png",
-      "key": "black",
+      "name": "on-bulut-sol",
+      "file": "09-on-bulut-sol.png",
+      "key": "green",
       "tint": 0.0,
       "blend": "normal",
       "scale": 1.0,
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        736,
+        1051
+      ],
       "motions": [
         {
-          "kind": "breathe",
-          "amount": 0.012,
-          "period": 11
+          "kind": "drift",
+          "x": 100,
+          "period": 41,
+          "phase": 0.25
+        },
+        {
+          "kind": "drift",
+          "y": 9,
+          "period": 17
+        },
+        {
+          "kind": "drift",
+          "x": 12,
+          "period": 7.3
         }
       ],
+      "effects": {},
+      "opacity": 1.0
+    },
+    {
+      "name": "on-bulut-sag",
+      "file": "09-on-bulut-sag.png",
+      "key": "green",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 1.0,
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        1006,
+        1041
+      ],
+      "motions": [
+        {
+          "kind": "drift",
+          "x": 170,
+          "period": 59,
+          "phase": 0.75
+        },
+        {
+          "kind": "drift",
+          "y": 6,
+          "period": 11
+        },
+        {
+          "kind": "drift",
+          "x": 9,
+          "period": 9.1
+        }
+      ],
+      "effects": {},
+      "opacity": 1.0
+    },
+    {
+      "name": "kuyas-sonuk",
+      "file": "05-kuyas-sonuk.png",
+      "key": "green",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 0.854,
+      "motions": [],
       "effects": {
-        "bass_glow": 0.25,
         "eyes": {
           "at": [
             [
-              814,
-              280
+              815,
+              250
             ],
             [
-              844,
-              280
+              846,
+              250
             ]
           ],
           "radius": [
@@ -287,22 +613,47 @@
             5
           ],
           "rest": 1.0,
-          "flare": 1.6,
-          "glow": 0.45,
-          "breath": {
-            "period": 6.0,
-            "depth": 0.5
-          }
+          "flare": 1.0,
+          "glow": 0.45
         }
       },
       "origin": [
-        836,
-        470
+        827,
+        355
       ],
       "target": [
-        836,
-        470
+        827,
+        395
       ]
+    },
+    {
+      "name": "kuyas",
+      "file": "05-kuyas.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 0.88,
+      "motions": [],
+      "effects": {
+        "power": {
+          "wake": 0.15,
+          "gain": [
+            0.0,
+            1.8
+          ],
+          "glow": 0.3
+        }
+      },
+      "origin": [
+        826,
+        380
+      ],
+      "target": [
+        827,
+        393
+      ],
+      "follow": "kuyas-sonuk",
+      "opacity": 0.55
     },
     {
       "name": "baslik-ust",
@@ -385,7 +736,24 @@
           "entry": {
             "bars": 2,
             "faint": 0.6
-          }
+          },
+          "tip_colours": [
+            [
+              255,
+              170,
+              60
+            ],
+            [
+              255,
+              135,
+              35
+            ],
+            [
+              255,
+              195,
+              90
+            ]
+          ]
         },
         "flow": {
           "tip": [
@@ -461,10 +829,10 @@
     "half_height": 30
   },
   "accents": {
-    "kick_glow": 0.8,
+    "kick_glow": 0.0,
     "ring_speed": 700,
     "ring_reach": 380,
-    "ring_opacity": 0.5,
+    "ring_opacity": 0.0,
     "staff_glow": 0.0,
     "sparks": 0.0
   },

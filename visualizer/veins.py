@@ -74,7 +74,14 @@ class DrawClock:
     within a section pale only to `faint_repeat`, when that is given. With
     `tip_colours`, the light at the tip takes them in turn, drawing by drawing.
     `opening` draws it once as the video starts, and `entry` gives the drawing of
-    a full entry (power.full_entries) its own length and paling.
+    a full entry (power.full_entries) its own length and paling. `offset_bars` starts
+    each section's drawings that many bars late, so two layers can take turns.
+
+    Across a long gap between sections (a break of at least `min_bars`):
+    `leave` undraws the painting back to its tip over `bars` as the section ends and
+    keeps it at its own `faint` until the next drawing; `gaps` draws it every
+    `every_bars` through the break instead, and with `only` the painting shows in
+    such breaks alone, paling away over the last bar of each.
     """
 
     def __init__(self, sections: list[Section], config: dict):
@@ -87,13 +94,30 @@ class DrawClock:
             length, faint = usual, config["faint"]
             if full and entry:
                 length, faint = entry["bars"] * section.bar, entry["faint"]
-            mark = section.start
+            mark = section.start + config.get("offset_bars", 0) * section.bar
             pale = config.get("pale_bars", 1) * section.bar  # how slowly it pales before
             while mark + length <= section.end + section.bar:
                 if not (config.get("skip_first") and mark == sections[0].start):
                     self._drawings.append((mark, length, pale, faint))
                 length, faint = usual, config.get("faint_repeat", config["faint"])
                 mark += config["every_bars"] * section.bar
+        self._leaves, self._breaks = [], []  # (start, length, faint, until); (start, end)
+        leave, gaps = config.get("leave"), config.get("gaps")
+        self._only_breaks = bool(gaps and gaps.get("only"))
+        if self._only_breaks:
+            self._drawings = []
+        for section, after in zip(sections, sections[1:]):
+            bar, gap = section.bar, after.start - section.end
+            if leave and gap >= leave.get("min_bars", 8) * bar:
+                self._leaves.append((section.end, leave["bars"] * bar, leave["faint"], after.start))
+            if gaps and gap >= gaps.get("min_bars", 8) * bar:
+                self._breaks.append((section.end, after.start))
+                mark, length = section.end, gaps["draw_bars"] * bar
+                while mark + length <= after.start:
+                    self._drawings.append((mark, length, bar, gaps["faint"]))
+                    mark += gaps["every_bars"] * bar
+                self._drawings.append((after.start, 0.0, bar, 0.0))  # pales away at the end
+        self._drawings.sort()
 
     def at(self, time: float) -> tuple:
         """(progress, brightness of what is not drawn yet).
@@ -104,6 +128,13 @@ class DrawClock:
         """
         if self._opening and time < self._opening["seconds"]:
             return self._drawing(0, time / self._opening["seconds"], self._opening["faint"])
+        for start, length, faint, until in self._leaves:
+            if start <= time < start + length:  # undrawn back to the tip
+                return self._drawing(0, 1.0 - (time - start) / length, faint)
+            if start + length <= time < until:
+                return -0.1, faint
+        if self._only_breaks and not any(start <= time < end for start, end in self._breaks):
+            return -0.1, 0.0
         for number, (start, length, pale, faint) in enumerate(self._drawings):
             if start - pale < time < start:
                 part = float(smooth((time - start) / pale + 1))
