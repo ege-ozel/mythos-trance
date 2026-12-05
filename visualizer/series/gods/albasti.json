@@ -1,0 +1,139 @@
+{
+  "slug": "albasti",
+  "name": "Albastı",
+  "cover": "art/kapaklar/12.Albastı.png",
+  "canvas": [
+    1672,
+    941
+  ],
+  "layers": [
+    {
+      "role": "gok",
+      "name": "gok",
+      "what": "the background only: the dark blood-red mystical temple darkness with faint red mist, fine red sparks and the tall dark carved stone pillars at the far left and far right, calm and mostly dark, filling the entire image edge to edge.",
+      "avoid": "Remove the woman, the large rune circle, the red energy veins, the hooded shadow figures, the round shield, the altar, the brazier fire, the candles, the side rune columns, the ornaments and the titles. Calm and even, with no central object."
+    },
+    {
+      "role": "isik",
+      "name": "halka",
+      "what": "only the huge thin glowing red rune circle behind her head, with its rings, runes and star lines, complete and perfectly round, in the same position and size as in the reference.",
+      "avoid": "No woman, no hair, no energy veins, no shadow figures, no pillars, no fire, no text. Everything except the circle stays completely black."
+    },
+    {
+      "role": "isik",
+      "name": "enerji",
+      "what": "only the bright red crackling energy veins and lightning-like tendrils swirling around her on both sides and flowing through her cloak, in the same positions, sizes and shapes as in the reference. Complete the parts hidden behind her.",
+      "avoid": "No woman, no face, no hair, no cloak, no rune circle, no shadow figures, no fire, no text. The bottom fifth of the image stays completely black."
+    },
+    {
+      "role": "uzak",
+      "name": "tapinak",
+      "what": "only the temple surroundings: the tall hooded shadow figures with faint red eyes standing in the background on both sides, the large round carved shield on the left, the stone altar with the empty brazier bowl and the candle holders with unlit candles on the right, the small altars at the bottom left, and the dark ground, in the same positions, sizes and shapes as in the reference, down to the bottom edge.",
+      "avoid": "No woman, no fire, no flames, no rune circle, no energy veins, no sky, no title lettering, no ornaments, no rune columns."
+    },
+    {
+      "role": "isik",
+      "name": "ates",
+      "what": "only the fire: the big red flames rising from the brazier on the right, the small candle flames on the right and bottom left, and the small glowing embers on the ground, in the same positions, sizes and shapes as in the reference.",
+      "avoid": "No woman, no brazier bowl, no candles' wax, no altar, no shadow figures, no rune circle, no text. Everything except the flames and embers stays completely black."
+    },
+    {
+      "role": "ana",
+      "name": "albasti",
+      "what": "only Albasti herself: the woman with glowing red eyes, a red sigil on her forehead, a dark lace hood and very long wild dark hair, in a dark ornate red-laced robe and cloak, reaching her right hand forward toward the viewer, exactly as in the reference, in the same position and size, down to the bottom of her cloak. Her outstretched hand must be anatomically correct with five fingers.",
+      "avoid": "No rune circle, no energy veins, no shadow figures, no altar, no fire, no background, no title lettering."
+    },
+    {
+      "role": "isik",
+      "name": "baslik",
+      "what": "only the two title texts exactly as in the reference: the \"MYTHOS TRANCE\" lettering at the top centre and the huge \"ALBASTI\" lettering at the bottom, with their red filigree letter shapes and soft red glow, in the same positions, sizes and letter shapes as in the reference. Every letter must be complete and uncut.",
+      "avoid": "No woman, no background, no ornaments, no medallion, no rune columns, no other symbols. The rest of the image stays completely black."
+    },
+    {
+      "role": "isik",
+      "name": "ornament",
+      "what": "only the decorative ornaments exactly as in the reference: the two ornate red filigree emblems with their long thin horizontal lines at the top left and top right beside the title, the ornate vine-like frieze at the bottom centre with the red star medallion in its middle, and the two tall columns of small red runes along the far left and far right edges. Every ornament must be complete and uncut, in the same positions and sizes as in the reference.",
+      "avoid": "No title lettering, no letters, no woman, no background. The rest of the image stays completely black."
+    }
+  ],
+  "scene": {
+    "bead": [
+      836,
+      895
+    ],
+    "iris_radius": 62,
+    "anchors": {
+      "eye": [
+        815,
+        200
+      ],
+      "staff": [
+        836,
+        130
+      ]
+    },
+    "titles": {
+      "shadow": 0.85,
+      "boxes": []
+    },
+    "accents": {
+      "kick_glow": 0.0,
+      "staff_glow": 0.0,
+      "sparks": 0.0
+    },
+    "motif": [],
+    "motif_height": 0.75,
+    "colours": {
+      "calm": [
+        [
+          200,
+          90,
+          80
+        ],
+        [
+          110,
+          30,
+          30
+        ]
+      ],
+      "ice": [
+        255,
+        120,
+        100
+      ],
+      "violet": [
+        220,
+        60,
+        60
+      ],
+      "flash": [
+        [
+          255,
+          210,
+          190
+        ],
+        [
+          255,
+          90,
+          70
+        ],
+        [
+          220,
+          40,
+          50
+        ],
+        [
+          255,
+          90,
+          70
+        ]
+      ],
+      "hue": {
+        "calm": 0,
+        "ice": 0,
+        "violet": -6
+      },
+      "gap_beats": 8
+    }
+  }
+}

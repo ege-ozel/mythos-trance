@@ -1,0 +1,541 @@
+{
+  "canvas": [
+    1672,
+    941
+  ],
+  "layers_dir": "../../art/katmanlar/albasti",
+  "cover": "../../art/kapaklar/12.Albastı.png",
+  "titles": {
+    "shadow": 0.85,
+    "boxes": []
+  },
+  "anchors": {
+    "eye": {
+      "layer": "albasti",
+      "at": [
+        826,
+        160
+      ]
+    },
+    "staff": {
+      "layer": "albasti",
+      "at": [
+        826,
+        40
+      ]
+    }
+  },
+  "iris_radius": 62,
+  "bead": [
+    828,
+    893
+  ],
+  "spectrum": {
+    "inner": 0,
+    "outer": 0,
+    "half_height": 30
+  },
+  "accents": {
+    "kick_glow": 0.0,
+    "ring_speed": 900,
+    "ring_reach": 520,
+    "ring_opacity": 0.0,
+    "staff_glow": 0.0,
+    "sparks": 0.0
+  },
+  "motif": [],
+  "motif_height": 0.75,
+  "colours": {
+    "calm": [
+      [
+        200,
+        90,
+        80
+      ],
+      [
+        110,
+        30,
+        30
+      ]
+    ],
+    "ice": [
+      255,
+      120,
+      100
+    ],
+    "violet": [
+      220,
+      60,
+      60
+    ],
+    "flash": [
+      [
+        255,
+        210,
+        190
+      ],
+      [
+        255,
+        90,
+        70
+      ],
+      [
+        220,
+        40,
+        50
+      ],
+      [
+        255,
+        90,
+        70
+      ]
+    ],
+    "flash_bars": 4,
+    "hue": {
+      "calm": 0,
+      "ice": 0,
+      "violet": -6
+    },
+    "fade": 0.9,
+    "hue_fade_bars": 1,
+    "release_bars": 1,
+    "gap_beats": 8
+  },
+  "layers": [
+    {
+      "name": "gok",
+      "file": "01-gok.png",
+      "key": "opaque",
+      "tint": 1.0,
+      "scale": 1.12,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [
+        {
+          "kind": "sway",
+          "degrees": 2,
+          "period": 120
+        },
+        {
+          "kind": "energy_glow",
+          "amount": 0.1
+        }
+      ],
+      "effects": {
+        "twinkle": 0.35,
+        "power": {
+          "gain": [
+            0.85,
+            1.2
+          ],
+          "glow": 0.3
+        }
+      }
+    },
+    {
+      "name": "halka",
+      "file": "02-halka.png",
+      "key": "black",
+      "tint": 0.0,
+      "scale": 1.0,
+      "origin": [
+        831,
+        350
+      ],
+      "target": [
+        831,
+        350
+      ],
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": 240,
+          "passage": 15
+        }
+      ],
+      "effects": {
+        "power": {
+          "gain": [
+            0.3,
+            1.2
+          ],
+          "glow": 0.4
+        }
+      },
+      "blend": "screen"
+    },
+    {
+      "name": "semboller",
+      "draw": "symbols",
+      "scale": 1.1,
+      "opacity": 0.72,
+      "items": [
+        {
+          "at": [
+            217,
+            188
+          ],
+          "radius": 25,
+          "shape": "star",
+          "motions": [
+            {
+              "kind": "spin",
+              "turn": 36,
+              "boost": 1.5,
+              "surge": 4
+            },
+            {
+              "kind": "drift",
+              "y": 4,
+              "period": 14.6,
+              "phase": 0.22
+            }
+          ]
+        },
+        {
+          "at": [
+            1455,
+            188
+          ],
+          "radius": 25,
+          "shape": "sun",
+          "motions": [
+            {
+              "kind": "spin",
+              "turn": -40,
+              "boost": 1.5,
+              "surge": 4
+            },
+            {
+              "kind": "drift",
+              "y": 4,
+              "period": 15.2,
+              "phase": 0.59
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tapinak",
+      "file": "04-tapinak.png",
+      "key": "green",
+      "tint": 0.3,
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [],
+      "effects": {
+        "power": {
+          "gain": [
+            0.65,
+            1.05
+          ],
+          "glow": 0.15
+        }
+      }
+    },
+    {
+      "name": "ates",
+      "file": "05-ates.png",
+      "key": "black",
+      "tint": 0.0,
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [],
+      "effects": {
+        "windows": 0.6,
+        "power": {
+          "gain": [
+            0.7,
+            1.8
+          ],
+          "glow": 0.6,
+          "windows": [
+            0.6,
+            1.8
+          ]
+        }
+      },
+      "blend": "screen"
+    },
+    {
+      "name": "enerji",
+      "file": "03-enerji.png",
+      "key": "black",
+      "tint": 0.0,
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [],
+      "effects": {
+        "draw": {
+          "tip": [
+            836,
+            330
+          ],
+          "every_bars": 8,
+          "draw_bars": 2,
+          "faint": 0.25,
+          "faint_repeat": 0.4,
+          "tip_colours": [
+            [
+              255,
+              120,
+              100
+            ],
+            [
+              255,
+              70,
+              60
+            ],
+            [
+              255,
+              200,
+              180
+            ]
+          ],
+          "opening": {
+            "after": 2.0,
+            "bars": 4,
+            "faint": 0.0
+          }
+        },
+        "power": {
+          "gain": [
+            0.5,
+            1.8
+          ],
+          "glow": 0.7
+        }
+      },
+      "blend": "screen"
+    },
+    {
+      "name": "albasti",
+      "file": "06-albasti.png",
+      "key": "green",
+      "tint": 0.0,
+      "scale": 0.89,
+      "origin": [
+        450,
+        20
+      ],
+      "target": [
+        484,
+        92
+      ],
+      "motions": [],
+      "effects": {
+        "power": {
+          "gain": [
+            0.7,
+            1.05
+          ],
+          "glow": 0.2
+        }
+      },
+      "opacity": 1.0
+    },
+    {
+      "name": "baslik-ust",
+      "file": "07-baslik.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [],
+      "effects": {},
+      "erase": [
+        [
+          0,
+          300,
+          1672,
+          941
+        ]
+      ]
+    },
+    {
+      "name": "baslik",
+      "file": "07-baslik.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [],
+      "effects": {},
+      "erase": [
+        [
+          0,
+          0,
+          1672,
+          300
+        ]
+      ],
+      "shield": true,
+      "shadow": 0.5
+    },
+    {
+      "name": "ornament-ust",
+      "file": "08-ornament.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [],
+      "shield": true,
+      "effects": {
+        "power": {
+          "gain": [
+            0.75,
+            1.7
+          ],
+          "glow": 0.6
+        }
+      },
+      "erase": [
+        [
+          0,
+          300,
+          1672,
+          941
+        ]
+      ]
+    },
+    {
+      "name": "ornament",
+      "file": "08-ornament.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [],
+      "shield": true,
+      "effects": {
+        "draw": {
+          "tip": [
+            827,
+            876
+          ],
+          "every_bars": 16,
+          "draw_bars": 4,
+          "faint": 0.3,
+          "faint_repeat": 0.5,
+          "opening": {
+            "seconds": 2.0,
+            "faint": 0.5
+          },
+          "entry": {
+            "bars": 2,
+            "faint": 0.6
+          },
+          "tip_colours": [
+            [
+              255,
+              120,
+              100
+            ],
+            [
+              255,
+              70,
+              60
+            ],
+            [
+              255,
+              200,
+              180
+            ]
+          ]
+        },
+        "flow": {
+          "tip": [
+            827,
+            876
+          ],
+          "amount": 0.2,
+          "colour": [
+            255,
+            150,
+            130
+          ]
+        },
+        "power": {
+          "gain": [
+            0.75,
+            1.7
+          ],
+          "glow": 0.6,
+          "flow": [
+            0.3,
+            1.2
+          ]
+        }
+      },
+      "erase": [
+        [
+          0,
+          0,
+          1672,
+          300
+        ]
+      ]
+    }
+  ]
+}

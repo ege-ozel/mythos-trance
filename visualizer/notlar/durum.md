@@ -321,3 +321,10 @@ Eski ayrıntılar: [v1](gecmis/v1-onizleme.md), [v2](gecmis/v2-deneme.md).
 - Kullanıcı geri bildirimi: askerlerin yürüyüşü kaldırıldı, yerine diğer videolardaki gibi yavaş süzülme (y 5 px / 19 sn, x 5 px / 47 sn). Figür yeniden alındı (sol el sapı kavramıyordu): `05-kizagan.png` yeni, eskisi `05-kizagan-ilk.png`; `scale 0.84`, [404,19]→[449,105]. Göz ve balta ışığı GPT'den yeni figür referans verilerek tek görselde alındı (`08-parlama-gpt.png`), `notlar/kizagan/parlamalari_ayir.py` ile `08-parlama-goz.png` ve `08-parlama-balta.png` (balta); figürle aynı ölçek, `follow: kizagan`, yalnız güç.
 - Göz ışığı: GPT denemeleri (geniş, sonra badem biçimli `09-goz-gpt.png`) beğenilmedi; kullanıcı yuvarlak istedi. `09-goz.png` artık figürün kendi kırmızı göz noktalarından (822,124) ve (846,125) kodla üretiliyor: küçük sıcak çekirdek + dar kırmızı hale (`notlar/kizagan/parlamalari_ayir.py`). Balta ışığı aynı kaldı.
 - Kullanıcı kararı: kırmızı göz ışığı tamamen kaldırıldı (`parlama-goz` sahnede yok; figürün kendi kırmızı gözleri kalır). Sancağın arkasında kalan davul sembolü de çıkarıldı.
+
+## Albastı (kapak 12, 2026-12-05)
+
+- Katmanlar: gök (sütunlar), rün halkası, kırmızı enerji damarları, tapınak (gölge figürler, kalkan, sunak, mumlar), ateş, Albastı, başlık, ornament. Renkler Kızağan'ınki gibi kırmızı.
+- Halka yavaşça döner (240 sn'de bir tur, bölüm geçişinde 15°). Enerji damarları Tulpar'ın kanatları gibi açılır: başta yok, 2. saniyeden sonra merkezden 4 ölçüde çizilerek gelir; sonra 8 ölçüde bir yeniden çizilir.
+- Figür üç kez alındı: ilk iki denemede uzattığı el altı parmaklı/doğal değildi. Sonunda figürün kendisi GPT'ye verilip yalnız el düzelttirildi (`06-albasti-gpt.png`); saçtaki yeşil zemin lekeleri `notlar/albasti/yesil_temizle.py` ile temizlenir. Eskiler: `06-albasti-ilk.png`, `06-albasti-2.png`.
+- WAV yok: kareler ve önizleme `MYTHOS - 12. ALBASTI - remix.wav` taslağıyla. Bitmiş WAV gelince tam render.
