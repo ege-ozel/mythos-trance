@@ -171,58 +171,6 @@
       "blend": "screen"
     },
     {
-      "name": "semboller",
-      "draw": "symbols",
-      "scale": 1.1,
-      "opacity": 0.72,
-      "items": [
-        {
-          "at": [
-            217,
-            188
-          ],
-          "radius": 25,
-          "shape": "star",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 36,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 14.6,
-              "phase": 0.22
-            }
-          ]
-        },
-        {
-          "at": [
-            1455,
-            188
-          ],
-          "radius": 25,
-          "shape": "sun",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": -40,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 15.2,
-              "phase": 0.59
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "tapinak",
       "file": "04-tapinak.png",
       "key": "green",
