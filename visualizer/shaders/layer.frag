@@ -27,6 +27,10 @@ uniform vec4 u_blink_shape;  // ellipse centre x, y, radius x, y
 uniform vec4 u_cloth;        // start y, right limit, amplitude, wavelength
 uniform float u_cloth_speed;
 uniform vec2 u_shimmer;      // below y, amount
+uniform vec4 u_twist_a;       // axis point x, y, axis direction x, y
+uniform vec4 u_twist_b;       // phase (turns), range start, range end, fade
+uniform float u_twist_c;      // pitch of the helix, pixels
+uniform bool u_hollow;        // the undrawn part of a drawn layer is see-through, not dark
 uniform bool u_shimmer_pale; // the water is white, not cyan
 uniform float u_windows;     // how much the warm lit windows flicker
 uniform vec3 u_wave;         // tip x, y, amount
@@ -201,7 +205,21 @@ void main() {
         at.x += u_cloth.z * weight
                 * sin(TAU * v_pixel.y / u_cloth.w - u_cloth_speed * u_time);
     }
-    vec4 colour = fetch(u_image, at);
+    vec4 colour;
+    if (u_twist_c > 0.0) {
+        float along = dot(v_pixel - u_twist_a.xy, u_twist_a.zw);
+        float zone = smoothstep(u_twist_b.y, u_twist_b.y + u_twist_b.w, along)
+                     * (1.0 - smoothstep(u_twist_b.z - u_twist_b.w, u_twist_b.z, along));
+        float p = fract(u_twist_b.x);
+        // Two copies half a pitch apart, crossfaded, so the jump back never shows.
+        float w = abs(1.0 - 2.0 * p);
+        vec4 one = fetch(u_image, at + u_twist_a.zw * u_twist_c * p * zone);
+        vec4 two = fetch(u_image, at + u_twist_a.zw * u_twist_c * fract(p + 0.5) * zone);
+        colour = mix(two, one, w);
+        colour = mix(fetch(u_image, at), colour, zone);
+    } else {
+        colour = fetch(u_image, at);
+    }
     if (u_mix > 0.0) {
         colour = mix(colour, fetch(u_closed, at), u_mix);
     }
@@ -312,10 +330,12 @@ void main() {
         light += u_glow * 1.4 * around / 9.0;
     }
 
+    float undrawn = 1.0;
     if (u_draw.x < 1.1) {
         vec3 order = texture(u_order, v_pixel / u_size).rgb;
         float done = clamp((u_draw.x - order.r) / 0.025, 0.0, 1.0);
         light *= mix(u_draw.y, 1.0, done);
+        if (u_hollow) undrawn = mix(u_draw.y, 1.0, done);
         if (u_draw.x > 0.0) {
             // The light at the tip of each stroke.
             float front = (u_draw.x - order.r - 0.012) / 0.018;
@@ -347,5 +367,5 @@ void main() {
         shown = mix(shown, hued, clamp((1.0 - u_gain) * 4.0, 0.0, 1.0));
         shown = min(shown * u_gain, ceiling);
     }
-    out_colour = vec4(shown, colour.a) * u_opacity;
+    out_colour = vec4(shown, colour.a) * undrawn * u_opacity;
 }

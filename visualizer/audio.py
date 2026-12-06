@@ -30,7 +30,11 @@ class FrameFeatures:
     surge: float = 0.0  # seconds of eight bar surges so far (motion.surges)
     frenzy: float = 0.0  # beats of the most energetic section so far (motion.frenzies)
     passages: float = 0.0  # section starts passed so far, each eased over the bar before it
+    burst: float = 0.0  # 1 for about two seconds at each section start, eased in and out (motion.bursts)
+    swing: float = 0.0  # the same count, each a swell: speed up over two bars before the start, down over six after (motion.passages)
     earlier_kicks: tuple = ()  # ages of the kicks before the latest, newest first
+    intensity: float = 0.0  # how loud the music is now against the track's own range, 0..1
+    heat: float = 0.0  # seconds of that intensity so far: a turn that quickens with it integrates this
 
 
 def gate(energy):
@@ -50,6 +54,8 @@ class AudioFeatures:
     kick_times: np.ndarray
     drive: np.ndarray
     loudness: np.ndarray | None = None  # level of the whole band, per frame
+    intensity: np.ndarray | None = None  # short-term loudness (K-weighted, 3 s) in the track's own range, 0..1
+    heat: np.ndarray | None = None  # running total of intensity, in seconds
 
     @property
     def frames(self) -> int:
@@ -62,7 +68,9 @@ class AudioFeatures:
         return FrameFeatures(float(self.kick[index]), float(self.kick_age[index]),
                              float(self.bass[index]), float(self.energy[index]),
                              self.spectrum[index], float(self.drive[index]),
-                             earlier_kicks=tuple(float(max(time - at, 0.0)) for at in before))
+                             earlier_kicks=tuple(float(max(time - at, 0.0)) for at in before),
+                             intensity=0.0 if self.intensity is None else float(self.intensity[index]),
+                             heat=0.0 if self.heat is None else float(self.heat[index]))
 
 
 def analyze(samples: np.ndarray, sample_rate: int, fps: int = 30) -> AudioFeatures:
@@ -76,6 +84,8 @@ def analyze(samples: np.ndarray, sample_rate: int, fps: int = 30) -> AudioFeatur
     rms = _frame_rms(_bandpass(mono, sample_rate, 110, 300), sample_rate, fps, frames)
 
     energy = _normalise(uniform_filter1d(rms, int(round(1.5 * fps)), mode="nearest"), 90)
+    loud = short_term_loudness(mono, sample_rate, fps, frames)
+    intensity = _intensity(loud)
     return AudioFeatures(
         fps=fps,
         kick=np.exp(-kick_age / _KICK_DECAY),
@@ -86,12 +96,55 @@ def analyze(samples: np.ndarray, sample_rate: int, fps: int = 30) -> AudioFeatur
         kick_times=kick_times,
         drive=np.cumsum(gate(energy)) / fps,
         loudness=_frame_rms(mono, sample_rate, fps, frames),
+        intensity=intensity,
+        heat=np.cumsum(intensity) / fps,
     )
 
 
 def analyze_file(path: Path, fps: int = 30) -> AudioFeatures:
     samples, sample_rate = sf.read(path, dtype="float64", always_2d=True)
     return analyze(samples, sample_rate, fps)
+
+
+def _k_weighted(mono: np.ndarray, sample_rate: int) -> np.ndarray:
+    """The signal as loudness meters hear it (ITU-R BS.1770): a high shelf, then a high pass."""
+    def biquad(kind: str, f0: float, gain_db: float, q: float):
+        a = 10.0 ** (gain_db / 40.0)
+        w = 2.0 * np.pi * f0 / sample_rate
+        alpha = np.sin(w) / (2.0 * q)
+        cos = np.cos(w)
+        if kind == "shelf":
+            root = 2.0 * np.sqrt(a) * alpha
+            b = [a * ((a + 1) + (a - 1) * cos + root), -2 * a * ((a - 1) + (a + 1) * cos),
+                 a * ((a + 1) + (a - 1) * cos - root)]
+            d = [(a + 1) - (a - 1) * cos + root, 2 * ((a - 1) - (a + 1) * cos),
+                 (a + 1) - (a - 1) * cos - root]
+        else:
+            b = [(1 + cos) / 2, -(1 + cos), (1 + cos) / 2]
+            d = [1 + alpha, -2 * cos, 1 - alpha]
+        return np.array([*b, *d]) / d[0]
+    sos = np.array([biquad("shelf", 1681.974450955533, 3.999843853973347, 0.7071752369554196),
+                    biquad("pass", 38.13547087602444, 0.0, 0.5003270373238773)])
+    return signal.sosfilt(sos, mono)
+
+
+def short_term_loudness(mono: np.ndarray, sample_rate: int, fps: int, frames: int,
+                        window: float = 3.0) -> np.ndarray:
+    """LUFS (up to a constant) per frame over `window` seconds centred on the frame."""
+    power = _k_weighted(mono, sample_rate) ** 2
+    total = np.concatenate([[0.0], np.cumsum(power)])
+    centre = np.arange(frames) * sample_rate // fps
+    first = np.clip(centre - int(window * sample_rate / 2), 0, len(power))
+    last = np.clip(centre + int(window * sample_rate / 2), 0, len(power))
+    mean = (total[last] - total[first]) / np.maximum(last - first, 1)
+    return -0.691 + 10.0 * np.log10(np.maximum(mean, 1e-12))
+
+
+def _intensity(loudness: np.ndarray) -> np.ndarray:
+    """0 at the track's quieter quarter, 1 at its loudest few percent, eased between."""
+    low, high = np.percentile(loudness, [25, 97])
+    x = np.clip((loudness - low) / max(high - low, 1e-6), 0.0, 1.0)
+    return x * x * (3.0 - 2.0 * x)
 
 
 def _bandpass(mono: np.ndarray, sample_rate: int, low: float, high: float) -> np.ndarray:

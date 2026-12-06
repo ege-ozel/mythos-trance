@@ -38,6 +38,14 @@ def load_looks(path: Path, looks: dict) -> list[np.ndarray]:
         raise FileNotFoundError(f"layer image not found: {path.resolve()}")
     with Image.open(path) as source:
         rgb = np.asarray(source.convert("RGB"))
+    if looks.get("solid"):
+        # Metal that stays opaque however dark its engraving: the alpha comes from where the
+        # original has light at all, not from how bright the new colour is.
+        lum = rgb.max(axis=2).astype(np.float32) / 255.0
+        share = np.clip((lum - 0.06) / 0.16, 0.0, 1.0)
+        share = share * share * (3.0 - 2.0 * share)
+        return [_pack(recolour(rgb, look, looks).astype(np.float32) * share[..., None],
+                      share * 255.0) for look in looks["variants"]]
     return [_key_black(recolour(rgb, look, looks).astype(np.float32), path.name)
             for look in looks["variants"]]
 

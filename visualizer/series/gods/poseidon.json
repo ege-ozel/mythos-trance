@@ -1,0 +1,68 @@
+{
+  "slug": "poseidon",
+  "name": "Poseidon",
+  "cover": "art/kapaklar/yunan/2.Poseidon.png",
+  "canvas": [
+    1672,
+    941
+  ],
+  "layers": [
+    {
+      "role": "gok",
+      "name": "gok",
+      "what": "the sky only. Dark stormy night sky with heavy deep-blue and teal storm clouds, faint cold moonlight and a few stars between the clouds, in the same colours as in the reference, filling the entire image edge to edge.",
+      "avoid": "Remove Poseidon and his throne, the trident, the halo, the great wave, the sea horses, the rock island and all temples, the columns, the sea, the foam and the spray. Calm and even, with no central object."
+    },
+    {
+      "role": "uzak",
+      "name": "dalga",
+      "what": "only the huge curling storm wave that towers behind the scene from the left to the right, with its glowing teal bioluminescent water, white foam and spray, and the foam-white sea horses leaping in its crest, in the same positions, sizes and shapes as in the reference. Complete the parts of the wave that were hidden behind Poseidon, the halo and the island.",
+      "avoid": "No Poseidon, no throne, no trident, no halo, no rock island, no temples, no columns, no sky."
+    },
+    {
+      "role": "uzak",
+      "name": "ada",
+      "what": "only the dark rock island behind Poseidon with the ruined marble temples on it, its thin waterfalls and the small temples on the rocks at the left and right, in the same positions, sizes and shapes as in the reference. Complete the parts that were hidden behind Poseidon and the halo.",
+      "avoid": "No Poseidon, no throne, no trident, no halo, no great wave, no sea horses, no columns in the foreground, no sky."
+    },
+    {
+      "role": "isik",
+      "name": "hale",
+      "what": "only the round golden halo with its Greek key meander band and laurel leaves behind Poseidon's head, traced closely from the reference, in the same position, size and soft brightness, completed where Poseidon and the trident hid it.",
+      "avoid": "No Poseidon, no throne, no trident, no wave, no temples, no island."
+    },
+    {
+      "role": "ana",
+      "name": "poseidon",
+      "what": "only Poseidon seated on his throne exactly as in the reference: golden crown, glowing sea-green eyes, long dark-grey wet hair and beard, muscular bare chest, the pale sea-blue robe with golden Greek key borders and the shell belt, his raised right hand gripping the tall golden trident, his left arm resting on the throne, and the dark rock throne with its golden sea-horse carvings and red corals, in the same position and size as in the reference, down to the bottom edge.",
+      "avoid": "No halo, no wave, no sea horses in the sky, no island, no temples, no columns, no sea foam around the throne."
+    },
+    {
+      "role": "on",
+      "name": "sutunlar",
+      "what": "only the two marble columns in the foreground at the lower left and the lower right, exactly as large as in the reference, each complete from its ornate golden capital down to the bottom edge, with the white foaming surf and splashing water at their feet along the bottom of the image.",
+      "avoid": "No Poseidon, no throne, no trident, no halo, no great wave, no sea horses, no island, no temples in the distance, no sky. Do not draw the columns small."
+    },
+    {
+      "role": "isik",
+      "name": "baslik",
+      "what": "shared by the whole Greek volume, copied from art/katmanlar/yunan-ortak/baslik.png; do not ask again. Asked as: only the \"MYTHOS TRANCE\" title lettering at the top, with its golden glowing letter shapes and the small temple-roof emblem between the two words. Pure black (#000000) background everywhere else.",
+      "background": "",
+      "avoid": ""
+    },
+    {
+      "role": "isik",
+      "name": "ornament-tepe",
+      "what": "shared by the whole Greek volume, copied from art/katmanlar/yunan-ortak/ornament-tepe.png; do not ask again. Greek key meander bands whose rails curl into Ionic volutes flowing into a palmette akroterion at each inner end beside the title. Pure black (#000000) background everywhere else.",
+      "background": "",
+      "avoid": ""
+    },
+    {
+      "role": "isik",
+      "name": "ornament-alt",
+      "what": "shared by the whole Greek volume, copied from art/katmanlar/yunan-ortak/ornament-alt.png; do not ask again. Greek key meander frieze along the bottom whose rails curl into Ionic volutes and a tapering laurel garland flowing into a central laurel wreath with an eight-petal rosette. Pure black (#000000) background everywhere else.",
+      "background": "",
+      "avoid": ""
+    }
+  ]
+}

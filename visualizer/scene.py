@@ -196,7 +196,12 @@ def _layers(entry: dict, folder: Path, cover: np.ndarray, config_name: str) -> l
         print(f"isteğe bağlı katman yok, atlanıyor: {path.name}")
         return []
     looks = entry.get("looks")
-    if looks is None:
+    if looks is not None and "files" in looks:
+        # Paintings that take turns (the beard in the wind): same size, any key.
+        for key in _LOOKS[:-1]:
+            if key not in looks:
+                raise ValueError(f"{config_name}: layer '{name}' missing key 'looks.{key}'")
+    if looks is None or "files" in looks:
         image = add_shadow(_erased(load_layer(path, need("key")), entry.get("erase", ())),
                            float(entry.get("shadow", 0.0)))
     else:
@@ -231,7 +236,15 @@ def _layers(entry: dict, folder: Path, cover: np.ndarray, config_name: str) -> l
                         tuple(need("origin")), tuple(need("target")),
                         dict(common, effects=entry.get("effects", {})))
 
-    images = [_erased(look, entry.get("erase", ())) for look in load_looks(path, looks)]         if looks else [image]
+    if looks and "files" in looks:
+        images = [image] + [load_layer(folder / name_, need("key")) for name_ in looks["files"]]
+        if any(other.shape != image.shape for other in images[1:]):
+            raise ValueError(f"{config_name}: layer '{name}': looks.files must be as large as "
+                             f"{entry['file']}")
+        looks = {key: value for key, value in looks.items() if key != "files"}
+        looks["variants"] = [{} for _ in images]
+    else:
+        images = [_erased(look, entry.get("erase", ())) for look in load_looks(path, looks)]             if looks else [image]
     if "morph" in entry:
         morph = entry["morph"]
         if kind != "image" or looks or "closed" in entry:

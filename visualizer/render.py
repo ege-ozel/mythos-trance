@@ -21,7 +21,8 @@ from visualizer.colours import ColourClock, find_sections, smooth
 from visualizer.engine import Engine
 from visualizer.looks import EyeClock, LookClock, MorphClock, TurnClock
 from visualizer.motif import Motif
-from visualizer.motion import blink_closure, flight_at, flights, frenzies, loudest, passages, surges
+from visualizer.motion import (blink_closure, bursts, flight_at, flights, frenzies, loudest, passages,
+                               surges)
 from visualizer.power import PowerClock, peak
 from visualizer.veins import _SPAN
 
@@ -148,7 +149,14 @@ def _travel(travel: dict, top, at: float) -> tuple:
 
 
 def _faded(fades: dict, strength, at: float) -> float:
-    """Shown, then gone and back now and then: out over `out_bars`, back over `in_bars`."""
+    """Shown, then gone and back now and then: out over `out_bars`, back over `in_bars`.
+
+    With `low` it never goes quite out: gone is that share of it."""
+    low = fades.get("low", 0.0)
+    return low + (1.0 - low) * _faded_fully(fades, strength, at)
+
+
+def _faded_fully(fades: dict, strength, at: float) -> float:
     bar = strength.bar
     every = fades["every_bars"] * bar
     out, gone, back = (fades.get(key, default) * bar for key, default in
@@ -191,6 +199,8 @@ def iter_frames(engine, features: AudioFeatures, start: int, count: int) -> Iter
     surge = surges(sections, features.frames, features.fps)
     frenzy = frenzies(sections, features)
     passage = passages(sections, features.frames, features.fps)
+    burst = bursts(sections, features.frames, features.fps)
+    swing = passages(sections, features.frames, features.fps, ease_bars=(2, 6))
     top = loudest(sections, features)
     layers = scene.layers if scene else ()
     looks = {layer.name: (LookClock if "variants" in layer.looks else MorphClock)(
@@ -222,7 +232,7 @@ def iter_frames(engine, features: AudioFeatures, start: int, count: int) -> Iter
         at = index / features.fps
         outro = min(max((at - (duration - _OUTRO_SECONDS)) / _OUTRO_SECONDS, 0.0), 1.0)
         heard = replace(features.at(index), surge=float(surge[index]), frenzy=float(frenzy[index]),
-                        passages=float(passage[index]))
+                        passages=float(passage[index]), swing=float(swing[index]), burst=float(burst[index]))
         shown = dict(looks={name: look.at(at) for name, look in looks.items()},
                      eyes={name: shine.at(at) for name, shine in eyes.items()},
                      draws={name: draw.at(at) for name, draw in draws.items()},

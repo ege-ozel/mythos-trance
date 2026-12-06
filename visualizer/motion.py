@@ -52,10 +52,17 @@ def pose(motions: list[dict], time: float, features: FrameFeatures) -> Pose:
             extra = (motion.get("surge", 1.0) - 1.0) * (1.0 + boost) * features.surge
             if "turn" in motion:  # seconds a turn; without it only the passage turns count
                 angle += 360.0 * (time + boost * features.drive + extra) / motion["turn"]
+                if "fast_turn" in motion:
+                    # Quickens with the music's loudness: `turn` seconds a turn when calm,
+                    # `fast_turn` at the loudest. It adds up the speed, so the angle never jumps.
+                    angle += 360.0 * (1.0 / motion["fast_turn"] - 1.0 / motion["turn"]) * features.heat
             # "frenzy": whole turns a beat through the song's most energetic section.
             angle += 360.0 * motion.get("frenzy", 0.0) * features.frenzy
             # "passage": degrees it turns at every section start, over the bar before it.
             angle += motion.get("passage", 0.0) * features.passages
+            # "swing": degrees it turns around every section start, with its speed rising over two bars before it and
+            # falling over six after: quickens before the start, eases back slowly.
+            angle += motion.get("swing", 0.0) * features.swing
             tilt = motion.get("tilt", tilt)
         elif kind == "flip":
             extra = (motion.get("surge", 1.0) - 1.0) * features.surge
@@ -96,13 +103,35 @@ def surges(sections: list[Section], frames: int, fps: int) -> np.ndarray:
     return np.cumsum(level) / fps
 
 
-def passages(sections: list[Section], frames: int, fps: int) -> np.ndarray:
-    """Per frame, how many sections have begun: each counts in over the bar before its start."""
+def passages(sections: list[Section], frames: int, fps: int,
+             ease_bars: tuple[float, float] | None = None) -> np.ndarray:
+    """Per frame, how many sections have begun: each counts in over the bar before its start.
+
+    With `ease_bars` (up, down) each counts in as a swell instead: its speed rises over
+    `up` bars before the start and falls back over `down` bars after it, so a turn that
+    adds degrees per section quickens and eases off gradually around the start.
+    """
     times = np.arange(frames) / fps
     count = np.zeros(frames)
     for section in sections:
-        count += smooth((times - section.start) / section.bar + 1)
+        if ease_bars:
+            up, down = (bars * section.bar for bars in ease_bars)
+            speed = smooth((times - section.start) / up + 1) * (1 - smooth((times - section.start) / down))
+            total = np.cumsum(speed) / fps
+            count += total / max(total[-1], 1e-9)
+        else:
+            count += smooth((times - section.start) / section.bar + 1)
     return count
+
+
+def bursts(sections: list[Section], frames: int, fps: int) -> np.ndarray:
+    """Per frame, 0..1: a flash at each section start, in just before it and out about two seconds after."""
+    times = np.arange(frames) / fps
+    level = np.zeros(frames)
+    for section in sections:
+        since = times - section.start
+        level = np.maximum(level, smooth((since + 0.3) / 0.4) * (1 - smooth((since - 1.5) / 0.5)))
+    return level
 
 
 def loudest(sections: list[Section], features: AudioFeatures) -> Section | None:

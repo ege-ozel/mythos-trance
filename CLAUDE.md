@@ -43,3 +43,9 @@ Live at https://psymore.github.io/mythos-trance/ (repo: github.com/psymore/mytho
 - ~~`script.js`: Supabase Publishable (anon) key~~ — done.
 - Supabase `signups` table: do not add SELECT/UPDATE/DELETE policies for the `anon` role — the anon key is safely embedded in client JS only because RLS restricts it to INSERT-only (see `docs/supabase-schema.sql`); adding a read policy would make every captured email publicly readable via that key.
 - Footer has no YouTube channel link by design (no real URL was available) — add yours in `index.html`'s `<footer>` before publishing if you want one.
+
+## Visualizer: opacity is not brightness
+
+- Never lower a layer's opacity (alpha, `opacity`, a see-through blend, fading it into the background) to make it darker or calmer. Brightness and opacity are separate: to dim something, change its brightness (`power.gain`, `glow`, the picture itself) and keep it opaque.
+- Opacity is lowered only on the surfaces the user names, and only when they say so. Fades in and out during transitions (a layer appearing, a look changing) are the one exception; once a layer has arrived it stays opaque.
+- Before finishing visualizer scene work, check the scene JSON for any `opacity` below 1.0 that the user did not ask for.

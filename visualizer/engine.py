@@ -19,7 +19,7 @@ _MOST_PLANETS = 4  # as many as layer.frag holds
 _PLAIN = dict(u_mist=False, u_light=False, u_twinkle=0.0, u_iris=(0, 0, 0, 1), u_galaxy=(0, 0, 0, 1),
               u_galaxy_shape=(1, 0), u_blink=0.0,
               u_blink_shape=(0, 0, 1, 1), u_cloth=(0, 0, 0, 1), u_cloth_speed=0.0,
-              u_shimmer=(0, 0), u_shimmer_pale=False, u_windows=0.0, u_wave=(0, 0, 0), u_ripple=0.0, u_hue=0.0, u_halo=False,
+              u_shimmer=(0, 0), u_shimmer_pale=False, u_hollow=False, u_twist_a=(0, 0, 0, 0), u_twist_b=(0, 0, 0, 0), u_twist_c=0.0, u_windows=0.0, u_wave=(0, 0, 0), u_ripple=0.0, u_hue=0.0, u_halo=False,
               u_mix=0.0, u_flow=(0, 0, 0), u_planet_count=0,
               u_water=1.0, u_gain=1.0, u_glow=0.0, u_flow_colour=(0.5, 0.75, 1.0),
               u_draw=(2.0, 1.0), u_tip_colour=(0.75, 0.94, 1.0), u_tip=1.0,
@@ -85,7 +85,8 @@ class Engine:
                     self._stars[layer.name] = stars
             self._orders = {
                 layer.name: self._texture(
-                    drawing_order(layer.images[0], layer.effects["draw"]["tip"]), mipmaps=False)
+                    drawing_order(layer.images[0], layer.effects["draw"]["tip"],
+                                  layer.effects["draw"].get("straight", False)), mipmaps=False)
                 for layer in scene.layers if "draw" in layer.effects}
             self._surfaces = {}  # per layer: the one planet map it wraps (planets.surface)
             for layer in scene.layers:
@@ -265,6 +266,7 @@ class Engine:
                 uniforms["u_gain"] = turn
         if "draw" in effects:
             uniforms["u_draw"] = drawn[:2]
+            uniforms["u_hollow"] = bool(effects["draw"].get("hollow"))
             if len(drawn) > 2:  # this drawing has a tip colour of its own
                 uniforms["u_tip_colour"] = tuple(part / 255 for part in drawn[2])
             uniforms["u_tip"] = drawn[3] if len(drawn) > 3 else 1.0
@@ -293,8 +295,33 @@ class Engine:
             self._layer_program["u_planet_painted"].write(painted.tobytes())
         if "ripple" in effects:
             uniforms["u_ripple"] = effects["ripple"]
+        if "hue" in effects:  # turns the colour with the music's loudness: [[intensity, degrees], ...]
+            stops = np.array(effects["hue"], float)
+            degrees = float(np.interp(self._intensity, stops[:, 0], stops[:, 1]))
+            if "burst" in effects:  # at each section start the colour flashes to this many degrees
+                degrees += (effects["burst"] - degrees) * self._burst
+            uniforms["u_hue"] += float(np.radians(degrees))
+        if "twist" in effects:
+            # A helix on a straight rod seen from the side: sliding it along the rod's axis
+            # by one pitch looks like it turning in place, so it never goes up or down.
+            tw = effects["twist"]
+            phase = self._clock / tw["period"] + tw.get("heat", 0.0) * self._heat
+            axis, direction = tw["axis"], tw["dir"]
+            uniforms["u_twist_a"] = (axis[0], axis[1], direction[0], direction[1])
+            uniforms["u_twist_b"] = (float(phase), tw["range"][0], tw["range"][1], tw.get("fade", 40.0))
+            uniforms["u_twist_c"] = float(tw["pitch"])
         if "power" in effects and level is not None:
             self._empower(uniforms, effects["power"], level, layer.blend)
+        if "loudness" in effects:
+            # Brightness and halo by the music's loudness, not by the section's structure:
+            # {"gain": [[intensity, gain], ...], "glow": [[intensity, glow], ...]}.
+            config = effects["loudness"]
+            if "gain" in config:
+                stops = np.array(config["gain"], float)
+                uniforms["u_gain"] *= float(np.interp(self._intensity, stops[:, 0], stops[:, 1]))
+            if "glow" in config:
+                stops = np.array(config["glow"], float)
+                uniforms["u_glow"] = float(np.interp(self._intensity, stops[:, 0], stops[:, 1]))
         texture.use(location=0)
         self._paint(layer.blend, self._to_output @ matrix, uniforms)
 
@@ -302,12 +329,20 @@ class Engine:
         """Fit a layer's light to how strongly the effects show now (power.py).
 
         A layer of light (screen, add) fades out entirely at no power; a painted one stays.
+        With "peak" it shows only in the loudest moments; with "appear" a painted layer
+        rises out of nothing like a light, but stays solid.
         """
         uniforms["u_gate"] = max(self._loud, drive(level))
         if "gain" in config:
             uniforms["u_gain"] *= response(level, config["gain"])
         if blend in ("screen", "add"):
             uniforms["u_gain"] *= presence(level)
+        if config.get("appear") and blend == "normal":
+            # A painted layer that rises out of nothing yet is solid once there.
+            uniforms["u_opacity"] *= presence(level)
+        if config.get("peak"):
+            # Shown only in the loudest moments, as the halo is.
+            uniforms["u_gain"] *= halo(level)
         uniforms["u_glow"] = config.get("glow", 0.0) * halo(level)
         if "flow" in config and "u_flow" in uniforms:
             x, y, amount = uniforms["u_flow"]
@@ -363,6 +398,10 @@ class Engine:
             self._composite_target.clear(0.0, 0.0, 0.0, 0.0)
             self._ctx.enable(moderngl.BLEND)
             self._loud = loud = float(gate(features.energy))
+            self._intensity = features.intensity
+            self._burst = features.burst
+            self._heat = features.heat
+            self._clock = time
             self._set(self._layer_program, u_time=time, u_gate=loud)
             ages = np.full(PULSES, 1000.0, "f4")
             heard = sorted((features.kick_age, *features.earlier_kicks, *pulses))[:PULSES]

@@ -38,9 +38,10 @@ def _along(walk: np.ndarray, start: tuple) -> np.ndarray:
     return dijkstra(graph, directed=False, indices=[first], min_only=True)
 
 
-def drawing_order(rgba: np.ndarray, tip: tuple) -> np.ndarray:
+def drawing_order(rgba: np.ndarray, tip: tuple, straight_only: bool = False) -> np.ndarray:
     """(H, W, 3) uint8: when each pixel is drawn (0..255), how much of a vein it
-    is, and the halo around the veins."""
+    is, and the halo around the veins. With `straight_only` it is drawn by plain
+    distance from the tip, so a broad solid shape fills without holes."""
     grey = rgba[..., :3].astype(np.float32) @ np.array([0.25, 0.45, 0.3], np.float32)
     # A vein is what stands out brightly against its close surroundings.
     ridge = np.clip((grey - cv2.GaussianBlur(grey, (0, 0), 3) - 4) / 35, 0, 1)
@@ -48,7 +49,11 @@ def drawing_order(rgba: np.ndarray, tip: tuple) -> np.ndarray:
     height, width = grey.shape
     y, x = np.mgrid[0:height, 0:width]
     straight = np.hypot(x - tip[0], y - tip[1])
-    if walk.any():
+    if straight_only:
+        lit = grey > 20
+        reach = np.percentile(straight[lit], 99.5) if lit.any() else straight.max()
+        when = np.clip(straight / max(reach, 1e-6), 0, 1).astype(np.float32)
+    elif walk.any():
         near = straight[walk]
         along = _along(walk, tip)
         along = np.where(np.isfinite(along), along, near * 1.4)

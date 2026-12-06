@@ -1,7 +1,7 @@
 """Bir katmanı kapağa oturtmak için ölçek ve yer arar (kenar korelasyonu).
 
 Kullanım (depo kökünden):
-  python visualizer/notlar/kapaga_oturt.py <kapak.png> <katman.png> [en_kucuk en_buyuk]
+  python visualizer/notlar/araclar/kapaga_oturt.py <kapak.png> <katman.png> [en_kucuk en_buyuk]
 
 Katmanın dolu kısmı (alfa ya da siyah olmayan pikseller) kırpılır, ölçek taranır; her ölçekte
 Canny kenarları kapağın kenarlarında aranır. Çıktı sahne için: scale, origin (katmandaki

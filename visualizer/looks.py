@@ -29,6 +29,8 @@ def recolour(rgb: np.ndarray, look: dict, area: dict) -> np.ndarray:
         new = np.stack([np.interp(level, places, channel) for channel in colours.T], axis=2)
     else:
         new = art * (level / np.maximum(light, 1e-6))[..., None]
+    if "tint" in look:  # multiplies the colours, so the painted relief and shading stay
+        new = new * np.array(look["tint"], np.float32)
     height, width = light.shape
     far = np.zeros_like(light)
     if area.get("trunks"):

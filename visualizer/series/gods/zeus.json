@@ -1,0 +1,94 @@
+{
+  "slug": "zeus",
+  "name": "Zeus",
+  "cover": "art/kapaklar/yunan/1.Zeus.png",
+  "canvas": [
+    1672,
+    941
+  ],
+  "layers": [
+    {
+      "role": "gok",
+      "name": "gok",
+      "what": "the sky only. Deep cosmic night sky with countless fine white and blue stars, the glowing teal-blue nebula on the left and the violet-purple nebula on the right, with soft golden star dust, in the same colours and positions as in the reference, filling the entire image edge to edge.",
+      "avoid": "Remove Zeus and his throne, all the other gods and animals, the mountain and the temple on its top, all temples and columns, the lightning bolts, the halo, the clouds, the ocean wave, the moon, the ornaments and the title. Calm and even, with no central object."
+    },
+    {
+      "role": "uzak",
+      "name": "manzara",
+      "what": "only the landscape: the large dark rocky mountain of Olympus in the centre with the small glowing golden temple on its summit and its thin waterfalls, and the glowing marble temples and ruined columns standing on the dark rocks at the lower left and lower right, in the same positions, sizes and shapes as in the reference. Complete the parts of the mountain that were hidden behind Zeus.",
+      "avoid": "No Zeus, no throne, no other gods, no animals, no lightning, no halo, no clouds, no ocean wave, no moon."
+    },
+    {
+      "role": "bulut",
+      "name": "bulutlar",
+      "what": "only the soft glowing storm clouds lit in gold and violet, on the left and on the right of the image and along the bottom, as in the reference, in the same positions and sizes.",
+      "avoid": "No gods, no animals, no mountain, no temples, no columns, no lightning, no ocean wave, no moon."
+    },
+    {
+      "role": "isik",
+      "name": "hale",
+      "what": "only the round golden halo with its laurel-wreath ring of light behind Zeus's head and throne, traced closely from the reference, in the same position, size and soft brightness, completed where Zeus hid it.",
+      "avoid": "No Zeus, no throne, no lightning, no temple, no mountain, no other gods."
+    },
+    {
+      "role": "isik",
+      "name": "simsek",
+      "what": "only the lightning (asked with two images: the Zeus layer with the bolt in his hand for position and shape, the cover for colour): the main lightning bolt in exactly the same position, angle, size and zigzag shape as the bolt in Zeus's hand, continuing straight down below his fist to about the same length, and thin branching electric arcs bursting out from the main bolt and spreading into the sky, mostly to the left, upper left and upper right, with fine forked tips. A bright white core with a soft violet-blue, lavender electric glow, not saturated pure blue. Where Zeus is, the image stays black. Pure black (#000000) background everywhere else. Made into this layer by visualizer/notlar/zeus/simsek_ayir.py: moved 18 px left, the main bolt below the fist taken out (it lives in simsek-on).",
+      "background": "",
+      "avoid": "No Zeus, no hand, no throne, no stars, no haze, no clouds, no gradient on the black."
+    },
+    {
+      "role": "ana",
+      "name": "zeus",
+      "what": "(an edit of the first Zeus layer) Keep everything exactly the same: same Zeus, same throne, same pose, same position, same size, same framing, same flat pure green (#00FF00) background. Change only one thing: remove the lightning bolt from his raised right hand completely, including its glow and the blue light on his hand and arm. His raised right hand stays in exactly the same place as a closed fist, as if still gripping something, with natural skin colour.",
+      "background": "",
+      "avoid": "No lightning anywhere, no blue glow, no green colors on the figure, crisp edges, no text."
+    },
+    {
+      "role": "isik",
+      "name": "simsek-on",
+      "what": "no picture of its own: the main lightning bolt below Zeus's fist, cut from the simsek picture by visualizer/notlar/zeus/simsek_ayir.py and drawn in front of Zeus, so that the bolt comes out of his fist and runs down in front of his arm as on the cover. 12 px right of and 10 px below the back lightning. Pure black (#000000) background everywhere else.",
+      "background": "",
+      "avoid": ""
+    },
+    {
+      "role": "on",
+      "name": "sutunlar",
+      "what": "only the two tall glowing golden-lit marble columns in the foreground, exactly as large as in the reference: the left one stands near the left edge and rises from the bottom edge to about 38 percent of the image height from the bottom, the right one stands near the right edge and rises from the bottom edge to about 32 percent of the image height from the bottom. Each column is complete from its ornate capital down to the bottom edge, with the dark glowing rocks at its foot.",
+      "avoid": "No Zeus, no throne, no gods, no animals, no temples in the distance, no clouds, no lightning. Do not draw the columns small."
+    },
+    {
+      "role": "isik",
+      "name": "baslik",
+      "what": "shared by the whole Greek volume, copied from art/katmanlar/yunan-ortak/baslik.png; do not ask again. Asked as: only the \"MYTHOS TRANCE\" title lettering at the top exactly as in the reference, with its golden glowing letter shapes and the small temple-roof emblem between the two words, in the same position, size and letter shapes. Every letter must be complete and uncut.",
+      "avoid": "No figure, no sky, no ornaments beside the title, no other symbols. The rest of the image stays completely black."
+    },
+    {
+      "role": "isik",
+      "name": "ornament-tepe",
+      "what": "shared by the whole Greek volume, copied from art/katmanlar/yunan-ortak/ornament-tepe.png; do not ask again. Greek key meander bands whose rails curl into Ionic volutes flowing into a palmette akroterion at each inner end beside the title. Pure black (#000000) background everywhere else.",
+      "avoid": "No curly filigree scrolls, no diamond-shaped emblems, no Celtic, Turkic or Gothic shapes. No title lettering, no letters, no figure, no sky, no landscape."
+    },
+    {
+      "role": "isik",
+      "name": "ornament-alt",
+      "what": "shared by the whole Greek volume, copied from art/katmanlar/yunan-ortak/ornament-alt.png; do not ask again. Greek key meander frieze along the bottom whose rails curl into Ionic volutes and a tapering laurel garland flowing into a central laurel wreath with an eight-petal rosette. Pure black (#000000) background everywhere else.",
+      "avoid": "No curly filigree scrolls, no diamond-shaped emblems, no kilim patterns, no Celtic, Turkic or Gothic shapes. No letters, no figure, no sky, no landscape."
+    },
+    {
+      "role": "isik",
+      "name": "catlak",
+      "what": "made in code, not asked as a layer: GPT drew the Zeus figure with its skin cracks glowing blue, visualizer/notlar/zeus/catlak_ayir.py aligned it and kept only the veins in the colour of his eyes. Pure black (#000000) background everywhere else.",
+      "background": "",
+      "avoid": ""
+    },
+    {
+      "role": "isik",
+      "name": "simsek-kollar",
+      "what": "made in code, not asked as a layer: the thin branches of 05-simsek split from its main bolt (main = bright core over 300 px plus its tips, widened 61 px). Pure black (#000000) background everywhere else.",
+      "background": "",
+      "avoid": ""
+    }
+  ]
+}

@@ -13,7 +13,14 @@ Yeni oturum buradan başlar. Ayrıntılı geçmiş: [durum.md](durum.md). Süre�
   - Kızağan: kendi WAV'ı yok; kareler/önizleme Albastı remix taslağıyla alındı. Gelince kareler, önizleme, tam video.
   - Albastı: son mix hazır değil (şimdilik `MYTHOS - 12. ALBASTI - remix.wav`). Gelince tam video.
 - WAV klasörü: `D:/Titled Projekts/ab-Youtuber/MYTHOLOGY/Turkish Mythology/` (taslaklar `0.Claude Prompt outs/` altında).
-- Olası sonraki iş: Yunan veya Mısır cildinin ilk tanrısı (kullanıcı henüz seçmedi).
+- **Yunan cildi (2026-12-05/06):** Zeus'un **tam videosu alındı** (`visualizer/out/zeus/zeus_full.mp4`, 3:40, `zeus_wrath.wav` ile). Poseidon'un sahnesi ilk tur ayarlı, parçası yok. Plan, kadro, gürlüğe bağlı hale (dönüş hızı, renk, parlaklık), yıldırım hizası ve Suno promptları: [yunan-cildi.md](yunan-cildi.md), [yunan-suno.md](yunan-suno.md), [yunan-suno-denemeler.md](yunan-suno-denemeler.md). Zeus'ta kalanlar: hale dönüşü yeterince hızlı mı (fast_turn 5 sn), video kalitesi (telefon kopyası 900 kbps), 88 sn civarı tepe parlaklığı. Kapak `art/kapaklar/yunan/1.Zeus.png`.
+
+## Dosya düzeni (2026-12-05)
+
+- `art/katmanlar/<tanrı>/`: sahnelerin kullandığı katmanlar (dokunulmaz, hepsi yerinde).
+- `art/kaynak/<tanrı>/`: GPT'den indirilen ham dosyalar (eski adıyla `Downloads/`daki `alb-*`, `asena-*`, `kizagan-*`, `poseidon-*`, `zeus-*`, `yunan-*`). `art/kaynak/turk-gpt/`: Türk serisinin GPT'nin kendi adlandırdığı çıktıları (1–2 Aralık). `art/kaynak/yunan-kapak/`: 5 Aralık ChatGPT görselleri. Yeni indirmeler de iş bitince buraya taşınır.
+- Yunan müzikleri: `D:/Titled Projekts/ab-Youtuber/MYTHOLOGY/Greek Mythology/` (Zeus taslakları ve `Zeus' Wrath.mp3`).
+- `visualizer/out/<tanrı>/`: tam videosu olanlarda yalnız `<tanrı>_full.mp4`; süren işlerde son üç kare ve son önizleme. Denemeler ve eski sürümler Geri Dönüşüm Kutusu'na gönderildi (77 dosya, 611 MB). Yeni deneme görselleri scratchpad'e yazılır, `out/`a değil.
 
 ## Kurallar (kullanıcı kararları)
 
@@ -25,13 +32,13 @@ Yeni oturum buradan başlar. Ayrıntılı geçmiş: [durum.md](durum.md). Süre�
 - Yeni test yazılmaz ama her değişiklikten sonra `python -m unittest discover -s visualizer/tests -t .` (320 test) çalıştırılır.
 - Boyalı resmi bükme/dalgalandırma efekti yok. Figürde kick/bas/nefes atışı yok (`kick_glow` 0); güç kazancı olur.
 - Şimşek/çizim uçları tanrının arka plan rengini alır.
-- Başlık katmanı "MYTHOS TRANCE" + tanrı adı, tanrılar arasında tutarlı.
+- Başlık katmanı "MYTHOS TRANCE" + tanrı adı, tanrılar arasında tutarlı (Türk cildi). Yunan cildinde tek sabit başlık, tanrı adı yok: `art/katmanlar/yunan-ortak/baslik.png`.
 - İş akışı: önce üç kare (sönük, orta, en parlak), sonra kısa önizleme, onaydan sonra tam render.
 - Telefona gönderim 30 MB sınırlı: 720p kopya (`scale=1280:720`, libx264 3000k, aac 128k; ffmpeg `imageio_ffmpeg`'den).
 
 ## GPT görsel akışı
 
-- Bütün istekler tek ChatGPT sohbetinde: https://chatgpt.com/c/6b1034a4-cd78-83eb-a36c-e4771bf0db47 (Claude in Chrome ile). "Claim offer"a tıklanmaz.
+- Her cildin kendi ChatGPT sohbeti var (Claude in Chrome ile). Türk: https://chatgpt.com/c/6b1034a4-cd78-83eb-a36c-e4771bf0db47 · Yunan: https://chatgpt.com/c/6b13ea00-0528-83eb-80b9-3341ac3d075a "Claim offer"a tıklanmaz.
 - Ekran görüntüsü zaman aşımına uğruyor; her şey JS ile: `window.ask(t)` (contenteditable'a `insertText`, sonra `button[aria-label="Send"]`), ~95 sn bekle, `window.dl(ad)` (son `img[alt^="Generated image"]` blob'unu İndirilenler'e kaydeder). Sayfa yenilenince ikisi yeniden tanımlanır.
 - Kapak `file_upload` ile "Attach photos" girişine eklenir; yalnız depo içindeki dosyalar yüklenebilir. Bir batch'te tek katman.
 - Sonra: `python -m visualizer.series intake <tanrı> --from C:/Users/4D/Downloads --map "06-x.png=indirilen.png"`.

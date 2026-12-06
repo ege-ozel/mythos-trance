@@ -10,6 +10,7 @@ Bir tanrının kapak görselini, parçasına tepki veren 1920×1080, 30 fps bir 
 | `art/katmanlar/<tanrı>/` | Sahne katmanları (git dışında) |
 | `art/denemeler/` | Kullanılmayan deneme görselleri (git dışında) |
 | `visualizer/` | Kod; `scenes/` sahne ayarları, `shaders/` GPU kodu, `series/` yeni tanrı hazırlama araçları (`python -m visualizer.series`), `tests/` testler |
+| `visualizer/notlar/araclar/` | Tek seferlik yardımcı betikler: kapağa oturtma, anahtar onarma, simetri (kullanım her dosyanın başında) |
 | `visualizer/notlar/` | Önce [durum ve klasör haritası](notlar/durum.md); ayrıca [seri otomasyonu](notlar/seri-otomasyonu.md), [katman talimatları](notlar/katman-talimatlari.md) ve `gecmis/` |
 | `visualizer/out/` | Render çıktıları (git dışında): her tanrının kendi klasörü, eskiler `arsiv/` |
 
