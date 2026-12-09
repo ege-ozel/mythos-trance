@@ -114,7 +114,10 @@ class KayraHanSceneTests(unittest.TestCase):
         god = load_god(ROOT / "visualizer" / "series" / "gods" / "kayra-han.json")
         config = json.loads((ROOT / "visualizer" / "scenes" / "kayra-han.json")
                             .read_text(encoding="utf-8"))
-        files = {layer["file"]: layer["key"] for layer in config["layers"] if "file" in layer}
+        # Light layers cut in code from a figure layer are listed under scene.code_cut, not as GPT layers.
+        coded = set(god.scene.get("code_cut", []))
+        files = {layer["file"]: layer["key"] for layer in config["layers"]
+                 if "file" in layer and layer["file"] not in coded}
         # The manifest may swap a layer's painting for a newer one.
         changed = god.scene.get("layers", {})
         self.assertEqual(files, {changed.get(layer.name, {}).get("file", layer.file): layer.key
