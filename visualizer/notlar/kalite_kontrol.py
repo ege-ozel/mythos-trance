@@ -37,6 +37,61 @@ def motion_reach(layer):
     return dx, dy, br
 
 
+GREEK = {"zeus", "poseidon", "hera", "athena", "dionysos", "hades", "apollon", "artemis", "ares",
+         "aphrodite", "hermes", "hephaistos", "demeter"}
+# The layer that is the god's body (its followers count as the figure too).
+FIGURE = {"tengri": "saman", "erlik": "taht", "kayra-han": "taht", "ulgen": "taht", "ay-ata": "taht",
+          "yel-ana": "yelana"}
+BREATHE_MIN_PERIOD, BREATHE_MAX_AMOUNT = 10.0, 0.006  # user rule, 2026-12-09 (figure, titles, ornaments)
+COPY_OK = {("poseidon", "mercan")}  # breathes about its own pivot; following the figure would shift it off the rock
+WARPING = {"twist"}  # effects that bend the painted art; swivel is checked separately
+
+
+def lint_rules(d, god):
+    """JSON-only rule lint. Returns (problems, notes)."""
+    layers = {l["name"]: l for l in d["layers"]}
+    greek = god in GREEK
+    figure = FIGURE.get(god, god if god in layers else None)
+
+    def follows_figure(l, seen=()):
+        f = l.get("follow")
+        return bool(f) and (f == figure or (f in layers and f not in seen and follows_figure(layers[f], seen + (f,))))
+
+    problems, notes = [], []
+    acc = d.get("accents", {})
+    for k in ("kick_glow", "ring_opacity", "sparks", "staff_glow"):
+        if acc.get(k, 0) > 0:
+            (problems if greek else notes).append(f"accents.{k} = {acc[k]}" + (" (banned in the Greek volume)" if greek else " (scene-wide kick light; fine if not on the figure)"))
+    for l in d["layers"]:
+        n, e = l["name"], l.get("effects", {})
+        on_figure = n == figure or follows_figure(l)
+        for k in ("opacity", "alpha"):
+            if k in l and l[k] < 1.0 and l.get("kind") != "mist" and n != "semboller":  # fog and symbol sets are see-through by nature
+                problems.append(f"{n}: {k} {l[k]} below 1 (dim with gain/glow)")
+        if "bass_glow" in e and ((greek and not n.startswith(("baslik", "ornament"))) or on_figure):  # title/ornament energy flicker is allowed (user, Zeus)
+            problems.append(f"{n}: bass_glow {e['bass_glow']}" + (" on the figure/its lights" if on_figure else " (banned in the Greek volume)"))
+        for m in l.get("motions", []):
+            k = m.get("kind")
+            if k == "bass_lift":
+                problems.append(f"{n}: bass_lift motion (a pulse)")
+            if k == "breathe":
+                role = on_figure or n.startswith(("baslik", "ornament"))
+                if role and (m.get("period", 0) < BREATHE_MIN_PERIOD or m.get("amount", 0) > BREATHE_MAX_AMOUNT):
+                    problems.append(f"{n}: breathe {m.get('amount')}/{m.get('period')} s exceeds {BREATHE_MAX_AMOUNT}/{BREATHE_MIN_PERIOD:g} s")
+                if figure and n != figure and not l.get("follow") and (god, n) not in COPY_OK and any(
+                        mm.get("kind") == "breathe" and abs(mm.get("amount", 0) - m.get("amount", 0)) < 1e-9
+                        and mm.get("period") == m.get("period") for mm in layers[figure].get("motions", [])):
+                    problems.append(f"{n}: copies the figure's breathe instead of `follow: {figure}`")
+        for k in WARPING & set(e):
+            problems.append(f"{n}: warping effect '{k}'")
+        sw = e.get("swivel") or l.get("swivel")
+        if sw and (sw.get("amount", 0) if isinstance(sw, dict) else sw) > 0:
+            problems.append(f"{n}: swivel bends the painted art")
+        if "ripple" in e:
+            notes.append(f"{n}: ripple (confirm it does not bend the picture)")
+    return problems, notes
+
+
 def main():
     scene_path = Path(sys.argv[1])
     still = sys.argv[sys.argv.index("--still") + 1] if "--still" in sys.argv else None
@@ -44,22 +99,50 @@ def main():
     W, H = d["canvas"]
     base = scene_path.parent
     layers_dir = (base / d["layers_dir"]).resolve()
-    cover = cv2.imread(str((base / d["cover"]).resolve()))
+    cover_path = (base / d["cover"]).resolve()
+    cover = cv2.imdecode(np.fromfile(str(cover_path), np.uint8), cv2.IMREAD_COLOR) if cover_path.exists() else None
+    if cover is None:  # cover missing or not found under its accented name: skip registration only
+        print(f"  (cover not found: {cover_path.name}; registration check skipped)")
+        cover = np.zeros((H, W, 3), np.uint8)
+        no_cover = True
+    else:
+        no_cover = False
     cover_g = cv2.GaussianBlur(cv2.cvtColor(cover, cv2.COLOR_BGR2GRAY).astype(np.float32), (0, 0), 2)
     print(f"== {scene_path.name}: {len(d['layers'])} layers, canvas {W}x{H}")
+    problems, notes = lint_rules(d, scene_path.stem)
+    print("rule lint:", "clean" if not problems else f"{len(problems)} problem(s)")
+    for t in problems:
+        print(f"   ! {t}")
+    for t in notes:
+        print(f"   ~ {t}")
 
-    used = {l["file"] for l in d["layers"]}
+    def files_of(l):
+        out = []
+        if "file" in l:
+            out.append(l["file"])
+        if isinstance(l.get("closed"), dict) and "file" in l["closed"]:
+            out.append(l["closed"]["file"])
+        for m in l.get("morph", []) if isinstance(l.get("morph"), list) else []:
+            out.append(m.get("file"))
+        for v in l.get("looks", {}).get("variants", []) or []:
+            out.append(v.get("file"))
+        return [f for f in out if f]
+
+    used = {f for l in d["layers"] for f in files_of(l)}
     unused = sorted(f.name for f in layers_dir.glob("*.png") if f.name not in used)
     print("unused files:", unused or "none")
 
     for l in d["layers"]:
         name, issues = l["name"], []
+        if "file" not in l:
+            print(f"  {name:22s} (kind {l.get('kind', '?')}: no single image, not measured)")
+            continue
         rgba = load_layer(layers_dir / l["file"], l["key"]).astype(np.float32)
         alpha = rgba[..., 3] / 255.0
         M = rest_place(l, (W, H))
         screen = l.get("blend") == "screen"
         # --- registration (opaque-ish, non-light layers only; light layers differ from the cover by design)
-        if not screen and (alpha > 0.9).mean() > 0.01:
+        if not no_cover and not screen and (alpha > 0.9).mean() > 0.01:
             rgb = np.clip(rgba[..., :3] / np.maximum(alpha[..., None], 1e-3), 0, 255)
             g = cv2.cvtColor(rgb.astype(np.uint8), cv2.COLOR_RGB2GRAY).astype(np.float32)
             g = cv2.GaussianBlur(cv2.warpAffine(g, M, (W, H)), (0, 0), 2)

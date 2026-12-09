@@ -298,7 +298,13 @@
         484,
         92
       ],
-      "motions": [],
+      "motions": [
+        {
+          "kind": "breathe",
+          "amount": 0.006,
+          "period": 13
+        }
+      ],
       "effects": {
         "power": {
           "gain": [

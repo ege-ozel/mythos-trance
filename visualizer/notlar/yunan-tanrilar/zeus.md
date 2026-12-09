@@ -6,3 +6,6 @@
 - Halo size is chosen per god so the ring never cuts the title (Zeus 1.73 cut it).
 - Open from the 08 Dec Opus review (not applied): dark start, full fade-out at the end (post.frag outro 0.4 -> 1.0), title/ornament to Hera's layout, lightning turning into a flat white band at the peak.
 - Known: opening "lit from the first frame" warning is real here.
+
+## Quality pass (2026-12-09)
+- Breathe limit 0.006 / >= 10 s for figure, title, ornament (Zeus figure 5 -> 10 s; titles and top ornaments 0.012 -> 0.006). Engine now fades in from black (4 s) and out to black (8 s). See `../kalite-sistemi.md`.

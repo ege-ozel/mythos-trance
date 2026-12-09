@@ -407,7 +407,13 @@
         105
       ],
       "opacity": 1.0,
-      "motions": [],
+      "motions": [
+        {
+          "kind": "breathe",
+          "amount": 0.006,
+          "period": 13
+        }
+      ],
       "effects": {
         "power": {
           "gain": [

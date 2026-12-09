@@ -185,7 +185,7 @@
             ],
             [
               0.3,
-              0.5
+              0.455
             ],
             [
               1,
@@ -615,11 +615,11 @@
             ],
             [
               0.15,
-              0.85
+              0.665
             ],
             [
               0.6,
-              0.807
+              0.665
             ],
             [
               1,
@@ -1289,13 +1289,7 @@
       "tint": 1.0,
       "blend": "screen",
       "scale": 1.0,
-      "motions": [
-        {
-          "kind": "breathe",
-          "amount": 0.006,
-          "period": 13
-        }
-      ],
+      "motions": [],
       "effects": {
         "loudness": {
           "gain": [
@@ -1305,7 +1299,7 @@
             ],
             [
               0.3,
-              1.0
+              0.91
             ],
             [
               1,
@@ -1331,7 +1325,8 @@
       "target": [
         836,
         941
-      ]
+      ],
+      "follow": "poseidon"
     },
     {
       "name": "su-akis",
@@ -1359,7 +1354,7 @@
             ],
             [
               0.3,
-              0.6
+              0.595
             ],
             [
               1,
@@ -2501,13 +2496,7 @@
       "tint": 1.0,
       "blend": "screen",
       "scale": 1.0,
-      "motions": [
-        {
-          "kind": "breathe",
-          "amount": 0.006,
-          "period": 13
-        }
-      ],
+      "motions": [],
       "effects": {
         "loudness": {
           "gain": [
@@ -2533,7 +2522,8 @@
       "target": [
         836,
         941
-      ]
+      ],
+      "follow": "poseidon"
     },
     {
       "name": "mercan",
@@ -2654,13 +2644,7 @@
       "tint": 1.0,
       "blend": "screen",
       "scale": 1.0,
-      "motions": [
-        {
-          "kind": "breathe",
-          "amount": 0.006,
-          "period": 13
-        }
-      ],
+      "motions": [],
       "effects": {
         "power": {
           "appear": true
@@ -2673,7 +2657,7 @@
             ],
             [
               0.3,
-              1.5
+              1.4
             ],
             [
               1,
@@ -2748,7 +2732,8 @@
       "target": [
         836,
         941
-      ]
+      ],
+      "follow": "poseidon"
     },
     {
       "name": "girdap",
@@ -2891,7 +2876,7 @@
       "motions": [
         {
           "kind": "breathe",
-          "amount": 0.012,
+          "amount": 0.006,
           "period": 11
         }
       ],
@@ -2946,7 +2931,7 @@
       "motions": [
         {
           "kind": "breathe",
-          "amount": 0.012,
+          "amount": 0.006,
           "period": 11
         }
       ],

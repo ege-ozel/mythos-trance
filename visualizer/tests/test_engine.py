@@ -183,7 +183,7 @@ class EngineTests(unittest.TestCase):
                            anchors={"eye": ("back", (160, 30)), "staff": ("back", (160, 20))})
         engine = self.engine(scene)
         for t in (0.0, 3.3, 200.0):
-            frame = engine.render(t, LOUD, outro=1.0)
+            frame = engine.render(t, LOUD)  # outro fades titles too, so painted-as-is is checked before it
             np.testing.assert_array_equal(frame[10:30, 100:220], titles[10:30, 100:220, :3])
 
     def test_same_input_same_frame(self):
@@ -240,7 +240,7 @@ class EngineTests(unittest.TestCase):
         engine = self.engine(make_scene([backdrop()]))
         plain = engine.render(1.0, QUIET).astype(float)
         faded = engine.render(1.0, QUIET, outro=1.0).astype(float)
-        self.assertAlmostEqual(faded.mean() / plain.mean(), 0.6, delta=0.02)
+        self.assertLess(faded.mean(), 0.02 * plain.mean())  # fades to black
 
 
 if __name__ == "__main__":

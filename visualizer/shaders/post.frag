@@ -16,6 +16,7 @@ uniform float u_kick;
 uniform float u_kick_age;
 uniform float u_energy;
 uniform float u_outro;
+uniform float u_intro;  // seconds of fade-in from black; 0 = off
 uniform float u_spectrum[BANDS];
 
 uniform vec2 u_eye;
@@ -98,9 +99,6 @@ void main() {
 
     colour = screen(colour, vec3(0.70, 0.80, 1.0) * 0.85 * u_sparks * sparks(p, gate));
 
-    // Outro
-    colour *= 1.0 - 0.4 * u_outro;
-
     // Titles stay as painted
     vec4 title = texture(u_titles, p / u_resolution);
     colour = title.rgb + colour * (1.0 - title.a);
@@ -117,6 +115,12 @@ void main() {
         float cover = clamp(height - abs(p.y - u_bead.y) + 0.5, 0.0, 1.0);
         colour += vec3(0.62, 0.76, 1.0) * 0.7 * line * cover * gate;
     }
+
+    // Outro: everything, titles and spectrum lines included, fades to black over the last seconds
+    colour *= 1.0 - u_outro;
+
+    // Intro: the whole picture builds up from black over the first seconds
+    if (u_intro > 0.0) colour *= smoothstep(0.0, u_intro, u_time);
 
     out_colour = clamp(colour, 0.0, 1.0);
 }

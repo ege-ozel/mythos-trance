@@ -653,7 +653,6 @@
       "file": "07-bulutlar.png",
       "key": "black",
       "blend": "screen",
-      "opacity": 0.8,
       "scale": 1.08,
       "origin": [
         836,
@@ -671,7 +670,19 @@
         }
       ],
       "effects": {
-        "ripple": 3.0
+        "ripple": 3.0,
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.8
+            ],
+            [
+              1,
+              0.8
+            ]
+          ]
+        }
       }
     },
     {

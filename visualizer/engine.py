@@ -64,6 +64,7 @@ class Engine:
     def __init__(self, scene: Scene, size: tuple[int, int] = (1920, 1080)):
         self._scene = scene
         self._size = size
+        self.intro_seconds = 0.0  # render.py sets it: fade in from black over this many seconds
         self._by_name = {layer.name: layer for layer in scene.layers}
         self._to_output = _stretch(size[0] / scene.canvas[0], size[1] / scene.canvas[1])
         self._resources = []
@@ -470,6 +471,7 @@ class Engine:
             self._set_ring(looks)
             self._set(self._post_program, u_time=time, u_kick=features.kick,
                       u_kick_age=features.kick_age, u_energy=features.energy, u_outro=outro,
+                      u_intro=self.intro_seconds,
                       u_eye=anchors["eye"], u_staff=anchors["staff"])
             self._post_program["u_spectrum"].write(
                 np.asarray(features.spectrum, dtype="f4").tobytes())

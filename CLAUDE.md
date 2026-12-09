@@ -56,6 +56,15 @@ Live at https://psymore.github.io/mythos-trance/ (repo: github.com/psymore/mytho
 - Give a reviewing agent its output, a few frames and the diff of what changed, so the agent only judges how the scene looks. Known false alarms are listed in `visualizer/notlar/yunan-cildi.md` (sparse light layers, thin title and ornament lines).
 - This script is not a test: write no new tests (see the visualizer rules), but still run the existing suite (`python -m unittest discover -s visualizer/tests -t .`).
 
+## Visualizer: quality system and motion limits (user decision, 2026-12-09)
+
+- Full system: `visualizer/notlar/kalite-sistemi.md` (checklist, method, audit, what is still open). Reference gods that set the bar: Tengri, Erlik, Zeus, Poseidon.
+- `kalite_kontrol.py` starts with a **rule lint**; it must report "clean" (or each line must be explained in the god's log) before any review. It flags: opacity below 1, bass pulses on the figure or its lights (Greek volume: anywhere but title and ornament), breathe beyond the limit, copied breathe instead of `follow`, warping effects.
+- **Slow breathe is allowed** on figures, titles and ornaments, with one limit: period >= 10 s and amount <= 0.006. Anything faster or larger is a pulse.
+- The engine fades every video in from black (`Engine.intro_seconds`, 4 s, set by `render.py`) and out to black (last 8 s, titles included). Do not add scene-level fixes for this.
+- Take review stills with the god's **own final WAV**, never another god's track, and pick calm, mid and peak frames by loudness, not fixed seconds.
+- Judge continuity within a volume: Turkic scenes react to kick/bass, Greek scenes to loudness.
+
 ## Left and right: always the viewer's side (user's agreement)
 
 - Every "left" and "right" is from the watcher's point of view, for objects and for the character's body alike.

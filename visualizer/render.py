@@ -179,6 +179,7 @@ _HERE = Path(__file__).parent
 _DEFAULT_SCENE = _HERE / "scenes" / "tengri.json"
 _OUT = _HERE / "out"
 _OUTRO_SECONDS = 8.0
+_INTRO_SECONDS = 4.0
 _PROGRESS_EVERY = 300
 _CHECK_SIZE = (480, 270)
 
@@ -404,6 +405,7 @@ def main(argv: list[str] | None = None) -> int:
 
     scene = load_scene(scene_path, args.layers)
     with Engine(scene) as engine:
+        engine.intro_seconds = _INTRO_SECONDS
         frames = iter_frames(engine, features, start, count)
         if args.mode == "still":
             out_path.parent.mkdir(parents=True, exist_ok=True)
