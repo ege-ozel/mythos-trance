@@ -23,7 +23,7 @@ _PLAIN = dict(u_mist=False, u_light=False, u_twinkle=0.0, u_iris=(0, 0, 0, 1), u
               u_mix=0.0, u_flow=(0, 0, 0), u_planet_count=0,
               u_water=1.0, u_gain=1.0, u_glow=0.0, u_flow_colour=(0.5, 0.75, 1.0),
               u_draw=(2.0, 1.0), u_tip_colour=(0.75, 0.94, 1.0), u_tip=1.0,
-              u_eyes=(0, 0, 0, 0), u_eye_size=(0, 0), u_eye_level=1.0)
+              u_eyes=(0, 0, 0, 0), u_eye_size=(0, 0), u_eye_level=1.0, u_eye_tone=(1.0, 1.0, 1.0))
 _HALO = (150, 175, 255)  # when the scene has no colours of its own
 _BLEND = {
     "normal": (moderngl.ONE, moderngl.ONE_MINUS_SRC_ALPHA),
@@ -260,7 +260,8 @@ class Engine:
         if "eyes" in effects:
             first, second = effects["eyes"]["at"]
             uniforms.update(u_eyes=(*first, *second), u_eye_size=tuple(effects["eyes"]["radius"]),
-                            u_eye_level=shine)
+                            u_eye_level=shine,
+                            u_eye_tone=tuple(c / g for c, g in zip(effects["eyes"].get("colour", (1.0, 0.75, 0.31)), (1.0, 0.75, 0.31))))
         if "twinkle" in effects:
             uniforms["u_twinkle"] = effects["twinkle"]
             self._stars[layer.name].use(location=2)

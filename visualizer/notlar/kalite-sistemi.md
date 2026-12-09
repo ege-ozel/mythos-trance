@@ -61,3 +61,9 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 - Zeus lightning going flat white at the peak; Poseidon green-screen blocks on wave and robe; Zeus full video needs re-rendering with the new fades.
 - Edge-fringe hue, stills-by-intensity, drift-extreme contact test, card generator (build order above).
 - Albasti, Kayra Han, Asena, Kizagan: light on the figure (eyes, held object, jewels) and linked layers; Umay, Mergen: more drawn light.
+
+## Thin gods, round 2 (2026-12-09)
+- Albasti and Asena figures got the `eyes` effect (breathing glow on the painted eyes, `glow` 0.35, 6 s breath). Positions are in the **layer's pixel space**: `px = origin + (canvas - target) / scale` (Asena's figure is placed differently from the cover, so find the eye in the render, not on the cover).
+- `eyes` got an optional `colour` (flare colour, default gold) so the halo and streak match the palette: Albasti red `[1.0, 0.12, 0.08]`, Asena blue `[0.3, 0.6, 1.0]`. Engine: `u_eye_tone`.
+- Kayra Han already has eyes; Kizagan's eye glow was removed by the user, so no change there.
+- Still needs new art: held-object and jewel light on Albasti (hand), Asena (rune coat), Kizagan (skull, banner), Kayra Han (throne carvings).

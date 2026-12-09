@@ -54,6 +54,7 @@ uniform bool u_halo;         // a drawn symbol: red is its line, alpha its halo
 uniform vec3 u_halo_colour;
 uniform vec4 u_eyes;         // two centres: x, y, x, y
 uniform vec2 u_eye_size;     // radius x, y
+uniform vec3 u_eye_tone;     // flare colour relative to the default gold (1 = gold)
 uniform float u_eye_level;   // 0 out, 1 as painted, above 1 flaring
 
 in vec2 v_pixel;
@@ -105,7 +106,7 @@ vec3 eye(vec3 light, vec2 centre, float cover) {
     vec3 add = vec3(1.0, 0.75, 0.31) * exp(-dot(wide, wide)) * 0.8
                + vec3(1.0, 0.90, 0.67) * exp(-dot(thin, thin)) * 0.7
                + vec3(1.0, 0.98, 0.90) * core;
-    add = clamp(add * (u_eye_level - 1.0), 0.0, 1.0);
+    add = clamp(add * u_eye_tone * (u_eye_level - 1.0), 0.0, 1.0);
     return 1.0 - (1.0 - light) * (1.0 - add * cover);
 }
 
