@@ -227,6 +227,37 @@
       "blend": "screen"
     },
     {
+      "name": "ates-sag",
+      "file": "05b-ates-sag.png",
+      "key": "black",
+      "tint": 0.0,
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [],
+      "effects": {
+        "windows": 0.6,
+        "power": {
+          "gain": [
+            0.7,
+            1.8
+          ],
+          "glow": 0.6,
+          "windows": [
+            0.6,
+            1.8
+          ]
+        }
+      },
+      "blend": "screen"
+    },
+    {
       "name": "enerji",
       "file": "03-enerji.png",
       "key": "black",
