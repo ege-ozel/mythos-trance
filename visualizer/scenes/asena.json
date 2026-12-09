@@ -441,6 +441,33 @@
       }
     },
     {
+      "name": "kurt-run",
+      "file": "09-kurt-run.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [],
+      "effects": {
+        "power": {
+          "gain": [
+            0.5,
+            1.5
+          ],
+          "glow": 0.3
+        }
+      },
+      "follow": "asena"
+    },
+    {
       "name": "baslik-ust",
       "file": "07-baslik.png",
       "key": "black",

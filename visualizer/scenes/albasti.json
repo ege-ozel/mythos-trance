@@ -372,6 +372,33 @@
       ]
     },
     {
+      "name": "isaretler",
+      "file": "10-isaretler.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [],
+      "effects": {
+        "power": {
+          "gain": [
+            0.8,
+            2.2
+          ],
+          "glow": 0.5
+        }
+      },
+      "follow": "albasti"
+    },
+    {
       "name": "baslik-ust",
       "file": "07-baslik.png",
       "key": "black",

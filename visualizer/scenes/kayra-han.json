@@ -614,6 +614,33 @@
       }
     },
     {
+      "name": "taht-isik",
+      "file": "11-taht-isik.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [],
+      "effects": {
+        "power": {
+          "gain": [
+            0.45,
+            1.4
+          ],
+          "glow": 0.3
+        }
+      },
+      "follow": "taht"
+    },
+    {
       "name": "baslik",
       "file": "09-baslik.png",
       "key": "black",

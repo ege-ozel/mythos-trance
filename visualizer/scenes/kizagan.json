@@ -301,6 +301,33 @@
       }
     },
     {
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "key": "black",
+      "motions": [],
+      "name": "sancak",
+      "file": "10-sancak.png",
+      "effects": {
+        "power": {
+          "gain": [
+            0.5,
+            1.6
+          ],
+          "glow": 0.4
+        }
+      },
+      "follow": "zemin"
+    },
+    {
       "name": "askerler-sol",
       "file": "04-askerler.png",
       "key": "green",
@@ -423,6 +450,33 @@
           "glow": 0.2
         }
       }
+    },
+    {
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "key": "black",
+      "motions": [],
+      "name": "zirh",
+      "file": "10-zirh.png",
+      "effects": {
+        "power": {
+          "gain": [
+            0.5,
+            1.5
+          ],
+          "glow": 0.3
+        }
+      },
+      "follow": "kizagan"
     },
     {
       "name": "parlama-balta",

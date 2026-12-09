@@ -67,3 +67,8 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 - `eyes` got an optional `colour` (flare colour, default gold) so the halo and streak match the palette: Albasti red `[1.0, 0.12, 0.08]`, Asena blue `[0.3, 0.6, 1.0]`. Engine: `u_eye_tone`.
 - Kayra Han already has eyes; Kizagan's eye glow was removed by the user, so no change there.
 - Still needs new art: held-object and jewel light on Albasti (hand), Asena (rune coat), Kizagan (skull, banner), Kayra Han (throne carvings).
+
+## Thin gods, round 3: light cut from the figure layers (2026-12-09)
+- New tool `visualizer/notlar/figur_isik.py <scene> <layer> <out> --box ... [--mode luma|blue|red|gold --low --span --inset --preview]`: cuts a black-ground light layer out of a scene layer's own pixels in canvas coordinates, so it lines up exactly and follows the figure (use `origin = target = [836,470]`, `scale 1`, `blend screen`, `follow: <layer>`).
+- Added (all `screen`, `follow`, `power` only, no bass): Albasti `el` (hand, `albasti_el_isik.py`) and `isaretler` (face runes, chest medallion, gain 0.8-2.2); Asena `kurt-run` (wolf rune circles, rim light trimmed with `--inset 14`); Kizagan `zirh` (armour etching) and `sancak` (banner emblems, follows `zemin`); Kayra Han `taht-isik` (gold engraving on throne, robe, plinth).
+- Still to do: Asena warrior runes (his own layer `ruh` already draws and glows), shield emblems on Kizagan's soldiers, Kayra Han crown and halo, Umay and Mergen drawn light. GPT prompts in `gpt-istemleri-ince-tanrilar.md` stay as a fallback only.
