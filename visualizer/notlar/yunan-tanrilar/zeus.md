@@ -1,0 +1,8 @@
+# Zeus log
+
+- Scene: visualizer/scenes/zeus.json · Layers: art/katmanlar/zeus/ · Cover: 1.Zeus.png · Audio: `D:\Titled Projekts\ab-Youtuber\MYTHOLOGY\Greek Mythology\Zeus' Wrath.mp3` (WAV copy zeus_wrath.wav in visualizer/out)
+- Full video `visualizer/out/zeus/zeus_full.mp4` was taken 06 Dec, BEFORE the halo changes (fast spin, swing, red burst): needs a re-render.
+- Lightning phases 0–4 (ince, orta, faz1..faz4), default faz3, `*-cakma` peak copies; details in ../yunan-cildi.md. Template for Poseidon item 2.
+- Halo size is chosen per god so the ring never cuts the title (Zeus 1.73 cut it).
+- Open from the 08 Dec Opus review (not applied): dark start, full fade-out at the end (post.frag outro 0.4 -> 1.0), title/ornament to Hera's layout, lightning turning into a flat white band at the peak.
+- Known: opening "lit from the first frame" warning is real here.

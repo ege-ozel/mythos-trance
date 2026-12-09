@@ -1,0 +1,7 @@
+# Hera log
+
+- Scene: visualizer/scenes/hera.json · Layers: art/katmanlar/hera/ · Cover: 3.Hera.png
+- Halo template for all gods: thin thorny vine ring, blend screen, hue 60 (gold to green), loudness gain [[0,1.2],[0.3,1.7],[1,2.3]], warm 30 s, drawn in at the opening, size 1.544.
+- Opening rules: nothing lit at the start; trees drawn from their bases (draw+straight+hollow, 1–9 s, once), top spirals from their centres, bottom ornament 14 s labyrinth first.
+- Background rule: magenta (#FF00FF) for green-heavy objects (trees, vines).
+- Check the dress-hole issue (gaps at the bottom edge) as done for Athena.

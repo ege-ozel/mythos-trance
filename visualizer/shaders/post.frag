@@ -29,6 +29,9 @@ uniform float u_kick_glow;
 uniform float u_ring_speed;
 uniform float u_ring_reach;
 uniform float u_ring_opacity;
+uniform vec3 u_ring_colour;
+uniform float u_ring_width;
+uniform float u_ring_gate;
 uniform float u_staff_glow;
 uniform float u_sparks;
 
@@ -88,10 +91,10 @@ void main() {
     // Ring spreading from the eye
     float radius = u_iris + u_ring_speed * u_unit * u_kick_age;
     float reach = u_ring_reach * u_unit;
-    float ring = exp(-square((eye_distance - radius) / max(5.0 * u_unit, 1.0)))
-                 * u_ring_opacity * exp(-3.5 * u_kick_age) * gate
+    float ring = exp(-square((eye_distance - radius) / max(u_ring_width * u_unit, 1.0)))
+                 * u_ring_opacity * u_ring_gate * exp(-3.5 * u_kick_age) * gate
                  * (1.0 - smoothstep(0.75 * reach, reach, eye_distance));
-    colour = screen(colour, vec3(0.50, 0.68, 1.0) * ring);
+    colour = screen(colour, u_ring_colour * ring);
 
     colour = screen(colour, vec3(0.70, 0.80, 1.0) * 0.85 * u_sparks * sparks(p, gate));
 

@@ -1,0 +1,923 @@
+{
+  "canvas": [
+    1672,
+    941
+  ],
+  "layers_dir": "../../art/katmanlar/dionysos",
+  "cover": "../../art/kapaklar/yunan/12.Dionysos-1672.png",
+  "layers": [
+    {
+      "name": "gok",
+      "file": "01-gok.png",
+      "key": "opaque",
+      "tint": 1.0,
+      "scale": 1.08,
+      "motions": [
+        {
+          "kind": "drift",
+          "x": 40,
+          "period": 37
+        },
+        {
+          "kind": "drift",
+          "y": 14,
+          "period": 23
+        },
+        {
+          "kind": "energy_glow",
+          "amount": 0.1
+        }
+      ],
+      "effects": {
+        "twinkle": 0.35
+      },
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        490
+      ]
+    },
+    {
+      "name": "gok-parilti",
+      "file": "03-gok-parilti.png",
+      "key": "black",
+      "tint": 1.0,
+      "scale": 1.08,
+      "motions": [
+        {
+          "kind": "drift",
+          "x": 40,
+          "period": 37
+        },
+        {
+          "kind": "drift",
+          "y": 14,
+          "period": 23
+        }
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.3
+            ],
+            [
+              0.3,
+              0.9
+            ],
+            [
+              1,
+              2.2
+            ]
+          ]
+        },
+        "hue": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            -45
+          ]
+        ]
+      },
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        490
+      ],
+      "blend": "screen"
+    },
+    {
+      "name": "ay",
+      "file": "03b-ay.png",
+      "key": "black",
+      "tint": 1.0,
+      "scale": 1.08,
+      "motions": [
+        {
+          "kind": "drift",
+          "x": 40,
+          "period": 37
+        },
+        {
+          "kind": "drift",
+          "y": 14,
+          "period": 23
+        },
+        {
+          "kind": "spin",
+          "turn": 60
+        }
+      ],
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        490
+      ],
+      "blend": "normal",
+      "pivot": [
+        1461,
+        84
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              1.0
+            ],
+            [
+              1,
+              1.4
+            ]
+          ],
+          "glow": [
+            [
+              0.3,
+              0
+            ],
+            [
+              1,
+              0.7
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "manzara",
+      "file": "02-manzara.png",
+      "key": "black",
+      "tint": 0.4,
+      "scale": 1.02,
+      "motions": [
+        {
+          "kind": "drift",
+          "y": 4,
+          "period": 19
+        },
+        {
+          "kind": "drift",
+          "x": 6,
+          "period": 47
+        },
+        {
+          "kind": "breathe",
+          "amount": 0.008,
+          "period": 31
+        }
+      ],
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.8
+            ],
+            [
+              0.3,
+              1.0
+            ],
+            [
+              1,
+              1.3
+            ]
+          ],
+          "glow": [
+            [
+              0.4,
+              0
+            ],
+            [
+              0.7,
+              0.2
+            ],
+            [
+              1,
+              0.45
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "hale",
+      "file": "04-hale.png",
+      "key": "black",
+      "tint": 1.0,
+      "blend": "screen",
+      "scale": 0.82,
+      "origin": [
+        489,
+        22
+      ],
+      "target": [
+        543,
+        32
+      ],
+      "motions": [
+        {
+          "kind": "sway",
+          "degrees": 1.0,
+          "period": 40
+        }
+      ],
+      "pivot": [
+        831,
+        303
+      ],
+      "effects": {
+        "power": {
+          "appear": true
+        },
+        "hue": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "loudness": {
+          "gain": [
+            [
+              0,
+              1.2
+            ],
+            [
+              0.3,
+              1.7
+            ],
+            [
+              1,
+              2.3
+            ]
+          ],
+          "glow": [
+            [
+              0.7,
+              0.0
+            ],
+            [
+              1.0,
+              0.331
+            ]
+          ]
+        },
+        "burst": -20,
+        "warm": {
+          "seconds": 30,
+          "from": 0.55
+        }
+      },
+      "looks": {
+        "every_bars": 10000,
+        "glide_bars": 1,
+        "dip": 1.0,
+        "rest": 1.0,
+        "variants": [
+          {
+            "gamma": 1.0,
+            "strength": 1.0,
+            "fade": 0.0,
+            "tint": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ],
+        "solid": true
+      },
+      "follow": "dionysos"
+    },
+    {
+      "name": "dionysos",
+      "file": "05-dionysos.png",
+      "key": "green",
+      "tint": 0.0,
+      "scale": 1.0,
+      "motions": [
+        {
+          "kind": "breathe",
+          "amount": 0.012,
+          "period": 13
+        },
+        {
+          "kind": "drift",
+          "x": 5,
+          "period": 29
+        }
+      ],
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        836,
+        941
+      ]
+    },
+    {
+      "name": "asa-kadeh",
+      "file": "07-asa-kadeh.png",
+      "key": "green",
+      "tint": 0.0,
+      "scale": 1.0,
+      "motions": [
+        {
+          "kind": "breathe",
+          "amount": 0.012,
+          "period": 13
+        },
+        {
+          "kind": "drift",
+          "x": 5,
+          "period": 29
+        }
+      ],
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        836,
+        941
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              1.4
+            ],
+            [
+              0.3,
+              2.0
+            ],
+            [
+              1,
+              3.4
+            ]
+          ],
+          "glow": [
+            [
+              0.3,
+              0
+            ],
+            [
+              0.6,
+              0.4
+            ],
+            [
+              1,
+              0.9
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "suslemeler",
+      "file": "07b-altin-suslemeler.png",
+      "key": "green",
+      "tint": 0.0,
+      "scale": 1.0,
+      "motions": [
+        {
+          "kind": "breathe",
+          "amount": 0.012,
+          "period": 13
+        },
+        {
+          "kind": "drift",
+          "x": 5,
+          "period": 29
+        }
+      ],
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        836,
+        941
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              1.4
+            ],
+            [
+              0.3,
+              2.0
+            ],
+            [
+              1,
+              3.4
+            ]
+          ],
+          "glow": [
+            [
+              0.3,
+              0
+            ],
+            [
+              0.6,
+              0.4
+            ],
+            [
+              1,
+              0.9
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "asa-el",
+      "file": "07e-asa-el.png",
+      "key": "green",
+      "tint": 0.0,
+      "scale": 1.0,
+      "motions": [
+        {
+          "kind": "breathe",
+          "amount": 0.012,
+          "period": 13
+        },
+        {
+          "kind": "drift",
+          "x": 5,
+          "period": 29
+        }
+      ],
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        836,
+        941
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              1.15
+            ],
+            [
+              0.3,
+              1.4
+            ],
+            [
+              1,
+              2.0
+            ]
+          ],
+          "glow": [
+            [
+              0.5,
+              0
+            ],
+            [
+              1,
+              0.3
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "kadeh-el",
+      "file": "07d-kadeh-el.png",
+      "key": "green",
+      "tint": 0.0,
+      "scale": 1.0,
+      "motions": [
+        {
+          "kind": "breathe",
+          "amount": 0.012,
+          "period": 13
+        },
+        {
+          "kind": "drift",
+          "x": 5,
+          "period": 29
+        }
+      ],
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        836,
+        941
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              1.15
+            ],
+            [
+              0.3,
+              1.4
+            ],
+            [
+              1,
+              2.0
+            ]
+          ],
+          "glow": [
+            [
+              0.3,
+              0
+            ],
+            [
+              0.6,
+              0.3
+            ],
+            [
+              1,
+              0.7
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "sutunlar",
+      "file": "06-sutunlar.png",
+      "key": "black",
+      "tint": 0.3,
+      "scale": 1.03,
+      "motions": [
+        {
+          "kind": "drift",
+          "x": 6,
+          "period": 31
+        },
+        {
+          "kind": "breathe",
+          "amount": 0.02,
+          "period": 43
+        }
+      ],
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        836,
+        941
+      ]
+    },
+    {
+      "name": "sutun-baslik",
+      "file": "06b-sutun-baslik.png",
+      "key": "green",
+      "tint": 0.0,
+      "scale": 1.03,
+      "motions": [
+        {
+          "kind": "drift",
+          "x": 6,
+          "period": 31
+        },
+        {
+          "kind": "breathe",
+          "amount": 0.02,
+          "period": 43
+        }
+      ],
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        836,
+        941
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              1.4
+            ],
+            [
+              0.3,
+              2.0
+            ],
+            [
+              1,
+              3.4
+            ]
+          ],
+          "glow": [
+            [
+              0.3,
+              0
+            ],
+            [
+              0.6,
+              0.4
+            ],
+            [
+              1,
+              0.9
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "baslik",
+      "file": "baslik.png",
+      "key": "black",
+      "tint": 1.0,
+      "blend": "normal",
+      "scale": 1.0,
+      "motions": [
+        {
+          "kind": "breathe",
+          "amount": 0.012,
+          "period": 11
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.25,
+        "hue": [
+          [
+            0.0,
+            0
+          ],
+          [
+            1.0,
+            0
+          ]
+        ],
+        "loudness": {
+          "gain": [
+            [
+              0.0,
+              0.95
+            ],
+            [
+              1.0,
+              0.95
+            ]
+          ]
+        }
+      },
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ]
+    },
+    {
+      "name": "ornament-tepe",
+      "file": "ornament-tepe.png",
+      "key": "black",
+      "tint": 1.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "motions": [
+        {
+          "kind": "breathe",
+          "amount": 0.012,
+          "period": 11
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.25,
+        "draw": {
+          "tip": [
+            [
+              355,
+              105
+            ],
+            [
+              1318,
+              105
+            ]
+          ],
+          "every_bars": 10000,
+          "draw_bars": 8,
+          "faint": 0.0,
+          "only_opening": true,
+          "opening": {
+            "after": 0.5,
+            "seconds": 7.0,
+            "faint": 0.0
+          },
+          "tip_colours": [
+            [
+              230,
+              150,
+              255
+            ]
+          ]
+        }
+      },
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ]
+    },
+    {
+      "name": "ornament-alt",
+      "file": "ornament-alt.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "normal",
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "scale": 1.0,
+      "motions": [],
+      "shield": true,
+      "effects": {
+        "draw": {
+          "tip": [
+            836,
+            845
+          ],
+          "every_bars": 16,
+          "draw_bars": 8,
+          "hollow": true,
+          "faint": 0.3,
+          "faint_repeat": 0.5,
+          "opening": {
+            "seconds": 14.0,
+            "faint": 0.0
+          },
+          "entry": {
+            "bars": 2,
+            "faint": 0.6
+          },
+          "tip_colours": [
+            [
+              200,
+              90,
+              230
+            ],
+            [
+              235,
+              150,
+              255
+            ],
+            [
+              255,
+              215,
+              130
+            ]
+          ]
+        },
+        "power": {
+          "gain": [
+            0.75,
+            1.193
+          ],
+          "glow": 0.413
+        }
+      },
+      "shadow": 0.6
+    }
+  ],
+  "titles": {
+    "shadow": 0.85,
+    "boxes": []
+  },
+  "anchors": {
+    "eye": {
+      "layer": "dionysos",
+      "at": [
+        852,
+        292
+      ]
+    },
+    "staff": {
+      "layer": "dionysos",
+      "at": [
+        460,
+        167
+      ]
+    }
+  },
+  "iris_radius": 75,
+  "bead": [
+    836,
+    885
+  ],
+  "spectrum": {
+    "inner": 0,
+    "outer": 0,
+    "half_height": 30
+  },
+  "accents": {
+    "kick_glow": 0,
+    "ring_speed": 0,
+    "ring_reach": 0,
+    "ring_opacity": 0,
+    "staff_glow": 0,
+    "sparks": 0
+  },
+  "motif": [],
+  "motif_height": 1.0,
+  "colours": {
+    "calm": [
+      [
+        150,
+        60,
+        200
+      ],
+      [
+        110,
+        40,
+        160
+      ]
+    ],
+    "ice": [
+      225,
+      150,
+      255
+    ],
+    "violet": [
+      255,
+      215,
+      130
+    ],
+    "flash": [
+      [
+        170,
+        80,
+        230
+      ],
+      [
+        225,
+        150,
+        255
+      ],
+      [
+        255,
+        215,
+        130
+      ],
+      [
+        225,
+        150,
+        255
+      ]
+    ],
+    "flash_bars": 4,
+    "hue": {
+      "calm": 12,
+      "ice": 0,
+      "violet": 25
+    },
+    "fade": 0.9,
+    "hue_fade_bars": 1,
+    "release_bars": 1
+  }
+}

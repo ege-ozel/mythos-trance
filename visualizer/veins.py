@@ -16,9 +16,15 @@ _DONE = 2.0  # any progress past the last stroke
 _SPAN = 1.1  # progress at which the tip's light has left the farthest vein
 
 
-def _along(walk: np.ndarray, start: tuple) -> np.ndarray:
+def _tips(tip) -> list:
+    """`tip` as a list of points: one [x, y], or several of them (a drawing that starts
+    in more than one place at once, such as a mirrored pair)."""
+    return [tuple(tip)] if np.ndim(tip) == 1 else [tuple(point) for point in tip]
+
+
+def _along(walk: np.ndarray, starts: list) -> np.ndarray:
     """For every vein pixel, in `nonzero` order, the distance along the veins from
-    the one nearest `start`; infinite where no vein leads."""
+    the one nearest any of `starts`; infinite where no vein leads."""
     height, width = walk.shape
     index = np.full(walk.shape, -1, np.int64)
     count = int(walk.sum())
@@ -34,8 +40,8 @@ def _along(walk: np.ndarray, start: tuple) -> np.ndarray:
     graph = coo_matrix((np.concatenate(costs), (np.concatenate(rows), np.concatenate(columns))),
                        shape=(count, count)).tocsr()
     ys, xs = np.nonzero(walk)
-    first = int(np.argmin(np.hypot(xs - start[0], ys - start[1])))
-    return dijkstra(graph, directed=False, indices=[first], min_only=True)
+    firsts = [int(np.argmin(np.hypot(xs - start[0], ys - start[1]))) for start in starts]
+    return dijkstra(graph, directed=False, indices=firsts, min_only=True)
 
 
 def drawing_order(rgba: np.ndarray, tip: tuple, straight_only: bool = False) -> np.ndarray:
@@ -48,14 +54,15 @@ def drawing_order(rgba: np.ndarray, tip: tuple, straight_only: bool = False) -> 
     walk = cv2.dilate((ridge > 0.2).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
     height, width = grey.shape
     y, x = np.mgrid[0:height, 0:width]
-    straight = np.hypot(x - tip[0], y - tip[1])
+    tips = _tips(tip)
+    straight = np.min([np.hypot(x - point[0], y - point[1]) for point in tips], axis=0)
     if straight_only:
         lit = grey > 20
         reach = np.percentile(straight[lit], 99.5) if lit.any() else straight.max()
         when = np.clip(straight / max(reach, 1e-6), 0, 1).astype(np.float32)
     elif walk.any():
         near = straight[walk]
-        along = _along(walk, tip)
+        along = _along(walk, tips)
         along = np.where(np.isfinite(along), along, near * 1.4)
         # Mostly along the veins, partly by plain distance, so loose strands keep up.
         when_walk = (0.55 * along / max(np.percentile(along, 99), 1e-6)

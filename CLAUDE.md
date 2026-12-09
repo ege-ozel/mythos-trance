@@ -49,3 +49,19 @@ Live at https://psymore.github.io/mythos-trance/ (repo: github.com/psymore/mytho
 - Never lower a layer's opacity (alpha, `opacity`, a see-through blend, fading it into the background) to make it darker or calmer. Brightness and opacity are separate: to dim something, change its brightness (`power.gain`, `glow`, the picture itself) and keep it opaque.
 - Opacity is lowered only on the surfaces the user names, and only when they say so. Fades in and out during transitions (a layer appearing, a look changing) are the one exception; once a layer has arrived it stays opaque.
 - Before finishing visualizer scene work, check the scene JSON for any `opacity` below 1.0 that the user did not ask for.
+
+## Visualizer: scene quality check before review
+
+- Before a scene review (by the user, Opus or a subagent), run `python visualizer/notlar/kalite_kontrol.py visualizer/scenes/<god>.json --still <frame.png>` and fix or explain what it reports. It measures registration against the cover, see-through objects, bottom-strip gaps, edge exposure under drift, layers with no music reaction, unused layer files, looks that must stay in sync, opacity keys, layers lit from the first frame, and brightness / blown-highlight share of a still. It changes nothing.
+- Give a reviewing agent its output, a few frames and the diff of what changed, so the agent only judges how the scene looks. Known false alarms are listed in `visualizer/notlar/yunan-cildi.md` (sparse light layers, thin title and ornament lines).
+- This script is not a test: write no new tests (see the visualizer rules), but still run the existing suite (`python -m unittest discover -s visualizer/tests -t .`).
+
+## Left and right: always the viewer's side (user's agreement)
+
+- Every "left" and "right" is from the watcher's point of view, for objects and for the character's body alike.
+- "The left seahorse" is the one on the left of the screen (anatomically the character's right-hand side).
+- "The character's right hand" means the hand on the **right of the screen**, which is anatomically the character's left hand (the character faces the viewer). "The character's left hand" is the hand on the left of the screen.
+
+## Greek gods: one log per god
+
+- Every Greek god has a log in `visualizer/notlar/yunan-tanrilar/<god>.md` (index in `README.md`, empty template `_sablon.md`). Read the god's log before touching its scene, and update it before ending the session: live files, layers, decisions with dates, open questions, backups, measurements, next steps. This stops work being lost or repeated between sessions.

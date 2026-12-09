@@ -159,6 +159,31 @@ class Engine:
                   u_spark_top=_SPARK_TOP * height)
         self._set(self._post_program,
                   **{f"u_{name}": float(value) for name, value in scene.accents.items()})
+        self._set(self._post_program, u_ring_colour=(0.50, 0.68, 1.0), u_ring_width=5.0, u_ring_gate=1.0)
+
+    def _set_ring(self, looks: dict | None) -> None:
+        """The shock ring takes the colour of the layer marked `ring_colour` (its current look), with its width."""
+        for layer in self._scene.layers:
+            config = layer.effects.get("ring_colour")
+            if not config or not layer.looks or "variants" not in layer.looks:
+                continue
+            going, coming, share, _ = (looks or {}).get(layer.name, (0, 0, 0.0, 1.0))
+            variants = layer.looks["variants"]
+
+            def tone(variant):
+                stops = variant.get("stops")
+                if not stops:
+                    return np.array([0.5, 0.68, 1.0])
+                mid, bright = np.array(stops[-2][1], float), np.array(stops[-1][1], float)
+                return (config.get("bright", 0.5) * bright + (1 - config.get("bright", 0.5)) * mid) / 255
+
+            colour = tone(variants[going]) * (1 - share) + tone(variants[coming]) * share
+            low, high = config.get("only_above", (0.0, 0.0))  # rings only while the song's loudness is above this
+            share = float(np.clip((self._intensity - low) / max(high - low, 1e-6), 0.0, 1.0)) if high > low else 1.0
+            self._set(self._post_program, u_ring_colour=tuple(float(c) for c in colour),
+                      u_ring_width=float(config.get("width", 5.0)),
+                      u_ring_gate=share * share * (3.0 - 2.0 * share))
+            return
 
     def _symbol_places(self) -> dict:
         """How far out each drawn symbol sits: 0 the nearest to the eye, 1 the farthest."""
@@ -322,6 +347,11 @@ class Engine:
             if "glow" in config:
                 stops = np.array(config["glow"], float)
                 uniforms["u_glow"] = float(np.interp(self._intensity, stops[:, 0], stops[:, 1]))
+        if "warm" in effects:
+            # Its light opens slowly from the start of the video: {"seconds": 30, "from": 0.0}; "after": seconds to wait first.
+            warm = effects["warm"]
+            share = float(np.clip((self._clock - warm.get("after", 0.0)) / max(warm["seconds"], 1e-6), 0.0, 1.0))
+            uniforms["u_gain"] *= warm.get("from", 0.0) + (1.0 - warm.get("from", 0.0)) * share * share * (3.0 - 2.0 * share)
         texture.use(location=0)
         self._paint(layer.blend, self._to_output @ matrix, uniforms)
 
@@ -340,6 +370,12 @@ class Engine:
         if config.get("appear") and blend == "normal":
             # A painted layer that rises out of nothing yet is solid once there.
             uniforms["u_opacity"] *= presence(level)
+        if "fade" in config and blend == "normal":
+            # A painted layer sent away slowly as the power falls and brought back as it
+            # rises: opaque at and above fade[1], gone at and below fade[0].
+            low, high = config["fade"]
+            share = float(np.clip((level - low) / max(high - low, 1e-6), 0.0, 1.0))
+            uniforms["u_opacity"] *= share * share * (3.0 - 2.0 * share)
         if config.get("peak"):
             # Shown only in the loudest moments, as the halo is.
             uniforms["u_gain"] *= halo(level)
@@ -431,6 +467,7 @@ class Engine:
             for name, (layer_name, point) in self._scene.anchors.items():
                 x, y, _ = self._to_output @ matrices[layer_name] @ (*point, 1.0)
                 anchors[name] = (float(x), float(y))
+            self._set_ring(looks)
             self._set(self._post_program, u_time=time, u_kick=features.kick,
                       u_kick_age=features.kick_age, u_energy=features.energy, u_outro=outro,
                       u_eye=anchors["eye"], u_staff=anchors["staff"])

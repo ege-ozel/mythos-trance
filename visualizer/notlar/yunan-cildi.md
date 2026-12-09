@@ -161,3 +161,63 @@ Parça: `Downloads/Zeus' Wrath.mp3` (3:40). Kullanıcının istekleri: şimşek 
 - **Alt ornament geri geldi**: Zeus'taki psikedelik labirent (`09-ornament-alt.png`, aynı dosya), ışıkla merkezden dışa çizilir. Çizim ucu renkleri Poseidon'a göre: teal [90,225,230], deniz mavisi [120,175,255], altın [255,215,130]. Karar: ornament rengi tanrıdan tanrıya yalnız çizim ucunda değişir. Tanrı ismi Yunan cildinde yazılmıyor (başlık sabit; öneri, kullanıcı yanıtı bekleniyor).
 - **Suno** (Yunan parçaları): 12 tanrının hepsi üretildi (her biri iki versiyon). Suno stil metnine "swift" yazılmaz: sanatçı adı filtresi (Taylor Swift) tüm isteği reddetti; Artemis "fast and deadly" olarak düzeltildi. Metin dosyaları: `yunan-suno.md`, `yunan-suno-denemeler.md`.
 - **Önizleme parçası**: Poseidon'un tüm still ve previewları Zeus sesiyle (`zeus_wrath.wav`) alındı; gerçek Poseidon parçası henüz seçilmedi. Zeus tam videosu bu halenin yeni ayarlarından önce çıktı.
+
+### Akıntı katmanı, başlık rengi (2026-12-06, akşam)
+
+- **`05e-akinti.png`** (`akinti`, `screen`, `islak`ın hemen üstünde): GPT'ye orijinal Poseidon verilip "yalnız tahttan akan sular, siyah zemin" istendi, ilk denemede temiz geldi (iki yan şelale). Ham: `art/kaynak/poseidon/poseidon-akinti.png`; 2 px sağa kaydırıldı (kuru figürle aynı kayma). `loudness.gain` [[0,1],[0.3,1.6],[1,2.6]], `bass_glow` 0,2.
+- **Başlık ("MYTHOS TRANCE") rengi tanrıya göre, sabit** (enerjiyle değişmez; ornamentler altın kalır). Poseidon: koyu lacivert (`hue` 172°, `loudness.gain` 0,72; koyu dalga zemininde okunurluğu sınırda, parlaklık artırılırsa mavi-beyaza döner). Zeus: orijinal altın. Önceki denemeler: teal (hue 135), elektrik mavisi (Zeus için hue 170) ve elektrik sarısı reddedildi/kullanıcı kararıyla altın bırakıldı.
+- **Yeni oturum**: sıradaki işler `notlar/oturum-istemi-yunan.md` içinde.
+
+## Hale kuralları (2026-12-07, Hera ile belirlendi)
+
+- Halenin çevresinde koyu gölge, siyah hâle ya da leke olmaz. GPT'nin halka çevresine çizdiği siyah-yeşil gölge opak çizilince sahnede koyu leke gibi ayrık durur. Hale katmanını sahneye koymadan önce zemini temizle: eşik (parlaklık ≥ 70) ile nesneyi bul, içindeki delikleri doldur, geri kalanı saf siyaha çek, kenarı 1 px yumuşat. Ham dosya `art/kaynak/<tanrı>/` altında olduğu gibi kalır.
+- Hale boyutu bütün tanrılarda aynıdır (Zeus ölçeği, halkanın kendisi). Süs (sarmaşık gibi) ekleniyorsa halka aynı boyda kalır, ölçek sahnede süse göre ayarlanır.
+- Hale rengi: altından tanrının kendi rengine kayar. Renkli süsü (sarmaşık) olan halede hue kayması kapalıdır, enerji yalnız parlaklıkla değişir.
+- Hera: ince dikenli sarmaşıklı hale (`hera-04-hale-ince-sarmasik.png`), halka Zeus boyunda. Büyük yaprak, zambak, buğday ve defne yok.
+
+## GPT katman zemini kuralı (2026-12-07, Hera ağaçlarıyla belirlendi)
+
+- Katmanlarda zemin rengi nesnenin renginden en uzak olanı seçilir:
+  - **Yeşil (#00FF00):** yeşil olmayan nesneler (Poseidon, Ares, Aphrodite, Hades, Hermes, Hephaistos). Motor `green` anahtarını zaten tanır.
+  - **Macenta (#FF00FF):** yeşil ağırlıklı nesneler (Hera, Demeter, ağaç, sarmaşık, zümrüt). Macenta mor ve pembe ile karışır, onlarda yeşil kullan.
+  - **Siyah:** yalnız saf ışık katmanları (hale ışıması, parlama, efekt). Koyu gölgesi olan nesnede siyah kullanma: gölge de silinir.
+- Macenta zemin için istem: "the ENTIRE background everywhere else must be a perfectly flat, solid pure magenta (#FF00FF) with no gradient, no glow and no shadow, and no magenta anywhere inside the object."
+- Macentayı ben alfaya çeviririm (motorda değişiklik yok): `min(R,B) - G > 70` ve büyük bağlı bölge arka plan, kenarda 1 px kısma, kenarda R ve B'yi G'ye çekerek macenta halesini sil, küçük benekleri de arka plana kat. GPT'nin zemini tam düz vermediği (alta doğru koyulaşan macenta) görüldü, eşik buna göre ayarlı.
+- Kapak referans verilip "yalnız şu parça" istenmesi (Poseidon akıntısı, Hera ağaçları) en iyi sonucu veriyor.
+
+## Hera açılış kuralları (2026-12-07, kullanıcı onayladı)
+- Açılışta hiçbir şey açık değil; her şey sıfırdan oluşur. Ağaçlar (`agaclar`) alt süs gibi çizilir: `draw` + `straight` + `hollow`, ağaç diplerinden yukarı (`tip` iki nokta), 1–9 sn, bir kez (`only_opening`). Sonra güçle yavaşça çekilir, patlamada geri gelir (`power.fade` [0.55, 0.9], motora eklendi).
+- Üst spiraller (`ornament-tepe`) spiralin merkezinden dışa çizilir (`tip` [[355,105],[1318,105]], 0,5–7,5 sn). Motora eklendi: `draw.tip` birden çok nokta alır (`veins._tips`).
+- Alt süs açılış çizimi 14 sn: ortadaki labirent önce, uzun yan bantlar sonradan dışa doğru (kanon gibi).
+- Hale: Zeus gibi `blend screen`, `hue` 60° (altın–yeşil arası), `loudness.gain` [[0,1.2],[0.3,1.7],[1,2.3]], `warm` {seconds 30, from 0.55} (motora eklendi: ışığı ilk 30 sn'de yavaşça açar). Normal blend'li opak hale yeşil sahnede mat duruyordu; ekran karışımı daha iyi oturdu.
+- **Hale kuralı (tüm Yunan tanrıları):** Hera'nın halesi şablon. Her yeni tanrının halesi aynı biçimde: `blend screen`, aynı boyut, `hue` altından tanrının rengine (Hera 60° yeşile), `loudness.gain` [[0,1.2],[0.3,1.7],[1,2.3]], `warm` 30 sn, açılışta oluşur. Zeus kendi yıldırım renk değişimini korur.
+
+## Alt şerit kuralı (2026-12-07)
+Tanrı katmanlarında (manzara, figür, sütunlar) alfa'lı kesimden sonra resmin alt ~25 piksel satırı boş kalıyor ve altından gökyüzü şerit gibi görünüyor. Çözüm: `visualizer/notlar/alta_uzat.py <katman.png>...` son 160 satırı alt kenara kadar esnetir (üst kısım yerinde kalır, hizalama bozulmaz). Hera ve Athena'ya uygulandı; Zeus ve Poseidon figürleri zaten alta kadar iniyor. Yeni her tanrıda katmanlar alfa'ya çevrildikten sonra çalıştır. Önce yedek al.
+
+## Athena hale, kalkan, göz, yıldırım (2026-12-07, kullanıcı)
+- Hale artık iki ayrı tam daire katman: `04-hale-halka.png` (Yunan anahtarı) ve `04-hale-celenk.png` (kapalı defne çelengi); eski tek parça halenin altta süsü ve eksenden kayması dönünce asimetri veriyordu. GPT'ye eski halenin görüntüsü referans verilip iki istem gönderildi: (1) yalnız anahtar halkası, tam daire, düz ve önden, altta/üstte süs yok, görüntünün %85'i genişlikte, saf siyah zemin; (2) halkayla aynı merkez ve ölçekte yalnız çelenk, kapalı ve tam simetrik, yapraklar tek yönde, çiçek yok, halka dahil değil. GPT çıktıları görüntü merkezinden birkaç px kaymış geldi: `athena_hale.py` her ikisini kendi dairelerinin merkezinden pivota (834, 461) oturtur (çelenk iç yarıçapı halka dış yarıçapına değecek şekilde 1,15x).
+- Yeni parlama katmanları: `03b-goz` (büyük tüylü gözler; iris GPT'den, tüy ışığı kodla, çan eğrisiyle yumuşak geçiş), `03c-simsek` + `03d-simsek-{a,b,c}` (yıldırım kodla ayrıldı, üç bölge ayrı aralıklarla çakar, gözlerin çevresinde çakma yok), `07c-mizrak` (GPT 4 parça), `07d-kalkan` (kalkanın keskin gümüş parlamaları, kodla). Üretim betikleri `visualizer/notlar/athena_*.py`.
+- Parlama değerleri Zeus ve Poseidon'la kıyaslandı, düşürülmedi: bu sahnelerde en yüksek gain 2,6-3,9.
+- Çelenk ikinci denemesi (kullanıcı: yeni çelenk eskisinin aynı büyük yapraklarıyla olsun): ilk çelenk (`athena-hale-celenk-gpt.png`) küçük, sade yapraklıydı, bırakıldı. Halka referans verilip eski halenin aynı büyük yapraklı çelengi tam daire istendi: `athena-hale-celenk2-gpt.png` (kutu 1091x1061, `athena_hale.py` dikeyde 1091/1061 uzatıp tam daire yapar; kutupsal açılım + aynalama denemesi yaprakları bozdu, bırakıldı).
+- Elbise altı boşlukları (2026-12-07): `05-athena.png` kumaş kıvrımları arasında ve kalkanla elbise arasında alt kenarda saydam yarıklar vardı, arkadaki hale oradan görünüyordu. 51 px kapanışla kapatıldı, renk inpaint ile dolduruldu; önceki hâli scratchpad'de `05-athena-delik-onceki.png`. Hera ve diğer tanrılarda aynı kontrol gerekir.
+- Athena yıldırım trafiği (2026-12-07, kullanıcı): başta sakin oluşum (`simsek` `warm` 25 sn, sıfırdan), sonra çatırtı (`simsek-cakma-{a,b,c}`: `warm.after` 25 sn). Sabit ışık 23 barlık döngüyle ara sıra kaybolur (14 bar görünür, 2 sönme, 4 yok, 3 geri geliş); geri geldiği anda `simsek-donus` (aynı yıldırım, gain 1,5-3,0) 1,5 bar boyunca çakar. Motora `warm.after` eklendi. Bar uzunluğu müziğe bağlı, Athena'nın kendi parçası gelince bakılacak.
+- Çelenk üçüncü denemesi (kullanıcı: eski halenin buğdayındaki desenler gitmişti): GPT'nin çelenkleri yaprak desenini sadeleştirdi, bırakıldı. Artık eski halenin kendi çelengi kullanılıyor (`04-hale-eski.png`, `athena_hale.py` `old_wreath`): halka dışındaki kısmı (r > 366), alttaki çiçek (amblem) korunmuş ve 180 derece döndürülmüş kopyası üst açıklığa konmuş, sağ yarı sola aynalanmış, 0,896 ölçekle yeni halkanın dış kenarına oturur. Üstte ve altta birer amblem = 2 katlı simetri.
+- Hale dördüncü ve güncel hâl (kullanıcı eski halenin görselini gösterdi: halka + dal sapları + defne, tam çember + dış çelenk): eski halenin halkası zaten tam daire (iç delik 632x633), sap ve yapraklar halka şeridinin üstünden geçtiği için halka ve çelenk ayrılınca desenler gidiyordu. Bu yüzden `athena_hale.py` `old_full`: eski halenin bütünü tek katman (`04-hale-tam.png`), sağ yarı sola aynalanmış, alt çiçek yerine üstteki temiz şerit döndürülüp konmuş; çiçekler (r > 366) ayrı `04-hale-amblem.png` katmanında (üst + alt). Sahnede `hale` + `hale-amblem`; GPT halka/çelenk dosyaları (`04-hale-halka.png`, `04-hale-celenk.png`) kullanılmıyor.
+
+## Ek katmanlar GPT'den, kapağa hizalı (2026-12-08, Dionysos ilk)
+- Yeni GPT konuşması "Katman Görseli Oluşturma" (https://chatgpt.com/c/6b17ff02-31d8-83ea-9e8d-98cef84fb6c0); istemler İngilizce olabilir, zemin siyah ya da yeşil/macenta, kesmesi kolay olan seçilir. Gök ışığı için "kapaktaki gökyüzünü ışık katmanına çevir, koyu kısımlar siyah" demek işe yaradı; "ışık, mor" demek şimşek çizdirdi.
+- GPT'nin nesne katmanları kapakla birebir oturmuyor. `visualizer/notlar/katman_hizala.py <kapak> <girdi> <çıktı> <black|green|magenta> [ecc_min]`: her parçayı çok ölçekli şablon eşlemesi ve ECC ile kapağa oturtur, rengi kapaktaki alana (LAB) çeker; ECC < 0,5 olanı atar. Ham GPT dosyaları `art/kaynak/<tanrı>/gpt-ham/`.
+- Dionysos: `03-gok-parilti.png` (gök ışığı, ham), `03b-ay.png` (kapaktaki ayın yerine ve boyuna, merkez 1465,5/84,5 r 46,3, siyah zeminli RGB), `07-asa-kadeh.png` (hizalı, siyah zemin), `07b-altin-suslemeler.png` (RGBA; hizalanan: taç, broş, kemer, iki sütun başlığı; kol bantları uyuşmadığı için atıldı).
+- Elde tutulan nesneler (Dionysos asa ve kadeh, 2026-12-08): GPT'nin yeniden çizdiği nesne katmanı parmakların üstüne biniyordu. Çözüm: figür katmanından (`05-dionysos.png`) el ve parmak çokgenleri kesilip `07c-eller-on.png` (RGBA) yapıldı, nesne katmanının (`07-asa-kadeh.png`) üstüne konur. Sıra: figür, asa-kadeh, eller-ön. Çokgenler elle çizildi (kapak koordinatı, asa eli x 380–507 y 221–376, kadeh eli x 1137–1252 y 284–440). Başka tanrıda elde nesne varsa aynı yöntem.
+
+## Hale boyutu kararı (2026-12-08, kullanıcı)
+- Hale boyutu tanrı başına seçilir (sabit değil): halka başlığın ("MYTHOS TRANCE") harflerini kesmeyecek boyda olmalı. Zeus 1,73 ölçekte zirvede başlığı kesiyordu (altın hale + altın başlık); Hera 1,544. Önceki "bütün tanrılarda aynı boyut" kuralı kalktı.
+- Zeus incelemesi (Opus, 2026-12-08): video eski (6 Aralık), başlangıç karanlıktan kurulmuyor, bitişte tam kararma yok (post.frag outro 0,4 -> 1,0), başlık/ornament Hera düzenine alınacak, yıldırım zirvede düz beyaz banda dönüyor. Henüz uygulanmadı, kullanıcı videoyu inceliyor.
+
+## Kalite kontrol betiği (2026-12-08)
+- `python visualizer/notlar/kalite_kontrol.py visualizer/scenes/<tanrı>.json [--still kare.png]`: sahneyi dosyalardan okuyup rutin ölçümleri basar (kapağa hizalama, yarı saydam nesne, alt şerit boşluğu, kenar açığa çıkması, müzik tepkisizliği, kullanılmayan dosyalar, looks eşleşmesi, opacity anahtarı, ilk karede açık katmanlar, still'de parlaklık ve patlamış piksel yüzdesi). Hiçbir şeyi değiştirmez. Opus incelemesine bu çıktı, birkaç kare ve değişiklik farkı verilir; görsel yargı Opus'ta kalır.
+- Bilinen yanlış alarmlar: seyrek ışık/çatlak katmanlarında "alt şerit", ince başlık ve süs çizgilerinde "yarı saydam"; açılışta "ilk karede açık" uyarısı Zeus ve Dionysos'ta gerçek (açılış henüz karanlıktan kurulmadı).
+
+## Başlık rengi (2026-12-09)
+Bütün Yunan sahnelerinde "MYTHOS TRANCE" başlığı Zeus ile aynı: `baslik` katmanı, ortak başlık görseli (md5 aynı), hue 0, loudness gain 0.95, tint 0 (Hera/Athena/Dionysos'ta tint 1 ama hue 0 olduğu için aynı görünür). Poseidon'da hue 172 ve gain 0.72 vardı (lacivert, okunmuyordu); düzeltildi. Yeni Yunan sahnesinde başlığı Zeus'tan kopyala.
