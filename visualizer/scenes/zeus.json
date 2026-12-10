@@ -1146,7 +1146,7 @@
     },
     {
       "name": "simsek-canli",
-      "file": "05b-f01.png",
+      "file": "05c-f01.png",
       "key": "black",
       "tint": 0.0,
       "blend": "screen",
@@ -1162,15 +1162,15 @@
       "motions": [],
       "looks": {
         "files": [
-          "05b-f02.png",
-          "05b-f03.png",
-          "05b-f04.png",
-          "05b-f05.png",
-          "05b-f06.png",
-          "05b-f07.png",
-          "05b-f08.png",
-          "05b-f09.png",
-          "05b-f10.png"
+          "05c-f02.png",
+          "05c-f03.png",
+          "05c-f04.png",
+          "05c-f05.png",
+          "05c-f06.png",
+          "05c-f07.png",
+          "05c-f08.png",
+          "05c-f09.png",
+          "05c-f10.png"
         ],
         "every_bars": 0.125,
         "glide_bars": 0.125,
@@ -1184,6 +1184,41 @@
             1.2
           ],
           "glow": 0.3
+        },
+        "appear": {
+          "after_bars": 0.5317,
+          "bars": 0.0476
+        },
+        "draw": {
+          "tip": [
+            556,
+            318
+          ],
+          "only_opening": true,
+          "faint": 0.0,
+          "opening": {
+            "after": 1.0,
+            "seconds": 0.5,
+            "faint": 0.0
+          },
+          "tip_colours": [
+            [
+              200,
+              190,
+              255
+            ],
+            [
+              150,
+              170,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "straight": true
         }
       },
       "follow": "zeus"
@@ -1376,472 +1411,6 @@
       }
     },
     {
-      "name": "simsek-faz3",
-      "file": "05-simsek.png",
-      "key": "black",
-      "tint": 1.0,
-      "blend": "screen",
-      "origin": [
-        836,
-        470
-      ],
-      "target": [
-        836,
-        470
-      ],
-      "scale": 1.0,
-      "follow": "zeus",
-      "motions": [],
-      "looks": {
-        "every_bars": 8,
-        "glide_bars": 1,
-        "dip": 0.75,
-        "rest": 1.0,
-        "variants": [
-          {
-            "gamma": 1.0,
-            "strength": 1.0,
-            "fade": 0.0
-          },
-          {
-            "gamma": 1.0,
-            "strength": 1.0,
-            "fade": 0.0,
-            "stops": [
-              [
-                0.3,
-                [
-                  10,
-                  60,
-                  110
-                ]
-              ],
-              [
-                0.65,
-                [
-                  40,
-                  170,
-                  255
-                ]
-              ],
-              [
-                1.0,
-                [
-                  220,
-                  250,
-                  255
-                ]
-              ]
-            ]
-          },
-          {
-            "gamma": 1.0,
-            "strength": 1.0,
-            "fade": 0.0
-          },
-          {
-            "gamma": 1.0,
-            "strength": 1.0,
-            "fade": 0.0,
-            "stops": [
-              [
-                0.3,
-                [
-                  10,
-                  60,
-                  110
-                ]
-              ],
-              [
-                0.65,
-                [
-                  40,
-                  170,
-                  255
-                ]
-              ],
-              [
-                1.0,
-                [
-                  220,
-                  250,
-                  255
-                ]
-              ]
-            ]
-          },
-          {
-            "gamma": 1.0,
-            "strength": 1.0,
-            "fade": 0.0,
-            "stops": [
-              [
-                0.3,
-                [
-                  70,
-                  10,
-                  90
-                ]
-              ],
-              [
-                0.65,
-                [
-                  210,
-                  60,
-                  255
-                ]
-              ],
-              [
-                1.0,
-                [
-                  255,
-                  225,
-                  255
-                ]
-              ]
-            ]
-          },
-          {
-            "gamma": 1.0,
-            "strength": 1.0,
-            "fade": 0.0,
-            "stops": [
-              [
-                0.3,
-                [
-                  10,
-                  60,
-                  110
-                ]
-              ],
-              [
-                0.65,
-                [
-                  40,
-                  170,
-                  255
-                ]
-              ],
-              [
-                1.0,
-                [
-                  220,
-                  250,
-                  255
-                ]
-              ]
-            ]
-          }
-        ]
-      },
-      "effects": {
-        "draw": {
-          "tip": [
-            556,
-            318
-          ],
-          "only_opening": true,
-          "faint": 0.0,
-          "opening": {
-            "after": 1.0,
-            "seconds": 0.5,
-            "faint": 0.0
-          },
-          "tip_colours": [
-            [
-              200,
-              190,
-              255
-            ],
-            [
-              150,
-              170,
-              255
-            ],
-            [
-              255,
-              255,
-              255
-            ]
-          ],
-          "straight": true
-        },
-        "appear": {
-          "after_bars": 0.5317,
-          "bars": 0.0476
-        }
-      }
-    },
-    {
-      "name": "simsek-faz4",
-      "file": "05-simsek-faz4.png",
-      "key": "black",
-      "tint": 1.0,
-      "blend": "screen",
-      "origin": [
-        836,
-        470
-      ],
-      "target": [
-        835.6,
-        470
-      ],
-      "scale": 1.0,
-      "follow": "zeus",
-      "motions": [],
-      "effects": {
-        "draw": {
-          "tip": [
-            556,
-            318
-          ],
-          "only_opening": true,
-          "faint": 0.0,
-          "opening": {
-            "after": 1.0,
-            "seconds": 0.5,
-            "faint": 0.0
-          },
-          "tip_colours": [
-            [
-              200,
-              190,
-              255
-            ],
-            [
-              150,
-              170,
-              255
-            ],
-            [
-              255,
-              255,
-              255
-            ]
-          ],
-          "straight": true
-        },
-        "appear": {
-          "after_bars": 0.5813,
-          "bars": 0.0476
-        },
-        "fades": {
-          "every_bars": 10000,
-          "offset_bars": 1.0714,
-          "out_bars": 0.4762,
-          "hidden_bars": 9998.5238,
-          "in_bars": 1
-        }
-      }
-    },
-    {
-      "name": "simsek-cakma",
-      "file": "05-simsek-faz4.png",
-      "key": "black",
-      "tint": 1.0,
-      "blend": "screen",
-      "origin": [
-        836,
-        470
-      ],
-      "target": [
-        835.6,
-        470
-      ],
-      "scale": 1.0,
-      "follow": "zeus",
-      "motions": [],
-      "looks": {
-        "every_bars": 8,
-        "glide_bars": 1,
-        "dip": 0.75,
-        "rest": 1.0,
-        "variants": [
-          {
-            "gamma": 1.0,
-            "strength": 1.0,
-            "fade": 0.0
-          },
-          {
-            "gamma": 1.0,
-            "strength": 1.0,
-            "fade": 0.0,
-            "stops": [
-              [
-                0.3,
-                [
-                  10,
-                  60,
-                  110
-                ]
-              ],
-              [
-                0.65,
-                [
-                  40,
-                  170,
-                  255
-                ]
-              ],
-              [
-                1.0,
-                [
-                  220,
-                  250,
-                  255
-                ]
-              ]
-            ]
-          },
-          {
-            "gamma": 1.0,
-            "strength": 1.0,
-            "fade": 0.0
-          },
-          {
-            "gamma": 1.0,
-            "strength": 1.0,
-            "fade": 0.0,
-            "stops": [
-              [
-                0.3,
-                [
-                  10,
-                  60,
-                  110
-                ]
-              ],
-              [
-                0.65,
-                [
-                  40,
-                  170,
-                  255
-                ]
-              ],
-              [
-                1.0,
-                [
-                  220,
-                  250,
-                  255
-                ]
-              ]
-            ]
-          },
-          {
-            "gamma": 1.0,
-            "strength": 1.0,
-            "fade": 0.0,
-            "stops": [
-              [
-                0.3,
-                [
-                  70,
-                  10,
-                  90
-                ]
-              ],
-              [
-                0.65,
-                [
-                  210,
-                  60,
-                  255
-                ]
-              ],
-              [
-                1.0,
-                [
-                  255,
-                  225,
-                  255
-                ]
-              ]
-            ]
-          },
-          {
-            "gamma": 1.0,
-            "strength": 1.0,
-            "fade": 0.0,
-            "stops": [
-              [
-                0.3,
-                [
-                  10,
-                  60,
-                  110
-                ]
-              ],
-              [
-                0.65,
-                [
-                  40,
-                  170,
-                  255
-                ]
-              ],
-              [
-                1.0,
-                [
-                  220,
-                  250,
-                  255
-                ]
-              ]
-            ]
-          }
-        ]
-      },
-      "effects": {
-        "draw": {
-          "tip": [
-            556,
-            318
-          ],
-          "every_bars": 8,
-          "draw_bars": 1,
-          "pale_bars": 2,
-          "faint": 0.0,
-          "opening": {
-            "after": 1.0,
-            "bars": 4,
-            "faint": 0.0
-          },
-          "tip_colours": [
-            [
-              200,
-              190,
-              255
-            ],
-            [
-              150,
-              170,
-              255
-            ],
-            [
-              255,
-              255,
-              255
-            ]
-          ],
-          "straight": true
-        },
-        "power": {
-          "gain": [
-            0.3,
-            0.902
-          ],
-          "glow": 0.496,
-          "peak": true
-        },
-        "appear": {
-          "after_bars": 5.7,
-          "bars": 0.5
-        }
-      }
-    },
-    {
       "name": "zeus",
       "file": "06-zeus.png",
       "key": "green",
@@ -2022,7 +1591,7 @@
     },
     {
       "name": "simsek-on-canli",
-      "file": "07b-f01.png",
+      "file": "07c-f01.png",
       "key": "black",
       "tint": 0.0,
       "blend": "screen",
@@ -2038,15 +1607,15 @@
       "motions": [],
       "looks": {
         "files": [
-          "07b-f02.png",
-          "07b-f03.png",
-          "07b-f04.png",
-          "07b-f05.png",
-          "07b-f06.png",
-          "07b-f07.png",
-          "07b-f08.png",
-          "07b-f09.png",
-          "07b-f10.png"
+          "07c-f02.png",
+          "07c-f03.png",
+          "07c-f04.png",
+          "07c-f05.png",
+          "07c-f06.png",
+          "07c-f08.png",
+          "07c-f09.png",
+          "07c-f10.png",
+          "07c-f07.png"
         ],
         "every_bars": 0.125,
         "glide_bars": 0.125,
@@ -2060,6 +1629,41 @@
             1.2
           ],
           "glow": 0.3
+        },
+        "appear": {
+          "after_bars": 0.5317,
+          "bars": 0.0476
+        },
+        "draw": {
+          "tip": [
+            556,
+            318
+          ],
+          "only_opening": true,
+          "faint": 0.0,
+          "opening": {
+            "after": 1.0,
+            "seconds": 0.5,
+            "faint": 0.0
+          },
+          "tip_colours": [
+            [
+              200,
+              190,
+              255
+            ],
+            [
+              150,
+              170,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "straight": true
         }
       },
       "follow": "zeus"
@@ -2248,472 +1852,6 @@
           "out_bars": 0.0476,
           "hidden_bars": 9998.9524,
           "in_bars": 1
-        }
-      }
-    },
-    {
-      "name": "simsek-on-faz3",
-      "file": "07-simsek-on-kay.png",
-      "key": "black",
-      "tint": 1.0,
-      "blend": "screen",
-      "origin": [
-        836,
-        470
-      ],
-      "target": [
-        836,
-        470
-      ],
-      "scale": 1.0,
-      "follow": "zeus",
-      "motions": [],
-      "looks": {
-        "every_bars": 8,
-        "glide_bars": 1,
-        "dip": 0.75,
-        "rest": 1.0,
-        "variants": [
-          {
-            "gamma": 1.0,
-            "strength": 1.0,
-            "fade": 0.0
-          },
-          {
-            "gamma": 1.0,
-            "strength": 1.0,
-            "fade": 0.0,
-            "stops": [
-              [
-                0.3,
-                [
-                  10,
-                  60,
-                  110
-                ]
-              ],
-              [
-                0.65,
-                [
-                  40,
-                  170,
-                  255
-                ]
-              ],
-              [
-                1.0,
-                [
-                  220,
-                  250,
-                  255
-                ]
-              ]
-            ]
-          },
-          {
-            "gamma": 1.0,
-            "strength": 1.0,
-            "fade": 0.0
-          },
-          {
-            "gamma": 1.0,
-            "strength": 1.0,
-            "fade": 0.0,
-            "stops": [
-              [
-                0.3,
-                [
-                  10,
-                  60,
-                  110
-                ]
-              ],
-              [
-                0.65,
-                [
-                  40,
-                  170,
-                  255
-                ]
-              ],
-              [
-                1.0,
-                [
-                  220,
-                  250,
-                  255
-                ]
-              ]
-            ]
-          },
-          {
-            "gamma": 1.0,
-            "strength": 1.0,
-            "fade": 0.0,
-            "stops": [
-              [
-                0.3,
-                [
-                  70,
-                  10,
-                  90
-                ]
-              ],
-              [
-                0.65,
-                [
-                  210,
-                  60,
-                  255
-                ]
-              ],
-              [
-                1.0,
-                [
-                  255,
-                  225,
-                  255
-                ]
-              ]
-            ]
-          },
-          {
-            "gamma": 1.0,
-            "strength": 1.0,
-            "fade": 0.0,
-            "stops": [
-              [
-                0.3,
-                [
-                  10,
-                  60,
-                  110
-                ]
-              ],
-              [
-                0.65,
-                [
-                  40,
-                  170,
-                  255
-                ]
-              ],
-              [
-                1.0,
-                [
-                  220,
-                  250,
-                  255
-                ]
-              ]
-            ]
-          }
-        ]
-      },
-      "effects": {
-        "draw": {
-          "tip": [
-            556,
-            318
-          ],
-          "only_opening": true,
-          "faint": 0.0,
-          "opening": {
-            "after": 1.0,
-            "seconds": 0.5,
-            "faint": 0.0
-          },
-          "tip_colours": [
-            [
-              200,
-              190,
-              255
-            ],
-            [
-              150,
-              170,
-              255
-            ],
-            [
-              255,
-              255,
-              255
-            ]
-          ],
-          "straight": true
-        },
-        "appear": {
-          "after_bars": 0.5317,
-          "bars": 0.0476
-        }
-      }
-    },
-    {
-      "name": "simsek-on-faz4",
-      "file": "07-simsek-on-faz4-kay.png",
-      "key": "black",
-      "tint": 1.0,
-      "blend": "screen",
-      "origin": [
-        836,
-        470
-      ],
-      "target": [
-        835.6,
-        470
-      ],
-      "scale": 1.0,
-      "follow": "zeus",
-      "motions": [],
-      "effects": {
-        "draw": {
-          "tip": [
-            556,
-            318
-          ],
-          "only_opening": true,
-          "faint": 0.0,
-          "opening": {
-            "after": 1.0,
-            "seconds": 0.5,
-            "faint": 0.0
-          },
-          "tip_colours": [
-            [
-              200,
-              190,
-              255
-            ],
-            [
-              150,
-              170,
-              255
-            ],
-            [
-              255,
-              255,
-              255
-            ]
-          ],
-          "straight": true
-        },
-        "appear": {
-          "after_bars": 0.5813,
-          "bars": 0.0476
-        },
-        "fades": {
-          "every_bars": 10000,
-          "offset_bars": 1.0714,
-          "out_bars": 0.4762,
-          "hidden_bars": 9998.5238,
-          "in_bars": 1
-        }
-      }
-    },
-    {
-      "name": "simsek-on-cakma",
-      "file": "07-simsek-on-faz4-kay.png",
-      "key": "black",
-      "tint": 1.0,
-      "blend": "screen",
-      "origin": [
-        836,
-        470
-      ],
-      "target": [
-        835.6,
-        470
-      ],
-      "scale": 1.0,
-      "follow": "zeus",
-      "motions": [],
-      "looks": {
-        "every_bars": 8,
-        "glide_bars": 1,
-        "dip": 0.75,
-        "rest": 1.0,
-        "variants": [
-          {
-            "gamma": 1.0,
-            "strength": 1.0,
-            "fade": 0.0
-          },
-          {
-            "gamma": 1.0,
-            "strength": 1.0,
-            "fade": 0.0,
-            "stops": [
-              [
-                0.3,
-                [
-                  10,
-                  60,
-                  110
-                ]
-              ],
-              [
-                0.65,
-                [
-                  40,
-                  170,
-                  255
-                ]
-              ],
-              [
-                1.0,
-                [
-                  220,
-                  250,
-                  255
-                ]
-              ]
-            ]
-          },
-          {
-            "gamma": 1.0,
-            "strength": 1.0,
-            "fade": 0.0
-          },
-          {
-            "gamma": 1.0,
-            "strength": 1.0,
-            "fade": 0.0,
-            "stops": [
-              [
-                0.3,
-                [
-                  10,
-                  60,
-                  110
-                ]
-              ],
-              [
-                0.65,
-                [
-                  40,
-                  170,
-                  255
-                ]
-              ],
-              [
-                1.0,
-                [
-                  220,
-                  250,
-                  255
-                ]
-              ]
-            ]
-          },
-          {
-            "gamma": 1.0,
-            "strength": 1.0,
-            "fade": 0.0,
-            "stops": [
-              [
-                0.3,
-                [
-                  70,
-                  10,
-                  90
-                ]
-              ],
-              [
-                0.65,
-                [
-                  210,
-                  60,
-                  255
-                ]
-              ],
-              [
-                1.0,
-                [
-                  255,
-                  225,
-                  255
-                ]
-              ]
-            ]
-          },
-          {
-            "gamma": 1.0,
-            "strength": 1.0,
-            "fade": 0.0,
-            "stops": [
-              [
-                0.3,
-                [
-                  10,
-                  60,
-                  110
-                ]
-              ],
-              [
-                0.65,
-                [
-                  40,
-                  170,
-                  255
-                ]
-              ],
-              [
-                1.0,
-                [
-                  220,
-                  250,
-                  255
-                ]
-              ]
-            ]
-          }
-        ]
-      },
-      "effects": {
-        "draw": {
-          "tip": [
-            556,
-            318
-          ],
-          "every_bars": 8,
-          "draw_bars": 1,
-          "pale_bars": 2,
-          "faint": 0.0,
-          "opening": {
-            "after": 1.0,
-            "bars": 4,
-            "faint": 0.0
-          },
-          "tip_colours": [
-            [
-              200,
-              190,
-              255
-            ],
-            [
-              150,
-              170,
-              255
-            ],
-            [
-              255,
-              255,
-              255
-            ]
-          ],
-          "straight": true
-        },
-        "power": {
-          "gain": [
-            0.3,
-            0.902
-          ],
-          "glow": 0.496,
-          "peak": true
-        },
-        "appear": {
-          "after_bars": 5.7,
-          "bars": 0.5
         }
       }
     },
