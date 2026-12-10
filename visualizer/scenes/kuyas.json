@@ -253,7 +253,7 @@
               603
             ],
             "radius": 184,
-            "period": 5,
+            "period": 0.9,
             "surface": "11-notron-harita.png"
           }
         ]

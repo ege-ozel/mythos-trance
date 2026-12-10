@@ -10,11 +10,12 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
-from scipy.ndimage import gaussian_filter1d, map_coordinates
+from scipy.ndimage import gaussian_filter1d, map_coordinates, uniform_filter1d
 
 ART = Path(__file__).resolve().parents[2] / "art"
 CENTRE, RADIUS = (621, 603), 186
 GLOW = 1.4  # ışıma bu kadar yarıçapta biter
+SMEAR = 1 / 45  # haritanın bu payı kadar yana bulanık: hızlı dönüş titremeden okunur
 
 
 def main() -> None:
@@ -38,7 +39,11 @@ def main() -> None:
     rgb = np.where(disc[..., None] >= 1, colour, rgb)
     Image.fromarray(np.dstack([rgb, alpha * 255]).astype(np.uint8), "RGBA").save(
         ART / "katmanlar/kuyas/11-notron.png")
-    Image.open(ART / "kaynak/kuyas/kizil-harita-gpt.png").convert("L").convert("RGB").save(
+    grey = np.asarray(Image.open(ART / "kaynak/kuyas/kizil-harita-gpt.png").convert("L"), np.float32)
+    streaks = uniform_filter1d(grey, max(int(grey.shape[1] * SMEAR), 1), axis=1, mode="wrap")
+    # bulanıklık karşıtlığı düşürür; geri açılır
+    streaks = np.clip(grey.mean() + (streaks - streaks.mean()) * grey.std() / streaks.std(), 0, 255)
+    Image.fromarray(streaks.astype(np.uint8)).convert("RGB").save(
         ART / "katmanlar/kuyas/11-notron-harita.png")
     print("11-notron.png, 11-notron-harita.png")
 
