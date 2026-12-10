@@ -198,6 +198,10 @@
           "kind": "breathe",
           "amount": 0.01,
           "period": 11
+        },
+        {
+          "kind": "rush",
+          "degrees": 3
         }
       ],
       "effects": {
@@ -273,6 +277,10 @@
           "kind": "breathe",
           "amount": 0.02,
           "period": 11
+        },
+        {
+          "kind": "rush",
+          "degrees": -2
         }
       ],
       "effects": {
@@ -339,7 +347,16 @@
         830,
         330
       ],
-      "motions": [],
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": 300
+        },
+        {
+          "kind": "rush",
+          "degrees": 2.5
+        }
+      ],
       "effects": {
         "draw": {
           "tip": [
@@ -376,6 +393,20 @@
           ],
           "glow": 0.4
         }
+      },
+      "looks": {
+        "files": [
+          "10-huzme-f2.png",
+          "10-huzme-f3.png",
+          "10-huzme-f4.png"
+        ],
+        "every_bars": 0.125,
+        "glide_bars": 0.125,
+        "still_in_breaks": true,
+        "dip": 1.0,
+        "rest": 1.0,
+        "on_beat": true,
+        "build_bars": 8
       }
     },
     {
@@ -394,7 +425,16 @@
         830,
         330
       ],
-      "motions": [],
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": -240
+        },
+        {
+          "kind": "rush",
+          "degrees": -3.5
+        }
+      ],
       "effects": {
         "draw": {
           "tip": [

@@ -99,3 +99,8 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 - Düzeltme: bölümün başındaki kırık vuruşlar da yükseliş sayılır; vuruşa kilit ancak kick art arda 12 vuruş düzenli gelince başlar (bu parçada 175.1 s).
 - Girdaplar üç halkaya bölündü (`ulgen_girdap_halka.py`: iç güneş, orta bulut, dış yıldız kolu). Yeni hareketler: `wind` (yükselişte giderek hızlanan dönüş) ve `kick_step` (düzenli kickte adım adım, içten dışa).
 - Karar (kullanıcı): kickte adım adım sıçrama yerine yumuşak dönüş. `wind` + `kick_step` yerine tek `rush`: yükselişte hızlanır, kick boyunca sabit akar, bölüm sonunda yavaşlar.
+
+## 2026-12-10: Kuyaş güneşi canlandı
+
+- Hüzme ve iki hale `spin` + `rush` ile yumuşak döner (yükselişte hızlanır).
+- Hüzme ışınları vuruşta değişir: `kuyas_huzme_kare.py` kareleri, `looks.on_beat`.
