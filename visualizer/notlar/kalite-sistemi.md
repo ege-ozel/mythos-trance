@@ -86,3 +86,5 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 - Kayra Han (2026-12-10, user): emblem between S and T replaced by the bottom medallion (layer `amblem`, `12-amblem.png`); top-left waterfall lengthened down to the island below (backup `art/kaynak/kayra-han/08-adalar-on-onceki.png`). Both made by `kayra_amblem_selale.py`.
 
 - Kayra Han (2026-12-10, user): title emblem and bottom ornament brightened. Emblem gold lifted in `kayra_amblem_selale.py`; ornament gain [1.55, 1.95], draw faint 0.75+; bottom medallion lifted with the new title-circle `gain` (assets.extract_titles).
+
+- Kayra Han (2026-12-10, user): `agac` and `bulutlar` are now fully opaque; same look through power gain (agac [0.57, 0.92], bulutlar 0.85). Rule lint clean.

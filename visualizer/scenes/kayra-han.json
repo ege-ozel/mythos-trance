@@ -136,8 +136,8 @@
         },
         "power": {
           "gain": [
-            0.7,
-            1.12
+            0.57,
+            0.92
           ],
           "glow": 0.22,
           "flow": [
@@ -154,7 +154,6 @@
         836,
         470
       ],
-      "opacity": 0.82,
       "looks": {
         "every_bars": 8,
         "glide_bars": 2,
@@ -341,7 +340,6 @@
       "key": "black",
       "tint": 0.7,
       "blend": "screen",
-      "opacity": 0.85,
       "scale": 1.08,
       "motions": [
         {
@@ -351,7 +349,14 @@
         }
       ],
       "effects": {
-        "ripple": 3.0
+        "ripple": 3.0,
+        "power": {
+          "gain": [
+            0.85,
+            0.85
+          ],
+          "glow": 0.0
+        }
       },
       "origin": [
         836,
