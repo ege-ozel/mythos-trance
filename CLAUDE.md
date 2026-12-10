@@ -74,3 +74,9 @@ Live at https://psymore.github.io/mythos-trance/ (repo: github.com/psymore/mytho
 ## Greek gods: one log per god
 
 - Every Greek god has a log in `visualizer/notlar/yunan-tanrilar/<god>.md` (index in `README.md`, empty template `_sablon.md`). Read the god's log before touching its scene, and update it before ending the session: live files, layers, decisions with dates, open questions, backups, measurements, next steps. This stops work being lost or repeated between sessions.
+
+## Reply style: brief (user decision, 2026-12-10)
+
+- Short, plain replies: what was done, result, one question only if needed. No long explanations, no option surveys, no recaps of decisions made on the way. Not the caveman skill, just brief.
+- Take small decisions without explaining them. Give detail only when the user asks ("elaborate", "brainstorm", "explain", "what do you think").
+- Trial period: keep it until the user changes it.

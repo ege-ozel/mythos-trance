@@ -74,3 +74,5 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 - Still to do: Asena warrior runes (his own layer `ruh` already draws and glows), shield emblems on Kizagan's soldiers, Kayra Han crown and halo, Umay and Mergen drawn light. GPT prompts in `gpt-istemleri-ince-tanrilar.md` stay as a fallback only.
 
 - Albasti fire bowl on the right split out of `ates` as its own layer `ates-sag` (`05b-ates-sag.png`, canvas x >= 1225, y >= 370, feathered); `ates` keeps the left candles and ground embers. Old file: `art/kaynak/albasti/05-ates-onceki.png`. Same effects at first; it can now get its own behaviour.
+
+- Albasti `ates-sag` (right fire) cycles 7 versions via `looks.files`, switching every beat (`every_bars` 0.25, `glide_bars` 0.2): current fire, GPT variation `05c`, five tiles `05d-f2..f6` cut from one GPT sheet of six (`05d-ates-sag-sheet.png`, tiles aligned to the reference crop). Locked by the user 2026-12-10. Recipe for other light objects (Zeus bolt, candles): one GPT sheet of six versions of a reference crop, cut and align tiles, mask, `looks.files`.

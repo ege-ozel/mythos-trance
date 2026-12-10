@@ -16,3 +16,9 @@ Instructions for coding agents working in this repository. The full project guid
 - The engine fades every video in from black (`Engine.intro_seconds`, 4 s, set by `render.py`) and out to black (last 8 s, titles included). Do not add scene-level fixes for this.
 - Take review stills with the god's **own final WAV**, never another god's track, and pick calm, mid and peak frames by loudness, not fixed seconds.
 - Judge continuity within a volume: Turkic scenes react to kick/bass, Greek scenes to loudness.
+
+## Reply style: brief (user decision, 2026-12-10)
+
+- Short, plain replies: what was done, result, one question only if needed. No long explanations, no option surveys, no recaps of decisions made on the way. Not the caveman skill, just brief.
+- Take small decisions without explaining them. Give detail only when the user asks ("elaborate", "brainstorm", "explain", "what do you think").
+- Trial period: keep it until the user changes it.

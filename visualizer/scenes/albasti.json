@@ -255,7 +255,21 @@
           ]
         }
       },
-      "blend": "screen"
+      "blend": "screen",
+      "looks": {
+        "files": [
+          "05d-f3.png",
+          "05c-ates-sag-v2.png",
+          "05d-f6.png",
+          "05d-f2.png",
+          "05d-f5.png",
+          "05d-f4.png"
+        ],
+        "every_bars": 0.25,
+        "glide_bars": 0.2,
+        "dip": 1.0,
+        "rest": 1.0
+      }
     },
     {
       "name": "enerji",
