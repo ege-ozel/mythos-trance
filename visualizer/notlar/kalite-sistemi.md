@@ -132,3 +132,9 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 
 - 2026-12-11: Kayra Han üst yazıdaki orta amblem için kullanıcı eskisini tercih etti: kapaktaki küre amblem geri geldi (titles.boxes circle), `amblem` katmanı kaldırıldı.
 - 2026-12-11: Kullanıcı kararı: Kayra Han üst yazıda iki kelimenin arasında hiçbir amblem olmayacak (diğer tanrılarda da yok). Kaldırıldı.
+
+## 2026-12-11: Yel Ana
+
+- Gri lekeler: şimşek katmanındaki `draw` süpürmesinin ucuydu; kaldırıldı.
+- Yüksek seste beyaza patlama: power kazanç/parıltı değerleri kısıldı.
+- Rüzgâr sarmalları (4 disk) kendi merkezlerinde yavaşça döner (notlar/yel_ana_ruzgar.py); rüzgâr katmanından `ripple` kaldırıldı.
