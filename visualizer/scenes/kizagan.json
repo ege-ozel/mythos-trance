@@ -503,6 +503,19 @@
           ],
           "glow": 0.6
         }
+      },
+      "looks": {
+        "files": [
+          "08b-f2.png",
+          "08b-f3.png",
+          "08b-f4.png",
+          "08b-f5.png",
+          "08b-f6.png"
+        ],
+        "every_bars": 0.25,
+        "glide_bars": 0.2,
+        "dip": 1.0,
+        "rest": 1.0
       }
     },
     {
