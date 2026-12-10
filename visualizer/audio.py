@@ -37,6 +37,7 @@ class FrameFeatures:
     heat: float = 0.0  # seconds of that intensity so far: a turn that quickens with it integrates this
     rush: float = 0.0  # beats of full-speed ring turning so far (motion.rushes)
     summit: float = 0.0  # 1 through the song's biggest peak, eased in and out (motion.summits)
+    slow: float = 0.0  # intensity averaged over several seconds, for changes that must not jump
 
 
 def gate(energy):

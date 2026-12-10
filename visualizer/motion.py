@@ -107,7 +107,7 @@ def rushes(sections: list[Section], features: AudioFeatures) -> np.ndarray:
 
 
 def summits(features: AudioFeatures) -> np.ndarray:
-    """Per frame, 0..1: the run of kicks with the loudest music, in and out over two bars.
+    """Per frame, 0..1: the run of kicks with the loudest music, in and out over four bars.
 
     The runs are the unbroken ones, however long a gap the scene's own sections allow.
     """
@@ -117,7 +117,8 @@ def summits(features: AudioFeatures) -> np.ndarray:
     fps = features.fps
     top = max(sections, key=lambda s: float(features.intensity[int(s.start * fps):int(s.end * fps) + 1].mean()))
     times = np.arange(features.frames) / fps
-    return smooth((times - top.start) / (2 * top.bar) + 0.5) * (1 - smooth((times - top.end) / (2 * top.bar) + 0.5))
+    fade = 4 * top.bar
+    return smooth((times - top.start) / fade + 0.5) * (1 - smooth((times - top.end) / fade + 0.5))
 
 
 def surges(sections: list[Section], frames: int, fps: int) -> np.ndarray:

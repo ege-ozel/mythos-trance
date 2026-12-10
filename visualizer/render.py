@@ -13,6 +13,7 @@ from pathlib import Path
 
 import imageio_ffmpeg
 import numpy as np
+from scipy.ndimage import uniform_filter1d
 from PIL import Image
 
 from visualizer.assets import load_layer
@@ -184,6 +185,9 @@ _PROGRESS_EVERY = 300
 _CHECK_SIZE = (480, 270)
 
 
+_SLOW_SECONDS = 6  # how long `loudness.slow` averages over
+
+
 def iter_frames(engine, features: AudioFeatures, start: int, count: int) -> Iterator[np.ndarray]:
     duration = features.frames / features.fps
     # Events are planned over the whole track, so any stretch of it looks the same.
@@ -203,6 +207,8 @@ def iter_frames(engine, features: AudioFeatures, start: int, count: int) -> Iter
     burst = bursts(sections, features.frames, features.fps)
     swing = passages(sections, features.frames, features.fps, ease_bars=(2, 6))
     rush, summit = rushes(sections, features), summits(features)
+    heard_slowly = np.zeros(features.frames) if features.intensity is None else uniform_filter1d(
+        features.intensity, _SLOW_SECONDS * features.fps, mode="nearest")
     top = loudest(sections, features)
     layers = scene.layers if scene else ()
     looks = {layer.name: LookClock(sections, layer.looks, features.kick_times)
@@ -235,7 +241,8 @@ def iter_frames(engine, features: AudioFeatures, start: int, count: int) -> Iter
         outro = min(max((at - (duration - _OUTRO_SECONDS)) / _OUTRO_SECONDS, 0.0), 1.0)
         heard = replace(features.at(index), surge=float(surge[index]), frenzy=float(frenzy[index]),
                         passages=float(passage[index]), swing=float(swing[index]), burst=float(burst[index]),
-                        rush=float(rush[index]), summit=float(summit[index]))
+                        rush=float(rush[index]), summit=float(summit[index]),
+                        slow=float(heard_slowly[index]))
         shown = dict(looks={name: look.at(at) for name, look in looks.items()},
                      eyes={name: shine.at(at) for name, shine in eyes.items()},
                      draws={name: draw.at(at) for name, draw in draws.items()},

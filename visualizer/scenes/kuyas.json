@@ -77,101 +77,33 @@
       ],
       "effects": {
         "bass_glow": 0.2,
-        "draw": {
-          "tip": [
-            829,
-            315
-          ],
-          "every_bars": 8,
-          "draw_bars": 3,
-          "offset_bars": 2,
-          "faint": 0.35,
-          "faint_repeat": 0.35,
-          "tip_colours": [
-            [
-              255,
-              170,
-              60
-            ],
-            [
-              255,
-              135,
-              35
-            ],
-            [
-              255,
-              195,
-              90
-            ]
-          ]
-        },
-        "power": {
+        "loudness": {
+          "slow": true,
           "gain": [
-            0.3,
-            0.62
-          ],
-          "glow": 0.3
-        }
-      }
-    },
-    {
-      "name": "isima-ara",
-      "file": "08-isima-damarlar.png",
-      "key": "black",
-      "tint": 0.0,
-      "blend": "screen",
-      "opacity": 1.0,
-      "scale": 1.0,
-      "origin": [
-        836,
-        470
-      ],
-      "target": [
-        836,
-        470
-      ],
-      "motions": [
-        {
-          "kind": "breathe",
-          "amount": 0.015,
-          "period": 17
-        }
-      ],
-      "effects": {
-        "draw": {
-          "tip": [
-            829,
-            315
-          ],
-          "every_bars": 4,
-          "draw_bars": 3,
-          "faint": 0.0,
-          "gaps": {
-            "every_bars": 4,
-            "draw_bars": 3,
-            "faint": 0.0,
-            "min_bars": 8,
-            "only": true
-          },
-          "tip_colours": [
             [
-              255,
-              170,
-              60
+              0.0,
+              0.36
             ],
             [
-              255,
-              135,
-              35
+              0.45,
+              0.46
             ],
             [
-              255,
-              195,
-              90
+              0.8,
+              0.56
+            ]
+          ],
+          "glow": [
+            [
+              0.0,
+              0.05
+            ],
+            [
+              0.8,
+              0.2
             ]
           ]
-        },
-        "bass_glow": 0.3
+        }
       }
     },
     {
@@ -192,25 +124,23 @@
       "motions": [],
       "effects": {
         "bass_glow": 0.12,
-        "power": {
-          "gain": [
-            0.5,
-            0.9
-          ],
-          "glow": 0.2
-        },
         "loudness": {
+          "slow": true,
           "gain": [
             [
               0.0,
-              1.0
+              0.7
             ],
             [
-              0.6,
-              1.0
+              0.45,
+              0.75
             ],
             [
-              0.92,
+              0.65,
+              0.75
+            ],
+            [
+              0.8,
               0.0
             ]
           ]
@@ -247,17 +177,18 @@
       "motions": [],
       "effects": {
         "loudness": {
+          "slow": true,
           "opacity": [
             [
               0.0,
               0.0
             ],
             [
-              0.6,
+              0.45,
               0.0
             ],
             [
-              0.9,
+              0.75,
               1.0
             ]
           ],
@@ -350,75 +281,33 @@
       ],
       "effects": {
         "bass_glow": 0.25,
-        "power": {
-          "gain": [
-            1.15,
-            1.8
-          ],
-          "glow": 0.6
-        },
-        "draw": {
-          "tip": [
-            834,
-            460
-          ],
-          "every_bars": 1000,
-          "draw_bars": 4,
-          "faint": 0.75,
-          "skip_first": true,
-          "entry": {
-            "bars": 6,
-            "faint": 0.12
-          },
-          "leave": {
-            "bars": 6,
-            "faint": 0.12,
-            "min_bars": 8
-          },
-          "tip_colours": [
-            [
-              255,
-              170,
-              60
-            ],
-            [
-              255,
-              135,
-              35
-            ],
-            [
-              255,
-              195,
-              90
-            ]
-          ]
-        },
         "loudness": {
+          "slow": true,
           "gain": [
             [
               0.0,
-              1.0
+              0.9
             ],
             [
-              0.6,
-              1.0
+              0.45,
+              1.2
             ],
             [
-              0.95,
-              1.8
+              0.8,
+              2.0
             ]
           ],
           "glow": [
             [
               0.0,
-              0.0
+              0.2
             ],
             [
-              0.6,
-              0.35
+              0.45,
+              0.4
             ],
             [
-              0.95,
+              0.8,
               1.1
             ]
           ]
@@ -459,76 +348,33 @@
       ],
       "effects": {
         "bass_glow": 0.5,
-        "power": {
-          "wake": 0.3,
-          "gain": [
-            0.9,
-            1.9
-          ],
-          "glow": 0.65
-        },
-        "draw": {
-          "tip": [
-            834,
-            460
-          ],
-          "every_bars": 1000,
-          "draw_bars": 4,
-          "faint": 0.75,
-          "skip_first": true,
-          "entry": {
-            "bars": 6,
-            "faint": 0.12
-          },
-          "leave": {
-            "bars": 6,
-            "faint": 0.12,
-            "min_bars": 8
-          },
-          "tip_colours": [
-            [
-              255,
-              170,
-              60
-            ],
-            [
-              255,
-              135,
-              35
-            ],
-            [
-              255,
-              195,
-              90
-            ]
-          ]
-        },
         "loudness": {
+          "slow": true,
           "gain": [
             [
               0.0,
-              1.0
+              0.9
             ],
             [
-              0.6,
-              1.0
+              0.45,
+              1.2
             ],
             [
-              0.95,
-              1.8
+              0.8,
+              2.0
             ]
           ],
           "glow": [
             [
               0.0,
-              0.0
+              0.2
             ],
             [
-              0.6,
-              0.35
+              0.45,
+              0.4
             ],
             [
-              0.95,
+              0.8,
               1.1
             ]
           ]
@@ -734,13 +580,22 @@
       "scale": 0.88,
       "motions": [],
       "effects": {
-        "power": {
-          "wake": 0.15,
+        "loudness": {
+          "slow": true,
           "gain": [
-            0.0,
-            0.495
-          ],
-          "glow": 0.3
+            [
+              0.0,
+              0.35
+            ],
+            [
+              0.45,
+              0.55
+            ],
+            [
+              0.8,
+              0.75
+            ]
+          ]
         }
       },
       "origin": [

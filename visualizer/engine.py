@@ -343,15 +343,17 @@ class Engine:
             # Brightness and halo by the music's loudness, not by the section's structure:
             # {"gain": [[intensity, gain], ...], "glow": [[intensity, glow], ...]}.
             config = effects["loudness"]
+            # "slow": true takes the loudness over several seconds, so nothing changes in a blink.
+            heard = self._slow if config.get("slow") else self._intensity
             if "gain" in config:
                 stops = np.array(config["gain"], float)
-                uniforms["u_gain"] *= float(np.interp(self._intensity, stops[:, 0], stops[:, 1]))
+                uniforms["u_gain"] *= float(np.interp(heard, stops[:, 0], stops[:, 1]))
             if "glow" in config:
                 stops = np.array(config["glow"], float)
-                uniforms["u_glow"] = float(np.interp(self._intensity, stops[:, 0], stops[:, 1]))
+                uniforms["u_glow"] = float(np.interp(heard, stops[:, 0], stops[:, 1]))
             if "opacity" in config:  # a solid painting that takes over: 0 away, 1 arrived
                 stops = np.array(config["opacity"], float)
-                uniforms["u_opacity"] *= float(np.interp(self._intensity, stops[:, 0], stops[:, 1]))
+                uniforms["u_opacity"] *= float(np.interp(heard, stops[:, 0], stops[:, 1]))
         if "summit" in effects:
             # "show": only at the song's biggest peak; "hide": gives way to what is shown then.
             share = self._summit if effects["summit"] == "show" else 1.0 - self._summit
@@ -445,6 +447,7 @@ class Engine:
             self._loud = loud = float(gate(features.energy))
             self._intensity = features.intensity
             self._summit = features.summit
+            self._slow = features.slow
             self._burst = features.burst
             self._heat = features.heat
             self._clock = time

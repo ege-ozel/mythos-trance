@@ -115,3 +115,4 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 - Kırmızı cüce küre olarak döner (`planets.surface`: `11-kizil-harita.png`, GPT yüzey haritası; ham: art/kaynak/kuyas/kizil-harita-gpt.png; tur 26 s). Sıradaki fikir: nötron yıldızı.
 - Üç yıldız: sakin yerde altın güneş (artık dönen küre, `11-altin-harita.png`), gür yerde kırmızı cüce, parçanın en büyük zirvesinde (166.8–178.8 s) nötron yıldızı (`11-notron.png`, `kuyas_notron_kes.py`, 5 s tur). Motor: `summit: show|hide`.
 - Nötron yıldızı halenin tam ortasına alındı (target 830,338).
+- Kural (kullanıcı): gözle takip edilemeyecek kadar kısa animasyon olmaz. Yıldızlar, hale, gök ışıması ve figür ışığı artık `loudness.slow` (6 s ortalama) ile değişir; çizilerek beliren çakmalar ve `isima-ara` çıkarıldı. Zirve geçişi 4 ölçü. Nötron yıldızı yalnız küre: ışın ve yaylar yok.
