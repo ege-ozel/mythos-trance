@@ -48,13 +48,8 @@
           "turn": 220
         },
         {
-          "kind": "kick_step",
-          "degrees": 7,
-          "ring": 0
-        },
-        {
-          "kind": "wind",
-          "degrees": 90
+          "kind": "rush",
+          "degrees": 7
         }
       ],
       "effects": {
@@ -99,13 +94,8 @@
           "turn": -308
         },
         {
-          "kind": "kick_step",
-          "degrees": -5,
-          "ring": 1
-        },
-        {
-          "kind": "wind",
-          "degrees": -70
+          "kind": "rush",
+          "degrees": -5
         }
       ],
       "effects": {
@@ -140,13 +130,8 @@
           "turn": 253
         },
         {
-          "kind": "kick_step",
-          "degrees": 3,
-          "ring": 2
-        },
-        {
-          "kind": "wind",
-          "degrees": 45
+          "kind": "rush",
+          "degrees": 3
         }
       ],
       "effects": {
@@ -181,13 +166,8 @@
           "turn": -260
         },
         {
-          "kind": "kick_step",
-          "degrees": -7,
-          "ring": 0
-        },
-        {
-          "kind": "wind",
-          "degrees": -90
+          "kind": "rush",
+          "degrees": -7
         }
       ],
       "effects": {
@@ -232,13 +212,8 @@
           "turn": 364
         },
         {
-          "kind": "kick_step",
-          "degrees": 5,
-          "ring": 1
-        },
-        {
-          "kind": "wind",
-          "degrees": 70
+          "kind": "rush",
+          "degrees": 5
         }
       ],
       "effects": {
@@ -273,13 +248,8 @@
           "turn": -299
         },
         {
-          "kind": "kick_step",
-          "degrees": -3,
-          "ring": 2
-        },
-        {
-          "kind": "wind",
-          "degrees": -45
+          "kind": "rush",
+          "degrees": -3
         }
       ],
       "effects": {

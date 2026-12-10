@@ -5,15 +5,14 @@ import numpy as np
 
 from visualizer.audio import AudioFeatures, FrameFeatures, gate
 from visualizer.colours import Section, smooth
-from visualizer.looks import steady_beats, steady_from
+from visualizer.looks import steady_from
 
 _TAU = 2.0 * np.pi
 _BLINK_CLOSE, _BLINK_SHUT, _BLINK_OPEN = 0.14, 0.07, 0.14
 _WING_BEAT = 1.2  # seconds for wings to come down to level and rise again
 _GLIDE_EASE = 0.8  # seconds to settle into the glide, and to leave it
 _SURGE_BARS, _SURGE_UP, _SURGE_DOWN = 8, 2, 4  # how often; beats rising and falling
-_STEP, _STEP_LATER = 0.16, 0.07  # seconds a kick's step takes; how much later each ring outward starts
-_WIND_BARS = 8  # the longest stretch before a steady kick over which a ring winds up
+_RUSH_UP, _RUSH_DOWN = 8, 2  # bars over which a ring gathers speed before a steady kick, and loses it after
 
 
 @dataclass(frozen=True)
@@ -67,10 +66,8 @@ def pose(motions: list[dict], time: float, features: FrameFeatures) -> Pose:
             # falling over six after: quickens before the start, eases back slowly.
             angle += motion.get("swing", 0.0) * features.swing
             tilt = motion.get("tilt", tilt)
-        elif kind == "kick_step":  # turns `degrees` on every steady kick; outer rings a moment later
-            angle += motion["degrees"] * features.steps[motion.get("ring", 0)]
-        elif kind == "wind":  # turns `degrees` through a build-up, faster and faster
-            angle += motion["degrees"] * features.wind
+        elif kind == "rush":  # extra turning, `degrees` a beat while the kick runs steadily
+            angle += motion["degrees"] * features.rush
         elif kind == "flip":
             extra = (motion.get("surge", 1.0) - 1.0) * features.surge
             width = np.cos(turn + _TAU * extra / motion.get("period", 1.0))
@@ -90,35 +87,23 @@ def pose(motions: list[dict], time: float, features: FrameFeatures) -> Pose:
                 float(tilt))
 
 
-def kick_steps(sections: list[Section], features: AudioFeatures, rings: int = 3) -> np.ndarray:
-    """(frames, rings): how many steady kicks each ring has stepped through, eased."""
-    beats = np.array([beat for section in sections
-                      for beat in steady_beats(section, features.kick_times)])
-    times = np.arange(features.frames) / features.fps
-    out = np.zeros((features.frames, rings))
-    if not len(beats):
-        return out
-    for ring in range(rings):
-        since = times - ring * _STEP_LATER
-        struck = np.searchsorted(beats, since, side="right")
-        through = np.clip((since - beats[np.maximum(struck - 1, 0)]) / _STEP, 0.0, 1.0)
-        out[:, ring] = np.where(struck, struck - 1 + 1 - (1 - through) ** 3, 0.0)
-    return out
+def rushes(sections: list[Section], features: AudioFeatures) -> np.ndarray:
+    """Per frame, the beats of full-speed turning so far.
 
-
-def winds(sections: list[Section], features: AudioFeatures) -> np.ndarray:
-    """Per frame, the build-ups wound through so far: each speeds up until the kick runs steadily."""
+    The speed gathers through a build-up, holds while the kick runs steadily and
+    eases off after the section, so a ring that turns by it never jumps.
+    """
     times = np.arange(features.frames) / features.fps
-    count = np.zeros(features.frames)
+    speed = np.zeros(features.frames)  # beats a second
     previous = 0.0
     for section in sections:
         drop = steady_from(section, features.kick_times)
-        full = _WIND_BARS * section.bar
-        start = max(drop - full, previous)
-        if drop > start:
-            count += (drop - start) / full * np.clip((times - start) / (drop - start), 0, 1) ** 2
+        start = max(drop - _RUSH_UP * section.bar, previous)
+        rising = np.clip((times - start) / max(drop - start, 1e-6), 0, 1) ** 2
+        falling = 1 - smooth((times - section.end) / (_RUSH_DOWN * section.bar))
+        speed = np.maximum(speed, rising * falling / section.beat)
         previous = section.end
-    return count
+    return np.cumsum(speed) / features.fps
 
 
 def surges(sections: list[Section], frames: int, fps: int) -> np.ndarray:

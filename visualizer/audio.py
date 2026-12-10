@@ -35,8 +35,7 @@ class FrameFeatures:
     earlier_kicks: tuple = ()  # ages of the kicks before the latest, newest first
     intensity: float = 0.0  # how loud the music is now against the track's own range, 0..1
     heat: float = 0.0  # seconds of that intensity so far: a turn that quickens with it integrates this
-    steps: tuple = (0.0, 0.0, 0.0)  # kicks stepped so far by each ring, inner first (motion.kick_steps)
-    wind: float = 0.0  # build-ups wound through so far (motion.winds)
+    rush: float = 0.0  # beats of full-speed ring turning so far (motion.rushes)
 
 
 def gate(energy):
