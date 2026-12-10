@@ -197,7 +197,6 @@
       "key": "black",
       "tint": 0.7,
       "blend": "screen",
-      "opacity": 0.85,
       "scale": 1.08,
       "origin": [
         836,
@@ -217,8 +216,8 @@
       "effects": {
         "power": {
           "gain": [
-            0.85,
-            1.4
+            0.722,
+            1.19
           ],
           "glow": 0.3
         }
@@ -228,7 +227,6 @@
       "name": "semboller",
       "draw": "symbols",
       "scale": 1.1,
-      "opacity": 0.72,
       "items": [
         {
           "at": [
@@ -296,7 +294,8 @@
             }
           ]
         }
-      ]
+      ],
+      "gain": 0.72
     },
     {
       "name": "manzara",

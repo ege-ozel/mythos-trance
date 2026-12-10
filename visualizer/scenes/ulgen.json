@@ -295,7 +295,6 @@
       "key": "black",
       "tint": 0.7,
       "blend": "screen",
-      "opacity": 0.85,
       "scale": 1.08,
       "motions": [
         {
@@ -304,7 +303,20 @@
           "period": 53
         }
       ],
-      "effects": {},
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0.0,
+              0.85
+            ],
+            [
+              1.0,
+              0.85
+            ]
+          ]
+        }
+      },
       "origin": [
         836,
         941
@@ -318,7 +330,6 @@
       "name": "semboller",
       "draw": "symbols",
       "scale": 1.0,
-      "opacity": 0.8,
       "items": [
         {
           "at": [
@@ -496,7 +507,8 @@
             }
           ]
         }
-      ]
+      ],
+      "gain": 0.8
     },
     {
       "name": "daglar",

@@ -48,7 +48,6 @@
       "key": "black",
       "tint": 0.7,
       "blend": "screen",
-      "opacity": 0.85,
       "scale": 1.08,
       "motions": [
         {
@@ -72,8 +71,8 @@
         "bass_glow": 0.25,
         "power": {
           "gain": [
-            0.7,
-            1.7
+            0.476,
+            1.156
           ],
           "glow": 0.5
         }
@@ -146,7 +145,6 @@
       "name": "semboller",
       "draw": "symbols",
       "scale": 1.1,
-      "opacity": 0.72,
       "items": [
         {
           "at": [
@@ -258,7 +256,8 @@
             }
           ]
         }
-      ]
+      ],
+      "gain": 0.72
     },
     {
       "name": "toprak",

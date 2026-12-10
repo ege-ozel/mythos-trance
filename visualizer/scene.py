@@ -143,6 +143,14 @@ def _band_mask(titles: np.ndarray, layers: list) -> np.ndarray:
     return mask
 
 
+def _dimmed(entry: dict) -> dict:
+    """A symbol layer's steady brightness ("gain"), as the loudness effect at one level."""
+    if "gain" not in entry:
+        return {}
+    gain = float(entry["gain"])
+    return {"loudness": {"gain": [[0.0, gain], [1.0, gain]]}}
+
+
 def _layers(entry: dict, folder: Path, cover: np.ndarray, config_name: str) -> list:
     """The layer (or, for the symbol group, layers) one JSON entry stands for."""
     name = entry.get("name", "?")
@@ -168,6 +176,7 @@ def _layers(entry: dict, folder: Path, cover: np.ndarray, config_name: str) -> l
                 effects["fades"] = fades
             if "travel" in item:  # leaves its place for a point on another layer
                 effects["travel"] = item["travel"]
+            effects.update(_dimmed(entry))
             out.append(Layer(f"{name}-{number}", "image", [sprite], origin=half, pivot=half,
                              target=tuple(item["at"]), blend="add", scale=scale,
                              opacity=float(entry.get("opacity", 1.0)),
@@ -183,7 +192,7 @@ def _layers(entry: dict, folder: Path, cover: np.ndarray, config_name: str) -> l
                              target=tuple(item["at"]), blend="add",
                              scale=float(entry.get("scale", 1.0)),
                              opacity=float(entry.get("opacity", 1.0)),
-                             motions=item.get("motions", [])))
+                             motions=item.get("motions", []), effects=_dimmed(entry)))
         return out
 
     kind = entry.get("kind", "image")

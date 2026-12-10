@@ -350,12 +350,17 @@
       ],
       "effects": {
         "ripple": 3.0,
-        "power": {
+        "loudness": {
           "gain": [
-            0.85,
-            0.85
-          ],
-          "glow": 0.0
+            [
+              0.0,
+              0.85
+            ],
+            [
+              1.0,
+              0.85
+            ]
+          ]
         }
       },
       "origin": [
@@ -371,7 +376,6 @@
       "name": "semboller",
       "draw": "symbols",
       "scale": 1.0,
-      "opacity": 0.8,
       "items": [
         {
           "at": [
@@ -571,7 +575,8 @@
             }
           ]
         }
-      ]
+      ],
+      "gain": 0.8
     },
     {
       "name": "adalar",

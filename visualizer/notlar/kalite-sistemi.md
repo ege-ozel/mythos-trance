@@ -88,3 +88,5 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 - Kayra Han (2026-12-10, user): title emblem and bottom ornament brightened. Emblem gold lifted in `kayra_amblem_selale.py`; ornament gain [1.55, 1.95], draw faint 0.75+; bottom medallion lifted with the new title-circle `gain` (assets.extract_titles).
 
 - Kayra Han (2026-12-10, user): `agac` and `bulutlar` are now fully opaque; same look through power gain (agac [0.57, 0.92], bulutlar 0.85). Rule lint clean.
+
+- Opacity (2026-12-10, user): Asena, Ay Ata, Kuyas, Ulgen, Yel Ana and the Kayra Han symbols/clouds are fully opaque, dimmed with gain (symbol layers take a `gain` key). Do not add a `power` effect to a screen layer only to dim it: power also fades it out in quiet parts (use `loudness`).

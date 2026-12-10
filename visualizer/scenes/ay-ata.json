@@ -101,13 +101,12 @@
         "power": {
           "wake": 0.2,
           "gain": [
-            0.3,
-            2.3
+            0.18,
+            1.38
           ],
           "glow": 0.7
         }
-      },
-      "opacity": 0.6
+      }
     },
     {
       "name": "hilal",
@@ -130,13 +129,12 @@
         "power": {
           "wake": 0.2,
           "gain": [
-            0.1,
-            2.0
+            0.05,
+            1.0
           ],
           "glow": 0.6
         }
-      },
-      "opacity": 0.5
+      }
     },
     {
       "name": "halkalar",
@@ -204,7 +202,6 @@
       "key": "black",
       "tint": 0.7,
       "blend": "screen",
-      "opacity": 0.85,
       "scale": 1.08,
       "motions": [
         {
@@ -227,8 +224,8 @@
         "ripple": 3.0,
         "power": {
           "gain": [
-            0.85,
-            1.4
+            0.722,
+            1.19
           ],
           "glow": 0.4
         }
@@ -246,7 +243,6 @@
       "name": "semboller",
       "draw": "symbols",
       "scale": 1.1,
-      "opacity": 0.72,
       "items": [
         {
           "at": [
@@ -380,7 +376,8 @@
             }
           ]
         }
-      ]
+      ],
+      "gain": 0.72
     },
     {
       "name": "sehir",
@@ -491,14 +488,13 @@
         "power": {
           "wake": 0.25,
           "gain": [
-            0.15,
-            2.3
+            0.12,
+            1.84
           ],
           "glow": 0.8
         }
       },
-      "follow": "taht",
-      "opacity": 0.8
+      "follow": "taht"
     },
     {
       "name": "parlama-tac",
@@ -521,13 +517,12 @@
           "wake": 0.5,
           "gain": [
             0.0,
-            1.6
+            1.28
           ],
           "glow": 0.5
         }
       },
-      "follow": "taht",
-      "opacity": 0.8
+      "follow": "taht"
     },
     {
       "name": "parlama-kemer",
@@ -549,14 +544,13 @@
         "power": {
           "wake": 0.3,
           "gain": [
-            0.2,
-            1.4
+            0.16,
+            1.12
           ],
           "glow": 0.4
         }
       },
-      "follow": "taht",
-      "opacity": 0.8
+      "follow": "taht"
     },
     {
       "name": "baslik",
