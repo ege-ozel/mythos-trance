@@ -137,6 +137,12 @@ vec3 planet(vec3 light, vec4 body, float painted) {
         float detail = log2(max(float(textureSize(u_surface, 0).x) / (TAU * body.z), 1.0));
         vec3 map = textureLod(u_surface, uv, detail).rgb;
         vec3 mean = textureLod(u_surface, vec2(0.5), 20.0).rgb;
+        if (painted > 2.5) {
+            // Painting with its own detail removed (a crescent): the map only modulates it,
+            // so its shape and rim light stay crisp.
+            vec3 marked = light * clamp(map / max(mean, vec3(0.02)), 0.0, 1.9);
+            return mix(light, marked, 1.0 - smoothstep(0.94, 0.99, r));
+        }
         // Only the light comes from the painting (blurred past its plates), so nothing
         // painted stays put on the turning surface, right out to the rim.
         vec3 lit = textureLod(u_image, v_pixel / u_size, log2(max(body.z / 3.0, 1.0))).rgb;

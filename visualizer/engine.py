@@ -315,7 +315,7 @@ class Engine:
                 packed[number] = (*planet["at"], planet["radius"], planet["period"])
             self._layer_program["u_planets"].write(packed.tobytes())
             painted = np.zeros(_MOST_PLANETS, "f4")
-            painted[:len(planets)] = [2.0 if "surface_pixels" in planet else
+            painted[:len(planets)] = [(3.0 if planet.get("flat") else 2.0) if "surface_pixels" in planet else
                                       float(planet.get("painted", False)) for planet in planets]
             if layer.name in self._surfaces:
                 self._surfaces[layer.name].use(location=4)

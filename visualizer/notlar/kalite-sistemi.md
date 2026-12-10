@@ -122,3 +122,8 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 - Kuyaş ağaç madalyonu soluktu: kapaktan kesilen kopya (titles.boxes) süslemenin üstüne biniyordu. Kaldırıldı; yerine `12-madalyon.png` (notlar/kuyas_madalyon.py), dolu koyu disk + zengin altın.
 
 - 2026-12-10: Aynı soluk madalyon kopyası Kayra Han, Ülgen, Umay, Yel Ana, Mergen, Erlik ve Tulpar sahnelerinde de vardı; kaldırıldı (notlar/madalyon_zemini.py). Tengri (nazar boncuğu) ve Ay Ata dokunulmadı; Yunan cildinde kopya yok.
+
+## 2026-12-11: Ay Ata ayı dönüyor
+
+- Ay 3B küre olarak döner (45 s tur): `planets {"surface": "08-ay-harita.png", "flat": true}` (yeni kip: harita, ayrıntısı silinmiş hilali yalnız modüle eder). Parlaklık 6 s yumuşatılmış ses şiddetine bağlı.
+- Gökyüzü resmindeki ikinci sabit ay silindi (`01-gok-aysiz.png`). Dosyaları üreten: notlar/ay_ata_ay.py.

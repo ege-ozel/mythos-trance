@@ -8,7 +8,7 @@
   "layers": [
     {
       "name": "gok",
-      "file": "01-gok.png",
+      "file": "01-gok-aysiz.png",
       "key": "opaque",
       "tint": 1.0,
       "scale": 1.12,
@@ -110,7 +110,7 @@
     },
     {
       "name": "hilal",
-      "file": "08-hilal.png",
+      "file": "08-hilal-duz.png",
       "key": "black",
       "tint": 0.0,
       "blend": "screen",
@@ -125,15 +125,50 @@
       ],
       "motions": [],
       "effects": {
-        "bass_glow": 0.3,
-        "power": {
-          "wake": 0.2,
+        "bass_glow": 0.08,
+        "loudness": {
+          "slow": true,
           "gain": [
-            0.05,
-            1.0
+            [
+              0.0,
+              0.64
+            ],
+            [
+              0.45,
+              0.8
+            ],
+            [
+              0.8,
+              0.98
+            ]
           ],
-          "glow": 0.6
-        }
+          "glow": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.45,
+              0.04
+            ],
+            [
+              0.8,
+              0.12
+            ]
+          ]
+        },
+        "planets": [
+          {
+            "at": [
+              823,
+              443
+            ],
+            "radius": 354,
+            "period": 45,
+            "surface": "08-ay-harita.png",
+            "flat": true
+          }
+        ]
       }
     },
     {
