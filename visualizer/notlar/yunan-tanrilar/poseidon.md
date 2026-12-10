@@ -58,3 +58,5 @@ Run `python visualizer/notlar/kalite_kontrol.py visualizer/scenes/poseidon.json 
 ## Quality pass (2026-12-09)
 - Breathe limit 0.006 / >= 10 s for figure, title, ornament (Zeus figure 5 -> 10 s; titles and top ornaments 0.012 -> 0.006). Engine now fades in from black (4 s) and out to black (8 s). See `../kalite-sistemi.md`.
 - Loudness gains made non-decreasing for bulutlar, hale-cember, islak, su-akis, spiral; islak, akinti, spiral follow the figure (mercan keeps its own breathe: following shifts the seahorses off the rock). Peak mean 126.3, blown 5.2 % (budget accepted <= 127 / 5.5 %).
+
+- 2026-12-10 (kullanıcı): dalga ve köpük atların kenarındaki yeşil perde kalıntısı noktalar boyandı (`visualizer/notlar/poseidon_yesil_temizle.py`; yedekler `art/kaynak/poseidon/*-yesil-onceki.png`).

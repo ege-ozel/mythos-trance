@@ -58,7 +58,7 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 
 ## Not done / needs a decision
 - **Opacity to gain is not always identical:** Tengri `bulutlar` converted exactly, but Kuyas, Yel Ana, Ay Ata and Kayra Han differed in 5-30 % of pixels (screen layers with `power`/`follow`), so those conversions were reverted. Still below 1: Asena bulutlar .85, Ay Ata yildiz .6 / hilal .5 / bulutlar .85 / parlama-* .8, Kayra Han agac .82 / bulutlar .85, Kuyas isima .6 / kuyas .55, Ulgen bulutlar .85, Yel Ana firtina .85. Needs a calibrated per-layer gain or an engine `dim` key.
-- Zeus lightning going flat white at the peak; Poseidon green-screen blocks on wave and robe; Zeus full video needs re-rendering with the new fades.
+- Zeus lightning going flat white at the peak; (Poseidon green leftovers on the wave: fixed 2026-12-10); Zeus full video needs re-rendering with the new fades.
 - Edge-fringe hue, stills-by-intensity, drift-extreme contact test, card generator (build order above).
 - Albasti, Kayra Han, Asena, Kizagan: light on the figure (eyes, held object, jewels) and linked layers; Umay, Mergen: more drawn light.
 
