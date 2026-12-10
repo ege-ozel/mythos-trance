@@ -1145,6 +1145,50 @@
       }
     },
     {
+      "name": "simsek-canli",
+      "file": "05b-f01.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [],
+      "looks": {
+        "files": [
+          "05b-f02.png",
+          "05b-f03.png",
+          "05b-f04.png",
+          "05b-f05.png",
+          "05b-f06.png",
+          "05b-f07.png",
+          "05b-f08.png",
+          "05b-f09.png",
+          "05b-f10.png"
+        ],
+        "every_bars": 0.125,
+        "glide_bars": 0.125,
+        "dip": 1.0,
+        "rest": 1.0
+      },
+      "effects": {
+        "power": {
+          "gain": [
+            0.6,
+            1.2
+          ],
+          "glow": 0.3
+        }
+      },
+      "follow": "zeus"
+    },
+    {
       "name": "simsek-orta",
       "file": "05-simsek-sakin-orta.png",
       "key": "black",
@@ -1975,6 +2019,50 @@
           "in_bars": 1
         }
       }
+    },
+    {
+      "name": "simsek-on-canli",
+      "file": "07b-f01.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [],
+      "looks": {
+        "files": [
+          "07b-f02.png",
+          "07b-f03.png",
+          "07b-f04.png",
+          "07b-f05.png",
+          "07b-f06.png",
+          "07b-f07.png",
+          "07b-f08.png",
+          "07b-f09.png",
+          "07b-f10.png"
+        ],
+        "every_bars": 0.125,
+        "glide_bars": 0.125,
+        "dip": 1.0,
+        "rest": 1.0
+      },
+      "effects": {
+        "power": {
+          "gain": [
+            0.6,
+            1.2
+          ],
+          "glow": 0.3
+        }
+      },
+      "follow": "zeus"
     },
     {
       "name": "simsek-on-orta",

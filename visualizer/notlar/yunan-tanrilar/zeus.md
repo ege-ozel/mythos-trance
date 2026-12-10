@@ -9,3 +9,5 @@
 
 ## Quality pass (2026-12-09)
 - Breathe limit 0.006 / >= 10 s for figure, title, ornament (Zeus figure 5 -> 10 s; titles and top ornaments 0.012 -> 0.006). Engine now fades in from black (4 s) and out to black (8 s). See `../kalite-sistemi.md`.
+
+- Zeus: living bolts `simsek-canli` (bolt above the fist, `05b-f01..f10`) and `simsek-on-canli` (front bolt, `07b-f01..f10`), 10 GPT frames each from one sheet, cycling every half beat via `looks.files`, run alongside the old bolts (user 2026-12-10). Sheets: `05b-simsek-sheet.png`, `07b-simsek-on-sheet.png`.
