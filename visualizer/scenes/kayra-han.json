@@ -749,15 +749,15 @@
           ],
           "every_bars": 16,
           "draw_bars": 4,
-          "faint": 0.3,
-          "faint_repeat": 0.5,
+          "faint": 0.75,
+          "faint_repeat": 0.85,
           "opening": {
             "seconds": 2.0,
-            "faint": 0.5
+            "faint": 0.75
           },
           "entry": {
             "bars": 2,
-            "faint": 0.6
+            "faint": 0.8
           }
         },
         "flow": {
@@ -774,17 +774,17 @@
         },
         "power": {
           "gain": [
-            0.75,
-            1.25
+            1.55,
+            1.95
           ],
-          "glow": 0.3,
+          "glow": 0.5,
           "flow": [
             0.3,
             1.2
           ]
         }
       },
-      "shadow": 1.0
+      "shadow": 0.8
     },
     {
       "name": "amblem",
@@ -804,10 +804,10 @@
       "effects": {
         "power": {
           "gain": [
-            0.95,
-            1.2
+            1.1,
+            1.35
           ],
-          "glow": 0.15
+          "glow": 0.35
         }
       }
     }
@@ -838,7 +838,8 @@
           836,
           889,
           42
-        ]
+        ],
+        "gain": 1.5
       }
     ]
   },

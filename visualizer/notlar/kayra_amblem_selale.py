@@ -16,7 +16,10 @@ bright = np.clip((part.max(2) - 60) / 60, 0, 1)
 inside = np.clip(41.5 - dist, 0, 1)                       # the ring and everything in it
 spikes = bright * (np.abs(xx) < 8) * np.clip(R - dist, 0, 1)  # top and bottom points only
 alpha = np.maximum(inside, spikes)[..., None]
-disc = np.maximum(part, np.array([6, 9, 14], np.float32))  # near-black brown behind the gold
+lit = np.clip((part.max(2) - 35) / 70, 0, 1)[..., None]      # where the gold is
+gold = 255 * (np.clip(part / 255, 0, 1) ** 0.62) * 1.15       # lifted to the level of the title letters
+glow = cv2.GaussianBlur(gold * lit, (0, 0), 2.5) * 0.35
+disc = np.maximum(part * (1 - lit) + gold * lit + glow, np.array([6, 9, 14], np.float32)).clip(0, 255)
 size = 70
 small = cv2.resize(disc, (size, size), interpolation=cv2.INTER_AREA)
 mask = cv2.resize(alpha, (size, size), interpolation=cv2.INTER_AREA)[..., None]

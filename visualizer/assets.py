@@ -240,9 +240,11 @@ def extract_titles(cover: np.ndarray, boxes: list) -> np.ndarray:
     A region is a box [x0, y0, x1, y1], a disc {"circle": [x, y, radius]} or
     {"box": [...], "halo": pixels}: a box that also keeps, exactly as painted, everything
     within `halo` pixels of the lettering, so its dark bevelled edges stay whole.
+    A disc may carry "gain" to brighten what it keeps.
     """
     luminance = cover.astype(np.float32) @ _LUMA / 255.0
     alpha = np.zeros(luminance.shape, np.float32)
+    lift = np.ones(luminance.shape, np.float32)
     for region in boxes:
         disc, halo = None, 0
         if isinstance(region, dict) and "box" in region:
@@ -253,6 +255,7 @@ def extract_titles(cover: np.ndarray, boxes: list) -> np.ndarray:
             x0, y0, x1, y1 = x - radius, y - radius, x + radius + 1, y + radius + 1
             rows, columns = np.mgrid[y0:y1, x0:x1]
             disc = np.hypot(columns - x, rows - y) <= radius
+            lift[y0:y1, x0:x1][disc] = float(region.get("gain", 1.0))
         else:
             x0, y0, x1, y1 = region
         part = np.clip((luminance[y0:y1, x0:x1] - 0.18) / 0.30, 0, 1)
@@ -270,4 +273,5 @@ def extract_titles(cover: np.ndarray, boxes: list) -> np.ndarray:
             core = np.maximum(core, np.clip(2 * fade, 0, 1))  # solid inside, fading just outside
         alpha[y0:y1, x0:x1] = np.maximum(alpha[y0:y1, x0:x1],
                                          np.maximum(core, part * grown))
-    return _pack(cover.astype(np.float32) * alpha[..., None], alpha * 255.0)
+    painted = np.minimum(cover.astype(np.float32) * lift[..., None], 255.0)
+    return _pack(painted * alpha[..., None], alpha * 255.0)
