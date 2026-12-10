@@ -35,6 +35,7 @@ uniform bool u_shimmer_pale; // the water is white, not cyan
 uniform float u_windows;     // how much the warm lit windows flicker
 uniform vec3 u_wave;         // tip x, y, amount
 uniform float u_ripple;
+uniform float u_scroll;  // layer pixels slid sideways
 uniform float u_gain;        // dims or lifts what the layer ends up showing
 uniform float u_water;       // gain of the bright water while it takes its turn
 uniform sampler2D u_order;   // r when a pixel is drawn, g vein, b halo
@@ -194,6 +195,7 @@ void main() {
         return;
     }
     vec2 at = v_pixel;
+    at.x += u_scroll;
 
     if (u_ripple > 0.0) {
         vec2 drift = vec2(noise(vec3(v_pixel / 90.0, u_time * 0.18)),

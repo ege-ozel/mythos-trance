@@ -110,6 +110,10 @@
           "kind": "spin",
           "turn": 48,
           "boost": 0.6
+        },
+        {
+          "kind": "rush",
+          "degrees": 22
         }
       ],
       "effects": {
@@ -148,6 +152,10 @@
           "kind": "spin",
           "turn": -38,
           "boost": 0.6
+        },
+        {
+          "kind": "rush",
+          "degrees": -22
         }
       ],
       "effects": {
@@ -186,6 +194,10 @@
           "kind": "spin",
           "turn": -44,
           "boost": 0.6
+        },
+        {
+          "kind": "rush",
+          "degrees": -22
         }
       ],
       "effects": {
@@ -224,6 +236,10 @@
           "kind": "spin",
           "turn": 55,
           "boost": 0.6
+        },
+        {
+          "kind": "rush",
+          "degrees": 22
         }
       ],
       "effects": {
@@ -234,6 +250,56 @@
             0.95
           ],
           "glow": 0.2
+        }
+      }
+    },
+    {
+      "name": "esinti-arka",
+      "file": "10-esinti-arka.png",
+      "key": "black",
+      "tint": 0.7,
+      "blend": "screen",
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [
+        {
+          "kind": "drift",
+          "y": 9,
+          "period": 11
+        }
+      ],
+      "effects": {
+        "scroll": {
+          "calm": 45,
+          "rush": 190
+        },
+        "loudness": {
+          "slow": true,
+          "gain": [
+            [
+              0.0,
+              0.1
+            ],
+            [
+              0.5,
+              0.2
+            ],
+            [
+              0.8,
+              0.8
+            ],
+            [
+              1.0,
+              0.95
+            ]
+          ]
         }
       }
     },
@@ -563,6 +629,56 @@
             0.95
           ],
           "glow": 0.25
+        }
+      }
+    },
+    {
+      "name": "esinti-on",
+      "file": "10-esinti-on.png",
+      "key": "black",
+      "tint": 0.7,
+      "blend": "screen",
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [
+        {
+          "kind": "drift",
+          "y": 9,
+          "period": 11
+        }
+      ],
+      "effects": {
+        "scroll": {
+          "calm": 80,
+          "rush": 360
+        },
+        "loudness": {
+          "slow": true,
+          "gain": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.5,
+              0.1
+            ],
+            [
+              0.8,
+              0.7
+            ],
+            [
+              1.0,
+              0.85
+            ]
+          ]
         }
       }
     },

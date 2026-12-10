@@ -138,3 +138,4 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 - Gri lekeler: şimşek katmanındaki `draw` süpürmesinin ucuydu; kaldırıldı.
 - Yüksek seste beyaza patlama: power kazanç/parıltı değerleri kısıldı.
 - Rüzgâr sarmalları (4 disk) kendi merkezlerinde yavaşça döner (notlar/yel_ana_ruzgar.py); rüzgâr katmanından `ripple` kaldırıldı.
+- Hızlı rüzgâr: iki dikişsiz katman (10-esinti-arka/on, notlar/yel_ana_esinti.py) yeni `scroll` efektiyle sağdan sola akar; kick düzenli bölümlerde yumuşakça hızlanır ve parlar. Sarmallar da `rush` ile hızlanır.

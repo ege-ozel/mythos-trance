@@ -22,7 +22,7 @@ _PLAIN = dict(u_mist=False, u_light=False, u_twinkle=0.0, u_iris=(0, 0, 0, 1), u
               u_shimmer=(0, 0), u_shimmer_pale=False, u_hollow=False, u_twist_a=(0, 0, 0, 0), u_twist_b=(0, 0, 0, 0), u_twist_c=0.0, u_windows=0.0, u_wave=(0, 0, 0), u_ripple=0.0, u_hue=0.0, u_halo=False,
               u_mix=0.0, u_flow=(0, 0, 0), u_planet_count=0,
               u_water=1.0, u_gain=1.0, u_glow=0.0, u_flow_colour=(0.5, 0.75, 1.0),
-              u_draw=(2.0, 1.0), u_tip_colour=(0.75, 0.94, 1.0), u_tip=1.0,
+              u_scroll=0.0, u_draw=(2.0, 1.0), u_tip_colour=(0.75, 0.94, 1.0), u_tip=1.0,
               u_eyes=(0, 0, 0, 0), u_eye_size=(0, 0), u_eye_level=1.0, u_eye_tone=(1.0, 1.0, 1.0))
 _HALO = (150, 175, 255)  # when the scene has no colours of its own
 _BLEND = {
@@ -78,6 +78,10 @@ class Engine:
                                          [-1, -1, 1, -1, -1, 1, 1, 1])
             self._textures = {layer.name: [self._texture(image) for image in layer.images]
                               for layer in scene.layers}
+            for layer in scene.layers:
+                if "scroll" in layer.effects:  # slides sideways for ever, wrapping round
+                    for texture in self._textures[layer.name]:
+                        texture.repeat_x = True
             self._stars = {}
             for layer in scene.layers:
                 if "twinkle" in layer.effects:
@@ -262,6 +266,10 @@ class Engine:
             uniforms.update(u_eyes=(*first, *second), u_eye_size=tuple(effects["eyes"]["radius"]),
                             u_eye_level=shine,
                             u_eye_tone=tuple(c / g for c, g in zip(effects["eyes"].get("colour", (1.0, 0.75, 0.31)), (1.0, 0.75, 0.31))))
+        if "scroll" in effects:  # px a second, plus px a beat while the kick runs steadily
+            scroll = effects["scroll"]
+            uniforms["u_scroll"] = float((scroll["calm"] * self._clock + scroll["rush"] * self._rush)
+                                         % layer.images[0].shape[1])
         if "twinkle" in effects:
             uniforms["u_twinkle"] = effects["twinkle"]
             self._stars[layer.name].use(location=2)
@@ -450,6 +458,7 @@ class Engine:
             self._slow = features.slow
             self._burst = features.burst
             self._heat = features.heat
+            self._rush = features.rush
             self._clock = time
             self._set(self._layer_program, u_time=time, u_gate=loud)
             ages = np.full(PULSES, 1000.0, "f4")
