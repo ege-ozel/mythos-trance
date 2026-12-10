@@ -240,16 +240,21 @@ def extract_titles(cover: np.ndarray, boxes: list) -> np.ndarray:
     A region is a box [x0, y0, x1, y1], a disc {"circle": [x, y, radius]} or
     {"box": [...], "halo": pixels}: a box that also keeps, exactly as painted, everything
     within `halo` pixels of the lettering, so its dark bevelled edges stay whole.
-    A disc may carry "gain" to brighten what it keeps.
+    A disc or a halo box may carry "gain" to brighten what it keeps; a halo box may also
+    carry "glow", a soft light of its own colour around the lettering.
     """
     luminance = cover.astype(np.float32) @ _LUMA / 255.0
     alpha = np.zeros(luminance.shape, np.float32)
     lift = np.ones(luminance.shape, np.float32)
+    glows = []
     for region in boxes:
         disc, halo = None, 0
         if isinstance(region, dict) and "box" in region:
             x0, y0, x1, y1 = region["box"]
             halo = int(region.get("halo", 0))
+            if region.get("glow"):
+                glows.append((x0, y0, x1, y1, float(region["glow"])))
+            lift[y0:y1, x0:x1] = float(region.get("gain", 1.0))
         elif isinstance(region, dict):
             x, y, radius = region["circle"]
             x0, y0, x1, y1 = x - radius, y - radius, x + radius + 1, y + radius + 1
@@ -274,4 +279,11 @@ def extract_titles(cover: np.ndarray, boxes: list) -> np.ndarray:
         alpha[y0:y1, x0:x1] = np.maximum(alpha[y0:y1, x0:x1],
                                          np.maximum(core, part * grown))
     painted = np.minimum(cover.astype(np.float32) * lift[..., None], 255.0)
-    return _pack(painted * alpha[..., None], alpha * 255.0)
+    shown = painted * alpha[..., None]
+    for x0, y0, x1, y1, strength in glows:
+        letters = np.zeros_like(shown)  # only the bright strokes give light
+        bright = np.clip((luminance[y0:y1, x0:x1] - 0.35) / 0.35, 0, 1)
+        letters[y0:y1, x0:x1] = shown[y0:y1, x0:x1] * bright[..., None]
+        light = cv2.GaussianBlur(letters, (0, 0), 5) + cv2.GaussianBlur(letters, (0, 0), 14)
+        shown = np.minimum(shown + strength * light * (1 - alpha[..., None]), 255.0)
+    return _pack(shown, alpha * 255.0)

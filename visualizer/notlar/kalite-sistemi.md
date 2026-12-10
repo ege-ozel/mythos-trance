@@ -127,3 +127,5 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 
 - Kullanıcı kararı: bu ay uzak bir gezegen değil, resmin parçası; boyalı deseni durur, dönmez. Yalnız yavaş ses şiddetiyle parlar (`08-hilal.png`).
 - Gökyüzü resmindeki ikinci sabit ay silindi (`01-gok-aysiz.png`, notlar/ay_ata_gok.py).
+
+- 2026-12-11: MYTHOS TRANCE yazısı Kayra Han, Umay, Ay Ata, Yel Ana, Mergen, Erlik (titles.boxes `gain` + `glow`, kendi renginde ışık) ve Tulpar (baslik-ust gain/glow) sahnelerinde parlatıldı. Yunan cildi, Kuyas, Kizagan, Albasti, Asena, Tengri, Ulgen iyiydi.
