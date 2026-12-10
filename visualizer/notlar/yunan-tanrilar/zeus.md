@@ -15,3 +15,5 @@
 - Zeus living bolts v2 (2026-12-10): stronger body variation (sheets `05c`/`07c`), old steady bolts (`simsek-faz3`, `simsek-on-faz3`) and old flash layers (`faz4`, `cakma`) removed, hand junction anchored with ~90 px of the original kept fixed (`visualizer/notlar/zeus/simsek_kare.py`). Gray haze came from the removed flash layers.
 
 - Look clock options (opt-in, `looks`): `ease_out_bars` (last N bars of a section the change rate falls up to 6x) and `still_in_breaks` (no change in breaks). Zeus bolts: `every_bars` 0.0625, `glide_bars` 0.0625, `ease_out_bars` 4, `still_in_breaks` true (2026-12-10).
+
+- 2026-12-10 (kullanıcı): tepe anlarda şimşek patlıyordu, kısıldı. `simsek-canli` / `simsek-on-canli` gain [0.55, 0.88] glow 0.15; `simsek-kollar` [0.75, 0.92] / 0.22; `simsek-kollar-cakma` [0.25, 0.65] / 0.26. 196. sn beyaz alan %3.26 -> %2.6.
