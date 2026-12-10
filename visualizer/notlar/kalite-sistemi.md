@@ -80,3 +80,5 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 - Albasti candles (2026-12-10): left `ates` cycles 6 versions on the beat (`05e-f2..f6`, sheet `05e-mum-sheet.png`). The fire layers now hold only the candle flames, seated on the wicks painted in `04-tapinak.png`; their dim red candle bodies were removed (`albasti_mum_fitil.py`, sources in `art/kaynak/albasti/mum-govdeli/`; `albasti_mum_hizala.py` was the earlier step).
 
 - Kizagan axe glow (2026-12-10): `parlama-balta` cycles 6 versions on the beat (`08b-f2..f6`, sheet `08b-balta-sheet.png`, registered on the painted blade by `kizagan_balta_kare.py`).
+
+- Kayra Han tree (2026-12-10): new layer `agac-enerji` (travelling light only, `02b-f1..f6`, cut from `02b-agac-sheet.png` by `kayra_agac_enerji.py`), cycles every beat, draws with the tree. The older 0.82 / 0.85 opacities (agac, bulutlar) are still open.
