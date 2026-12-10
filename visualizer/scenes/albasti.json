@@ -224,7 +224,20 @@
           ]
         }
       },
-      "blend": "screen"
+      "blend": "screen",
+      "looks": {
+        "files": [
+          "05e-f2.png",
+          "05e-f3.png",
+          "05e-f4.png",
+          "05e-f5.png",
+          "05e-f6.png"
+        ],
+        "every_bars": 0.25,
+        "glide_bars": 0.2,
+        "dip": 1.0,
+        "rest": 1.0
+      }
     },
     {
       "name": "ates-sag",
