@@ -202,7 +202,20 @@
       "target": [
         836,
         470
-      ]
+      ],
+      "looks": {
+        "files": [
+          "04b-f2.png",
+          "04b-f4.png",
+          "04b-f5.png"
+        ],
+        "every_bars": 0.125,
+        "glide_bars": 0.125,
+        "ease_out_bars": 4,
+        "still_in_breaks": true,
+        "dip": 1.0,
+        "rest": 1.0
+      }
     },
     {
       "name": "simsek-sag",
@@ -287,7 +300,21 @@
       "target": [
         1412,
         322
-      ]
+      ],
+      "looks": {
+        "files": [
+          "05b-f2.png",
+          "05b-f3.png",
+          "05b-f4.png",
+          "05b-f5.png"
+        ],
+        "every_bars": 0.125,
+        "glide_bars": 0.125,
+        "ease_out_bars": 4,
+        "still_in_breaks": true,
+        "dip": 1.0,
+        "rest": 1.0
+      }
     },
     {
       "name": "bulutlar",
