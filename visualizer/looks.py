@@ -79,12 +79,12 @@ class LookClock:
                 step = config["every_bars"] * section.bar
                 mark = section.start - config.get("build_bars", 0) * section.bar
                 mark = max(mark, previous.end + step if previous else 0.0)
-                drop = _drop(section, kicks)
+                drop = steady_from(section, kicks)
                 while mark + half < drop - _HIT_HALF:
                     self._changes.append((mark, half))
                     mark += step
                 self._changes += [(beat + _HIT_LAG, _HIT_HALF)
-                                  for beat in _beats(section, kicks) if beat >= drop]
+                                  for beat in steady_beats(section, kicks)]
                 previous = section
                 continue
             if previous and not config.get("still_in_breaks"):  # the break brings the next colour
@@ -114,7 +114,7 @@ class LookClock:
         return done % self._count, done % self._count, 0.0, opacity
 
 
-def _drop(section: Section, kicks) -> float:
+def steady_from(section: Section, kicks) -> float:
     """Where the section's kick turns steady: the first of a run a beat apart."""
     heard = [float(k) for k in kicks if section.start - 0.01 <= k <= section.end + 0.01]
     regular = [abs(b - a - section.beat) < 0.15 * section.beat for a, b in zip(heard, heard[1:])]
@@ -122,6 +122,12 @@ def _drop(section: Section, kicks) -> float:
         if all(regular[number:number + _STEADY]):
             return heard[number]
     return section.start
+
+
+def steady_beats(section: Section, kicks) -> list[float]:
+    """The section's beats from where its kick turns steady."""
+    drop = steady_from(section, kicks)
+    return [beat for beat in _beats(section, kicks) if beat >= drop]
 
 
 def _beats(section: Section, kicks) -> list[float]:

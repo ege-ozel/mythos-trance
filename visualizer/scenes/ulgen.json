@@ -37,7 +37,7 @@
     },
     {
       "name": "girdap-sol",
-      "file": "02-girdap-sol.png",
+      "file": "02-girdap-sol-ic.png",
       "key": "black",
       "tint": 1.0,
       "blend": "screen",
@@ -46,6 +46,15 @@
         {
           "kind": "spin",
           "turn": 220
+        },
+        {
+          "kind": "kick_step",
+          "degrees": 7,
+          "ring": 0
+        },
+        {
+          "kind": "wind",
+          "degrees": 90
         }
       ],
       "effects": {
@@ -78,8 +87,90 @@
       ]
     },
     {
+      "name": "girdap-sol-orta",
+      "file": "02-girdap-sol-orta.png",
+      "key": "black",
+      "tint": 1.0,
+      "blend": "add",
+      "scale": 0.76,
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": -308
+        },
+        {
+          "kind": "kick_step",
+          "degrees": -5,
+          "ring": 1
+        },
+        {
+          "kind": "wind",
+          "degrees": -70
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.25,
+        "power": {
+          "gain": [
+            0.65,
+            1.4
+          ],
+          "glow": 0.45
+        }
+      },
+      "origin": [
+        274,
+        321
+      ],
+      "target": [
+        244,
+        281
+      ]
+    },
+    {
+      "name": "girdap-sol-dis",
+      "file": "02-girdap-sol-dis.png",
+      "key": "black",
+      "tint": 1.0,
+      "blend": "add",
+      "scale": 0.76,
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": 253
+        },
+        {
+          "kind": "kick_step",
+          "degrees": 3,
+          "ring": 2
+        },
+        {
+          "kind": "wind",
+          "degrees": 45
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.25,
+        "power": {
+          "gain": [
+            0.65,
+            1.4
+          ],
+          "glow": 0.45
+        }
+      },
+      "origin": [
+        274,
+        321
+      ],
+      "target": [
+        244,
+        281
+      ]
+    },
+    {
       "name": "girdap-sag",
-      "file": "03-girdap-sag.png",
+      "file": "03-girdap-sag-ic.png",
       "key": "black",
       "tint": 1.0,
       "blend": "screen",
@@ -88,6 +179,15 @@
         {
           "kind": "spin",
           "turn": -260
+        },
+        {
+          "kind": "kick_step",
+          "degrees": -7,
+          "ring": 0
+        },
+        {
+          "kind": "wind",
+          "degrees": -90
         }
       ],
       "effects": {
@@ -109,6 +209,88 @@
             "period": 36
           }
         ]
+      },
+      "origin": [
+        1384,
+        306
+      ],
+      "target": [
+        1385,
+        288
+      ]
+    },
+    {
+      "name": "girdap-sag-orta",
+      "file": "03-girdap-sag-orta.png",
+      "key": "black",
+      "tint": 1.0,
+      "blend": "add",
+      "scale": 0.84,
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": 364
+        },
+        {
+          "kind": "kick_step",
+          "degrees": 5,
+          "ring": 1
+        },
+        {
+          "kind": "wind",
+          "degrees": 70
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.25,
+        "power": {
+          "gain": [
+            0.65,
+            1.4
+          ],
+          "glow": 0.45
+        }
+      },
+      "origin": [
+        1384,
+        306
+      ],
+      "target": [
+        1385,
+        288
+      ]
+    },
+    {
+      "name": "girdap-sag-dis",
+      "file": "03-girdap-sag-dis.png",
+      "key": "black",
+      "tint": 1.0,
+      "blend": "add",
+      "scale": 0.84,
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": -299
+        },
+        {
+          "kind": "kick_step",
+          "degrees": -3,
+          "ring": 2
+        },
+        {
+          "kind": "wind",
+          "degrees": -45
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.25,
+        "power": {
+          "gain": [
+            0.65,
+            1.4
+          ],
+          "glow": 0.45
+        }
       },
       "origin": [
         1384,
