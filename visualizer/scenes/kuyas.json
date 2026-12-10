@@ -210,8 +210,53 @@
               1.0
             ],
             [
-              0.95,
-              0.75
+              0.92,
+              0.0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "korona-kizil",
+      "file": "11-korona-kizil.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 0.418,
+      "origin": [
+        616,
+        602
+      ],
+      "target": [
+        830,
+        338
+      ],
+      "motions": [],
+      "effects": {
+        "loudness": {
+          "opacity": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.6,
+              0.0
+            ],
+            [
+              0.9,
+              1.0
+            ]
+          ],
+          "gain": [
+            [
+              0.0,
+              1.2
+            ],
+            [
+              1.0,
+              1.2
             ]
           ]
         }

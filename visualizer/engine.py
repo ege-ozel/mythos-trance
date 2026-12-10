@@ -349,6 +349,9 @@ class Engine:
             if "glow" in config:
                 stops = np.array(config["glow"], float)
                 uniforms["u_glow"] = float(np.interp(self._intensity, stops[:, 0], stops[:, 1]))
+            if "opacity" in config:  # a solid painting that takes over: 0 away, 1 arrived
+                stops = np.array(config["opacity"], float)
+                uniforms["u_opacity"] *= float(np.interp(self._intensity, stops[:, 0], stops[:, 1]))
         if "warm" in effects:
             # Its light opens slowly from the start of the video: {"seconds": 30, "from": 0.0}; "after": seconds to wait first.
             warm = effects["warm"]

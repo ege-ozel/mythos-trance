@@ -111,3 +111,4 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 - Karar (kullanıcı): arkada yalnız hale ve gök damarları. `isima-damar`, `huzme`, `huzme-parlak` çıkarıldı; ışımanın güneş göbeği söndürüldü (`kuyas_gobek_sondur.py`).
 - Yeni GPT katmanı `11-korona.png` (eşit boylu ışınlı, düzgün güneş dairesi; dönmez; ham: art/kaynak/kuyas/korona-gpt.png). Hale parlatıldı, dış damarlar sürekli güçlü (`isima` gain 0.3–0.62), göbek 0.26.
 - Gür yerlerde hale parlar (`hale-ic`/`hale-dis` loudness gain 1→1.8, glow), korona biraz kısılır (1→0.75).
+- Gür yerlerde altın korona yerini kırmızı cüceye bırakır (`korona-kizil`, GPT; ham: art/kaynak/kuyas/korona-kizil-gpt.png; dolu disk). Motora `loudness.opacity` eklendi (yalnız geçiş için).
