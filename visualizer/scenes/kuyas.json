@@ -214,7 +214,19 @@
               0.0
             ]
           ]
-        }
+        },
+        "planets": [
+          {
+            "at": [
+              620,
+              614
+            ],
+            "radius": 450,
+            "period": 40,
+            "surface": "11-altin-harita.png"
+          }
+        ],
+        "summit": "hide"
       }
     },
     {
@@ -269,6 +281,39 @@
             "radius": 452,
             "period": 26,
             "surface": "11-kizil-harita.png"
+          }
+        ],
+        "summit": "hide"
+      }
+    },
+    {
+      "name": "notron",
+      "file": "11-notron.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 0.8,
+      "origin": [
+        621,
+        603
+      ],
+      "target": [
+        830,
+        300
+      ],
+      "motions": [],
+      "effects": {
+        "summit": "show",
+        "bass_glow": 0.2,
+        "planets": [
+          {
+            "at": [
+              621,
+              603
+            ],
+            "radius": 184,
+            "period": 5,
+            "surface": "11-notron-harita.png"
           }
         ]
       }

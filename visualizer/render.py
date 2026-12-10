@@ -22,7 +22,7 @@ from visualizer.engine import Engine
 from visualizer.looks import EyeClock, LookClock, MorphClock, TurnClock
 from visualizer.motif import Motif
 from visualizer.motion import (blink_closure, bursts, flight_at, flights, frenzies, loudest, passages,
-                               rushes, surges)
+                               rushes, summits, surges)
 from visualizer.power import PowerClock, peak
 from visualizer.veins import _SPAN
 
@@ -202,7 +202,7 @@ def iter_frames(engine, features: AudioFeatures, start: int, count: int) -> Iter
     passage = passages(sections, features.frames, features.fps)
     burst = bursts(sections, features.frames, features.fps)
     swing = passages(sections, features.frames, features.fps, ease_bars=(2, 6))
-    rush = rushes(sections, features)
+    rush, summit = rushes(sections, features), summits(features)
     top = loudest(sections, features)
     layers = scene.layers if scene else ()
     looks = {layer.name: LookClock(sections, layer.looks, features.kick_times)
@@ -235,7 +235,7 @@ def iter_frames(engine, features: AudioFeatures, start: int, count: int) -> Iter
         outro = min(max((at - (duration - _OUTRO_SECONDS)) / _OUTRO_SECONDS, 0.0), 1.0)
         heard = replace(features.at(index), surge=float(surge[index]), frenzy=float(frenzy[index]),
                         passages=float(passage[index]), swing=float(swing[index]), burst=float(burst[index]),
-                        rush=float(rush[index]))
+                        rush=float(rush[index]), summit=float(summit[index]))
         shown = dict(looks={name: look.at(at) for name, look in looks.items()},
                      eyes={name: shine.at(at) for name, shine in eyes.items()},
                      draws={name: draw.at(at) for name, draw in draws.items()},

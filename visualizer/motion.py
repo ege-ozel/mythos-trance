@@ -4,7 +4,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from visualizer.audio import AudioFeatures, FrameFeatures, gate
-from visualizer.colours import Section, smooth
+from visualizer.colours import Section, find_sections, smooth
 from visualizer.looks import steady_from
 
 _TAU = 2.0 * np.pi
@@ -104,6 +104,20 @@ def rushes(sections: list[Section], features: AudioFeatures) -> np.ndarray:
         speed = np.maximum(speed, rising * falling / section.beat)
         previous = section.end
     return np.cumsum(speed) / features.fps
+
+
+def summits(features: AudioFeatures) -> np.ndarray:
+    """Per frame, 0..1: the run of kicks with the loudest music, in and out over two bars.
+
+    The runs are the unbroken ones, however long a gap the scene's own sections allow.
+    """
+    sections = find_sections(features) if features.intensity is not None else []
+    if not sections:
+        return np.zeros(features.frames)
+    fps = features.fps
+    top = max(sections, key=lambda s: float(features.intensity[int(s.start * fps):int(s.end * fps) + 1].mean()))
+    times = np.arange(features.frames) / fps
+    return smooth((times - top.start) / (2 * top.bar) + 0.5) * (1 - smooth((times - top.end) / (2 * top.bar) + 0.5))
 
 
 def surges(sections: list[Section], frames: int, fps: int) -> np.ndarray:

@@ -352,6 +352,10 @@ class Engine:
             if "opacity" in config:  # a solid painting that takes over: 0 away, 1 arrived
                 stops = np.array(config["opacity"], float)
                 uniforms["u_opacity"] *= float(np.interp(self._intensity, stops[:, 0], stops[:, 1]))
+        if "summit" in effects:
+            # "show": only at the song's biggest peak; "hide": gives way to what is shown then.
+            share = self._summit if effects["summit"] == "show" else 1.0 - self._summit
+            uniforms["u_opacity" if layer.blend == "normal" else "u_gain"] *= share
         if "warm" in effects:
             # Its light opens slowly from the start of the video: {"seconds": 30, "from": 0.0}; "after": seconds to wait first.
             warm = effects["warm"]
@@ -440,6 +444,7 @@ class Engine:
             self._ctx.enable(moderngl.BLEND)
             self._loud = loud = float(gate(features.energy))
             self._intensity = features.intensity
+            self._summit = features.summit
             self._burst = features.burst
             self._heat = features.heat
             self._clock = time
