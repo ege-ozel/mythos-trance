@@ -129,3 +129,5 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 - Gökyüzü resmindeki ikinci sabit ay silindi (`01-gok-aysiz.png`, notlar/ay_ata_gok.py).
 
 - 2026-12-11: MYTHOS TRANCE yazısı Kayra Han, Umay, Ay Ata, Yel Ana, Mergen, Erlik (titles.boxes `gain` + `glow`, kendi renginde ışık) ve Tulpar (baslik-ust gain/glow) sahnelerinde parlatıldı. Yunan cildi, Kuyas, Kizagan, Albasti, Asena, Tengri, Ulgen iyiydi.
+
+- 2026-12-11: Kayra Han üst yazıdaki orta amblem için kullanıcı eskisini tercih etti: kapaktaki küre amblem geri geldi (titles.boxes circle), `amblem` katmanı kaldırıldı.
