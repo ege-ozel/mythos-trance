@@ -139,3 +139,4 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 - Yüksek seste beyaza patlama: power kazanç/parıltı değerleri kısıldı.
 - Rüzgâr sarmalları (4 disk) kendi merkezlerinde yavaşça döner (notlar/yel_ana_ruzgar.py); rüzgâr katmanından `ripple` kaldırıldı.
 - Hızlı rüzgâr: iki dikişsiz katman (10-esinti-arka/on, notlar/yel_ana_esinti.py) yeni `scroll` efektiyle sağdan sola akar; kick düzenli bölümlerde yumuşakça hızlanır ve parlar. Sarmallar da `rush` ile hızlanır.
+- Akan gök (2026-12-11): GPT'nin dört katmanı (11-akis-uzak/bulut/tel/sis, notlar/yel_ana_gok_akisi.py, kaynaklar katmanlar/yel-ana/kaynak/) sağdan sola farklı hızlarda akar. Durağan fırtına resmi sahneden çıktı; sarmallar yerinde döner. Yel Ana, şimşek ve toprak sabit.

@@ -43,54 +43,88 @@
       ]
     },
     {
-      "name": "firtina",
-      "file": "02-firtina-taban.png",
-      "key": "black",
+      "name": "akis-uzak",
+      "file": "11-akis-uzak.png",
+      "key": "opaque",
       "tint": 0.7,
-      "blend": "screen",
-      "scale": 1.08,
-      "motions": [
-        {
-          "kind": "drift",
-          "x": 60,
-          "period": 41
-        },
-        {
-          "kind": "drift",
-          "y": 12,
-          "period": 23
-        },
-        {
-          "kind": "breathe",
-          "amount": 0.02,
-          "period": 17
-        }
-      ],
-      "effects": {
-        "bass_glow": 0.12,
-        "power": {
-          "gain": [
-            0.476,
-            0.95
-          ],
-          "glow": 0.2
-        }
-      },
+      "scale": 1.0,
       "origin": [
         836,
-        941
+        470
       ],
       "target": [
         836,
-        941
-      ]
+        470
+      ],
+      "motions": [],
+      "effects": {
+        "scroll": {
+          "calm": 14,
+          "rush": 45
+        },
+        "loudness": {
+          "slow": true,
+          "gain": [
+            [
+              0,
+              0.75
+            ],
+            [
+              1,
+              1.0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "akis-bulut",
+      "file": "11-akis-bulut.png",
+      "key": "black",
+      "tint": 0.7,
+      "blend": "screen",
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [
+        {
+          "kind": "drift",
+          "y": 8,
+          "period": 23
+        }
+      ],
+      "effects": {
+        "scroll": {
+          "calm": 34,
+          "rush": 115
+        },
+        "loudness": {
+          "slow": true,
+          "gain": [
+            [
+              0,
+              0.65
+            ],
+            [
+              1,
+              0.95
+            ]
+          ]
+        }
+      }
     },
     {
       "name": "sarmal-1",
       "file": "02-sarmal-1.png",
       "key": "black",
       "tint": 0.7,
-      "blend": "add",
+      "blend": "screen",
       "scale": 1.08,
       "origin": [
         836,
@@ -104,7 +138,6 @@
         915,
         168
       ],
-      "follow": "firtina",
       "motions": [
         {
           "kind": "spin",
@@ -114,6 +147,16 @@
         {
           "kind": "rush",
           "degrees": 22
+        },
+        {
+          "kind": "drift",
+          "x": 60,
+          "period": 41
+        },
+        {
+          "kind": "drift",
+          "y": 12,
+          "period": 23
         }
       ],
       "effects": {
@@ -132,7 +175,7 @@
       "file": "02-sarmal-2.png",
       "key": "black",
       "tint": 0.7,
-      "blend": "add",
+      "blend": "screen",
       "scale": 1.08,
       "origin": [
         836,
@@ -146,7 +189,6 @@
         1098,
         189
       ],
-      "follow": "firtina",
       "motions": [
         {
           "kind": "spin",
@@ -156,6 +198,16 @@
         {
           "kind": "rush",
           "degrees": -22
+        },
+        {
+          "kind": "drift",
+          "x": 60,
+          "period": 41
+        },
+        {
+          "kind": "drift",
+          "y": 12,
+          "period": 23
         }
       ],
       "effects": {
@@ -174,7 +226,7 @@
       "file": "02-sarmal-3.png",
       "key": "black",
       "tint": 0.7,
-      "blend": "add",
+      "blend": "screen",
       "scale": 1.08,
       "origin": [
         836,
@@ -188,7 +240,6 @@
         1046,
         338
       ],
-      "follow": "firtina",
       "motions": [
         {
           "kind": "spin",
@@ -198,6 +249,16 @@
         {
           "kind": "rush",
           "degrees": -22
+        },
+        {
+          "kind": "drift",
+          "x": 60,
+          "period": 41
+        },
+        {
+          "kind": "drift",
+          "y": 12,
+          "period": 23
         }
       ],
       "effects": {
@@ -216,7 +277,7 @@
       "file": "02-sarmal-4.png",
       "key": "black",
       "tint": 0.7,
-      "blend": "add",
+      "blend": "screen",
       "scale": 1.08,
       "origin": [
         836,
@@ -230,7 +291,6 @@
         546,
         525
       ],
-      "follow": "firtina",
       "motions": [
         {
           "kind": "spin",
@@ -240,6 +300,16 @@
         {
           "kind": "rush",
           "degrees": 22
+        },
+        {
+          "kind": "drift",
+          "x": 60,
+          "period": 41
+        },
+        {
+          "kind": "drift",
+          "y": 12,
+          "period": 23
         }
       ],
       "effects": {
@@ -254,8 +324,8 @@
       }
     },
     {
-      "name": "esinti-arka",
-      "file": "10-esinti-arka.png",
+      "name": "akis-tel",
+      "file": "11-akis-tel.png",
       "key": "black",
       "tint": 0.7,
       "blend": "screen",
@@ -277,26 +347,26 @@
       ],
       "effects": {
         "scroll": {
-          "calm": 45,
-          "rush": 190
+          "calm": 62,
+          "rush": 215
         },
         "loudness": {
           "slow": true,
           "gain": [
             [
-              0.0,
-              0.1
+              0,
+              0.45
             ],
             [
               0.5,
-              0.2
+              0.55
             ],
             [
               0.8,
-              0.8
+              0.85
             ],
             [
-              1.0,
+              1,
               0.95
             ]
           ]
@@ -489,6 +559,42 @@
           "shimmer": [
             0.6,
             2.6
+          ]
+        }
+      }
+    },
+    {
+      "name": "akis-sis",
+      "file": "11-akis-sis.png",
+      "key": "black",
+      "tint": 0.7,
+      "blend": "screen",
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [],
+      "effects": {
+        "scroll": {
+          "calm": 80,
+          "rush": 240
+        },
+        "loudness": {
+          "slow": true,
+          "gain": [
+            [
+              0,
+              0.5
+            ],
+            [
+              1,
+              0.85
+            ]
           ]
         }
       }
