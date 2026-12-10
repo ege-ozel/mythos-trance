@@ -55,7 +55,7 @@
     },
     {
       "name": "isima",
-      "file": "08-isima.png",
+      "file": "08-isima-damarlar.png",
       "key": "black",
       "tint": 0.0,
       "blend": "screen",
@@ -116,7 +116,7 @@
     },
     {
       "name": "isima-ara",
-      "file": "08-isima.png",
+      "file": "08-isima-damarlar.png",
       "key": "black",
       "tint": 0.0,
       "blend": "screen",
@@ -172,43 +172,6 @@
           ]
         },
         "bass_glow": 0.3
-      }
-    },
-    {
-      "name": "isima-damar",
-      "file": "08-isima-damar.png",
-      "key": "black",
-      "tint": 0.0,
-      "blend": "screen",
-      "scale": 1.0,
-      "origin": [
-        836,
-        470
-      ],
-      "target": [
-        836,
-        470
-      ],
-      "follow": "isima",
-      "motions": [],
-      "effects": {
-        "bass_glow": 0.2,
-        "loudness": {
-          "gain": [
-            [
-              0.0,
-              0.0
-            ],
-            [
-              0.6,
-              0.0
-            ],
-            [
-              0.95,
-              0.6
-            ]
-          ]
-        }
       }
     },
     {
@@ -365,150 +328,6 @@
               90
             ]
           ]
-        }
-      }
-    },
-    {
-      "name": "huzme",
-      "file": "10-huzme.png",
-      "key": "black",
-      "tint": 0.0,
-      "blend": "screen",
-      "opacity": 1.0,
-      "scale": 0.66,
-      "origin": [
-        836,
-        344
-      ],
-      "target": [
-        854,
-        330
-      ],
-      "motions": [
-        {
-          "kind": "spin",
-          "turn": 300
-        },
-        {
-          "kind": "rush",
-          "degrees": 2.5
-        }
-      ],
-      "effects": {
-        "draw": {
-          "tip": [
-            836,
-            344
-          ],
-          "every_bars": 8,
-          "draw_bars": 2,
-          "faint": 0.25,
-          "faint_repeat": 0.25,
-          "tip_colours": [
-            [
-              255,
-              170,
-              60
-            ],
-            [
-              255,
-              135,
-              35
-            ],
-            [
-              255,
-              195,
-              90
-            ]
-          ]
-        },
-        "bass_glow": 0.4,
-        "power": {
-          "gain": [
-            0.6,
-            1.4
-          ],
-          "glow": 0.4
-        }
-      },
-      "looks": {
-        "files": [
-          "10-huzme-f2.png",
-          "10-huzme-f3.png",
-          "10-huzme-f4.png"
-        ],
-        "every_bars": 0.125,
-        "glide_bars": 0.125,
-        "still_in_breaks": true,
-        "dip": 1.0,
-        "rest": 1.0,
-        "on_beat": true,
-        "build_bars": 8
-      }
-    },
-    {
-      "name": "huzme-parlak",
-      "file": "10-huzme.png",
-      "key": "black",
-      "tint": 0.0,
-      "blend": "screen",
-      "opacity": 1.0,
-      "scale": 0.66,
-      "origin": [
-        836,
-        344
-      ],
-      "target": [
-        854,
-        330
-      ],
-      "motions": [
-        {
-          "kind": "spin",
-          "turn": -240
-        },
-        {
-          "kind": "rush",
-          "degrees": -3.5
-        }
-      ],
-      "effects": {
-        "draw": {
-          "tip": [
-            836,
-            344
-          ],
-          "every_bars": 8,
-          "draw_bars": 1,
-          "faint": 0.0,
-          "faint_repeat": 0.0,
-          "tip_colours": [
-            [
-              255,
-              170,
-              60
-            ],
-            [
-              255,
-              135,
-              35
-            ],
-            [
-              255,
-              195,
-              90
-            ]
-          ],
-          "offset_bars": 4
-        },
-        "bass_glow": 0.5,
-        "power": {
-          "wake": 0.3,
-          "gain": [
-            0.5,
-            1.5
-          ],
-          "glow": 0.5
         }
       }
     },
