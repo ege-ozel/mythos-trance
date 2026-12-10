@@ -1172,10 +1172,12 @@
           "05c-f09.png",
           "05c-f10.png"
         ],
-        "every_bars": 0.125,
-        "glide_bars": 0.125,
+        "every_bars": 0.0625,
+        "glide_bars": 0.0625,
         "dip": 1.0,
-        "rest": 1.0
+        "rest": 1.0,
+        "ease_out_bars": 4,
+        "still_in_breaks": true
       },
       "effects": {
         "power": {
@@ -1617,10 +1619,12 @@
           "07c-f10.png",
           "07c-f07.png"
         ],
-        "every_bars": 0.125,
-        "glide_bars": 0.125,
+        "every_bars": 0.0625,
+        "glide_bars": 0.0625,
         "dip": 1.0,
-        "rest": 1.0
+        "rest": 1.0,
+        "ease_out_bars": 4,
+        "still_in_breaks": true
       },
       "effects": {
         "power": {

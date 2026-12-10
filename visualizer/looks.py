@@ -68,14 +68,16 @@ class LookClock:
         previous = None
         for section in sections:
             half = config["glide_bars"] * section.bar / 2
-            if previous:  # the break brings the next colour
+            if previous and not config.get("still_in_breaks"):  # the break brings the next colour
                 gap = section.start - previous.end
                 self._changes.append((previous.end + gap / 2, min(half, gap / 2)))
             step = config["every_bars"] * section.bar
+            ease = config.get("ease_out_bars", 0) * section.bar  # last bars before the end: slower and slower
             mark = section.start + step
             while mark < section.end - half:
-                self._changes.append((mark, half))
-                mark += step
+                slow = 1 + 5 * float(smooth((mark - (section.end - ease)) / ease)) if ease else 1.0
+                self._changes.append((mark, half * slow))
+                mark += step * slow
             previous = section
 
     def at(self, time: float) -> tuple[int, int, float, float]:

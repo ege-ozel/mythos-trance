@@ -13,3 +13,5 @@
 - Zeus: living bolts `simsek-canli` (bolt above the fist, `05b-f01..f10`) and `simsek-on-canli` (front bolt, `07b-f01..f10`), 10 GPT frames each from one sheet, cycling every half beat via `looks.files`, run alongside the old bolts (user 2026-12-10). Sheets: `05b-simsek-sheet.png`, `07b-simsek-on-sheet.png`.
 
 - Zeus living bolts v2 (2026-12-10): stronger body variation (sheets `05c`/`07c`), old steady bolts (`simsek-faz3`, `simsek-on-faz3`) and old flash layers (`faz4`, `cakma`) removed, hand junction anchored with ~90 px of the original kept fixed (`visualizer/notlar/zeus/simsek_kare.py`). Gray haze came from the removed flash layers.
+
+- Look clock options (opt-in, `looks`): `ease_out_bars` (last N bars of a section the change rate falls up to 6x) and `still_in_breaks` (no change in breaks). Zeus bolts: `every_bars` 0.0625, `glide_bars` 0.0625, `ease_out_bars` 4, `still_in_breaks` true (2026-12-10).
