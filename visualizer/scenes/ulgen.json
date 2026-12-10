@@ -211,10 +211,11 @@
         ],
         "every_bars": 0.125,
         "glide_bars": 0.125,
-        "ease_out_bars": 4,
         "still_in_breaks": true,
         "dip": 1.0,
-        "rest": 1.0
+        "rest": 1.0,
+        "on_beat": true,
+        "build_bars": 8
       }
     },
     {
@@ -310,10 +311,11 @@
         ],
         "every_bars": 0.125,
         "glide_bars": 0.125,
-        "ease_out_bars": 4,
         "still_in_breaks": true,
         "dip": 1.0,
-        "rest": 1.0
+        "rest": 1.0,
+        "on_beat": true,
+        "build_bars": 8
       }
     },
     {

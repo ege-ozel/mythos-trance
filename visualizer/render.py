@@ -204,8 +204,8 @@ def iter_frames(engine, features: AudioFeatures, start: int, count: int) -> Iter
     swing = passages(sections, features.frames, features.fps, ease_bars=(2, 6))
     top = loudest(sections, features)
     layers = scene.layers if scene else ()
-    looks = {layer.name: (LookClock if "variants" in layer.looks else MorphClock)(
-                 sections, layer.looks)
+    looks = {layer.name: LookClock(sections, layer.looks, features.kick_times)
+             if "variants" in layer.looks else MorphClock(sections, layer.looks)
              for layer in layers if layer.looks}
     eyes = {}
     for layer in layers:

@@ -11,6 +11,7 @@ from visualizer.colours import Section, smooth
 
 _FEATHER = 7  # pixels over which a kept place blends into the new colour
 _NEAR, _SPAN = 0.45, 0.6  # where fading starts and how far it takes, in reaches
+_HIT_LAG, _HIT_HALF = 0.025, 0.04  # `on_beat`: a change starts just before its kick and is over at once
 
 
 def recolour(rgb: np.ndarray, look: dict, area: dict) -> np.ndarray:
@@ -58,9 +59,13 @@ def liveliness(sections: list[Section], time: float) -> float:
 
 
 class LookClock:
-    """Which two looks a frame mixes, and how strongly the layer shows."""
+    """Which two looks a frame mixes, and how strongly the layer shows.
 
-    def __init__(self, sections: list[Section], config: dict):
+    With `on_beat` the looks change on every kick of a section, and at the pace
+    of `every_bars` only through the `build_bars` before it.
+    """
+
+    def __init__(self, sections: list[Section], config: dict, kicks=()):
         self._sections = sections
         self._count = len(config["variants"])
         self._dip, self._rest = config["dip"], config["rest"]
@@ -68,6 +73,16 @@ class LookClock:
         previous = None
         for section in sections:
             half = config["glide_bars"] * section.bar / 2
+            if config.get("on_beat"):
+                step = config["every_bars"] * section.bar
+                mark = section.start - config.get("build_bars", 0) * section.bar
+                mark = max(mark, previous.end + step if previous else 0.0)
+                while mark + half < section.start - _HIT_HALF:
+                    self._changes.append((mark, half))
+                    mark += step
+                self._changes += [(beat + _HIT_LAG, _HIT_HALF) for beat in _beats(section, kicks)]
+                previous = section
+                continue
             if previous and not config.get("still_in_breaks"):  # the break brings the next colour
                 gap = section.start - previous.end
                 self._changes.append((previous.end + gap / 2, min(half, gap / 2)))
@@ -93,6 +108,17 @@ class LookClock:
                 return (done % self._count, (done + 1) % self._count,
                         float(smooth(through)), min(opacity, pale))
         return done % self._count, done % self._count, 0.0, opacity
+
+
+def _beats(section: Section, kicks) -> list[float]:
+    """The section's kicks, with a beat put wherever one was not heard."""
+    heard = [float(k) for k in kicks if section.start - 0.01 <= k <= section.end + 0.01]
+    out = heard[:1]
+    for kick in heard[1:]:
+        last = out[-1]
+        count = max(int(round((kick - last) / section.beat)), 1)
+        out += [last + (kick - last) * n / count for n in range(1, count + 1)]
+    return out
 
 
 class MorphClock:

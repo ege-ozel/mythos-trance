@@ -92,3 +92,7 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 - Opacity (2026-12-10, user): Asena, Ay Ata, Kuyas, Ulgen, Yel Ana and the Kayra Han symbols/clouds are fully opaque, dimmed with gain (symbol layers take a `gain` key). Do not add a `power` effect to a screen layer only to dim it: power also fades it out in quiet parts (use `loudness`).
 
 - Ulgen lightning (2026-12-10, user): both bolts change form (`simsek-sol` frames `04b-f2,f4,f5`; `simsek-sag` `05b-f2..f5`; sheets `04b/05b-*-sheet.png`, cut by `ulgen_simsek_kare.py`). Pinned at the star nodes; every 1/8 bar, slowing before section ends, still in breaks.
+
+## 2026-12-10: Ülgen şimşekleri vuruşa kilitlendi
+
+- `looks.on_beat`: bölümlerde şimşek her kick ile aynı anda değişir (duyulmayan vuruş araya konur). Yükseliş (`build_bars`: 8) eski hızda (yarım vuruş). Sessiz yerlerde durur.
