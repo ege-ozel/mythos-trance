@@ -96,3 +96,4 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 ## 2026-12-10: Ülgen şimşekleri vuruşa kilitlendi
 
 - `looks.on_beat`: bölümlerde şimşek her kick ile aynı anda değişir (duyulmayan vuruş araya konur). Yükseliş (`build_bars`: 8) eski hızda (yarım vuruş). Sessiz yerlerde durur.
+- Düzeltme: bölümün başındaki kırık vuruşlar da yükseliş sayılır; vuruşa kilit ancak kick art arda 12 vuruş düzenli gelince başlar (bu parçada 175.1 s).

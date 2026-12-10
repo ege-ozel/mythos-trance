@@ -11,6 +11,7 @@ from visualizer.colours import Section, smooth
 
 _FEATHER = 7  # pixels over which a kept place blends into the new colour
 _NEAR, _SPAN = 0.45, 0.6  # where fading starts and how far it takes, in reaches
+_STEADY = 12  # kicks in a row a beat apart: the build-up is over
 _HIT_LAG, _HIT_HALF = 0.025, 0.04  # `on_beat`: a change starts just before its kick and is over at once
 
 
@@ -61,8 +62,9 @@ def liveliness(sections: list[Section], time: float) -> float:
 class LookClock:
     """Which two looks a frame mixes, and how strongly the layer shows.
 
-    With `on_beat` the looks change on every kick of a section, and at the pace
-    of `every_bars` only through the `build_bars` before it.
+    With `on_beat` the looks change on every kick once a section's kick runs
+    steadily. Before that, through the `build_bars` ahead of the section and its
+    broken opening kicks, they keep the pace of `every_bars`.
     """
 
     def __init__(self, sections: list[Section], config: dict, kicks=()):
@@ -77,10 +79,12 @@ class LookClock:
                 step = config["every_bars"] * section.bar
                 mark = section.start - config.get("build_bars", 0) * section.bar
                 mark = max(mark, previous.end + step if previous else 0.0)
-                while mark + half < section.start - _HIT_HALF:
+                drop = _drop(section, kicks)
+                while mark + half < drop - _HIT_HALF:
                     self._changes.append((mark, half))
                     mark += step
-                self._changes += [(beat + _HIT_LAG, _HIT_HALF) for beat in _beats(section, kicks)]
+                self._changes += [(beat + _HIT_LAG, _HIT_HALF)
+                                  for beat in _beats(section, kicks) if beat >= drop]
                 previous = section
                 continue
             if previous and not config.get("still_in_breaks"):  # the break brings the next colour
@@ -108,6 +112,16 @@ class LookClock:
                 return (done % self._count, (done + 1) % self._count,
                         float(smooth(through)), min(opacity, pale))
         return done % self._count, done % self._count, 0.0, opacity
+
+
+def _drop(section: Section, kicks) -> float:
+    """Where the section's kick turns steady: the first of a run a beat apart."""
+    heard = [float(k) for k in kicks if section.start - 0.01 <= k <= section.end + 0.01]
+    regular = [abs(b - a - section.beat) < 0.15 * section.beat for a, b in zip(heard, heard[1:])]
+    for number in range(len(regular) - _STEADY + 1):
+        if all(regular[number:number + _STEADY]):
+            return heard[number]
+    return section.start
 
 
 def _beats(section: Section, kicks) -> list[float]:
