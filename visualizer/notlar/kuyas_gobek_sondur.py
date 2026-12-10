@@ -13,7 +13,7 @@ from PIL import Image
 FOLDER = Path(__file__).resolve().parents[2] / "art" / "katmanlar" / "kuyas"
 CENTRE = (830, 322)  # halenin merkezi
 DIM = 80, 400  # bu yarıçapın içi en sönük; buraya gelince resim aslı gibi
-LEFT = 0.38  # göbekte kalan parlaklık
+LEFT = 0.26  # göbekte kalan parlaklık
 
 
 def main() -> None:

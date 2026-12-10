@@ -109,3 +109,4 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 - Güneş hüzmesi sağa alındı (`huzme`, `huzme-parlak` hedef x 830 → 854). Damarlar güçlendi (0.6 → 0.95).
 - Güçlü damar geri alındı (kullanıcı): 0.95 → 0.6.
 - Karar (kullanıcı): arkada yalnız hale ve gök damarları. `isima-damar`, `huzme`, `huzme-parlak` çıkarıldı; ışımanın güneş göbeği söndürüldü (`kuyas_gobek_sondur.py`).
+- Yeni GPT katmanı `11-korona.png` (eşit boylu ışınlı, düzgün güneş dairesi; dönmez; ham: art/kaynak/kuyas/korona-gpt.png). Hale parlatıldı, dış damarlar sürekli güçlü (`isima` gain 0.3–0.62), göbek 0.26.
