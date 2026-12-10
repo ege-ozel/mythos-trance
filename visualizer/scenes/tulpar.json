@@ -642,6 +642,25 @@
       "shadow": 0.5
     },
     {
+      "name": "madalyon-zemin",
+      "file": "madalyon-zemin.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 1.0,
+      "motions": [],
+      "effects": {},
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "shield": true
+    },
+    {
       "name": "ornament",
       "file": "07-ornament.png",
       "key": "black",
@@ -722,15 +741,7 @@
   ],
   "titles": {
     "shadow": 0.85,
-    "boxes": [
-      {
-        "circle": [
-          837,
-          896,
-          30
-        ]
-      }
-    ]
+    "boxes": []
   },
   "anchors": {
     "eye": {

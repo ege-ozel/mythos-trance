@@ -120,3 +120,5 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 - Nötron yıldızı çok hızlı döner (tur 0.9 s); harita yatay bulanık, titremesin diye.
 
 - Kuyaş ağaç madalyonu soluktu: kapaktan kesilen kopya (titles.boxes) süslemenin üstüne biniyordu. Kaldırıldı; yerine `12-madalyon.png` (notlar/kuyas_madalyon.py), dolu koyu disk + zengin altın.
+
+- 2026-12-10: Aynı soluk madalyon kopyası Kayra Han, Ülgen, Umay, Yel Ana, Mergen, Erlik ve Tulpar sahnelerinde de vardı; kaldırıldı (notlar/madalyon_zemini.py). Tengri (nazar boncuğu) ve Ay Ata dokunulmadı; Yunan cildinde kopya yok.

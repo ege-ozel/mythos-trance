@@ -1131,6 +1131,25 @@
       ]
     },
     {
+      "name": "madalyon-zemin",
+      "file": "madalyon-zemin.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 1.0,
+      "motions": [],
+      "effects": {},
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "shield": true
+    },
+    {
       "name": "ornament-friz",
       "file": "08-friz.png",
       "key": "black",
@@ -1223,13 +1242,6 @@
           105
         ],
         "halo": 5
-      },
-      {
-        "circle": [
-          836,
-          883,
-          50
-        ]
       }
     ]
   },

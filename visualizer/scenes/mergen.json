@@ -454,6 +454,25 @@
       "shadow": 0.5
     },
     {
+      "name": "madalyon-zemin",
+      "file": "madalyon-zemin.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 1.0,
+      "motions": [],
+      "effects": {},
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "shield": true
+    },
+    {
       "name": "ornament",
       "file": "06-ornament.png",
       "key": "black",
@@ -571,13 +590,6 @@
           110
         ],
         "halo": 5
-      },
-      {
-        "circle": [
-          831,
-          888,
-          44
-        ]
       }
     ]
   },
