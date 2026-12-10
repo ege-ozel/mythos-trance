@@ -82,3 +82,5 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 - Kizagan axe glow (2026-12-10): `parlama-balta` cycles 6 versions on the beat (`08b-f2..f6`, sheet `08b-balta-sheet.png`, registered on the painted blade by `kizagan_balta_kare.py`).
 
 - Kayra Han tree (2026-12-10): new layer `agac-enerji` (travelling light only, `02b-f1..f6`, cut from `02b-agac-sheet.png` by `kayra_agac_enerji.py`), cycles every beat, draws with the tree. The older 0.82 / 0.85 opacities (agac, bulutlar) are still open.
+
+- Kayra Han (2026-12-10, user): emblem between S and T replaced by the bottom medallion (layer `amblem`, `12-amblem.png`); top-left waterfall lengthened down to the island below (backup `art/kaynak/kayra-han/08-adalar-on-onceki.png`). Both made by `kayra_amblem_selale.py`.

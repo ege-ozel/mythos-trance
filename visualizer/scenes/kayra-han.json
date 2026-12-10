@@ -785,6 +785,31 @@
         }
       },
       "shadow": 1.0
+    },
+    {
+      "name": "amblem",
+      "file": "12-amblem.png",
+      "key": "green",
+      "tint": 0.0,
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [],
+      "effects": {
+        "power": {
+          "gain": [
+            0.95,
+            1.2
+          ],
+          "glow": 0.15
+        }
+      }
     }
   ],
   "titles": {
@@ -796,15 +821,6 @@
           26,
           800,
           100
-        ],
-        "halo": 5
-      },
-      {
-        "box": [
-          800,
-          22,
-          874,
-          88
         ],
         "halo": 5
       },
