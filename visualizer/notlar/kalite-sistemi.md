@@ -105,3 +105,4 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 - Hüzme ve iki hale `spin` + `rush` ile yumuşak döner (yükselişte hızlanır).
 - Hüzme ışınları vuruşta değişir: `kuyas_huzme_kare.py` kareleri, `looks.on_beat`.
 - Gök damarları (`isima`) parçanın gür yerlerinde güçlenir: `loudness` gain 1 → 1.65.
+- Düzeltme (kullanıcı): orta daire parlamasın. `isima` eski haline döndü; yalnız damar kuşağı ayrı katman (`isima-damar`, `kuyas_damar_kes.py`) olarak gür yerlerde eklenir (~%70e kadar, yumuşak söner).

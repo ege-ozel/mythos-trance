@@ -111,22 +111,6 @@
             0.39
           ],
           "glow": 0.3
-        },
-        "loudness": {
-          "gain": [
-            [
-              0.0,
-              1.0
-            ],
-            [
-              0.6,
-              1.0
-            ],
-            [
-              0.95,
-              1.65
-            ]
-          ]
         }
       }
     },
@@ -188,6 +172,43 @@
           ]
         },
         "bass_glow": 0.3
+      }
+    },
+    {
+      "name": "isima-damar",
+      "file": "08-isima-damar.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "follow": "isima",
+      "motions": [],
+      "effects": {
+        "bass_glow": 0.2,
+        "loudness": {
+          "gain": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.6,
+              0.0
+            ],
+            [
+              0.95,
+              0.6
+            ]
+          ]
+        }
       }
     },
     {
