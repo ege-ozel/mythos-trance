@@ -767,19 +767,44 @@
         470
       ],
       "shield": true
+    },
+    {
+      "name": "madalyon",
+      "file": "12-madalyon.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 1.0,
+      "motions": [],
+      "effects": {
+        "loudness": {
+          "slow": true,
+          "gain": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.8,
+              1.08
+            ]
+          ]
+        }
+      },
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "shield": true
     }
   ],
   "titles": {
     "shadow": 0.85,
-    "boxes": [
-      {
-        "circle": [
-          836,
-          885,
-          46
-        ]
-      }
-    ]
+    "boxes": []
   },
   "anchors": {
     "eye": {

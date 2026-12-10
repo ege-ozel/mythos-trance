@@ -118,3 +118,5 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 - Kural (kullanıcı): gözle takip edilemeyecek kadar kısa animasyon olmaz. Yıldızlar, hale, gök ışıması ve figür ışığı artık `loudness.slow` (6 s ortalama) ile değişir; çizilerek beliren çakmalar ve `isima-ara` çıkarıldı. Zirve geçişi 4 ölçü. Nötron yıldızı yalnız küre: ışın ve yaylar yok.
 - Sarı güneş öne alındı (daha parlak, parçanın çoğunda); kırmızı cüce yalnız en ağır yerlerde (yavaş şiddet 0.8 üstü, yaklaşık %19).
 - Nötron yıldızı çok hızlı döner (tur 0.9 s); harita yatay bulanık, titremesin diye.
+
+- Kuyaş ağaç madalyonu soluktu: kapaktan kesilen kopya (titles.boxes) süslemenin üstüne biniyordu. Kaldırıldı; yerine `12-madalyon.png` (notlar/kuyas_madalyon.py), dolu koyu disk + zengin altın.
