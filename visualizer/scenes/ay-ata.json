@@ -110,7 +110,7 @@
     },
     {
       "name": "hilal",
-      "file": "08-hilal-duz.png",
+      "file": "08-hilal.png",
       "key": "black",
       "tint": 0.0,
       "blend": "screen",
@@ -125,21 +125,21 @@
       ],
       "motions": [],
       "effects": {
-        "bass_glow": 0.08,
+        "bass_glow": 0.06,
         "loudness": {
           "slow": true,
           "gain": [
             [
               0.0,
-              0.64
+              0.52
             ],
             [
               0.45,
-              0.8
+              0.64
             ],
             [
               0.8,
-              0.98
+              0.8
             ]
           ],
           "glow": [
@@ -148,27 +148,11 @@
               0.0
             ],
             [
-              0.45,
-              0.04
-            ],
-            [
               0.8,
-              0.12
+              0.1
             ]
           ]
-        },
-        "planets": [
-          {
-            "at": [
-              823,
-              443
-            ],
-            "radius": 354,
-            "period": 45,
-            "surface": "08-ay-harita.png",
-            "flat": true
-          }
-        ]
+        }
       }
     },
     {
