@@ -227,7 +227,7 @@
       "file": "07-agaclar.png",
       "key": "black",
       "tint": 1.0,
-      "scale": 1.0,
+      "scale": 1.025,
       "origin": [
         836,
         941
@@ -326,7 +326,7 @@
       "motions": [
         {
           "kind": "breathe",
-          "amount": 0.012,
+          "amount": 0.006,
           "period": 13
         },
         {
@@ -351,7 +351,7 @@
     },
     {
       "name": "parilti",
-      "file": "07-parilti.png",
+      "file": "07-parilti-sakin.png",
       "key": "black",
       "tint": 1.0,
       "blend": "screen",
@@ -364,41 +364,26 @@
         836,
         941
       ],
-      "motions": [
-        {
-          "kind": "breathe",
-          "amount": 0.012,
-          "period": 13
-        },
-        {
-          "kind": "drift",
-          "x": 5,
-          "period": 29
-        },
-        {
-          "kind": "drift",
-          "y": 4,
-          "period": 17
-        }
-      ],
+      "motions": [],
       "effects": {
         "loudness": {
           "gain": [
             [
               0,
-              0.5
+              0.3
             ],
             [
               0.3,
-              1.4
+              0.65
             ],
             [
               1,
-              3.0
+              1.15
             ]
           ]
         }
-      }
+      },
+      "follow": "hera"
     },
     {
       "name": "sutunlar",
@@ -437,7 +422,7 @@
       "motions": [
         {
           "kind": "breathe",
-          "amount": 0.012,
+          "amount": 0.006,
           "period": 11
         }
       ],
@@ -457,11 +442,11 @@
           "gain": [
             [
               0.0,
-              0.95
+              1.1
             ],
             [
               1.0,
-              0.95
+              1.1
             ]
           ]
         }
@@ -473,7 +458,8 @@
       "target": [
         836,
         470
-      ]
+      ],
+      "shadow": 1.0
     },
     {
       "name": "ornament-tepe",
@@ -485,7 +471,7 @@
       "motions": [
         {
           "kind": "breathe",
-          "amount": 0.012,
+          "amount": 0.006,
           "period": 11
         }
       ],
