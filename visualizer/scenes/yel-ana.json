@@ -27,8 +27,8 @@
         "twinkle": 0.6,
         "power": {
           "gain": [
-            0.85,
-            1.15
+            0.8,
+            1.0
           ],
           "glow": 0.2
         }
@@ -67,11 +67,11 @@
           "gain": [
             [
               0,
-              0.75
+              0.72
             ],
             [
               1,
-              1.0
+              0.85
             ]
           ]
         }
@@ -113,7 +113,7 @@
             ],
             [
               1,
-              0.95
+              0.8
             ]
           ]
         }
@@ -142,11 +142,11 @@
         {
           "kind": "spin",
           "turn": 48,
-          "boost": 0.6
+          "boost": 0.3
         },
         {
           "kind": "rush",
-          "degrees": 22
+          "degrees": 8
         },
         {
           "kind": "drift",
@@ -160,11 +160,11 @@
         }
       ],
       "effects": {
-        "bass_glow": 0.12,
+        "bass_glow": 0.05,
         "power": {
           "gain": [
-            0.476,
-            0.95
+            0.4,
+            0.7
           ],
           "glow": 0.2
         }
@@ -193,11 +193,11 @@
         {
           "kind": "spin",
           "turn": -38,
-          "boost": 0.6
+          "boost": 0.3
         },
         {
           "kind": "rush",
-          "degrees": -22
+          "degrees": -8
         },
         {
           "kind": "drift",
@@ -211,11 +211,11 @@
         }
       ],
       "effects": {
-        "bass_glow": 0.12,
+        "bass_glow": 0.05,
         "power": {
           "gain": [
-            0.476,
-            0.95
+            0.4,
+            0.7
           ],
           "glow": 0.2
         }
@@ -244,11 +244,11 @@
         {
           "kind": "spin",
           "turn": -44,
-          "boost": 0.6
+          "boost": 0.3
         },
         {
           "kind": "rush",
-          "degrees": -22
+          "degrees": -8
         },
         {
           "kind": "drift",
@@ -262,11 +262,11 @@
         }
       ],
       "effects": {
-        "bass_glow": 0.12,
+        "bass_glow": 0.05,
         "power": {
           "gain": [
-            0.476,
-            0.95
+            0.4,
+            0.7
           ],
           "glow": 0.2
         }
@@ -295,11 +295,11 @@
         {
           "kind": "spin",
           "turn": 55,
-          "boost": 0.6
+          "boost": 0.3
         },
         {
           "kind": "rush",
-          "degrees": 22
+          "degrees": 8
         },
         {
           "kind": "drift",
@@ -313,11 +313,11 @@
         }
       ],
       "effects": {
-        "bass_glow": 0.12,
+        "bass_glow": 0.05,
         "power": {
           "gain": [
-            0.476,
-            0.95
+            0.4,
+            0.7
           ],
           "glow": 0.2
         }
@@ -348,7 +348,7 @@
       "effects": {
         "scroll": {
           "calm": 62,
-          "rush": 215
+          "rush": 150
         },
         "loudness": {
           "slow": true,
@@ -582,7 +582,7 @@
       "effects": {
         "scroll": {
           "calm": 80,
-          "rush": 240
+          "rush": 150
         },
         "loudness": {
           "slow": true,
@@ -601,7 +601,7 @@
     },
     {
       "name": "yelana",
-      "file": "05-yelana.png",
+      "file": "05-yelana-dolu.png",
       "key": "black",
       "tint": 0.0,
       "blend": "normal",
@@ -763,7 +763,7 @@
       "effects": {
         "scroll": {
           "calm": 80,
-          "rush": 360
+          "rush": 220
         },
         "loudness": {
           "slow": true,

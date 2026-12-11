@@ -141,3 +141,4 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 - Hızlı rüzgâr: iki dikişsiz katman (10-esinti-arka/on, notlar/yel_ana_esinti.py) yeni `scroll` efektiyle sağdan sola akar; kick düzenli bölümlerde yumuşakça hızlanır ve parlar. Sarmallar da `rush` ile hızlanır.
 - Akan gök (2026-12-11): GPT'nin dört katmanı (11-akis-uzak/bulut/tel/sis, notlar/yel_ana_gok_akisi.py, kaynaklar katmanlar/yel-ana/kaynak/) sağdan sola farklı hızlarda akar. Durağan fırtına resmi sahneden çıktı; sarmallar yerinde döner. Yel Ana, şimşek ve toprak sabit.
 - esinti-on opacity 0.2: kullanıcı istedi (2026-12-11); kural denetimindeki tek uyarı budur.
+- Opus incelemesi (2026-12-11), beş düzeltme: sarmallar sakin ve loş; gövde opak (05-yelana-dolu.png, notlar/yel_ana_govde.py); doruk göğü koyu; rüzgâr tellerinin ek yeri giderildi; sis ve teller doruk hızında yavaş.

@@ -21,4 +21,15 @@ for number, name in enumerate(("uzak", "bulut", "tel", "sis"), 1):
     t = t * t * (3 - 2 * t)
     loop = pixels[:, :-OVERLAP].copy()
     loop[:, :OVERLAP] = pixels[:, -OVERLAP:] * (1 - t) + pixels[:, :OVERLAP] * t
-    Image.fromarray(loop.round().astype(np.uint8)).resize(SIZE, Image.LANCZOS).save(FOLDER / f"11-akis-{name}.png")
+    out = np.asarray(Image.fromarray(loop.round().astype(np.uint8)).resize(SIZE, Image.LANCZOS), dtype=np.float32)
+    if name == "tel":
+        # İnce tellerde ek yeri belli oluyordu: yarım tur kaydırılır, ortaya gelen ek kesintisiz kopyayla örtülür.
+        middle = SIZE[0] // 2
+        x = np.arange(SIZE[0])
+        w = np.clip(1.0 - np.abs(x - middle) / 330.0, 0.0, 1.0)
+        w = (w * w * (3 - 2 * w))[None, :, None]
+        out = np.roll(out, middle, axis=1) * (1 - w) + out * w
+        # GPT'nin bıraktığı kahverengi lekeler maviye çekilir.
+        red, green, blue = out[..., 0], out[..., 1], out[..., 2]
+        out = np.dstack([np.minimum(red, blue), np.minimum(green, (red + blue) / 2 + 8), blue])
+    Image.fromarray(out.round().astype(np.uint8)).save(FOLDER / f"11-akis-{name}.png")
