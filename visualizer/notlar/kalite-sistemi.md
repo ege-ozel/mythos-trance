@@ -142,3 +142,4 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 - Akan gök (2026-12-11): GPT'nin dört katmanı (11-akis-uzak/bulut/tel/sis, notlar/yel_ana_gok_akisi.py, kaynaklar katmanlar/yel-ana/kaynak/) sağdan sola farklı hızlarda akar. Durağan fırtına resmi sahneden çıktı; sarmallar yerinde döner. Yel Ana, şimşek ve toprak sabit.
 - esinti-on opacity 0.2: kullanıcı istedi (2026-12-11); kural denetimindeki tek uyarı budur.
 - Opus incelemesi (2026-12-11), beş düzeltme: sarmallar sakin ve loş; gövde opak (05-yelana-dolu.png, notlar/yel_ana_govde.py); doruk göğü koyu; rüzgâr tellerinin ek yeri giderildi; sis ve teller doruk hızında yavaş.
+- Mergen (2026-12-11): ad kapaktaki boyut ve yerine alındı (scale 0.878); miğfer, ok ucu, süs ve gök parlaması kısıldı; yan çubuk süpürme ucu gök moruna çekildi; galaksi 30 sn/tur. WAV: Turkish Mythology/0.Claude Prompt outs/MYTHOS - 8. MERGEN HAN.wav
