@@ -23,16 +23,32 @@ def points(pairs):
 
 
 HAND = points([(215, 105), (265, 92), (350, 110), (440, 140), (520, 145), (600, 200), (660, 270),
-               (720, 330), (800, 280), (915, 260), (870, 305), (800, 370), (860, 390), (945, 385),
+               (720, 330), (768, 345), (752, 388), (776, 417), (815, 408), (860, 390), (945, 385),
                (870, 430), (790, 480), (720, 540), (620, 550), (540, 520), (470, 540), (540, 590),
-               (615, 660), (520, 640), (420, 600), (350, 540), (340, 470), (350, 420), (270, 415),
-               (260, 340), (330, 315), (385, 290), (390, 220), (320, 190), (270, 150)])
+               (615, 660), (520, 640), (420, 600), (350, 540), (340, 470), (358, 412), (392, 372),
+               (388, 325), (385, 290), (390, 220), (320, 190), (270, 150)])
+
+# The painting has seven fingers. The stub on the left and the upper one on the right are
+# covered with the cloth and threads next to them, so five are left.
+EXTRA = [
+    (points([(245, 335), (285, 300), (350, 305), (386, 325), (392, 372), (356, 412), (335, 440),
+             (290, 435), (250, 400)]), (-30, 4)),
+    (points([(752, 328), (815, 272), (925, 248), (935, 275), (870, 320), (838, 378), (810, 408), (772, 416),
+             (752, 388), (772, 345)]), (18, -30)),
+]
+for outline, (dx, dy) in EXTRA:
+    spot = np.zeros(shape, np.uint8)
+    cv2.fillPoly(spot, [outline], 255)
+    spot = cv2.GaussianBlur(cv2.dilate(spot, np.ones((3, 3))).astype(np.float32) / 255, (0, 0), 1.3)[..., None]
+    nearby = np.roll(cover, (-dy, -dx), axis=(0, 1))  # the pixels at (x + dx, y + dy)
+    cover = cover * (1 - spot) + nearby * spot
 
 hand = np.zeros(shape, np.uint8)
 cv2.fillPoly(hand, [HAND], 255)
 # Wide soft patch around the hand, so the old hand underneath is fully hidden.
 patch = np.zeros(shape, np.uint8)
 cv2.ellipse(patch, (705, 455), (88, 84), 0, 0, 360, 255, -1)
+cv2.ellipse(patch, (652, 390), (30, 22), 0, 0, 360, 255, -1)  # old thumb tip
 patch = np.maximum(patch, cv2.dilate(hand, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (25, 25))))
 alpha = np.maximum(cv2.GaussianBlur(patch.astype(np.float32), (0, 0), 9),
                    cv2.GaussianBlur(cv2.dilate(hand, np.ones((5, 5))).astype(np.float32), (0, 0), 1.2))
