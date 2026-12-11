@@ -161,7 +161,18 @@
             0.95
           ],
           "glow": 0.08
-        }
+        },
+        "planets": [
+          {
+            "at": [
+              1119,
+              279
+            ],
+            "radius": 174,
+            "period": -48,
+            "painted": true
+          }
+        ]
       }
     },
     {
@@ -254,50 +265,6 @@
       "draw": "symbols",
       "scale": 1.1,
       "items": [
-        {
-          "at": [
-            318,
-            311
-          ],
-          "radius": 32,
-          "shape": "drum",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 28,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 12.2,
-              "phase": 0.74
-            }
-          ]
-        },
-        {
-          "at": [
-            217,
-            188
-          ],
-          "radius": 25,
-          "shape": "star",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 36,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 14.6,
-              "phase": 0.22
-            }
-          ]
-        },
         {
           "at": [
             1455,
@@ -434,7 +401,7 @@
     },
     {
       "name": "asena",
-      "file": "06-asena.png",
+      "file": "06-asena-temiz.png",
       "key": "green",
       "tint": 0.0,
       "scale": 0.71,
@@ -510,10 +477,53 @@
       "effects": {
         "power": {
           "gain": [
-            0.4,
-            1.0
+            0.85,
+            1.55
           ],
-          "glow": 0.15
+          "glow": 0.35,
+          "flow": [
+            0.5,
+            1.1
+          ]
+        },
+        "draw": {
+          "tip": [
+            590,
+            520
+          ],
+          "every_bars": 4,
+          "draw_bars": 2,
+          "faint": 0.1,
+          "faint_repeat": 0.15,
+          "tip_colours": [
+            [
+              120,
+              230,
+              255
+            ],
+            [
+              60,
+              190,
+              255
+            ],
+            [
+              180,
+              245,
+              255
+            ]
+          ]
+        },
+        "flow": {
+          "tip": [
+            590,
+            520
+          ],
+          "amount": 0.4,
+          "colour": [
+            140,
+            225,
+            255
+          ]
         }
       },
       "follow": "asena"
