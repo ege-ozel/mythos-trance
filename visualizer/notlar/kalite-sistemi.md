@@ -152,3 +152,4 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 - Kızagan baltası: titreyen GPT parlama kareleri çıkarıldı; ışık artık baltanın resminden (08-balta-kenar/isaret.png, notlar/kizagan_balta.py): ağızlar parlar, oymalar saptan dışa sırayla yanar.
 - Albastı (2026-12-11): el artık kapaktaki pençeli el (09-el-kapak.png) ve avuçtan akan büyü (09-el-buyu.png); yüzü ağartan işaret ışığı kısıldı; halka başlığın altına indi. Hepsi notlar/albasti_el.py (halka sahnede).
 - Albastı eli: kapaktaki yedi parmaktan ikisi silindi, beş parmak kaldı (notlar/albasti_el.py, EXTRA).
+- Albastı eli: parmak silmek doğal durmadı; GPT eli beş parmakla yeniden çizdi (art/katmanlar/albasti/kaynak/el-gpt.png), notlar/albasti_el.py onu yerine koyar.

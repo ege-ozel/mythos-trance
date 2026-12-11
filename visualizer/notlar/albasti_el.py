@@ -1,4 +1,4 @@
-"""Albastı'nın elini kapaktaki pençeli elle değiştirir.
+"""Albastı'nın elini kapaktaki pençeli elin düzeltilmiş haliyle değiştirir.
 
 Kapak, sahneyle aynı ölçüde (1672x941), o yüzden el olduğu yerden kesilip yumuşak kenarla
 figürün üstüne konur. Avuçtaki ve altındaki kızıl büyü ayrı bir ışık katmanı olur.
@@ -17,38 +17,29 @@ cover = np.asarray(Image.open(ROOT / "art" / "kapaklar" / "12.Albastı.png").con
 shape = cover.shape[:2]
 
 
+# The cover's hand has seven fingers, so GPT redrew it on a square cut of the cover
+# (550, 300)-(870, 620); kaynak/el-gpt.png goes back into the same place.
+redrawn = Image.open(FOLDER / "kaynak" / "el-gpt.png").convert("RGB").resize((320, 320), Image.LANCZOS)
+cover = cover.copy()
+cover[300:620, 550:870] = np.asarray(redrawn).astype(np.float32)
+
+
 def points(pairs):
-    """Points read on the cover enlarged four times from (570, 370)."""
-    return np.array([(570 + x / 4, 370 + y / 4) for x, y in pairs], np.int32)
+    """Points read on the redrawn square shown at 640x640."""
+    return np.array([(550 + x / 2, 300 + y / 2) for x, y in pairs], np.int32)
 
 
-HAND = points([(215, 105), (265, 92), (350, 110), (440, 140), (520, 145), (600, 200), (660, 270),
-               (720, 330), (768, 345), (752, 388), (776, 417), (815, 408), (860, 390), (945, 385),
-               (870, 430), (790, 480), (720, 540), (620, 550), (540, 520), (470, 540), (540, 590),
-               (615, 660), (520, 640), (420, 600), (350, 540), (340, 470), (358, 412), (392, 372),
-               (388, 325), (385, 290), (390, 220), (320, 190), (270, 150)])
-
-# The painting has seven fingers. The stub on the left and the upper one on the right are
-# covered with the cloth and threads next to them, so five are left.
-EXTRA = [
-    (points([(245, 335), (285, 300), (350, 305), (386, 325), (392, 372), (356, 412), (335, 440),
-             (290, 435), (250, 400)]), (-30, 4)),
-    (points([(752, 328), (815, 272), (925, 248), (935, 275), (870, 320), (838, 378), (810, 408), (772, 416),
-             (752, 388), (772, 345)]), (18, -30)),
-]
-for outline, (dx, dy) in EXTRA:
-    spot = np.zeros(shape, np.uint8)
-    cv2.fillPoly(spot, [outline], 255)
-    spot = cv2.GaussianBlur(cv2.dilate(spot, np.ones((3, 3))).astype(np.float32) / 255, (0, 0), 1.3)[..., None]
-    nearby = np.roll(cover, (-dy, -dx), axis=(0, 1))  # the pixels at (x + dx, y + dy)
-    cover = cover * (1 - spot) + nearby * spot
+HAND = points([(142, 198), (192, 190), (255, 218), (305, 225), (380, 268), (420, 330), (440, 350),
+               (500, 332), (478, 358), (432, 385), (385, 392), (390, 410), (335, 425), (362, 462),
+               (310, 448), (265, 432), (215, 412), (216, 452), (192, 420), (186, 385), (195, 350),
+               (230, 295), (238, 252), (182, 230)])
 
 hand = np.zeros(shape, np.uint8)
 cv2.fillPoly(hand, [HAND], 255)
 # Wide soft patch around the hand, so the old hand underneath is fully hidden.
 patch = np.zeros(shape, np.uint8)
-cv2.ellipse(patch, (705, 455), (88, 84), 0, 0, 360, 255, -1)
-cv2.ellipse(patch, (652, 390), (30, 22), 0, 0, 360, 255, -1)  # old thumb tip
+cv2.ellipse(patch, (708, 455), (104, 92), 0, 0, 360, 255, -1)
+cv2.ellipse(patch, (645, 395), (34, 26), 0, 0, 360, 255, -1)  # old thumb tip
 patch = np.maximum(patch, cv2.dilate(hand, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (25, 25))))
 alpha = np.maximum(cv2.GaussianBlur(patch.astype(np.float32), (0, 0), 9),
                    cv2.GaussianBlur(cv2.dilate(hand, np.ones((5, 5))).astype(np.float32), (0, 0), 1.2))
@@ -63,7 +54,7 @@ area = cv2.GaussianBlur(area, (0, 0), 18)
 outside = 1 - cv2.GaussianBlur(hand.astype(np.float32) / 255, (0, 0), 2)
 threads = np.clip(threads, 0, 1) * area * outside
 palm = np.zeros(shape, np.float32)
-cv2.ellipse(palm, (716, 468), (24, 15), 30, 0, 360, 1.0, -1)
+cv2.ellipse(palm, (708, 460), (24, 15), 30, 0, 360, 1.0, -1)
 palm = cv2.GaussianBlur(palm, (0, 0), 9) * np.clip((red - 90) / 120, 0, 1)
 magic = (threads[..., None] * np.array([255.0, 55, 30])
          + cv2.GaussianBlur(threads, (0, 0), 5)[..., None] * np.array([255.0, 15, 5]) * 1.2
