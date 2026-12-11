@@ -144,3 +144,4 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 - Opus incelemesi (2026-12-11), beş düzeltme: sarmallar sakin ve loş; gövde opak (05-yelana-dolu.png, notlar/yel_ana_govde.py); doruk göğü koyu; rüzgâr tellerinin ek yeri giderildi; sis ve teller doruk hızında yavaş.
 - Mergen (2026-12-11): ad kapaktaki boyut ve yerine alındı (scale 0.878); miğfer, ok ucu, süs ve gök parlaması kısıldı; yan çubuk süpürme ucu gök moruna çekildi; galaksi 30 sn/tur. WAV: Turkish Mythology/0.Claude Prompt outs/MYTHOS - 8. MERGEN HAN.wav
 - Mergen takımyıldızları daha parlak (gain 1.9-3.2, glow 1.3, faint 0.9), yalnız parlaklık.
+- Tulpar (2026-12-11): GPT yıldız izi (09-yildiz-izi.png, kaynak/iz.png) toynaklardan akar; parlama kısıldı; kuyruktaki kare lekeler temizlendi (05-tulpar-temiz.png, notlar/tulpar_kuyruk.py).
