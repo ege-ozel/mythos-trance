@@ -147,3 +147,4 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 - Tulpar (2026-12-11): GPT yıldız izi (09-yildiz-izi.png, kaynak/iz.png) toynaklardan akar; parlama kısıldı; kuyruktaki kare lekeler temizlendi (05-tulpar-temiz.png, notlar/tulpar_kuyruk.py).
 - Asena (2026-12-11): ay ayrı katman (10-ay.png), küçük ve aşağıda; savaşçı başlığın altında; kurt kapak boyunda, altında kaya (11-kaya.png, notlar/asena_ay_kaya.py); parlama kısıldı. WAV: 0.Claude Prompt outs/MYTHOS - 10. ASENA.wav
 - Asena 2. tur (2026-12-11): yıldız kurdun üstündeki iki sembol kaldırıldı; ay döner; kurdun işaretleri kuyruktan başa sırayla yanar; sırttaki düz gri şerit silindi (06-asena-temiz.png, notlar/asena_sirt.py).
+- Asena: dönen semboller tümüyle kaldırıldı.

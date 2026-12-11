@@ -261,36 +261,6 @@
       }
     },
     {
-      "name": "semboller",
-      "draw": "symbols",
-      "scale": 1.1,
-      "items": [
-        {
-          "at": [
-            1455,
-            188
-          ],
-          "radius": 25,
-          "shape": "sun",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": -40,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 15.2,
-              "phase": 0.59
-            }
-          ]
-        }
-      ],
-      "gain": 0.72
-    },
-    {
       "name": "manzara",
       "file": "04-manzara.png",
       "key": "green",
