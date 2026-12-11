@@ -104,7 +104,7 @@
   "layers": [
     {
       "name": "gok",
-      "file": "01-gok.png",
+      "file": "01-gok-aysiz.png",
       "key": "opaque",
       "tint": 1.0,
       "scale": 1.12,
@@ -132,9 +132,35 @@
         "power": {
           "gain": [
             0.85,
-            1.25
+            1.1
           ],
-          "glow": 0.3
+          "glow": 0.15
+        }
+      }
+    },
+    {
+      "name": "ay",
+      "file": "10-ay.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 0.78,
+      "origin": [
+        1119,
+        279
+      ],
+      "target": [
+        1160,
+        290
+      ],
+      "motions": [],
+      "effects": {
+        "power": {
+          "gain": [
+            0.8,
+            0.95
+          ],
+          "glow": 0.08
         }
       }
     },
@@ -166,18 +192,18 @@
           "faint_repeat": 0.5,
           "tip_colours": [
             [
-              180,
-              205,
-              255
+              90,
+              150,
+              245
             ],
             [
-              110,
-              170,
-              255
+              70,
+              125,
+              230
             ],
             [
-              220,
-              235,
+              120,
+              175,
               255
             ]
           ]
@@ -185,9 +211,9 @@
         "power": {
           "gain": [
             0.5,
-            2.0
+            1.5
           ],
-          "glow": 0.6
+          "glow": 0.35
         }
       }
     },
@@ -217,9 +243,9 @@
         "power": {
           "gain": [
             0.722,
-            1.19
+            1.0
           ],
-          "glow": 0.3
+          "glow": 0.15
         }
       }
     },
@@ -317,9 +343,9 @@
         "power": {
           "gain": [
             0.85,
-            1.35
+            1.15
           ],
-          "glow": 0.3,
+          "glow": 0.1,
           "windows": [
             0.6,
             1.8
@@ -333,14 +359,14 @@
       "key": "black",
       "tint": 0.0,
       "blend": "screen",
-      "scale": 1.0,
+      "scale": 0.82,
       "origin": [
-        836,
-        470
+        634,
+        52
       ],
       "target": [
-        836,
-        470
+        627,
+        112
       ],
       "motions": [],
       "effects": {
@@ -373,10 +399,36 @@
         },
         "power": {
           "gain": [
-            0.6,
-            1.5
+            0.55,
+            0.95
           ],
-          "glow": 0.5
+          "glow": 0.2
+        }
+      }
+    },
+    {
+      "name": "kaya",
+      "file": "11-kaya.png",
+      "key": "black",
+      "tint": 0.4,
+      "blend": "normal",
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [],
+      "effects": {
+        "power": {
+          "gain": [
+            0.85,
+            1.15
+          ],
+          "glow": 0.1
         }
       }
     },
@@ -385,13 +437,13 @@
       "file": "06-asena.png",
       "key": "green",
       "tint": 0.0,
-      "scale": 0.75,
+      "scale": 0.71,
       "origin": [
         1100,
         905
       ],
       "target": [
-        1040,
+        1047,
         740
       ],
       "motions": [
@@ -405,9 +457,9 @@
         "power": {
           "gain": [
             0.9,
-            1.25
+            1.1
           ],
-          "glow": 0.25
+          "glow": 0.1
         },
         "eyes": {
           "at": [
@@ -445,23 +497,23 @@
       "key": "black",
       "tint": 0.0,
       "blend": "screen",
-      "scale": 1.0,
+      "scale": 0.9467,
       "origin": [
-        836,
-        470
+        1040,
+        740
       ],
       "target": [
-        836,
-        470
+        1047,
+        740
       ],
       "motions": [],
       "effects": {
         "power": {
           "gain": [
-            0.5,
-            1.5
+            0.4,
+            1.0
           ],
-          "glow": 0.3
+          "glow": 0.15
         }
       },
       "follow": "asena"
@@ -541,9 +593,9 @@
         "power": {
           "gain": [
             0.75,
-            1.7
+            1.2
           ],
-          "glow": 0.6
+          "glow": 0.3
         }
       },
       "erase": [
@@ -623,12 +675,12 @@
         "power": {
           "gain": [
             0.75,
-            1.7
+            1.2
           ],
-          "glow": 0.6,
+          "glow": 0.3,
           "flow": [
             0.3,
-            1.2
+            0.9
           ]
         }
       },
