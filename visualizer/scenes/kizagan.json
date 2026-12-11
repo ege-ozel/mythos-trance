@@ -453,8 +453,6 @@
       "follow": "kizagan"
     },
     {
-      "name": "parlama-balta",
-      "file": "08-parlama-balta.png",
       "key": "black",
       "tint": 0.0,
       "blend": "screen",
@@ -469,27 +467,102 @@
       ],
       "follow": "kizagan",
       "motions": [],
+      "name": "balta-isaret",
+      "file": "08-balta-isaret.png",
+      "effects": {
+        "draw": {
+          "tip": [
+            1134,
+            392
+          ],
+          "every_bars": 4,
+          "draw_bars": 2,
+          "faint": 0.08,
+          "faint_repeat": 0.12,
+          "tip_colours": [
+            [
+              255,
+              70,
+              30
+            ],
+            [
+              255,
+              40,
+              20
+            ],
+            [
+              255,
+              120,
+              60
+            ]
+          ]
+        },
+        "flow": {
+          "tip": [
+            1134,
+            392
+          ],
+          "amount": 0.4,
+          "colour": [
+            255,
+            150,
+            90
+          ]
+        },
+        "power": {
+          "gain": [
+            0.55,
+            1.45
+          ],
+          "glow": 0.35,
+          "flow": [
+            0.5,
+            1.2
+          ]
+        }
+      }
+    },
+    {
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 0.84,
+      "origin": [
+        404,
+        19
+      ],
+      "target": [
+        449,
+        105
+      ],
+      "follow": "kizagan",
+      "motions": [],
+      "name": "balta-kenar",
+      "file": "08-balta-kenar.png",
       "effects": {
         "power": {
           "gain": [
-            0.6,
-            1.5
+            0.45,
+            1.25
           ],
-          "glow": 0.6
+          "glow": 0.45,
+          "flow": [
+            0.5,
+            1.2
+          ]
+        },
+        "flow": {
+          "tip": [
+            1134,
+            392
+          ],
+          "amount": 0.35,
+          "colour": [
+            255,
+            170,
+            110
+          ]
         }
-      },
-      "looks": {
-        "files": [
-          "08b-f2.png",
-          "08b-f3.png",
-          "08b-f4.png",
-          "08b-f5.png",
-          "08b-f6.png"
-        ],
-        "every_bars": 0.25,
-        "glide_bars": 0.2,
-        "dip": 1.0,
-        "rest": 1.0
       }
     },
     {
