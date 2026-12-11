@@ -150,3 +150,4 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 - Asena: dönen semboller tümüyle kaldırıldı.
 - Kızagan (2026-12-11): ufka uzak asker sıraları eklendi (12-ordu-uzak.png, notlar/kizagan_uzak_ordu.py); dönen semboller kaldırıldı. Parçası bulunamadı, önizleme Asena müziğiyle.
 - Kızagan baltası: titreyen GPT parlama kareleri çıkarıldı; ışık artık baltanın resminden (08-balta-kenar/isaret.png, notlar/kizagan_balta.py): ağızlar parlar, oymalar saptan dışa sırayla yanar.
+- Albastı (2026-12-11): el artık kapaktaki pençeli el (09-el-kapak.png) ve avuçtan akan büyü (09-el-buyu.png); yüzü ağartan işaret ışığı kısıldı; halka başlığın altına indi. Hepsi notlar/albasti_el.py (halka sahnede).
