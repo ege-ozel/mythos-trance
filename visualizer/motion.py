@@ -33,6 +33,30 @@ class Flight:
     bob: float  # -1..1
 
 
+def bloom(time: float, motion: dict) -> float:
+    """Size of something opening like a bud: nothing before `after`, grown over `seconds`.
+
+    With `every`, it draws back to `bud` of its size over four seconds at that interval
+    and opens again.
+    """
+    since = time - motion.get("after", 0.0)
+    if since <= 0.0:
+        return 0.001
+    grow = motion["seconds"]
+    every = motion.get("every", 0.0)
+    low = 0.001
+    if every and since >= every:
+        since %= every
+        low = motion.get("bud", 0.4)
+        if since < 4.0:  # drawing back
+            return float(1.0 - (1.0 - low) * smooth(since / 4.0))
+        since -= 4.0
+    share = min(since / grow, 1.0)
+    # A little past full size, then settling, as a bud springs open.
+    opened = 1.0 + 2.2 * (share - 1.0) ** 3 + 1.2 * (share - 1.0) ** 2
+    return float(max(low + (1.0 - low) * opened, 0.001))
+
+
 def pose(motions: list[dict], time: float, features: FrameFeatures) -> Pose:
     """Combine a layer's motions: offsets and angles add, scales multiply."""
     dx = dy = angle = 0.0
@@ -46,6 +70,8 @@ def pose(motions: list[dict], time: float, features: FrameFeatures) -> Pose:
             dy += motion.get("y", 0.0) * np.sin(turn)
         elif kind == "breathe":
             scale *= 1.0 + motion["amount"] * np.sin(turn)
+        elif kind == "bloom":
+            scale *= bloom(time, motion)
         elif kind == "sway":
             angle += motion["degrees"] * np.sin(turn)
         elif kind == "spin":

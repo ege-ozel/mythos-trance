@@ -290,10 +290,10 @@
     },
     {
       "name": "hale",
-      "file": "04-hale.png",
-      "key": "black",
-      "tint": 1.0,
-      "blend": "screen",
+      "file": "09-hale-halka.png",
+      "key": "green",
+      "tint": 0.0,
+      "blend": "normal",
       "scale": 0.82,
       "origin": [
         489,
@@ -305,79 +305,1008 @@
       ],
       "motions": [
         {
-          "kind": "sway",
-          "degrees": 1.0,
-          "period": 40
+          "kind": "spin",
+          "turn": 80
         }
       ],
       "pivot": [
-        831,
-        303
+        834.4,
+        318.7
       ],
       "effects": {
         "power": {
           "appear": true
         },
-        "hue": [
-          [
-            0,
-            0
-          ],
-          [
-            1,
-            0
-          ]
-        ],
         "loudness": {
           "gain": [
             [
               0,
-              1.1
+              0.95
             ],
             [
               0.3,
-              1.35
+              1.1
             ],
             [
               1,
-              1.65
+              1.3
             ]
           ],
           "glow": [
             [
-              0.7,
+              0.6,
               0
             ],
             [
               1,
-              0.12
+              0.15
             ]
           ]
         },
-        "burst": -20,
         "warm": {
-          "seconds": 30,
+          "seconds": 8,
           "from": 0.55
         }
       },
-      "looks": {
-        "every_bars": 10000,
-        "glide_bars": 1,
-        "dip": 1.0,
-        "rest": 1.0,
-        "variants": [
-          {
-            "gamma": 1.0,
-            "strength": 1.0,
-            "fade": 0.0,
-            "tint": [
-              1.0,
-              1.0,
-              1.0
+      "follow": "dionysos"
+    },
+    {
+      "name": "yaprak-1",
+      "file": "09-yaprak-1.png",
+      "key": "green",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 0.82,
+      "origin": [
+        489,
+        22
+      ],
+      "target": [
+        543,
+        32
+      ],
+      "pivot": [
+        830,
+        60
+      ],
+      "motions": [
+        {
+          "kind": "bloom",
+          "after": 7.95,
+          "seconds": 5,
+          "every": 48,
+          "bud": 0.45
+        }
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.95
+            ],
+            [
+              0.3,
+              1.05
+            ],
+            [
+              1,
+              1.2
             ]
-          }
-        ],
-        "solid": true
+          ]
+        }
+      },
+      "follow": "dionysos"
+    },
+    {
+      "name": "yaprak-2",
+      "file": "09-yaprak-2.png",
+      "key": "green",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 0.82,
+      "origin": [
+        489,
+        22
+      ],
+      "target": [
+        543,
+        32
+      ],
+      "pivot": [
+        982,
+        85
+      ],
+      "motions": [
+        {
+          "kind": "bloom",
+          "after": 8.5,
+          "seconds": 5,
+          "every": 48,
+          "bud": 0.45
+        }
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.95
+            ],
+            [
+              0.3,
+              1.05
+            ],
+            [
+              1,
+              1.2
+            ]
+          ]
+        }
+      },
+      "follow": "dionysos"
+    },
+    {
+      "name": "yaprak-3",
+      "file": "09-yaprak-3.png",
+      "key": "green",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 0.82,
+      "origin": [
+        489,
+        22
+      ],
+      "target": [
+        543,
+        32
+      ],
+      "pivot": [
+        570,
+        300
+      ],
+      "motions": [
+        {
+          "kind": "bloom",
+          "after": 5.75,
+          "seconds": 5,
+          "every": 48,
+          "bud": 0.45
+        }
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.95
+            ],
+            [
+              0.3,
+              1.05
+            ],
+            [
+              1,
+              1.2
+            ]
+          ]
+        }
+      },
+      "follow": "dionysos"
+    },
+    {
+      "name": "yaprak-4",
+      "file": "09-yaprak-4.png",
+      "key": "green",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 0.82,
+      "origin": [
+        489,
+        22
+      ],
+      "target": [
+        543,
+        32
+      ],
+      "pivot": [
+        1085,
+        285
+      ],
+      "motions": [
+        {
+          "kind": "bloom",
+          "after": 10.7,
+          "seconds": 5,
+          "every": 48,
+          "bud": 0.45
+        }
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.95
+            ],
+            [
+              0.3,
+              1.05
+            ],
+            [
+              1,
+              1.2
+            ]
+          ]
+        }
+      },
+      "follow": "dionysos"
+    },
+    {
+      "name": "yaprak-5",
+      "file": "09-yaprak-5.png",
+      "key": "green",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 0.82,
+      "origin": [
+        489,
+        22
+      ],
+      "target": [
+        543,
+        32
+      ],
+      "pivot": [
+        645,
+        430
+      ],
+      "motions": [
+        {
+          "kind": "bloom",
+          "after": 4.1,
+          "seconds": 5,
+          "every": 48,
+          "bud": 0.45
+        }
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.95
+            ],
+            [
+              0.3,
+              1.05
+            ],
+            [
+              1,
+              1.2
+            ]
+          ]
+        }
+      },
+      "follow": "dionysos"
+    },
+    {
+      "name": "yaprak-6",
+      "file": "09-yaprak-6.png",
+      "key": "green",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 0.82,
+      "origin": [
+        489,
+        22
+      ],
+      "target": [
+        543,
+        32
+      ],
+      "pivot": [
+        1015,
+        435
+      ],
+      "motions": [
+        {
+          "kind": "bloom",
+          "after": 12.35,
+          "seconds": 5,
+          "every": 48,
+          "bud": 0.45
+        }
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.95
+            ],
+            [
+              0.3,
+              1.05
+            ],
+            [
+              1,
+              1.2
+            ]
+          ]
+        }
+      },
+      "follow": "dionysos"
+    },
+    {
+      "name": "yaprak-7",
+      "file": "09-yaprak-7.png",
+      "key": "green",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 0.82,
+      "origin": [
+        489,
+        22
+      ],
+      "target": [
+        543,
+        32
+      ],
+      "pivot": [
+        620,
+        460
+      ],
+      "motions": [
+        {
+          "kind": "bloom",
+          "after": 3.55,
+          "seconds": 5,
+          "every": 48,
+          "bud": 0.45
+        }
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.95
+            ],
+            [
+              0.3,
+              1.05
+            ],
+            [
+              1,
+              1.2
+            ]
+          ]
+        }
+      },
+      "follow": "dionysos"
+    },
+    {
+      "name": "yaprak-8",
+      "file": "09-yaprak-8.png",
+      "key": "green",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 0.82,
+      "origin": [
+        489,
+        22
+      ],
+      "target": [
+        543,
+        32
+      ],
+      "pivot": [
+        1045,
+        462
+      ],
+      "motions": [
+        {
+          "kind": "bloom",
+          "after": 12.9,
+          "seconds": 5,
+          "every": 48,
+          "bud": 0.45
+        }
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.95
+            ],
+            [
+              0.3,
+              1.05
+            ],
+            [
+              1,
+              1.2
+            ]
+          ]
+        }
+      },
+      "follow": "dionysos"
+    },
+    {
+      "name": "yaprak-9",
+      "file": "09-yaprak-9.png",
+      "key": "green",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 0.82,
+      "origin": [
+        489,
+        22
+      ],
+      "target": [
+        543,
+        32
+      ],
+      "pivot": [
+        1075,
+        137
+      ],
+      "motions": [
+        {
+          "kind": "bloom",
+          "after": 9.6,
+          "seconds": 5,
+          "every": 48,
+          "bud": 0.45
+        }
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.95
+            ],
+            [
+              0.3,
+              1.05
+            ],
+            [
+              1,
+              1.2
+            ]
+          ]
+        }
+      },
+      "follow": "dionysos"
+    },
+    {
+      "name": "yaprak-10",
+      "file": "09-yaprak-10.png",
+      "key": "green",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 0.82,
+      "origin": [
+        489,
+        22
+      ],
+      "target": [
+        543,
+        32
+      ],
+      "pivot": [
+        672,
+        85
+      ],
+      "motions": [
+        {
+          "kind": "bloom",
+          "after": 6.85,
+          "seconds": 5,
+          "every": 48,
+          "bud": 0.45
+        }
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.95
+            ],
+            [
+              0.3,
+              1.05
+            ],
+            [
+              1,
+              1.2
+            ]
+          ]
+        }
+      },
+      "follow": "dionysos"
+    },
+    {
+      "name": "uzum-1",
+      "file": "09-uzum-1.png",
+      "key": "green",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 0.82,
+      "origin": [
+        489,
+        22
+      ],
+      "target": [
+        543,
+        32
+      ],
+      "pivot": [
+        722,
+        98
+      ],
+      "motions": [
+        {
+          "kind": "bloom",
+          "after": 7.4,
+          "seconds": 5,
+          "every": 48,
+          "bud": 0.45
+        }
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.95
+            ],
+            [
+              0.3,
+              1.05
+            ],
+            [
+              1,
+              1.2
+            ]
+          ]
+        }
+      },
+      "follow": "dionysos"
+    },
+    {
+      "name": "uzum-2",
+      "file": "09-uzum-2.png",
+      "key": "green",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 0.82,
+      "origin": [
+        489,
+        22
+      ],
+      "target": [
+        543,
+        32
+      ],
+      "pivot": [
+        628,
+        162
+      ],
+      "motions": [
+        {
+          "kind": "bloom",
+          "after": 6.3,
+          "seconds": 5,
+          "every": 48,
+          "bud": 0.45
+        }
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.95
+            ],
+            [
+              0.3,
+              1.05
+            ],
+            [
+              1,
+              1.2
+            ]
+          ]
+        }
+      },
+      "follow": "dionysos"
+    },
+    {
+      "name": "uzum-3",
+      "file": "09-uzum-3.png",
+      "key": "green",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 0.82,
+      "origin": [
+        489,
+        22
+      ],
+      "target": [
+        543,
+        32
+      ],
+      "pivot": [
+        590,
+        316
+      ],
+      "motions": [
+        {
+          "kind": "bloom",
+          "after": 5.2,
+          "seconds": 5,
+          "every": 48,
+          "bud": 0.45
+        }
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.95
+            ],
+            [
+              0.3,
+              1.05
+            ],
+            [
+              1,
+              1.2
+            ]
+          ]
+        }
+      },
+      "follow": "dionysos"
+    },
+    {
+      "name": "uzum-4",
+      "file": "09-uzum-4.png",
+      "key": "green",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 0.82,
+      "origin": [
+        489,
+        22
+      ],
+      "target": [
+        543,
+        32
+      ],
+      "pivot": [
+        958,
+        94
+      ],
+      "motions": [
+        {
+          "kind": "bloom",
+          "after": 9.05,
+          "seconds": 5,
+          "every": 48,
+          "bud": 0.45
+        }
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.95
+            ],
+            [
+              0.3,
+              1.05
+            ],
+            [
+              1,
+              1.2
+            ]
+          ]
+        }
+      },
+      "follow": "dionysos"
+    },
+    {
+      "name": "uzum-5",
+      "file": "09-uzum-5.png",
+      "key": "green",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 0.82,
+      "origin": [
+        489,
+        22
+      ],
+      "target": [
+        543,
+        32
+      ],
+      "pivot": [
+        1048,
+        196
+      ],
+      "motions": [
+        {
+          "kind": "bloom",
+          "after": 10.15,
+          "seconds": 5,
+          "every": 48,
+          "bud": 0.45
+        }
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.95
+            ],
+            [
+              0.3,
+              1.05
+            ],
+            [
+              1,
+              1.2
+            ]
+          ]
+        }
+      },
+      "follow": "dionysos"
+    },
+    {
+      "name": "uzum-6",
+      "file": "09-uzum-6.png",
+      "key": "green",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 0.82,
+      "origin": [
+        489,
+        22
+      ],
+      "target": [
+        543,
+        32
+      ],
+      "pivot": [
+        1060,
+        339
+      ],
+      "motions": [
+        {
+          "kind": "bloom",
+          "after": 11.25,
+          "seconds": 5,
+          "every": 48,
+          "bud": 0.45
+        }
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.95
+            ],
+            [
+              0.3,
+              1.05
+            ],
+            [
+              1,
+              1.2
+            ]
+          ]
+        }
+      },
+      "follow": "dionysos"
+    },
+    {
+      "name": "uzum-7",
+      "file": "09-uzum-7.png",
+      "key": "green",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 0.82,
+      "origin": [
+        489,
+        22
+      ],
+      "target": [
+        543,
+        32
+      ],
+      "pivot": [
+        524,
+        377
+      ],
+      "motions": [
+        {
+          "kind": "bloom",
+          "after": 4.65,
+          "seconds": 5,
+          "every": 48,
+          "bud": 0.45
+        }
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.95
+            ],
+            [
+              0.3,
+              1.05
+            ],
+            [
+              1,
+              1.2
+            ]
+          ]
+        }
+      },
+      "follow": "dionysos"
+    },
+    {
+      "name": "uzum-8",
+      "file": "09-uzum-8.png",
+      "key": "green",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 0.82,
+      "origin": [
+        489,
+        22
+      ],
+      "target": [
+        543,
+        32
+      ],
+      "pivot": [
+        639,
+        471
+      ],
+      "motions": [
+        {
+          "kind": "bloom",
+          "after": 3.0,
+          "seconds": 5,
+          "every": 48,
+          "bud": 0.45
+        }
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.95
+            ],
+            [
+              0.3,
+              1.05
+            ],
+            [
+              1,
+              1.2
+            ]
+          ]
+        }
+      },
+      "follow": "dionysos"
+    },
+    {
+      "name": "uzum-9",
+      "file": "09-uzum-9.png",
+      "key": "green",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 0.82,
+      "origin": [
+        489,
+        22
+      ],
+      "target": [
+        543,
+        32
+      ],
+      "pivot": [
+        1133,
+        389
+      ],
+      "motions": [
+        {
+          "kind": "bloom",
+          "after": 11.8,
+          "seconds": 5,
+          "every": 48,
+          "bud": 0.45
+        }
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.95
+            ],
+            [
+              0.3,
+              1.05
+            ],
+            [
+              1,
+              1.2
+            ]
+          ]
+        }
+      },
+      "follow": "dionysos"
+    },
+    {
+      "name": "uzum-10",
+      "file": "09-uzum-10.png",
+      "key": "green",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 0.82,
+      "origin": [
+        489,
+        22
+      ],
+      "target": [
+        543,
+        32
+      ],
+      "pivot": [
+        1023,
+        471
+      ],
+      "motions": [
+        {
+          "kind": "bloom",
+          "after": 13.45,
+          "seconds": 5,
+          "every": 48,
+          "bud": 0.45
+        }
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.95
+            ],
+            [
+              0.3,
+              1.05
+            ],
+            [
+              1,
+              1.2
+            ]
+          ]
+        }
       },
       "follow": "dionysos"
     },
