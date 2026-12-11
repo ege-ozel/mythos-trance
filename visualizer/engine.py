@@ -22,6 +22,7 @@ _PLAIN = dict(u_mist=False, u_light=False, u_twinkle=0.0, u_iris=(0, 0, 0, 1), u
               u_shimmer=(0, 0), u_shimmer_pale=False, u_hollow=False, u_twist_a=(0, 0, 0, 0), u_twist_b=(0, 0, 0, 0), u_twist_c=0.0, u_windows=0.0, u_wave=(0, 0, 0), u_ripple=0.0, u_hue=0.0, u_halo=False,
               u_mix=0.0, u_flow=(0, 0, 0), u_planet_count=0,
               u_water=1.0, u_gain=1.0, u_glow=0.0, u_flow_colour=(0.5, 0.75, 1.0),
+              u_stream=(0, 0, 0, 0), u_stream_shape=(1, 1, 0, 1), u_stream_colour=(1.0, 1.0, 1.0), u_spray=(0, 0, 0, 0),
               u_scroll=0.0, u_draw=(2.0, 1.0), u_tip_colour=(0.75, 0.94, 1.0), u_tip=1.0,
               u_eyes=(0, 0, 0, 0), u_eye_size=(0, 0), u_eye_level=1.0, u_eye_tone=(1.0, 1.0, 1.0))
 _HALO = (150, 175, 255)  # when the scene has no colours of its own
@@ -311,6 +312,17 @@ class Engine:
             uniforms["u_flow"] = (*flow["tip"], flow["amount"])
             if "colour" in flow:
                 uniforms["u_flow_colour"] = tuple(part / 255 for part in flow["colour"])
+        if "stream" in effects:
+            # Light running one way: bands ("gap") or streaks ("grain": [width, length]).
+            stream = effects["stream"]
+            x, y = np.array(stream["dir"], float) / np.hypot(*stream["dir"])
+            uniforms["u_stream"] = (float(x), float(y), stream["speed"], stream["amount"])
+            uniforms["u_stream_shape"] = (stream.get("gap", 1.0), stream.get("sharp", 1.0),
+                                          *stream.get("grain", (0.0, 1.0)))
+            uniforms["u_stream_colour"] = tuple(part / 255 for part in stream.get("colour", (255, 255, 255)))
+        if "spray" in effects:
+            spray = effects["spray"]
+            uniforms["u_spray"] = (*spray["at"], spray["width"], spray["size"])
         if "galaxy" in effects:
             galaxy = effects["galaxy"]
             uniforms["u_galaxy"] = (*galaxy["at"], galaxy["radius"], galaxy["period"])

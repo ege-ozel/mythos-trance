@@ -44,6 +44,10 @@ uniform vec3 u_tip_colour;   // the light at the tip of a stroke being drawn
 uniform float u_tip;         // how lit that tip is: out where the stroke has stopped
 uniform vec3 u_flow;        // tip x, y, amount
 uniform vec3 u_flow_colour;  // what the streams add where the layer is already bright
+uniform vec4 u_stream;       // direction x, y, speed in px a second, amount
+uniform vec4 u_stream_shape; // gap between bands, sharpness, streak width, streak length
+uniform vec3 u_stream_colour;
+uniform vec4 u_spray;        // mouth x, y, width, drop size (px); size 0 is off
 uniform float u_glow;        // a halo of the layer's own light around it
 uniform float u_kick_ages[6]; // seconds since each of the last kicks
 uniform vec4 u_planets[4];   // centre x, y, radius, seconds per turn
@@ -189,7 +193,45 @@ float river(vec3 light) {
            * (1.0 - smoothstep(0.55, 0.66, light.r));
 }
 
+// Drops thrown up from a cup's mouth, each on its own arc, gone once back inside.
+vec4 spray() {
+    vec4 sum = vec4(0.0);
+    for (int i = 0; i < 34; i++) {
+        float life = 1.5 + 1.1 * hash(ivec3(i, 1, 7));
+        float cycle = u_time / life + hash(ivec3(i, 2, 7));
+        int turn = int(floor(cycle));
+        float age = fract(cycle) * life;
+        vec2 start = u_spray.xy + vec2((hash(ivec3(i, turn, 11)) - 0.5) * u_spray.z,
+                                       (hash(ivec3(i, turn, 13)) - 0.5) * 16.0);
+        vec2 speed = vec2((hash(ivec3(i, turn, 17)) - 0.38) * 110.0,
+                          -(75.0 + 105.0 * hash(ivec3(i, turn, 19))));
+        float fall = 190.0;
+        vec2 here = start + speed * age + vec2(0.0, 0.5 * fall * age * age);
+        vec2 going = normalize(speed + vec2(0.0, fall * age));
+        if (here.y > start.y + 6.0) continue;
+        // It grows out of the wine and thins away at the end of its flight.
+        float size = u_spray.w * (0.45 + 0.75 * hash(ivec3(i, turn, 23)))
+                     * smoothstep(0.0, 0.12, age) * (1.0 - smoothstep(0.75, 1.0, age / life));
+        if (size < 0.3) continue;
+        vec2 arm = v_pixel - here;
+        // A little longer along the way it flies.
+        vec2 own = vec2(dot(arm, going) / 1.45, dot(arm, vec2(-going.y, going.x)));
+        float inside = 1.0 - smoothstep(size - 0.8, size + 0.8, length(own));
+        if (inside <= 0.0) continue;
+        float shine = 1.0 - smoothstep(0.0, 0.75 * size, length(arm + vec2(0.3, 0.35) * size));
+        vec3 wine = mix(vec3(0.50, 0.01, 0.14), vec3(0.92, 0.10, 0.30),
+                        smoothstep(-size, size, arm.y));
+        wine = mix(wine, vec3(1.0, 0.72, 0.85), shine);
+        sum = vec4(wine, 1.0) * inside + sum * (1.0 - inside);
+    }
+    return sum;
+}
+
 void main() {
+    if (u_spray.w > 0.0) {
+        out_colour = spray() * vec4(vec3(min(u_gain, 1.2)), 1.0) * u_opacity;
+        return;
+    }
     if (u_mist) {
         out_colour = mist() * u_opacity;
         return;
@@ -321,6 +363,26 @@ void main() {
         // Brighter, and towards white where it was already bright.
         float lit = dot(light, vec3(0.3, 0.5, 0.2));
         light = light * (1.0 + 1.6 * boost) + boost * lit * lit * u_flow_colour;
+    }
+
+    if (u_stream.w > 0.0) {
+        // Light travelling one way over the paint, which itself never moves.
+        float along = dot(v_pixel, u_stream.xy) - u_time * u_stream.z;
+        float lit = dot(light, vec3(0.3, 0.5, 0.2));
+        float swing, bright;
+        if (u_stream_shape.z > 0.0) {
+            float across = dot(v_pixel, vec2(-u_stream.y, u_stream.x));
+            vec2 cell = vec2(across / u_stream_shape.z, along / u_stream_shape.w);
+            float n = 0.7 * noise(vec3(cell, u_time * 0.3))
+                      + 0.3 * noise(vec3(cell * 2.1 + 5.3, u_time * 0.5));
+            swing = (n - 0.5) * 2.0;
+            bright = pow(smoothstep(0.45, 0.80, n), u_stream_shape.y);
+        } else {
+            bright = pow(0.5 + 0.5 * cos(TAU * along / u_stream_shape.x), u_stream_shape.y);
+            swing = bright - 0.25;
+        }
+        light *= 1.0 + u_stream.w * swing;
+        light += u_stream.w * bright * (0.25 * colour.a + lit) * u_stream_colour;
     }
 
     if (u_glow > 0.0) {

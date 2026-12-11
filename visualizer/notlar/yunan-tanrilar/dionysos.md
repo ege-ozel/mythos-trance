@@ -5,3 +5,4 @@
 - Order: figure, staff-cup, hands-front.
 - Opening not yet built from darkness (real "lit from the first frame" warning).
 - 2026-12-11: loud parts no longer burn out (gain/glow lowered on staff-cup, gold ornaments, column capitals, hands, moon, halo); title shadow 1.0, gain 1.1; breathe 0.006, staff-cup/ornaments/hands use `follow: dionysos`. Rule lint clean. Preview with Hera.mp3 (no Dionysos track yet).
+- 2026-12-11: moving parts added: waterfall streaks (`selale`), light climbing the staff (`asa-isik`), swirl in the wine (`sarap`), drops leaping from the cup (`damlalar`). New engine effects `stream` and `spray`; layer cuts made by notlar/dionysos_hareket.py (08-*.png).

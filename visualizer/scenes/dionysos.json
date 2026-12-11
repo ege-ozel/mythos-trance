@@ -221,6 +221,74 @@
       }
     },
     {
+      "name": "selale",
+      "file": "08-selale.png",
+      "key": "green",
+      "tint": 0.4,
+      "scale": 1.02,
+      "motions": [
+        {
+          "kind": "drift",
+          "y": 4,
+          "period": 19
+        },
+        {
+          "kind": "drift",
+          "x": 6,
+          "period": 47
+        },
+        {
+          "kind": "breathe",
+          "amount": 0.008,
+          "period": 31
+        }
+      ],
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.8
+            ],
+            [
+              0.3,
+              0.95
+            ],
+            [
+              1,
+              1.05
+            ]
+          ]
+        },
+        "stream": {
+          "dir": [
+            -0.18,
+            1
+          ],
+          "speed": 75,
+          "amount": 0.65,
+          "grain": [
+            3.5,
+            17
+          ],
+          "sharp": 1.2,
+          "colour": [
+            225,
+            205,
+            255
+          ]
+        }
+      }
+    },
+    {
       "name": "hale",
       "file": "04-hale.png",
       "key": "black",
@@ -431,6 +499,66 @@
       "follow": "dionysos"
     },
     {
+      "name": "asa-isik",
+      "file": "08-asa-isik.png",
+      "key": "green",
+      "tint": 0.0,
+      "scale": 1.0,
+      "motions": [],
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        836,
+        941
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              1.0
+            ],
+            [
+              0.3,
+              1.15
+            ],
+            [
+              1,
+              1.4
+            ]
+          ],
+          "glow": [
+            [
+              0.6,
+              0
+            ],
+            [
+              1,
+              0.15
+            ]
+          ]
+        },
+        "stream": {
+          "dir": [
+            0.085,
+            -1
+          ],
+          "speed": 190,
+          "amount": 0.8,
+          "gap": 520,
+          "sharp": 14,
+          "colour": [
+            255,
+            205,
+            110
+          ]
+        }
+      },
+      "follow": "dionysos"
+    },
+    {
       "name": "asa-el",
       "file": "07e-asa-el.png",
       "key": "green",
@@ -516,6 +644,96 @@
               0.1
             ]
           ]
+        }
+      },
+      "follow": "dionysos"
+    },
+    {
+      "name": "sarap",
+      "file": "08-sarap.png",
+      "key": "green",
+      "tint": 0.0,
+      "scale": 1.0,
+      "motions": [],
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        836,
+        941
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              1.0
+            ],
+            [
+              0.3,
+              1.15
+            ],
+            [
+              1,
+              1.4
+            ]
+          ],
+          "glow": [
+            [
+              0.6,
+              0
+            ],
+            [
+              1,
+              0.15
+            ]
+          ]
+        },
+        "stream": {
+          "dir": [
+            0.8,
+            -0.6
+          ],
+          "speed": 55,
+          "amount": 0.7,
+          "grain": [
+            22,
+            30
+          ],
+          "sharp": 1.4,
+          "colour": [
+            255,
+            120,
+            175
+          ]
+        }
+      },
+      "follow": "dionysos"
+    },
+    {
+      "name": "damlalar",
+      "file": "08-damlalar.png",
+      "key": "green",
+      "tint": 0.0,
+      "scale": 1.0,
+      "motions": [],
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        836,
+        941
+      ],
+      "effects": {
+        "spray": {
+          "at": [
+            1180,
+            178
+          ],
+          "width": 105,
+          "size": 3.6
         }
       },
       "follow": "dionysos"
