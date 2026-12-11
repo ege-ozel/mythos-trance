@@ -13,3 +13,4 @@
 - Parlama kısıldı: hale, kalkan, parilti, medusa, mizrak.
 - Nefes 0.012 -> 0.006; parilti, kalkan, medusa, mizrak `follow: athena`.
 - Kural denetimi temiz. Athena parçası yok, önizleme Hera.mp3 ile.
+- Hale ikiye ayrıldı (kullanıcı): defne yaprakları (hale-celenk, 04-hale-celenk.png) sabit; meander halkası (04-hale-halka.png) ve tepelikler döner, scale 0.91.
