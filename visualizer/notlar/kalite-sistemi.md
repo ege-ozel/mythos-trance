@@ -171,3 +171,4 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 - 2026-12-12: Kuyaş: hale küçüldü, başlığın altında; bulutlar indirildi ve kısıldı; kapaktaki ateş ışınları eklendi (notlar/kuyas_isinlar.py, iki katman ters yönde yavaş döner, sesle parlar); kenar şeritleri için dağlar ve ışıma büyütüldü. Nötron yıldızı olduğu gibi. Parça: MYTHOS - 4.KUYAŞ Uplifting no commercial non violin.wav.
 - 2026-12-12: Kuyaş: nötron yıldızı gelince ışınlar ve hale de maviye geçer (*-mavi katmanları, summit show; altın olanlar summit hide).
 - 2026-12-12: Kuyaş: nötron yıldızında gök, bulutlar, dağlar, küreler ve Kuyaş tümüyle mavi (notlar/kuyas_mavi.py, *-mavi katmanları); mavi ışınlar küçültüldü (ölçek 0.85). Başlık ve süs altın kalır.
+- 2026-12-12: Kuyaş: mavi artık her yerde birden solmuyor; yıldızdan dışarı dalga gibi yayılıyor, dönüşte geri çekiliyor (effects.wave, layer.frag u_front). Ara karedeki gri yok.

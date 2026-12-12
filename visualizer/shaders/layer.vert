@@ -6,9 +6,11 @@ uniform vec2 u_output;
 
 in vec2 in_corner;
 out vec2 v_pixel;
+out vec2 v_screen;  // output pixels, row 0 at the top
 
 void main() {
     v_pixel = in_corner * u_size;
     vec3 screen = u_matrix * vec3(v_pixel, 1.0);
+    v_screen = screen.xy;
     gl_Position = vec4(screen.xy / u_output * 2.0 - 1.0, 0.0, 1.0);
 }

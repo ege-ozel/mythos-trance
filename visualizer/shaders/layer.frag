@@ -62,7 +62,12 @@ uniform vec2 u_eye_size;     // radius x, y
 uniform vec3 u_eye_tone;     // flare colour relative to the default gold (1 = gold)
 uniform float u_eye_level;   // 0 out, 1 as painted, above 1 flaring
 
+// A look spreading from a point: centre x, y and radius in output pixels, soft edge width
+// (negative: the old look, gone inside the circle). A width of 0 is off.
+uniform vec4 u_front;
+
 in vec2 v_pixel;
+in vec2 v_screen;
 out vec4 out_colour;
 
 float hash(ivec3 cell) {
@@ -433,4 +438,9 @@ void main() {
         shown = min(shown * u_gain, ceiling);
     }
     out_colour = vec4(shown, colour.a) * undrawn * u_opacity;
+    if (u_front.w != 0.0) {
+        float soft = abs(u_front.w);
+        float inside = 1.0 - smoothstep(u_front.z - soft, u_front.z, distance(v_screen, u_front.xy));
+        out_colour *= u_front.w > 0.0 ? inside : 1.0 - inside;
+    }
 }

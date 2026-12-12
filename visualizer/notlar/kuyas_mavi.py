@@ -1,7 +1,8 @@
 """Kuyaş'ın mavi dünyası: nötron yıldızı gelince gök, bulutlar, dağlar, küreler ve Kuyaş maviye geçer.
 
 Her altın katmanın `<ad>-mavi.png` kopyasını yazar ve sahneye ekler (summit show). Katı katmanlarda altın
-altta opak kalır, mavi üstüne gelir; ışık katmanlarında altın çekilir (summit hide). Başlık ve süs altın kalır.
+altta opak kalır, mavi üstüne gelir; ışık katmanlarında altın çekilir (summit hide). Mavi yıldızdan dışarı
+dalga gibi yayılır (effects.wave), dönüşte yıldıza çekilir. Başlık ve süs altın kalır.
 Çalıştır: python visualizer/notlar/kuyas_mavi.py
 """
 import copy
@@ -19,6 +20,7 @@ SCENE = ROOT / "visualizer" / "scenes" / "kuyas.json"
 LAYERS = ("gok", "isima", "bulutlar", "daglar", "on-bulut-sol", "on-bulut-sag", "kuyas-sonuk", "kuyas")
 STOPS = (0, .2, .45, .72, 1)
 RGB = np.array([(2, 4, 16), (9, 24, 66), (30, 80, 160), (105, 170, 235), (238, 250, 255)], "f4")
+STAR = [830, 360]  # canvas point the blue spreads from
 GAMMA = {"gok": 1.1, "kuyas-sonuk": 0.9, "kuyas": 0.9}
 
 
@@ -57,6 +59,9 @@ def main():
         if layer.get("blend") == "screen":
             layer.setdefault("effects", {})["summit"] = "hide"
         layers.append(cold)
+    for layer in layers:  # everything that changes colour follows the wave; the stars just swap
+        if "summit" in layer.get("effects", {}) and layer["name"] not in ("korona", "korona-kizil", "notron"):
+            layer["effects"]["wave"] = STAR
     scene["layers"] = layers
     SCENE.write_text(json.dumps(scene, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("hazir", len(layers))

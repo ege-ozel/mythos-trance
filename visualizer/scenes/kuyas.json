@@ -90,7 +90,11 @@
             "period": 40
           }
         ],
-        "summit": "show"
+        "summit": "show",
+        "wave": [
+          830,
+          360
+        ]
       },
       "origin": [
         836,
@@ -152,7 +156,11 @@
             ]
           ]
         },
-        "summit": "hide"
+        "summit": "hide",
+        "wave": [
+          830,
+          360
+        ]
       }
     },
     {
@@ -206,7 +214,11 @@
             ]
           ]
         },
-        "summit": "show"
+        "summit": "show",
+        "wave": [
+          830,
+          360
+        ]
       }
     },
     {
@@ -433,7 +445,11 @@
             ]
           ]
         },
-        "summit": "hide"
+        "summit": "hide",
+        "wave": [
+          830,
+          360
+        ]
       }
     },
     {
@@ -507,7 +523,11 @@
             ]
           ]
         },
-        "summit": "show"
+        "summit": "show",
+        "wave": [
+          830,
+          360
+        ]
       }
     },
     {
@@ -583,7 +603,11 @@
             ]
           ]
         },
-        "summit": "hide"
+        "summit": "hide",
+        "wave": [
+          830,
+          360
+        ]
       }
     },
     {
@@ -659,7 +683,11 @@
             ]
           ]
         },
-        "summit": "show"
+        "summit": "show",
+        "wave": [
+          830,
+          360
+        ]
       }
     },
     {
@@ -719,7 +747,11 @@
             ]
           ]
         },
-        "summit": "hide"
+        "summit": "hide",
+        "wave": [
+          830,
+          360
+        ]
       }
     },
     {
@@ -779,7 +811,11 @@
             ]
           ]
         },
-        "summit": "show"
+        "summit": "show",
+        "wave": [
+          830,
+          360
+        ]
       }
     },
     {
@@ -839,7 +875,11 @@
             ]
           ]
         },
-        "summit": "hide"
+        "summit": "hide",
+        "wave": [
+          830,
+          360
+        ]
       }
     },
     {
@@ -899,7 +939,11 @@
             ]
           ]
         },
-        "summit": "show"
+        "summit": "show",
+        "wave": [
+          830,
+          360
+        ]
       }
     },
     {
@@ -952,7 +996,11 @@
             ]
           ]
         },
-        "summit": "hide"
+        "summit": "hide",
+        "wave": [
+          830,
+          360
+        ]
       },
       "origin": [
         836,
@@ -1013,7 +1061,11 @@
             ]
           ]
         },
-        "summit": "show"
+        "summit": "show",
+        "wave": [
+          830,
+          360
+        ]
       },
       "origin": [
         836,
@@ -1098,7 +1150,11 @@
         470
       ],
       "effects": {
-        "summit": "show"
+        "summit": "show",
+        "wave": [
+          830,
+          360
+        ]
       }
     },
     {
@@ -1198,7 +1254,11 @@
             ]
           ]
         },
-        "summit": "show"
+        "summit": "show",
+        "wave": [
+          830,
+          360
+        ]
       },
       "opacity": 1.0
     },
@@ -1299,7 +1359,11 @@
             ]
           ]
         },
-        "summit": "show"
+        "summit": "show",
+        "wave": [
+          830,
+          360
+        ]
       },
       "opacity": 1.0
     },
@@ -1369,7 +1433,11 @@
           "flare": 1.0,
           "glow": 0.45
         },
-        "summit": "show"
+        "summit": "show",
+        "wave": [
+          830,
+          360
+        ]
       },
       "origin": [
         827,
@@ -1406,7 +1474,11 @@
             ]
           ]
         },
-        "summit": "hide"
+        "summit": "hide",
+        "wave": [
+          830,
+          360
+        ]
       },
       "origin": [
         826,
@@ -1444,7 +1516,11 @@
             ]
           ]
         },
-        "summit": "show"
+        "summit": "show",
+        "wave": [
+          830,
+          360
+        ]
       },
       "origin": [
         826,

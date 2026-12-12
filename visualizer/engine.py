@@ -376,8 +376,11 @@ class Engine:
                 uniforms["u_opacity"] *= float(np.interp(heard, stops[:, 0], stops[:, 1]))
         if "summit" in effects:
             # "show": only at the song's biggest peak; "hide": gives way to what is shown then.
-            share = self._summit if effects["summit"] == "show" else 1.0 - self._summit
-            uniforms["u_opacity" if layer.blend == "normal" else "u_gain"] *= share
+            if "wave" in effects:  # spreads from this canvas point instead of fading everywhere
+                uniforms["u_front"] = self._front(effects["wave"], effects["summit"] == "show")
+            else:
+                share = self._summit if effects["summit"] == "show" else 1.0 - self._summit
+                uniforms["u_opacity" if layer.blend == "normal" else "u_gain"] *= share
         if "warm" in effects:
             # Its light opens slowly from the start of the video: {"seconds": 30, "from": 0.0}; "after": seconds to wait first.
             warm = effects["warm"]
@@ -385,6 +388,14 @@ class Engine:
             uniforms["u_gain"] *= warm.get("from", 0.0) + (1.0 - warm.get("from", 0.0)) * share * share * (3.0 - 2.0 * share)
         texture.use(location=0)
         self._paint(layer.blend, self._to_output @ matrix, uniforms)
+
+    def _front(self, point: list, show: bool) -> tuple:
+        """The edge of a look spreading from `point` as the summit comes in (layer.frag u_front)."""
+        x, y, _ = self._to_output @ (*point, 1.0)
+        width, height = self._size
+        soft = 0.09 * width
+        farthest = float(np.hypot(max(x, width - x), max(y, height - y)))
+        return (float(x), float(y), float(self._summit) * (farthest + soft), soft if show else -soft)
 
     def _empower(self, uniforms: dict, config: dict, level: float, blend: str) -> None:
         """Fit a layer's light to how strongly the effects show now (power.py).
@@ -431,7 +442,7 @@ class Engine:
     def _paint(self, blend: str, matrix: np.ndarray, uniforms: dict) -> None:
         program = self._layer_program
         program["u_matrix"].write(matrix.T.astype("f4").tobytes())
-        self._set(program, **dict(uniforms, u_light=blend != "normal"))
+        self._set(program, **{"u_front": (0.0, 0.0, 0.0, 0.0), **uniforms, "u_light": blend != "normal"})
         self._ctx.blend_func = _BLEND[blend]
         self._layer_quad.render(moderngl.TRIANGLE_STRIP)
 
