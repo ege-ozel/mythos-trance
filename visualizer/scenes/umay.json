@@ -76,7 +76,22 @@
         }
       ],
       "effects": {
-        "bass_glow": 0.25
+        "bass_glow": 0.25,
+        "stream": {
+          "dir": [
+            0,
+            -1
+          ],
+          "speed": 55,
+          "amount": 0.55,
+          "gap": 560,
+          "sharp": 8,
+          "colour": [
+            190,
+            208,
+            255
+          ]
+        }
       },
       "origin": [
         833,
@@ -329,7 +344,24 @@
       "target": [
         836,
         941
-      ]
+      ],
+      "effects": {
+        "stream": {
+          "dir": [
+            0.05,
+            -1
+          ],
+          "speed": 70,
+          "amount": 0.3,
+          "gap": 700,
+          "sharp": 8,
+          "colour": [
+            200,
+            215,
+            255
+          ]
+        }
+      }
     },
     {
       "name": "kureler",
@@ -347,20 +379,40 @@
         941
       ],
       "follow": "umay",
-      "motions": [
-        {
-          "kind": "kick_flare",
-          "amount": 0.4
-        }
-      ],
+      "motions": [],
       "effects": {
-        "bass_glow": 0.4,
         "power": {
           "gain": [
             0.6,
-            1.5
+            1.1
           ],
-          "glow": 0.5
+          "glow": 0.15
+        },
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.85
+            ],
+            [
+              0.3,
+              1.0
+            ],
+            [
+              1,
+              1.15
+            ]
+          ],
+          "glow": [
+            [
+              0.6,
+              0
+            ],
+            [
+              1,
+              0.12
+            ]
+          ]
         }
       }
     },
@@ -382,7 +434,7 @@
         843
       ],
       "shield": true,
-      "shadow": 0.5
+      "shadow": 1.0
     },
     {
       "name": "madalyon-zemin",

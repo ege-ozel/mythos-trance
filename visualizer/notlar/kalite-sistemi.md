@@ -153,3 +153,4 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 - Albastı (2026-12-11): el artık kapaktaki pençeli el (09-el-kapak.png) ve avuçtan akan büyü (09-el-buyu.png); yüzü ağartan işaret ışığı kısıldı; halka başlığın altına indi. Hepsi notlar/albasti_el.py (halka sahnede).
 - Albastı eli: kapaktaki yedi parmaktan ikisi silindi, beş parmak kaldı (notlar/albasti_el.py, EXTRA).
 - Albastı eli: parmak silmek doğal durmadı; GPT eli beş parmakla yeniden çizdi (art/katmanlar/albasti/kaynak/el-gpt.png), notlar/albasti_el.py onu yerine koyar.
+- 2026-12-12: Umay: kureler (el küreleri) kick/bass vuruşundan çıkarıldı, loudness ile parlıyor (lint temiz); baslik shadow 1.0 (katı); kanatlar ve umay katmanlarına yavaş yukarı akan ışık (effects.stream). Parça: MYTHOS - 5.UMAY (1).wav.
