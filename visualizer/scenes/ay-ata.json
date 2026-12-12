@@ -28,9 +28,9 @@
         "power": {
           "gain": [
             0.85,
-            1.35
+            1.08
           ],
-          "glow": 0.35
+          "glow": 0.12
         }
       },
       "origin": [
@@ -131,15 +131,15 @@
           "gain": [
             [
               0.0,
-              0.52
+              1.0
             ],
             [
               0.45,
-              0.64
+              1.1
             ],
             [
               0.8,
-              0.8
+              1.2
             ]
           ],
           "glow": [
@@ -149,7 +149,7 @@
             ],
             [
               0.8,
-              0.1
+              0.12
             ]
           ]
         }
@@ -201,9 +201,9 @@
         "power": {
           "gain": [
             0.55,
-            1.35
+            1.15
           ],
-          "glow": 0.4
+          "glow": 0.25
         }
       },
       "origin": [
@@ -243,10 +243,10 @@
         "ripple": 3.0,
         "power": {
           "gain": [
-            0.722,
-            1.19
+            0.7,
+            0.9
           ],
-          "glow": 0.4
+          "glow": 0.08
         }
       },
       "origin": [
@@ -257,146 +257,6 @@
         836,
         941
       ]
-    },
-    {
-      "name": "semboller",
-      "draw": "symbols",
-      "scale": 1.1,
-      "items": [
-        {
-          "at": [
-            318,
-            311
-          ],
-          "radius": 32,
-          "shape": "drum",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 28,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 12.2,
-              "phase": 0.74
-            }
-          ]
-        },
-        {
-          "at": [
-            1354,
-            311
-          ],
-          "radius": 32,
-          "shape": "spiral",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": -24,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 12.8,
-              "phase": 0.11
-            }
-          ]
-        },
-        {
-          "at": [
-            568,
-            470
-          ],
-          "radius": 28,
-          "shape": "tree",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 26,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 13.4,
-              "phase": 0.48
-            }
-          ]
-        },
-        {
-          "at": [
-            1104,
-            470
-          ],
-          "radius": 28,
-          "shape": "wolf_mouth",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": -30,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 14.0,
-              "phase": 0.85
-            }
-          ]
-        },
-        {
-          "at": [
-            217,
-            188
-          ],
-          "radius": 25,
-          "shape": "star",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 36,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 14.6,
-              "phase": 0.22
-            }
-          ]
-        },
-        {
-          "at": [
-            1455,
-            188
-          ],
-          "radius": 25,
-          "shape": "sun",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": -40,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 15.2,
-              "phase": 0.59
-            }
-          ]
-        }
-      ],
-      "gain": 0.72
     },
     {
       "name": "sehir",
@@ -433,9 +293,9 @@
         "power": {
           "gain": [
             0.85,
-            1.35
+            1.1
           ],
-          "glow": 0.35
+          "glow": 0.15
         }
       }
     },
@@ -504,13 +364,32 @@
       ],
       "motions": [],
       "effects": {
-        "power": {
-          "wake": 0.25,
+        "loudness": {
+          "slow": true,
           "gain": [
-            0.12,
-            1.84
+            [
+              0,
+              0.7
+            ],
+            [
+              0.4,
+              0.95
+            ],
+            [
+              1,
+              1.35
+            ]
           ],
-          "glow": 0.8
+          "glow": [
+            [
+              0.5,
+              0
+            ],
+            [
+              1,
+              0.4
+            ]
+          ]
         }
       },
       "follow": "taht"
@@ -573,7 +452,7 @@
     },
     {
       "name": "baslik",
-      "file": "06-baslik.png",
+      "file": "06-baslik-dolu.png",
       "key": "black",
       "tint": 0.0,
       "blend": "normal",
@@ -589,7 +468,7 @@
         855
       ],
       "shield": true,
-      "shadow": 0.5
+      "shadow": 1.0
     },
     {
       "name": "friz-golge",
@@ -668,9 +547,9 @@
         "power": {
           "gain": [
             0.75,
-            1.7
+            1.15
           ],
-          "glow": 0.6,
+          "glow": 0.18,
           "flow": [
             0.3,
             1.2
@@ -709,9 +588,9 @@
           "wake": 0.3,
           "gain": [
             0.0,
-            1.1
+            0.85
           ],
-          "glow": 0.35
+          "glow": 0.15
         }
       }
     }
@@ -729,6 +608,14 @@
         "halo": 5,
         "gain": 1.75,
         "glow": 1.1
+      },
+      {
+        "letter": [
+          955,
+          42,
+          1140,
+          93
+        ]
       }
     ]
   },

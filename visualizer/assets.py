@@ -256,6 +256,8 @@ def extract_titles(cover: np.ndarray, boxes: list) -> np.ndarray:
     carry "glow", a soft light of its own colour around the lettering.
     {"clear": [x0, y0, x1, y1]} takes a soft-edged hole out of the lifted picture, for
     a light of the painting that reaches into a box and would be cut at the box's edge.
+    {"letter": [x0, y0, x1, y1]} takes all of a thin letter the box's own threshold breaks
+    into specks: every stroke brighter than the sky, with its small gaps closed.
     """
     luminance = cover.astype(np.float32) @ _LUMA / 255.0
     alpha = np.zeros(luminance.shape, np.float32)
@@ -263,6 +265,13 @@ def extract_titles(cover: np.ndarray, boxes: list) -> np.ndarray:
     glows = []
     for region in boxes:
         if isinstance(region, dict) and "clear" in region:
+            continue
+        if isinstance(region, dict) and "letter" in region:
+            x0, y0, x1, y1 = region["letter"]
+            strokes = (luminance[y0:y1, x0:x1] > 0.18).astype(np.uint8)
+            strokes = cv2.morphologyEx(np.pad(strokes, 4), cv2.MORPH_CLOSE, np.ones((5, 5)))[4:-4, 4:-4]
+            soft = cv2.GaussianBlur(cv2.dilate(strokes, np.ones((3, 3))).astype(np.float32), (0, 0), 1)
+            alpha[y0:y1, x0:x1] = np.maximum(alpha[y0:y1, x0:x1], soft)
             continue
         disc, halo = None, 0
         if isinstance(region, dict) and "box" in region:
