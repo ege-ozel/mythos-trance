@@ -57,9 +57,9 @@
         "power": {
           "gain": [
             0.65,
-            1.4
+            1.05
           ],
-          "glow": 0.45
+          "glow": 0.2
         },
         "planets": [
           {
@@ -103,9 +103,9 @@
         "power": {
           "gain": [
             0.65,
-            1.4
+            1.05
           ],
-          "glow": 0.45
+          "glow": 0.2
         }
       },
       "origin": [
@@ -139,9 +139,9 @@
         "power": {
           "gain": [
             0.65,
-            1.4
+            1.05
           ],
-          "glow": 0.45
+          "glow": 0.2
         }
       },
       "origin": [
@@ -175,9 +175,9 @@
         "power": {
           "gain": [
             0.65,
-            1.4
+            1.05
           ],
-          "glow": 0.45
+          "glow": 0.2
         },
         "planets": [
           {
@@ -221,9 +221,9 @@
         "power": {
           "gain": [
             0.65,
-            1.4
+            1.05
           ],
-          "glow": 0.45
+          "glow": 0.2
         }
       },
       "origin": [
@@ -257,9 +257,9 @@
         "power": {
           "gain": [
             0.65,
-            1.4
+            1.05
           ],
-          "glow": 0.45
+          "glow": 0.2
         }
       },
       "origin": [
@@ -320,7 +320,7 @@
             232,
             345
           ],
-          "amount": 0.3,
+          "amount": 0.18,
           "colour": [
             255,
             214,
@@ -330,12 +330,12 @@
         "power": {
           "gain": [
             0.45,
-            1.5
+            0.85
           ],
-          "glow": 0.7,
+          "glow": 0.2,
           "flow": [
             0.15,
-            2.0
+            1.0
           ]
         },
         "light_wave": {
@@ -345,7 +345,7 @@
           ],
           "amount": 0.12
         },
-        "bass_glow": 0.3
+        "bass_glow": 0.12
       },
       "origin": [
         836,
@@ -419,7 +419,7 @@
             1444,
             350
           ],
-          "amount": 0.3,
+          "amount": 0.18,
           "colour": [
             255,
             214,
@@ -429,12 +429,12 @@
         "power": {
           "gain": [
             0.45,
-            1.5
+            0.85
           ],
-          "glow": 0.7,
+          "glow": 0.2,
           "flow": [
             0.15,
-            2.0
+            1.0
           ]
         },
         "light_wave": {
@@ -444,7 +444,7 @@
           ],
           "amount": 0.12
         },
-        "bass_glow": 0.3
+        "bass_glow": 0.12
       },
       "origin": [
         1444,
@@ -506,190 +506,6 @@
         836,
         941
       ]
-    },
-    {
-      "name": "semboller",
-      "draw": "symbols",
-      "scale": 1.0,
-      "items": [
-        {
-          "at": [
-            505,
-            165
-          ],
-          "radius": 28,
-          "shape": "ram_horn",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 32,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 11.0,
-              "phase": 0.0
-            }
-          ]
-        },
-        {
-          "at": [
-            1170,
-            165
-          ],
-          "radius": 28,
-          "shape": "swirl",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": -32,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 11.6,
-              "phase": 0.37
-            }
-          ]
-        },
-        {
-          "at": [
-            478,
-            284
-          ],
-          "radius": 21,
-          "shape": "tree",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 28,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 12.2,
-              "phase": 0.74
-            }
-          ]
-        },
-        {
-          "at": [
-            1196,
-            284
-          ],
-          "radius": 21,
-          "shape": "wolf_mouth",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": -24,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 12.8,
-              "phase": 0.11
-            }
-          ]
-        },
-        {
-          "at": [
-            105,
-            530
-          ],
-          "radius": 22,
-          "shape": "drum",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 26,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 13.4,
-              "phase": 0.48
-            }
-          ]
-        },
-        {
-          "at": [
-            1566,
-            530
-          ],
-          "radius": 22,
-          "shape": "hooks",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": -30,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 14.0,
-              "phase": 0.85
-            }
-          ]
-        },
-        {
-          "at": [
-            318,
-            532
-          ],
-          "radius": 18,
-          "shape": "star",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 36,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 14.6,
-              "phase": 0.22
-            }
-          ]
-        },
-        {
-          "at": [
-            1352,
-            532
-          ],
-          "radius": 18,
-          "shape": "spiral",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": -40,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 15.2,
-              "phase": 0.59
-            }
-          ]
-        }
-      ],
-      "gain": 0.8
     },
     {
       "name": "daglar",
@@ -938,7 +754,7 @@
         "box": [
           468,
           28,
-          808,
+          813,
           112
         ],
         "halo": 5
@@ -951,6 +767,22 @@
           112
         ],
         "halo": 5
+      },
+      {
+        "clear": [
+          813,
+          0,
+          882,
+          101
+        ]
+      },
+      {
+        "clear": [
+          730,
+          103,
+          950,
+          130
+        ]
       }
     ]
   },
@@ -981,7 +813,7 @@
     "half_height": 30
   },
   "accents": {
-    "kick_glow": 0.45,
+    "kick_glow": 0.0,
     "ring_speed": 900,
     "ring_reach": 520,
     "ring_opacity": 0.0,

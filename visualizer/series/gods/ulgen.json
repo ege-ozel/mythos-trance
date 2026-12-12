@@ -112,7 +112,7 @@
           "box": [
             468,
             28,
-            808,
+            813,
             112
           ],
           "halo": 5
@@ -132,11 +132,27 @@
             881,
             46
           ]
+        },
+        {
+          "clear": [
+            813,
+            0,
+            882,
+            101
+          ]
+        },
+        {
+          "clear": [
+            730,
+            103,
+            950,
+            130
+          ]
         }
       ]
     },
     "accents": {
-      "kick_glow": 0.45,
+      "kick_glow": 0.0,
       "staff_glow": 0.0,
       "sparks": 0.0
     },
@@ -193,76 +209,6 @@
         "violet": -8
       }
     },
-    "symbols": {
-      "scale": 1.0,
-      "opacity": 0.8,
-      "items": [
-        {
-          "at": [
-            505,
-            165
-          ],
-          "radius": 28,
-          "shape": "ram_horn"
-        },
-        {
-          "at": [
-            1170,
-            165
-          ],
-          "radius": 28,
-          "shape": "swirl"
-        },
-        {
-          "at": [
-            478,
-            284
-          ],
-          "radius": 21,
-          "shape": "tree"
-        },
-        {
-          "at": [
-            1196,
-            284
-          ],
-          "radius": 21,
-          "shape": "wolf_mouth"
-        },
-        {
-          "at": [
-            105,
-            530
-          ],
-          "radius": 22,
-          "shape": "drum"
-        },
-        {
-          "at": [
-            1566,
-            530
-          ],
-          "radius": 22,
-          "shape": "hooks"
-        },
-        {
-          "at": [
-            318,
-            532
-          ],
-          "radius": 18,
-          "shape": "star"
-        },
-        {
-          "at": [
-            1352,
-            532
-          ],
-          "radius": 18,
-          "shape": "spiral"
-        }
-      ]
-    },
     "layers": {
       "girdap-sol": {
         "scale": 0.76,
@@ -285,9 +231,9 @@
           "power": {
             "gain": [
               0.65,
-              1.4
+              1.05
             ],
-            "glow": 0.45
+            "glow": 0.2
           },
           "planets": [
             {
@@ -322,9 +268,9 @@
           "power": {
             "gain": [
               0.65,
-              1.4
+              1.05
             ],
-            "glow": 0.45
+            "glow": 0.2
           },
           "planets": [
             {
@@ -381,7 +327,7 @@
               232,
               345
             ],
-            "amount": 0.3,
+            "amount": 0.18,
             "colour": [
               255,
               214,
@@ -391,12 +337,12 @@
           "power": {
             "gain": [
               0.45,
-              1.5
+              0.85
             ],
-            "glow": 0.7,
+            "glow": 0.2,
             "flow": [
               0.15,
-              2.0
+              1.0
             ]
           },
           "light_wave": {
@@ -406,7 +352,7 @@
             ],
             "amount": 0.12
           },
-          "bass_glow": 0.3
+          "bass_glow": 0.12
         }
       },
       "simsek-sag": {
@@ -460,7 +406,7 @@
               1444,
               350
             ],
-            "amount": 0.3,
+            "amount": 0.18,
             "colour": [
               255,
               214,
@@ -470,12 +416,12 @@
           "power": {
             "gain": [
               0.45,
-              1.5
+              0.85
             ],
-            "glow": 0.7,
+            "glow": 0.2,
             "flow": [
               0.15,
-              2.0
+              1.0
             ]
           },
           "light_wave": {
@@ -485,7 +431,7 @@
             ],
             "amount": 0.12
           },
-          "bass_glow": 0.3
+          "bass_glow": 0.12
         }
       },
       "bulutlar": {
