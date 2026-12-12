@@ -132,146 +132,6 @@
       "follow": "umay"
     },
     {
-      "name": "semboller",
-      "draw": "symbols",
-      "scale": 1.1,
-      "opacity": 0.72,
-      "items": [
-        {
-          "at": [
-            318,
-            311
-          ],
-          "radius": 32,
-          "shape": "drum",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 28,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 12.2,
-              "phase": 0.74
-            }
-          ]
-        },
-        {
-          "at": [
-            1354,
-            311
-          ],
-          "radius": 32,
-          "shape": "spiral",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": -24,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 12.8,
-              "phase": 0.11
-            }
-          ]
-        },
-        {
-          "at": [
-            568,
-            470
-          ],
-          "radius": 28,
-          "shape": "tree",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 26,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 13.4,
-              "phase": 0.48
-            }
-          ]
-        },
-        {
-          "at": [
-            1104,
-            470
-          ],
-          "radius": 28,
-          "shape": "wolf_mouth",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": -30,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 14.0,
-              "phase": 0.85
-            }
-          ]
-        },
-        {
-          "at": [
-            217,
-            188
-          ],
-          "radius": 25,
-          "shape": "star",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 36,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 14.6,
-              "phase": 0.22
-            }
-          ]
-        },
-        {
-          "at": [
-            1455,
-            188
-          ],
-          "radius": 25,
-          "shape": "sun",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": -40,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 15.2,
-              "phase": 0.59
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "manzara",
       "file": "04-manzara.png",
       "key": "green",
@@ -352,6 +212,72 @@
         836,
         941
       ]
+    },
+    {
+      "name": "kapan-isik",
+      "file": "10-kapan-isik.png",
+      "key": "black",
+      "blend": "screen",
+      "tint": 0.0,
+      "scale": 1.08,
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        836,
+        941
+      ],
+      "follow": "agaclar",
+      "motions": [],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.6
+            ],
+            [
+              0.4,
+              0.75
+            ],
+            [
+              0.7,
+              0.95
+            ],
+            [
+              1,
+              1.15
+            ]
+          ],
+          "glow": [
+            [
+              0.4,
+              0
+            ],
+            [
+              1,
+              0.25
+            ]
+          ],
+          "slow": true
+        },
+        "stream": {
+          "dir": [
+            0,
+            1
+          ],
+          "speed": 55,
+          "amount": 0.5,
+          "gap": 300,
+          "sharp": 6,
+          "colour": [
+            190,
+            208,
+            255
+          ]
+        }
+      }
     },
     {
       "name": "umay",
