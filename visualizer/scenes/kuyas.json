@@ -755,66 +755,6 @@
       }
     },
     {
-      "name": "isin-1-mavi",
-      "file": "13-isin-1-mavi.png",
-      "key": "black",
-      "tint": 0.0,
-      "blend": "screen",
-      "scale": 0.9,
-      "origin": [
-        450,
-        450
-      ],
-      "target": [
-        830,
-        345
-      ],
-      "pivot": [
-        450,
-        450
-      ],
-      "motions": [
-        {
-          "kind": "spin",
-          "turn": 2.6
-        }
-      ],
-      "effects": {
-        "loudness": {
-          "slow": true,
-          "gain": [
-            [
-              0,
-              0.5
-            ],
-            [
-              0.5,
-              0.6
-            ],
-            [
-              1,
-              0.75
-            ]
-          ],
-          "glow": [
-            [
-              0.5,
-              0
-            ],
-            [
-              1,
-              0.05
-            ]
-          ]
-        },
-        "summit": "show",
-        "wave": [
-          830,
-          360
-        ]
-      }
-    },
-    {
       "name": "isin-2",
       "file": "13-isin-2.png",
       "key": "black",
@@ -872,66 +812,6 @@
           ]
         },
         "summit": "hide",
-        "wave": [
-          830,
-          360
-        ]
-      }
-    },
-    {
-      "name": "isin-2-mavi",
-      "file": "13-isin-2-mavi.png",
-      "key": "black",
-      "tint": 0.0,
-      "blend": "screen",
-      "scale": 0.9,
-      "origin": [
-        450,
-        450
-      ],
-      "target": [
-        830,
-        345
-      ],
-      "pivot": [
-        450,
-        450
-      ],
-      "motions": [
-        {
-          "kind": "spin",
-          "turn": -2.0
-        }
-      ],
-      "effects": {
-        "loudness": {
-          "slow": true,
-          "gain": [
-            [
-              0,
-              0.5
-            ],
-            [
-              0.5,
-              0.6
-            ],
-            [
-              1,
-              0.75
-            ]
-          ],
-          "glow": [
-            [
-              0.5,
-              0
-            ],
-            [
-              1,
-              0.05
-            ]
-          ]
-        },
-        "summit": "show",
         "wave": [
           830,
           360
