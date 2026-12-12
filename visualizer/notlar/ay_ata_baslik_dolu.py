@@ -15,8 +15,8 @@ COUNTER = 1000  # holes this large or larger are the openings of the letters, no
 FILL = np.array([78, 52, 36], "f4")  # BGR, dark silver-navy
 
 
-def main():
-    art = load_layer(DIR / "06-baslik.png", "black")
+def filled(art):
+    """The lettering (RGBA) with its lace closed by dark silver, as BGRA."""
     alpha = art[..., 3].astype("f4") / 255
     solid = cv2.morphologyEx((alpha > 0.43).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5)))
     count, labels, stats, _ = cv2.connectedComponentsWithStats(1 - solid, connectivity=4)
@@ -28,7 +28,11 @@ def main():
     colour = paint * alpha[..., None] + FILL * (1 - alpha[..., None])
     shown = np.where(inside > 0.001, colour, paint)
     out = np.dstack([shown, np.maximum(alpha, inside[..., 0]) * 255])
-    cv2.imwrite(str(DIR / "06-baslik-dolu.png"), np.clip(out, 0, 255).astype(np.uint8))
+    return np.clip(out, 0, 255).astype(np.uint8)
+
+
+def main():
+    cv2.imwrite(str(DIR / "06-baslik-dolu.png"), filled(load_layer(DIR / "06-baslik.png", "black")))
     print("hazir")
 
 

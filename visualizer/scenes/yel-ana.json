@@ -160,13 +160,31 @@
         }
       ],
       "effects": {
-        "bass_glow": 0.05,
-        "power": {
+        "loudness": {
           "gain": [
-            0.4,
-            0.7
+            [
+              0,
+              0.8
+            ],
+            [
+              0.4,
+              0.95
+            ],
+            [
+              1,
+              1.2
+            ]
           ],
-          "glow": 0.2
+          "glow": [
+            [
+              0.5,
+              0
+            ],
+            [
+              1,
+              0.25
+            ]
+          ]
         }
       }
     },
@@ -211,13 +229,31 @@
         }
       ],
       "effects": {
-        "bass_glow": 0.05,
-        "power": {
+        "loudness": {
           "gain": [
-            0.4,
-            0.7
+            [
+              0,
+              0.8
+            ],
+            [
+              0.4,
+              0.95
+            ],
+            [
+              1,
+              1.2
+            ]
           ],
-          "glow": 0.2
+          "glow": [
+            [
+              0.5,
+              0
+            ],
+            [
+              1,
+              0.25
+            ]
+          ]
         }
       }
     },
@@ -262,13 +298,31 @@
         }
       ],
       "effects": {
-        "bass_glow": 0.05,
-        "power": {
+        "loudness": {
           "gain": [
-            0.4,
-            0.7
+            [
+              0,
+              0.8
+            ],
+            [
+              0.4,
+              0.95
+            ],
+            [
+              1,
+              1.2
+            ]
           ],
-          "glow": 0.2
+          "glow": [
+            [
+              0.5,
+              0
+            ],
+            [
+              1,
+              0.25
+            ]
+          ]
         }
       }
     },
@@ -313,13 +367,238 @@
         }
       ],
       "effects": {
-        "bass_glow": 0.05,
-        "power": {
+        "loudness": {
           "gain": [
-            0.4,
-            0.7
+            [
+              0,
+              0.8
+            ],
+            [
+              0.4,
+              0.95
+            ],
+            [
+              1,
+              1.2
+            ]
           ],
-          "glow": 0.2
+          "glow": [
+            [
+              0.5,
+              0
+            ],
+            [
+              1,
+              0.25
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "sarmal-5",
+      "file": "02-sarmal-4.png",
+      "key": "black",
+      "tint": 0.7,
+      "blend": "screen",
+      "scale": 1.15,
+      "origin": [
+        546,
+        525
+      ],
+      "target": [
+        360,
+        250
+      ],
+      "pivot": [
+        546,
+        525
+      ],
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": -50,
+          "boost": 0.3
+        },
+        {
+          "kind": "rush",
+          "degrees": 8
+        },
+        {
+          "kind": "drift",
+          "x": 60,
+          "period": 41
+        },
+        {
+          "kind": "drift",
+          "y": 12,
+          "period": 23
+        }
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.8
+            ],
+            [
+              0.4,
+              0.95
+            ],
+            [
+              1,
+              1.2
+            ]
+          ],
+          "glow": [
+            [
+              0.5,
+              0
+            ],
+            [
+              1,
+              0.25
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "sarmal-6",
+      "file": "02-sarmal-1.png",
+      "key": "black",
+      "tint": 0.7,
+      "blend": "screen",
+      "scale": 1.0,
+      "origin": [
+        915,
+        168
+      ],
+      "target": [
+        590,
+        150
+      ],
+      "pivot": [
+        915,
+        168
+      ],
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": 46,
+          "boost": 0.3
+        },
+        {
+          "kind": "rush",
+          "degrees": 8
+        },
+        {
+          "kind": "drift",
+          "x": 60,
+          "period": 41
+        },
+        {
+          "kind": "drift",
+          "y": 12,
+          "period": 23
+        }
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.8
+            ],
+            [
+              0.4,
+              0.95
+            ],
+            [
+              1,
+              1.2
+            ]
+          ],
+          "glow": [
+            [
+              0.5,
+              0
+            ],
+            [
+              1,
+              0.25
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "sarmal-7",
+      "file": "02-sarmal-3.png",
+      "key": "black",
+      "tint": 0.7,
+      "blend": "screen",
+      "scale": 1.1,
+      "origin": [
+        1046,
+        338
+      ],
+      "target": [
+        1235,
+        520
+      ],
+      "pivot": [
+        1046,
+        338
+      ],
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": 52,
+          "boost": 0.3
+        },
+        {
+          "kind": "rush",
+          "degrees": -8
+        },
+        {
+          "kind": "drift",
+          "x": 60,
+          "period": 41
+        },
+        {
+          "kind": "drift",
+          "y": 12,
+          "period": 23
+        }
+      ],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.8
+            ],
+            [
+              0.4,
+              0.95
+            ],
+            [
+              1,
+              1.2
+            ]
+          ],
+          "glow": [
+            [
+              0.5,
+              0
+            ],
+            [
+              1,
+              0.25
+            ]
+          ]
         }
       }
     },
@@ -400,124 +679,6 @@
         836,
         470
       ]
-    },
-    {
-      "name": "semboller",
-      "draw": "symbols",
-      "scale": 1.1,
-      "items": [
-        {
-          "at": [
-            318,
-            311
-          ],
-          "radius": 32,
-          "shape": "drum",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 28,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 12.2,
-              "phase": 0.74
-            }
-          ]
-        },
-        {
-          "at": [
-            568,
-            470
-          ],
-          "radius": 28,
-          "shape": "tree",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 26,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 13.4,
-              "phase": 0.48
-            }
-          ]
-        },
-        {
-          "at": [
-            1104,
-            470
-          ],
-          "radius": 28,
-          "shape": "wolf_mouth",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": -30,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 14.0,
-              "phase": 0.85
-            }
-          ]
-        },
-        {
-          "at": [
-            217,
-            188
-          ],
-          "radius": 25,
-          "shape": "star",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 36,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 14.6,
-              "phase": 0.22
-            }
-          ]
-        },
-        {
-          "at": [
-            1455,
-            188
-          ],
-          "radius": 25,
-          "shape": "sun",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": -40,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 15.2,
-              "phase": 0.59
-            }
-          ]
-        }
-      ],
-      "gain": 0.72
     },
     {
       "name": "toprak",
@@ -791,23 +952,23 @@
     },
     {
       "name": "baslik",
-      "file": "06-baslik.png",
+      "file": "06-baslik-dolu.png",
       "key": "black",
       "tint": 0.0,
       "blend": "normal",
-      "scale": 1.01,
+      "scale": 1.0,
       "motions": [],
       "effects": {},
       "origin": [
         836,
-        781
+        470
       ],
       "target": [
         836,
-        775
+        470
       ],
       "shield": true,
-      "shadow": 0.5
+      "shadow": 1.0
     },
     {
       "name": "madalyon-zemin",
@@ -886,13 +1047,13 @@
         },
         "power": {
           "gain": [
-            0.75,
-            1.7
+            0.6,
+            0.8
           ],
-          "glow": 0.6,
+          "glow": 0.06,
           "flow": [
             0.3,
-            1.2
+            0.9
           ]
         }
       },
@@ -928,9 +1089,9 @@
           "wake": 0.3,
           "gain": [
             0.0,
-            1.1
+            0.85
           ],
-          "glow": 0.35
+          "glow": 0.15
         }
       }
     }

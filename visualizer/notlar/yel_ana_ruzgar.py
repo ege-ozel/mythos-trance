@@ -11,8 +11,8 @@ import numpy as np
 from PIL import Image
 
 FOLDER = Path(__file__).resolve().parents[2] / "art" / "katmanlar" / "yel-ana"
-SPIRALS = [(915, 168, 82), (1098, 189, 60), (1046, 338, 76), (546, 525, 100)]  # x, y, yarıçap
-INSIDE, OUTSIDE = 28, 12  # geçiş: yarıçapın bu kadar içinden bu kadar dışına
+SPIRALS = [(915, 168, 128), (1098, 189, 95), (1046, 338, 120), (546, 525, 160)]  # x, y, yarıçap
+INSIDE, OUTSIDE = 65, 15  # geçiş: yarıçapın bu kadar içinden bu kadar dışına
 
 
 def main() -> None:
