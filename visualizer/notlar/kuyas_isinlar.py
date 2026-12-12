@@ -1,0 +1,47 @@
+"""Kuyaş'ın ateş ışınları: kapakta başının ve omuzlarının çevresindeki ışık patlaması, kodla çizilir.
+
+İki katman (13-isin-1/2) ters yönde çok yavaş döner; sesle parlar. Ortası boştur (güneş diski görünsün).
+Çalıştır: python visualizer/notlar/kuyas_isinlar.py
+"""
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+DIR = Path(__file__).resolve().parents[2] / "art" / "katmanlar" / "kuyas"
+SIZE, MID = 900, 450
+GOLD, CORE = (30, 165, 255), (150, 225, 255)  # BGR
+
+
+def burst(seed, count):
+    random = np.random.default_rng(seed)
+    wide, thin = np.zeros((SIZE, SIZE), "f4"), np.zeros((SIZE, SIZE), "f4")
+    for number in range(count):
+        angle = (number + random.uniform(-0.4, 0.4)) / count * 2 * np.pi
+        reach = 270 + 175 * random.random() ** 1.5
+        radius = np.linspace(110, reach, 26)
+        bend = np.cumsum(random.normal(0, 0.012, radius.size))
+        points = np.stack([MID + radius * np.cos(angle + bend), MID + radius * np.sin(angle + bend)], 1)
+        strength = random.uniform(0.6, 1.0)
+        for i in range(radius.size - 1):
+            fade = strength * (1 - i / radius.size) ** 0.9
+            a, b = tuple(np.round(points[i]).astype(int)), tuple(np.round(points[i + 1]).astype(int))
+            cv2.line(wide, a, b, fade, 11 if i < 8 else 5, cv2.LINE_AA)
+            cv2.line(thin, a, b, fade, 2, cv2.LINE_AA)
+    y, x = np.mgrid[0:SIZE, 0:SIZE]
+    r = np.hypot(x - MID, y - MID)
+    inner = np.clip((r - 105) / 90, 0, 1)
+    glow = (1.3 * cv2.GaussianBlur(wide, (0, 0), 4) + 2.2 * cv2.GaussianBlur(wide, (0, 0), 18)) * inner
+    thin = thin * inner
+    out = glow[..., None] * np.array(GOLD, "f4") + thin[..., None] * np.array(CORE, "f4")
+    return np.clip(out, 0, 255).astype(np.uint8)
+
+
+def main():
+    for number, (seed, count) in enumerate(((7, 110), (23, 80)), 1):
+        cv2.imwrite(str(DIR / f"13-isin-{number}.png"), burst(seed, count))
+    print("hazir")
+
+
+if __name__ == "__main__":
+    main()

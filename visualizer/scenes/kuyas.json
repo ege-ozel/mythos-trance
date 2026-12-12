@@ -59,7 +59,7 @@
       "key": "black",
       "tint": 0.0,
       "blend": "screen",
-      "scale": 1.0,
+      "scale": 1.03,
       "origin": [
         836,
         470
@@ -119,7 +119,7 @@
       ],
       "target": [
         830,
-        338
+        360
       ],
       "motions": [],
       "effects": {
@@ -182,7 +182,7 @@
       ],
       "target": [
         830,
-        338
+        360
       ],
       "motions": [],
       "effects": {
@@ -240,7 +240,7 @@
       ],
       "target": [
         830,
-        338
+        360
       ],
       "motions": [],
       "effects": {
@@ -265,14 +265,14 @@
       "key": "black",
       "tint": 1.0,
       "blend": "screen",
-      "scale": 0.72,
+      "scale": 0.62,
       "origin": [
         834,
         460
       ],
       "target": [
         830,
-        338
+        360
       ],
       "motions": [
         {
@@ -338,14 +338,14 @@
       "key": "black",
       "tint": 1.0,
       "blend": "screen",
-      "scale": 0.72,
+      "scale": 0.62,
       "origin": [
         834,
         460
       ],
       "target": [
         830,
-        338
+        360
       ],
       "motions": [
         {
@@ -408,6 +408,124 @@
       }
     },
     {
+      "name": "isin-1",
+      "file": "13-isin-1.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "origin": [
+        450,
+        450
+      ],
+      "target": [
+        830,
+        345
+      ],
+      "pivot": [
+        450,
+        450
+      ],
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": 5
+        }
+      ],
+      "effects": {
+        "loudness": {
+          "slow": true,
+          "gain": [
+            [
+              0,
+              0.4
+            ],
+            [
+              0.45,
+              0.5
+            ],
+            [
+              0.85,
+              0.62
+            ],
+            [
+              1,
+              0.7
+            ]
+          ],
+          "glow": [
+            [
+              0.5,
+              0
+            ],
+            [
+              1,
+              0.08
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "isin-2",
+      "file": "13-isin-2.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "origin": [
+        450,
+        450
+      ],
+      "target": [
+        830,
+        345
+      ],
+      "pivot": [
+        450,
+        450
+      ],
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": -4
+        }
+      ],
+      "effects": {
+        "loudness": {
+          "slow": true,
+          "gain": [
+            [
+              0,
+              0.4
+            ],
+            [
+              0.45,
+              0.5
+            ],
+            [
+              0.85,
+              0.62
+            ],
+            [
+              1,
+              0.7
+            ]
+          ],
+          "glow": [
+            [
+              0.5,
+              0
+            ],
+            [
+              1,
+              0.08
+            ]
+          ]
+        }
+      }
+    },
+    {
       "name": "bulutlar",
       "file": "03-bulutlar.png",
       "key": "black",
@@ -439,6 +557,23 @@
           "out_bars": 4,
           "hidden_bars": 2,
           "in_bars": 4
+        },
+        "loudness": {
+          "slow": true,
+          "gain": [
+            [
+              0,
+              0.55
+            ],
+            [
+              0.5,
+              0.62
+            ],
+            [
+              1,
+              0.72
+            ]
+          ]
         }
       },
       "origin": [
@@ -447,7 +582,7 @@
       ],
       "target": [
         836,
-        941
+        1031
       ]
     },
     {
@@ -455,7 +590,7 @@
       "file": "04-daglar.png",
       "key": "green",
       "tint": 0.4,
-      "scale": 1.03,
+      "scale": 1.07,
       "motions": [
         {
           "kind": "drift",
@@ -500,7 +635,7 @@
       ],
       "target": [
         736,
-        1051
+        1096
       ],
       "motions": [
         {
@@ -520,7 +655,21 @@
           "period": 7.3
         }
       ],
-      "effects": {},
+      "effects": {
+        "loudness": {
+          "slow": true,
+          "gain": [
+            [
+              0,
+              0.6
+            ],
+            [
+              1,
+              0.75
+            ]
+          ]
+        }
+      },
       "opacity": 1.0
     },
     {
@@ -536,7 +685,7 @@
       ],
       "target": [
         1006,
-        1041
+        1086
       ],
       "motions": [
         {
@@ -556,7 +705,21 @@
           "period": 9.1
         }
       ],
-      "effects": {},
+      "effects": {
+        "loudness": {
+          "slow": true,
+          "gain": [
+            [
+              0,
+              0.6
+            ],
+            [
+              1,
+              0.75
+            ]
+          ]
+        }
+      },
       "opacity": 1.0
     },
     {
