@@ -654,7 +654,7 @@
     },
     {
       "name": "simsek",
-      "file": "03-simsek.png",
+      "file": "03-simsek-kuresiz.png",
       "key": "black",
       "tint": 1.0,
       "blend": "screen",
@@ -678,6 +678,348 @@
       "target": [
         836,
         470
+      ]
+    },
+    {
+      "name": "kure-1",
+      "file": "03-kure-1.png",
+      "key": "black",
+      "tint": 1.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": 22,
+          "fast_turn": 7.3
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.25,
+        "power": {
+          "wake": 0.2,
+          "gain": [
+            0.5,
+            1.4
+          ],
+          "glow": 0.35
+        }
+      },
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "pivot": [
+        938,
+        186
+      ]
+    },
+    {
+      "name": "kure-2",
+      "file": "03-kure-2.png",
+      "key": "black",
+      "tint": 1.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": -30,
+          "fast_turn": -10.0
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.25,
+        "power": {
+          "wake": 0.2,
+          "gain": [
+            0.5,
+            1.4
+          ],
+          "glow": 0.35
+        }
+      },
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "pivot": [
+        1115,
+        178
+      ]
+    },
+    {
+      "name": "kure-3",
+      "file": "03-kure-3.png",
+      "key": "black",
+      "tint": 1.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": 26,
+          "fast_turn": 8.7
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.25,
+        "power": {
+          "wake": 0.2,
+          "gain": [
+            0.5,
+            1.4
+          ],
+          "glow": 0.35
+        }
+      },
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "pivot": [
+        1054,
+        340
+      ]
+    },
+    {
+      "name": "kure-4",
+      "file": "03-kure-4.png",
+      "key": "black",
+      "tint": 1.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": -24,
+          "fast_turn": -8.0
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.25,
+        "power": {
+          "wake": 0.2,
+          "gain": [
+            0.5,
+            1.4
+          ],
+          "glow": 0.35
+        }
+      },
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "pivot": [
+        1092,
+        566
+      ]
+    },
+    {
+      "name": "kure-5",
+      "file": "03-kure-5.png",
+      "key": "black",
+      "tint": 1.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": 20,
+          "fast_turn": 6.7
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.25,
+        "power": {
+          "wake": 0.2,
+          "gain": [
+            0.5,
+            1.4
+          ],
+          "glow": 0.35
+        }
+      },
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "pivot": [
+        1562,
+        271
+      ]
+    },
+    {
+      "name": "kure-6",
+      "file": "03-kure-6.png",
+      "key": "black",
+      "tint": 1.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": -22,
+          "fast_turn": -7.3
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.25,
+        "power": {
+          "wake": 0.2,
+          "gain": [
+            0.5,
+            1.4
+          ],
+          "glow": 0.35
+        }
+      },
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "pivot": [
+        1486,
+        601
+      ]
+    },
+    {
+      "name": "kure-7",
+      "file": "03-kure-7.png",
+      "key": "black",
+      "tint": 1.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": -28,
+          "fast_turn": -9.3
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.25,
+        "power": {
+          "wake": 0.2,
+          "gain": [
+            0.5,
+            1.4
+          ],
+          "glow": 0.35
+        }
+      },
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "pivot": [
+        354,
+        386
+      ]
+    },
+    {
+      "name": "kure-8",
+      "file": "03-kure-8.png",
+      "key": "black",
+      "tint": 1.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": 21,
+          "fast_turn": 7.0
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.25,
+        "power": {
+          "wake": 0.2,
+          "gain": [
+            0.5,
+            1.4
+          ],
+          "glow": 0.35
+        }
+      },
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "pivot": [
+        415,
+        449
+      ]
+    },
+    {
+      "name": "kure-9",
+      "file": "03-kure-9.png",
+      "key": "black",
+      "tint": 1.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": 25,
+          "fast_turn": 8.3
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.25,
+        "power": {
+          "wake": 0.2,
+          "gain": [
+            0.5,
+            1.4
+          ],
+          "glow": 0.35
+        }
+      },
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "pivot": [
+        132,
+        549
       ]
     },
     {
