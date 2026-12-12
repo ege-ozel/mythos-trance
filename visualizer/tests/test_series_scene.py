@@ -127,8 +127,9 @@ class KayraHanSceneTests(unittest.TestCase):
     def test_symbols_do_not_pulse(self):
         config = json.loads((ROOT / "visualizer" / "scenes" / "kayra-han.json")
                             .read_text(encoding="utf-8"))
-        symbols = next(layer for layer in config["layers"] if layer.get("draw") == "symbols")
-        kinds = {motion["kind"] for item in symbols["items"] for motion in item["motions"]}
+        # The painted medallions replaced the drawn symbols; any that come back must still not pulse.
+        kinds = {motion["kind"] for layer in config["layers"] if layer.get("draw") == "symbols"
+                 for item in layer["items"] for motion in item["motions"]}
         self.assertLessEqual(kinds, {"spin", "flip", "drift"})
 
 

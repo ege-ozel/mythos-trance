@@ -106,7 +106,7 @@
       ]
     },
     "accents": {
-      "kick_glow": 0.45,
+      "kick_glow": 0.0,
       "staff_glow": 0.0,
       "sparks": 0.0
     },
@@ -163,84 +163,6 @@
         "violet": -12
       },
       "gap_beats": 8
-    },
-    "symbols": {
-      "scale": 1.0,
-      "opacity": 0.8,
-      "items": [
-        {
-          "at": [
-            366,
-            148
-          ],
-          "radius": 36,
-          "shape": "ram_horn"
-        },
-        {
-          "at": [
-            1353,
-            156
-          ],
-          "radius": 36,
-          "shape": "swirl"
-        },
-        {
-          "at": [
-            584,
-            289
-          ],
-          "radius": 28,
-          "shape": "tree"
-        },
-        {
-          "at": [
-            1081,
-            289
-          ],
-          "radius": 28,
-          "shape": "wolf_mouth"
-        },
-        {
-          "at": [
-            466,
-            404
-          ],
-          "radius": 31,
-          "shape": "sun"
-        },
-        {
-          "at": [
-            1197,
-            406
-          ],
-          "radius": 31,
-          "shape": "spiral"
-        },
-        {
-          "at": [
-            196,
-            252
-          ],
-          "radius": 24,
-          "shape": "drum"
-        },
-        {
-          "at": [
-            1480,
-            258
-          ],
-          "radius": 24,
-          "shape": "hooks"
-        },
-        {
-          "at": [
-            836,
-            126
-          ],
-          "radius": 22,
-          "shape": "star"
-        }
-      ]
     },
     "layers": {
       "agac": {
@@ -528,7 +450,7 @@
         }
       },
       "baslik": {
-        "file": "09-baslik.png"
+        "file": "09-baslik-dolu.png"
       },
       "ornament": {
         "file": "10-ornament.png"
@@ -537,7 +459,9 @@
     "code_cut": [
       "11-taht-isik.png",
       "02b-f1.png",
-      "12-amblem.png"
+      "12-amblem.png",
+      "12-dokuz.png",
+      "12-dokuz-isik.png"
     ]
   }
 }
