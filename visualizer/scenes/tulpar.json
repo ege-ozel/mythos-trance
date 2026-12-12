@@ -205,124 +205,6 @@
       }
     },
     {
-      "name": "semboller",
-      "draw": "symbols",
-      "scale": 1.1,
-      "opacity": 0.72,
-      "items": [
-        {
-          "at": [
-            318,
-            311
-          ],
-          "radius": 32,
-          "shape": "drum",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 28,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 12.2,
-              "phase": 0.74
-            }
-          ]
-        },
-        {
-          "at": [
-            568,
-            470
-          ],
-          "radius": 28,
-          "shape": "tree",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 26,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 13.4,
-              "phase": 0.48
-            }
-          ]
-        },
-        {
-          "at": [
-            1104,
-            470
-          ],
-          "radius": 28,
-          "shape": "wolf_mouth",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": -30,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 14.0,
-              "phase": 0.85
-            }
-          ]
-        },
-        {
-          "at": [
-            217,
-            188
-          ],
-          "radius": 25,
-          "shape": "star",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 36,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 14.6,
-              "phase": 0.22
-            }
-          ]
-        },
-        {
-          "at": [
-            1455,
-            188
-          ],
-          "radius": 25,
-          "shape": "sun",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": -40,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 15.2,
-              "phase": 0.59
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "manzara",
       "file": "03-manzara.png",
       "key": "green",
@@ -374,10 +256,10 @@
       "effects": {
         "power": {
           "gain": [
-            0.85,
-            1.1
+            0.72,
+            0.9
           ],
-          "glow": 0.15
+          "glow": 0.05
         },
         "draw": {
           "tip": [
@@ -471,10 +353,10 @@
         },
         "power": {
           "gain": [
-            0.3,
-            0.75
+            0.2,
+            0.45
           ],
-          "glow": 0.2
+          "glow": 0.1
         }
       }
     },
@@ -569,10 +451,10 @@
       "effects": {
         "power": {
           "gain": [
-            0.9,
-            1.08
+            0.85,
+            0.96
           ],
-          "glow": 0.1
+          "glow": 0.0
         }
       }
     },
@@ -598,9 +480,9 @@
           "wake": 0.3,
           "gain": [
             0.2,
-            0.9
+            0.65
           ],
-          "glow": 0.2
+          "glow": 0.15
         }
       }
     },
@@ -625,10 +507,10 @@
         "power": {
           "wake": 0.3,
           "gain": [
-            0.3,
-            0.9
+            0.25,
+            0.65
           ],
-          "glow": 0.2
+          "glow": 0.15
         }
       }
     },
@@ -653,10 +535,10 @@
         "power": {
           "wake": 0.3,
           "gain": [
-            0.25,
-            0.9
+            0.2,
+            0.65
           ],
-          "glow": 0.2
+          "glow": 0.15
         }
       }
     },
