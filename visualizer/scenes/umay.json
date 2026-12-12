@@ -47,16 +47,9 @@
           "kind": "spin",
           "turn": 120,
           "tilt": 0.955
-        },
-        {
-          "kind": "breathe",
-          "amount": 0.006,
-          "period": 11
         }
       ],
-      "effects": {
-        "bass_glow": 0.25
-      },
+      "effects": {},
       "origin": [
         836,
         470
@@ -68,7 +61,8 @@
       "pivot": [
         836,
         385
-      ]
+      ],
+      "follow": "umay"
     },
     {
       "name": "kanatlar",
@@ -77,15 +71,8 @@
       "tint": 1.0,
       "blend": "screen",
       "scale": 0.7,
-      "motions": [
-        {
-          "kind": "breathe",
-          "amount": 0.012,
-          "period": 11
-        }
-      ],
+      "motions": [],
       "effects": {
-        "bass_glow": 0.25,
         "stream": {
           "dir": [
             0,
@@ -109,7 +96,8 @@
       "target": [
         836,
         390
-      ]
+      ],
+      "follow": "umay"
     },
     {
       "name": "semboller",
@@ -356,6 +344,25 @@
       ]
     },
     {
+      "name": "hale-yildiz",
+      "file": "02-hale-yildiz.png",
+      "key": "black",
+      "tint": 1.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "motions": [],
+      "effects": {},
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "follow": "umay"
+    },
+    {
       "name": "kureler",
       "file": "09-kureler.png",
       "key": "black",
@@ -553,7 +560,7 @@
     "half_height": 30
   },
   "accents": {
-    "kick_glow": 0.45,
+    "kick_glow": 0.0,
     "ring_speed": 900,
     "ring_reach": 520,
     "ring_opacity": 0.0,
