@@ -49,7 +49,8 @@ def main():
     for number, (seed, count) in enumerate(((7, 110), (23, 80)), 1):
         art = burst(seed, count)
         cv2.imwrite(str(DIR / f"13-isin-{number}.png"), art)
-        cv2.imwrite(str(DIR / f"13-isin-{number}-mavi.png"), blued(art))
+        # The neutron star's rays turn fast: fewer of them, so the eye can follow the turn.
+        cv2.imwrite(str(DIR / f"13-isin-{number}-mavi.png"), blued(np.minimum(burst(seed + 5, count * 2 // 5) * 1.3, 255).astype(np.uint8)))
     for ring in ("ic", "dis"):  # the halo's two rings, recoloured
         art = cv2.imread(str(DIR / f"02-hale-{ring}.png"), cv2.IMREAD_UNCHANGED)
         out = art.copy()
