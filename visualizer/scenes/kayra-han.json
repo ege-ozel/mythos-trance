@@ -136,14 +136,41 @@
         },
         "power": {
           "gain": [
-            0.57,
-            0.92
-          ],
-          "glow": 0.22,
-          "flow": [
-            0.15,
+            0.95,
             1.1
+          ],
+          "glow": 0.1,
+          "flow": [
+            0.3,
+            0.9
           ]
+        },
+        "loudness": {
+          "gain": [
+            [
+              0,
+              1.9
+            ],
+            [
+              0.5,
+              1.55
+            ],
+            [
+              1,
+              1.15
+            ]
+          ],
+          "glow": [
+            [
+              0,
+              0.3
+            ],
+            [
+              1,
+              0.12
+            ]
+          ],
+          "slow": true
         }
       },
       "origin": [
@@ -326,10 +353,10 @@
         },
         "power": {
           "gain": [
-            0.7,
-            1.3
+            0.4,
+            0.65
           ],
-          "glow": 0.3
+          "glow": 0.0
         }
       },
       "follow": "agac"
@@ -373,210 +400,70 @@
       ]
     },
     {
-      "name": "semboller",
-      "draw": "symbols",
+      "name": "dokuz",
+      "file": "12-dokuz.png",
+      "key": "black",
+      "blend": "normal",
+      "tint": 0.0,
       "scale": 1.0,
-      "items": [
-        {
-          "at": [
-            366,
-            148
-          ],
-          "radius": 36,
-          "shape": "ram_horn",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 32,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 11.0,
-              "phase": 0.0
-            }
-          ]
-        },
-        {
-          "at": [
-            1353,
-            156
-          ],
-          "radius": 36,
-          "shape": "swirl",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": -32,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 11.6,
-              "phase": 0.37
-            }
-          ]
-        },
-        {
-          "at": [
-            584,
-            289
-          ],
-          "radius": 28,
-          "shape": "tree",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 28,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 12.2,
-              "phase": 0.74
-            }
-          ]
-        },
-        {
-          "at": [
-            1081,
-            289
-          ],
-          "radius": 28,
-          "shape": "wolf_mouth",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": -24,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 12.8,
-              "phase": 0.11
-            }
-          ]
-        },
-        {
-          "at": [
-            466,
-            404
-          ],
-          "radius": 31,
-          "shape": "sun",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 26,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 13.4,
-              "phase": 0.48
-            }
-          ]
-        },
-        {
-          "at": [
-            1197,
-            406
-          ],
-          "radius": 31,
-          "shape": "spiral",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": -30,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 14.0,
-              "phase": 0.85
-            }
-          ]
-        },
-        {
-          "at": [
-            196,
-            252
-          ],
-          "radius": 24,
-          "shape": "drum",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 36,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 14.6,
-              "phase": 0.22
-            }
-          ]
-        },
-        {
-          "at": [
-            1480,
-            258
-          ],
-          "radius": 24,
-          "shape": "hooks",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": -40,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 15.2,
-              "phase": 0.59
-            }
-          ]
-        },
-        {
-          "at": [
-            836,
-            126
-          ],
-          "radius": 22,
-          "shape": "star",
-          "motions": [
-            {
-              "kind": "spin",
-              "turn": 34,
-              "boost": 1.5,
-              "surge": 4
-            },
-            {
-              "kind": "drift",
-              "y": 4,
-              "period": 15.8,
-              "phase": 0.96
-            }
-          ]
-        }
+      "origin": [
+        836,
+        470
       ],
-      "gain": 0.8
+      "target": [
+        836,
+        470
+      ],
+      "follow": "agac",
+      "motions": [],
+      "effects": {}
+    },
+    {
+      "name": "dokuz-isik",
+      "file": "12-dokuz-isik.png",
+      "key": "black",
+      "blend": "screen",
+      "tint": 0.0,
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "follow": "agac",
+      "motions": [],
+      "effects": {
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.35
+            ],
+            [
+              0.4,
+              0.55
+            ],
+            [
+              1,
+              0.9
+            ]
+          ],
+          "glow": [
+            [
+              0.5,
+              0
+            ],
+            [
+              1,
+              0.25
+            ]
+          ],
+          "slow": true
+        }
+      }
     },
     {
       "name": "adalar",
@@ -722,19 +609,20 @@
     },
     {
       "name": "baslik",
-      "file": "09-baslik.png",
+      "file": "09-baslik-dolu.png",
       "key": "black",
-      "blend": "screen",
-      "scale": 1.087,
+      "blend": "normal",
+      "scale": 1.0,
       "origin": [
-        866,
-        863
+        836,
+        470
       ],
       "target": [
         836,
-        857
+        470
       ],
-      "shield": true
+      "shield": true,
+      "shadow": 1.0
     },
     {
       "name": "ornament",
@@ -851,7 +739,7 @@
     "half_height": 30
   },
   "accents": {
-    "kick_glow": 0.45,
+    "kick_glow": 0.0,
     "ring_speed": 900,
     "ring_reach": 520,
     "ring_opacity": 0.0,
