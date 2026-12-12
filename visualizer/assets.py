@@ -224,12 +224,24 @@ def extract_symbols(cover: np.ndarray, symbols: list[dict]) -> list[np.ndarray]:
     return sprites
 
 
-def add_shadow(titles: np.ndarray, strength: float) -> np.ndarray:
+def clear_mask(shape: tuple, boxes: list) -> np.ndarray:
+    """0 inside the title boxes' {"clear": [x0, y0, x1, y1]} holes, 1 elsewhere."""
+    keep = np.ones(shape, np.float32)
+    for region in boxes:
+        if isinstance(region, dict) and "clear" in region:
+            x0, y0, x1, y1 = region["clear"]
+            keep[y0:y1, x0:x1] = 0.0
+    return keep
+
+
+def add_shadow(titles: np.ndarray, strength: float, keep: np.ndarray | None = None) -> np.ndarray:
     """The lettering with a soft dark rim, so that it reads on a bright painting."""
     if strength <= 0:
         return titles
     alpha = titles[..., 3].astype(np.float32) / 255
     spread = cv2.GaussianBlur(cv2.dilate(alpha, np.ones((29, 29))), (0, 0), 17)
+    if keep is not None:  # no shadow over a cleared light, fading in around it
+        spread *= cv2.GaussianBlur(cv2.erode(keep, np.ones((15, 15))), (0, 0), 8)
     shaded = alpha + strength * spread * (1 - alpha)
     return np.dstack([titles[..., :3], np.round(shaded * 255).astype(np.uint8)])
 
@@ -242,12 +254,16 @@ def extract_titles(cover: np.ndarray, boxes: list) -> np.ndarray:
     within `halo` pixels of the lettering, so its dark bevelled edges stay whole.
     A disc or a halo box may carry "gain" to brighten what it keeps; a halo box may also
     carry "glow", a soft light of its own colour around the lettering.
+    {"clear": [x0, y0, x1, y1]} takes a soft-edged hole out of the lifted picture, for
+    a light of the painting that reaches into a box and would be cut at the box's edge.
     """
     luminance = cover.astype(np.float32) @ _LUMA / 255.0
     alpha = np.zeros(luminance.shape, np.float32)
     lift = np.ones(luminance.shape, np.float32)
     glows = []
     for region in boxes:
+        if isinstance(region, dict) and "clear" in region:
+            continue
         disc, halo = None, 0
         if isinstance(region, dict) and "box" in region:
             x0, y0, x1, y1 = region["box"]
@@ -278,6 +294,7 @@ def extract_titles(cover: np.ndarray, boxes: list) -> np.ndarray:
             core = np.maximum(core, np.clip(2 * fade, 0, 1))  # solid inside, fading just outside
         alpha[y0:y1, x0:x1] = np.maximum(alpha[y0:y1, x0:x1],
                                          np.maximum(core, part * grown))
+    alpha = alpha * cv2.GaussianBlur(clear_mask(luminance.shape, boxes), (0, 0), 2)
     painted = np.minimum(cover.astype(np.float32) * lift[..., None], 255.0)
     shown = painted * alpha[..., None]
     for x0, y0, x1, y1, strength in glows:

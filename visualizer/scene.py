@@ -7,7 +7,7 @@ import cv2
 import numpy as np
 from PIL import Image
 
-from visualizer.assets import add_shadow, extract_symbols, extract_titles, load_layer,\
+from visualizer.assets import add_shadow, clear_mask, extract_symbols, extract_titles, load_layer,\
     inbetweens, load_looks, split_islands, split_sprites
 from visualizer.colours import STATES
 from visualizer.motif import MOST_MOTIFS, MOTIFS
@@ -55,6 +55,7 @@ class Scene:
     motif: tuple = ()  # motif names of the drawn band, from the bead outwards
     motif_height: float = 1.0
     title_shadow: float = 0.0  # how dark the soft shadow around the titles is, 0..1
+    title_keep: np.ndarray | None = None  # (H, W) 0..1: where that shadow may fall
     band_mask: np.ndarray | None = None  # (H, W) uint8: where the band must not draw
     bead_radius: float | None = None  # radius of the bead's circle in the titles, if any
 
@@ -117,7 +118,8 @@ def load_scene(config_path: Path, layers_dir: Path | None = None) -> Scene:
                  bead=tuple(config["bead"]), spectrum=config["spectrum"],
                  accents=config["accents"], colours=colours,
                  motif=motif, motif_height=float(config.get("motif_height", 1.0)),
-                 title_shadow=float(config["titles"].get("shadow", 0.0)))
+                 title_shadow=float(config["titles"].get("shadow", 0.0)),
+                 title_keep=clear_mask(titles.shape[:2], config["titles"]["boxes"]))
 
 
 def _erased(image: np.ndarray, boxes) -> np.ndarray:

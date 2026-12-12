@@ -101,7 +101,7 @@ class Engine:
                         surface = self._texture(planet["surface_pixels"])
                         surface.repeat_x = True
                         self._surfaces[layer.name] = surface
-            self._titles = self._texture(add_shadow(scene.titles, scene.title_shadow),
+            self._titles = self._texture(add_shadow(scene.titles, scene.title_shadow, scene.title_keep),
                                          mipmaps=False)
 
             composite = self._keep(self._ctx.texture(size, 4, dtype="f2"))
