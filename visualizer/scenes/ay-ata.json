@@ -109,6 +109,53 @@
       }
     },
     {
+      "name": "hilal-cember",
+      "file": "08-hilal-cember.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 0.8,
+      "origin": [
+        834,
+        441
+      ],
+      "target": [
+        839,
+        344
+      ],
+      "motions": [],
+      "effects": {
+        "bass_glow": 0.06,
+        "loudness": {
+          "slow": true,
+          "gain": [
+            [
+              0.0,
+              0.85
+            ],
+            [
+              0.45,
+              0.9
+            ],
+            [
+              0.8,
+              0.95
+            ]
+          ],
+          "glow": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.8,
+              0.06
+            ]
+          ]
+        }
+      }
+    },
+    {
       "name": "hilal",
       "file": "08-hilal.png",
       "key": "black",
@@ -131,15 +178,15 @@
           "gain": [
             [
               0.0,
-              1.0
+              0.85
             ],
             [
               0.45,
-              1.1
+              0.9
             ],
             [
               0.8,
-              1.2
+              0.95
             ]
           ],
           "glow": [
@@ -149,63 +196,37 @@
             ],
             [
               0.8,
-              0.12
+              0.06
             ]
+          ]
+        },
+        "stream": {
+          "dir": [
+            0.45,
+            0.89
+          ],
+          "speed": 9,
+          "amount": 0.45,
+          "grain": [
+            46,
+            70
+          ],
+          "sharp": 2,
+          "colour": [
+            150,
+            190,
+            255
           ]
         }
       }
     },
     {
-      "name": "halkalar",
-      "file": "02-halkalar-icsiz.png",
+      "name": "halka-ic",
+      "file": "02-halka-ic.png",
       "key": "black",
-      "tint": 1.0,
       "blend": "screen",
+      "tint": 1.0,
       "scale": 1.0,
-      "motions": [
-        {
-          "kind": "breathe",
-          "amount": 0.012,
-          "period": 11
-        }
-      ],
-      "effects": {
-        "bass_glow": 0.3,
-        "draw": {
-          "tip": [
-            836,
-            360
-          ],
-          "every_bars": 8,
-          "draw_bars": 4,
-          "faint": 0.45,
-          "faint_repeat": 0.55,
-          "tip_colours": [
-            [
-              170,
-              205,
-              255
-            ],
-            [
-              120,
-              180,
-              255
-            ],
-            [
-              220,
-              235,
-              255
-            ]
-          ]
-        },
-        "power": {
-          "gain": [
-            0.55,
-            1.15
-          ],
-          "glow": 0.25
-        }
-      },
       "origin": [
         836,
         470
@@ -213,7 +234,439 @@
       "target": [
         836,
         470
-      ]
+      ],
+      "pivot": [
+        838,
+        384
+      ],
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": 150,
+          "fast_turn": 50.0
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.2,
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.6
+            ],
+            [
+              0.4,
+              0.8
+            ],
+            [
+              1,
+              1.15
+            ]
+          ],
+          "glow": [
+            [
+              0.5,
+              0
+            ],
+            [
+              1,
+              0.25
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "halka-orta",
+      "file": "02-halka-orta.png",
+      "key": "black",
+      "blend": "screen",
+      "tint": 1.0,
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "pivot": [
+        838,
+        384
+      ],
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": -110,
+          "fast_turn": -36.7
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.2,
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.6
+            ],
+            [
+              0.4,
+              0.8
+            ],
+            [
+              1,
+              1.15
+            ]
+          ],
+          "glow": [
+            [
+              0.5,
+              0
+            ],
+            [
+              1,
+              0.25
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "halka-dis",
+      "file": "02-halka-dis.png",
+      "key": "black",
+      "blend": "screen",
+      "tint": 1.0,
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "pivot": [
+        838,
+        384
+      ],
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": 190,
+          "fast_turn": 63.3
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.2,
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.6
+            ],
+            [
+              0.4,
+              0.8
+            ],
+            [
+              1,
+              1.15
+            ]
+          ],
+          "glow": [
+            [
+              0.5,
+              0
+            ],
+            [
+              1,
+              0.25
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "daire-1",
+      "file": "02-daire-1.png",
+      "key": "black",
+      "blend": "screen",
+      "tint": 1.0,
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "pivot": [
+        367,
+        212
+      ],
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": 40,
+          "fast_turn": 13.3
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.2,
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.45
+            ],
+            [
+              0.4,
+              0.55
+            ],
+            [
+              1,
+              0.75
+            ]
+          ],
+          "glow": [
+            [
+              0.5,
+              0
+            ],
+            [
+              1,
+              0.15
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "daire-2",
+      "file": "02-daire-2.png",
+      "key": "black",
+      "blend": "screen",
+      "tint": 1.0,
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "pivot": [
+        380,
+        485
+      ],
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": -32,
+          "fast_turn": -10.7
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.2,
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.45
+            ],
+            [
+              0.4,
+              0.55
+            ],
+            [
+              1,
+              0.75
+            ]
+          ],
+          "glow": [
+            [
+              0.5,
+              0
+            ],
+            [
+              1,
+              0.15
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "daire-3",
+      "file": "02-daire-3.png",
+      "key": "black",
+      "blend": "screen",
+      "tint": 1.0,
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "pivot": [
+        1108,
+        210
+      ],
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": 48,
+          "fast_turn": 16.0
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.2,
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.45
+            ],
+            [
+              0.4,
+              0.55
+            ],
+            [
+              1,
+              0.75
+            ]
+          ],
+          "glow": [
+            [
+              0.5,
+              0
+            ],
+            [
+              1,
+              0.15
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "daire-4",
+      "file": "02-daire-4.png",
+      "key": "black",
+      "blend": "screen",
+      "tint": 1.0,
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "pivot": [
+        1304,
+        212
+      ],
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": -40,
+          "fast_turn": -13.3
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.2,
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.45
+            ],
+            [
+              0.4,
+              0.55
+            ],
+            [
+              1,
+              0.75
+            ]
+          ],
+          "glow": [
+            [
+              0.5,
+              0
+            ],
+            [
+              1,
+              0.15
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "name": "daire-5",
+      "file": "02-daire-5.png",
+      "key": "black",
+      "blend": "screen",
+      "tint": 1.0,
+      "scale": 1.0,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "pivot": [
+        1291,
+        485
+      ],
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": 34,
+          "fast_turn": 11.3
+        }
+      ],
+      "effects": {
+        "bass_glow": 0.2,
+        "loudness": {
+          "gain": [
+            [
+              0,
+              0.45
+            ],
+            [
+              0.4,
+              0.55
+            ],
+            [
+              1,
+              0.75
+            ]
+          ],
+          "glow": [
+            [
+              0.5,
+              0
+            ],
+            [
+              1,
+              0.15
+            ]
+          ]
+        }
+      }
     },
     {
       "name": "bulutlar",
