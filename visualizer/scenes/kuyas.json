@@ -532,7 +532,7 @@
       "tint": 1.0,
       "blend": "screen",
       "opacity": 1.0,
-      "scale": 1.08,
+      "scale": 1.12,
       "motions": [
         {
           "kind": "drift",
