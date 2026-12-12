@@ -329,7 +329,82 @@
               1.0
             ]
           ]
+        },
+        "summit": "hide"
+      }
+    },
+    {
+      "name": "hale-ic-mavi",
+      "file": "02-hale-ic-mavi.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 0.62,
+      "origin": [
+        834,
+        460
+      ],
+      "target": [
+        830,
+        360
+      ],
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": 150
+        },
+        {
+          "kind": "breathe",
+          "amount": 0.01,
+          "period": 11
+        },
+        {
+          "kind": "rush",
+          "degrees": 3
         }
+      ],
+      "effects": {
+        "bass_glow": 0.25,
+        "loudness": {
+          "slow": true,
+          "gain": [
+            [
+              0.0,
+              0.95
+            ],
+            [
+              0.45,
+              1.25
+            ],
+            [
+              0.8,
+              1.35
+            ],
+            [
+              0.92,
+              1.9
+            ]
+          ],
+          "glow": [
+            [
+              0.0,
+              0.2
+            ],
+            [
+              0.45,
+              0.4
+            ],
+            [
+              0.8,
+              0.5
+            ],
+            [
+              0.92,
+              1.0
+            ]
+          ]
+        },
+        "summit": "show"
       }
     },
     {
@@ -404,7 +479,84 @@
               1.0
             ]
           ]
+        },
+        "summit": "hide"
+      }
+    },
+    {
+      "name": "hale-dis-mavi",
+      "file": "02-hale-dis-mavi.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 0.62,
+      "origin": [
+        834,
+        460
+      ],
+      "target": [
+        830,
+        360
+      ],
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": -220,
+          "boost": 0.5,
+          "surge": 2
+        },
+        {
+          "kind": "breathe",
+          "amount": 0.02,
+          "period": 11
+        },
+        {
+          "kind": "rush",
+          "degrees": -2
         }
+      ],
+      "effects": {
+        "bass_glow": 0.5,
+        "loudness": {
+          "slow": true,
+          "gain": [
+            [
+              0.0,
+              0.95
+            ],
+            [
+              0.45,
+              1.25
+            ],
+            [
+              0.8,
+              1.35
+            ],
+            [
+              0.92,
+              1.9
+            ]
+          ],
+          "glow": [
+            [
+              0.0,
+              0.2
+            ],
+            [
+              0.45,
+              0.4
+            ],
+            [
+              0.8,
+              0.5
+            ],
+            [
+              0.92,
+              1.0
+            ]
+          ]
+        },
+        "summit": "show"
       }
     },
     {
@@ -463,7 +615,68 @@
               0.08
             ]
           ]
+        },
+        "summit": "hide"
+      }
+    },
+    {
+      "name": "isin-1-mavi",
+      "file": "13-isin-1-mavi.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "origin": [
+        450,
+        450
+      ],
+      "target": [
+        830,
+        345
+      ],
+      "pivot": [
+        450,
+        450
+      ],
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": 5
         }
+      ],
+      "effects": {
+        "loudness": {
+          "slow": true,
+          "gain": [
+            [
+              0,
+              0.4
+            ],
+            [
+              0.45,
+              0.5
+            ],
+            [
+              0.85,
+              0.62
+            ],
+            [
+              1,
+              0.7
+            ]
+          ],
+          "glow": [
+            [
+              0.5,
+              0
+            ],
+            [
+              1,
+              0.08
+            ]
+          ]
+        },
+        "summit": "show"
       }
     },
     {
@@ -522,7 +735,68 @@
               0.08
             ]
           ]
+        },
+        "summit": "hide"
+      }
+    },
+    {
+      "name": "isin-2-mavi",
+      "file": "13-isin-2-mavi.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 1.0,
+      "origin": [
+        450,
+        450
+      ],
+      "target": [
+        830,
+        345
+      ],
+      "pivot": [
+        450,
+        450
+      ],
+      "motions": [
+        {
+          "kind": "spin",
+          "turn": -4
         }
+      ],
+      "effects": {
+        "loudness": {
+          "slow": true,
+          "gain": [
+            [
+              0,
+              0.4
+            ],
+            [
+              0.45,
+              0.5
+            ],
+            [
+              0.85,
+              0.62
+            ],
+            [
+              1,
+              0.7
+            ]
+          ],
+          "glow": [
+            [
+              0.5,
+              0
+            ],
+            [
+              1,
+              0.08
+            ]
+          ]
+        },
+        "summit": "show"
       }
     },
     {

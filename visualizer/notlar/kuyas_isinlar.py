@@ -11,6 +11,7 @@ import numpy as np
 DIR = Path(__file__).resolve().parents[2] / "art" / "katmanlar" / "kuyas"
 SIZE, MID = 900, 450
 GOLD, CORE = (30, 165, 255), (150, 225, 255)  # BGR
+BLUE, PALE = (255, 140, 35), (255, 240, 205)  # the neutron star's light
 
 
 def burst(seed, count):
@@ -37,9 +38,23 @@ def burst(seed, count):
     return np.clip(out, 0, 255).astype(np.uint8)
 
 
+def blued(art):
+    """The same light in the neutron star's blue: its brightness kept, hot spots going pale."""
+    v = art.astype("f4").max(axis=2, keepdims=True) / 255
+    hot = np.clip((v - 0.7) / 0.3, 0, 1)
+    return np.clip(v * (np.array(BLUE, "f4") * (1 - hot) + np.array(PALE, "f4") * hot), 0, 255).astype(np.uint8)
+
+
 def main():
     for number, (seed, count) in enumerate(((7, 110), (23, 80)), 1):
-        cv2.imwrite(str(DIR / f"13-isin-{number}.png"), burst(seed, count))
+        art = burst(seed, count)
+        cv2.imwrite(str(DIR / f"13-isin-{number}.png"), art)
+        cv2.imwrite(str(DIR / f"13-isin-{number}-mavi.png"), blued(art))
+    for ring in ("ic", "dis"):  # the halo's two rings, recoloured
+        art = cv2.imread(str(DIR / f"02-hale-{ring}.png"), cv2.IMREAD_UNCHANGED)
+        out = art.copy()
+        out[..., :3] = blued(art[..., :3])
+        cv2.imwrite(str(DIR / f"02-hale-{ring}-mavi.png"), out)
     print("hazir")
 
 
