@@ -54,6 +54,54 @@
       ]
     },
     {
+      "name": "gok-mavi",
+      "file": "gok-mavi.png",
+      "key": "opaque",
+      "tint": 0.0,
+      "scale": 1.12,
+      "motions": [
+        {
+          "kind": "sway",
+          "degrees": 2,
+          "period": 120
+        },
+        {
+          "kind": "energy_glow",
+          "amount": 0.1
+        }
+      ],
+      "effects": {
+        "twinkle": 0.35,
+        "planets": [
+          {
+            "at": [
+              275,
+              247
+            ],
+            "radius": 49,
+            "period": 34
+          },
+          {
+            "at": [
+              1369,
+              246
+            ],
+            "radius": 49,
+            "period": 40
+          }
+        ],
+        "summit": "show"
+      },
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ]
+    },
+    {
       "name": "isima",
       "file": "08-isima-damarlar.png",
       "key": "black",
@@ -103,7 +151,62 @@
               0.2
             ]
           ]
+        },
+        "summit": "hide"
+      }
+    },
+    {
+      "name": "isima-mavi",
+      "file": "isima-mavi.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 1.03,
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "motions": [
+        {
+          "kind": "breathe",
+          "amount": 0.015,
+          "period": 17
         }
+      ],
+      "effects": {
+        "bass_glow": 0.2,
+        "loudness": {
+          "slow": true,
+          "gain": [
+            [
+              0.0,
+              0.36
+            ],
+            [
+              0.45,
+              0.46
+            ],
+            [
+              0.8,
+              0.56
+            ]
+          ],
+          "glow": [
+            [
+              0.0,
+              0.05
+            ],
+            [
+              0.8,
+              0.2
+            ]
+          ]
+        },
+        "summit": "show"
       }
     },
     {
@@ -625,7 +728,7 @@
       "key": "black",
       "tint": 0.0,
       "blend": "screen",
-      "scale": 1.0,
+      "scale": 0.85,
       "origin": [
         450,
         450
@@ -745,7 +848,7 @@
       "key": "black",
       "tint": 0.0,
       "blend": "screen",
-      "scale": 1.0,
+      "scale": 0.85,
       "origin": [
         450,
         450
@@ -848,7 +951,69 @@
               0.72
             ]
           ]
+        },
+        "summit": "hide"
+      },
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        836,
+        1031
+      ]
+    },
+    {
+      "name": "bulutlar-mavi",
+      "file": "bulutlar-mavi.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "opacity": 1.0,
+      "scale": 1.12,
+      "motions": [
+        {
+          "kind": "drift",
+          "x": 70,
+          "period": 53
+        },
+        {
+          "kind": "drift",
+          "y": 16,
+          "period": 29
+        },
+        {
+          "kind": "breathe",
+          "amount": 0.025,
+          "period": 31
         }
+      ],
+      "effects": {
+        "ripple": 3.0,
+        "fades": {
+          "every_bars": 16,
+          "out_bars": 4,
+          "hidden_bars": 2,
+          "in_bars": 4
+        },
+        "loudness": {
+          "slow": true,
+          "gain": [
+            [
+              0,
+              0.55
+            ],
+            [
+              0.5,
+              0.62
+            ],
+            [
+              1,
+              0.72
+            ]
+          ]
+        },
+        "summit": "show"
       },
       "origin": [
         836,
@@ -897,6 +1062,46 @@
       ]
     },
     {
+      "name": "daglar-mavi",
+      "file": "daglar-mavi.png",
+      "key": "green",
+      "tint": 0.0,
+      "scale": 1.07,
+      "motions": [
+        {
+          "kind": "drift",
+          "y": 22,
+          "period": 19
+        },
+        {
+          "kind": "drift",
+          "x": 30,
+          "period": 47
+        },
+        {
+          "kind": "breathe",
+          "amount": 0.015,
+          "period": 23
+        },
+        {
+          "kind": "sway",
+          "degrees": 0.6,
+          "period": 37
+        }
+      ],
+      "origin": [
+        836,
+        470
+      ],
+      "target": [
+        836,
+        470
+      ],
+      "effects": {
+        "summit": "show"
+      }
+    },
+    {
       "name": "on-bulut-sol",
       "file": "09-on-bulut-sol.png",
       "key": "green",
@@ -943,6 +1148,57 @@
             ]
           ]
         }
+      },
+      "opacity": 1.0
+    },
+    {
+      "name": "on-bulut-sol-mavi",
+      "file": "on-bulut-sol-mavi.png",
+      "key": "green",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 1.0,
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        736,
+        1096
+      ],
+      "motions": [
+        {
+          "kind": "drift",
+          "x": 100,
+          "period": 41,
+          "phase": 0.25
+        },
+        {
+          "kind": "drift",
+          "y": 9,
+          "period": 17
+        },
+        {
+          "kind": "drift",
+          "x": 12,
+          "period": 7.3
+        }
+      ],
+      "effects": {
+        "loudness": {
+          "slow": true,
+          "gain": [
+            [
+              0,
+              0.6
+            ],
+            [
+              1,
+              0.75
+            ]
+          ]
+        },
+        "summit": "show"
       },
       "opacity": 1.0
     },
@@ -997,6 +1253,57 @@
       "opacity": 1.0
     },
     {
+      "name": "on-bulut-sag-mavi",
+      "file": "on-bulut-sag-mavi.png",
+      "key": "green",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 1.0,
+      "origin": [
+        836,
+        941
+      ],
+      "target": [
+        1006,
+        1086
+      ],
+      "motions": [
+        {
+          "kind": "drift",
+          "x": 170,
+          "period": 59,
+          "phase": 0.75
+        },
+        {
+          "kind": "drift",
+          "y": 6,
+          "period": 11
+        },
+        {
+          "kind": "drift",
+          "x": 9,
+          "period": 9.1
+        }
+      ],
+      "effects": {
+        "loudness": {
+          "slow": true,
+          "gain": [
+            [
+              0,
+              0.6
+            ],
+            [
+              1,
+              0.75
+            ]
+          ]
+        },
+        "summit": "show"
+      },
+      "opacity": 1.0
+    },
+    {
       "name": "kuyas-sonuk",
       "file": "05-kuyas-sonuk.png",
       "key": "green",
@@ -1035,6 +1342,45 @@
       ]
     },
     {
+      "name": "kuyas-sonuk-mavi",
+      "file": "kuyas-sonuk-mavi.png",
+      "key": "green",
+      "tint": 0.0,
+      "blend": "normal",
+      "scale": 0.854,
+      "motions": [],
+      "effects": {
+        "eyes": {
+          "at": [
+            [
+              815,
+              250
+            ],
+            [
+              846,
+              250
+            ]
+          ],
+          "radius": [
+            7,
+            5
+          ],
+          "rest": 1.0,
+          "flare": 1.0,
+          "glow": 0.45
+        },
+        "summit": "show"
+      },
+      "origin": [
+        827,
+        355
+      ],
+      "target": [
+        827,
+        395
+      ]
+    },
+    {
       "name": "kuyas",
       "file": "05-kuyas.png",
       "key": "black",
@@ -1059,7 +1405,46 @@
               0.75
             ]
           ]
-        }
+        },
+        "summit": "hide"
+      },
+      "origin": [
+        826,
+        380
+      ],
+      "target": [
+        827,
+        393
+      ],
+      "follow": "kuyas-sonuk"
+    },
+    {
+      "name": "kuyas-mavi",
+      "file": "kuyas-mavi.png",
+      "key": "black",
+      "tint": 0.0,
+      "blend": "screen",
+      "scale": 0.88,
+      "motions": [],
+      "effects": {
+        "loudness": {
+          "slow": true,
+          "gain": [
+            [
+              0.0,
+              0.35
+            ],
+            [
+              0.45,
+              0.55
+            ],
+            [
+              0.8,
+              0.75
+            ]
+          ]
+        },
+        "summit": "show"
       },
       "origin": [
         826,
