@@ -37,6 +37,26 @@ PIECES = {
 }
 
 
+# Where the original braid's middle ran along the unrolled strip, one value per quarter degree.
+_AT = [0, 130, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 720, 770, 820, 920, 1020,
+       1120, 1180, 1220, 1270, 1320, 1439]
+_DEEP = [18, 18, 34, 46, 57, 66, 69, 68, 61, 56, 52, 49, 45, 49, 54, 66, 70, 69, 58, 42, 25,
+         10, 10]
+MIDDLE = np.interp(np.arange(1440), _AT, _DEEP)
+CIRCLE = RADIUS - 70 + 58  # the new ring's middle, where most bunches hang
+
+
+def shift_of(box):
+    """How far (x, y) a piece must move so it hangs on the closed ring as it did on the old one."""
+    x = (box[0] + box[2]) / 2 - CENTRE[0]
+    y = (box[1] + box[3]) / 2 - CENTRE[1]
+    angle = np.degrees(np.arctan2(x, -y))
+    old = RADIUS - 70 + MIDDLE[int((angle + 180) * 4) % 1440]
+    push = CIRCLE - old
+    length = np.hypot(x, y)
+    return push * x / length, push * y / length
+
+
 def ring(art):
     """The braid unrolled, straightened, its clean stretches laid round a full circle."""
     angles = np.radians(np.arange(-180, 180, 0.25))
@@ -45,11 +65,7 @@ def ring(art):
     ys = (CENTRE[1] - np.outer(radii, np.cos(angles))).astype("f4")
     strip = cv2.remap(art, xs, ys, cv2.INTER_CUBIC)
     # Where the braid's middle runs along the unrolled strip.
-    at = [0, 130, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 720, 770, 820, 920, 1020,
-          1120, 1180, 1220, 1270, 1320, 1439]
-    deep = [18, 18, 34, 46, 57, 66, 69, 68, 61, 56, 52, 49, 45, 49, 54, 66, 70, 69, 58, 42, 25,
-            10, 10]
-    middle = np.interp(np.arange(1440), at, deep)
+    middle = MIDDLE
     half = 40
     gx = np.tile(np.arange(1440, dtype="f4"), (2 * half, 1))
     gy = (middle[None, :] + np.arange(-half, half)[:, None]).astype("f4")
@@ -74,7 +90,7 @@ def ring(art):
     y, x = np.mgrid[0:h, 0:w].astype("f4")
     dx, dy = x - CENTRE[0], y - CENTRE[1]
     along = ((np.degrees(np.arctan2(dx, -dy)) + 180) * 4) % 1440
-    out = np.hypot(dx, dy) - RADIUS + half
+    out = np.hypot(dx, dy) - CIRCLE + half
     closed = np.hstack([total, total[:, :2]]).astype(np.uint8)
     return cv2.remap(closed, along.astype("f4"), out.astype("f4"), cv2.INTER_LINEAR, borderValue=0)
 
@@ -116,7 +132,9 @@ def piece(art, box, name):
     soft = cv2.resize(soft, (crop.shape[1], crop.shape[0]), interpolation=cv2.INTER_AREA)
     out = np.zeros((*art.shape[:2], 4), np.uint8)
     out[y0 - pad:y1 + pad, x0 - pad:x1 + pad] = np.dstack([crop, soft.astype(np.uint8)])
-    return out
+    move, push = shift_of(box)
+    return cv2.warpAffine(out, np.float32([[1, 0, move], [0, 1, push]]), out.shape[1::-1],
+                          flags=cv2.INTER_LINEAR)
 
 
 def main():
@@ -125,6 +143,19 @@ def main():
     braid = ring(art).astype(float)
     cover = np.clip((braid.max(axis=2) - 14) / 70, 0, 1)
     colour = np.clip(braid / np.maximum(np.clip(braid.max(axis=2) / 84, 0, 1), 0.35)[..., None], 0, 255)
+    # The braid is the same all the way round, so a turning ring shows nothing: marks it
+    # carries make the turn readable (three bright glints, three dim stretches between).
+    h, w = cover.shape
+    y, x = np.mgrid[0:h, 0:w].astype("f4")
+    where = np.degrees(np.arctan2(x - CENTRE[0], -(y - CENTRE[1])))
+    share = np.zeros_like(where)
+    for k in range(3):
+        away = (where - (40 + 120 * k) + 180) % 360 - 180
+        share += np.exp(-(away / 16) ** 2)
+        away = (where - (100 + 120 * k) + 180) % 360 - 180
+        share -= 0.5 * np.exp(-(away / 22) ** 2)
+    colour = np.clip(colour * (1 + 0.7 * np.clip(share, -1, 1))[..., None]
+                     + 60 * np.clip(share, 0, 1)[..., None], 0, 255)
     cv2.imwrite(str(DIR / "09-hale-halka.png"), np.dstack([colour, cover * 255]).astype(np.uint8))
     for name, (box, _) in PIECES.items():
         cv2.imwrite(str(DIR / f"09-{name}.png"), piece(art, box, name))

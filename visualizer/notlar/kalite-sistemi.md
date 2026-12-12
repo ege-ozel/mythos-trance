@@ -154,3 +154,4 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 - Albastı eli: kapaktaki yedi parmaktan ikisi silindi, beş parmak kaldı (notlar/albasti_el.py, EXTRA).
 - Albastı eli: parmak silmek doğal durmadı; GPT eli beş parmakla yeniden çizdi (art/katmanlar/albasti/kaynak/el-gpt.png), notlar/albasti_el.py onu yerine koyar.
 - 2026-12-12: Umay: kureler (el küreleri) kick/bass vuruşundan çıkarıldı, loudness ile parlıyor (lint temiz); baslik shadow 1.0 (katı); kanatlar ve umay katmanlarına yavaş yukarı akan ışık (effects.stream). Parça: MYTHOS - 5.UMAY (1).wav.
+- 2026-12-12: Umay: yüzdeki ışık süpürmesi kaldırıldı (figürde nabız yasak); hale (işaret halkası) yavaş dönüyor (120 sn, tilt 0.955). Dionysos: halka örgüsü geniş çemberde, salkım ve yapraklar eski örgü yoluna göre kaydırıldı (dionysos_hale.py shift_of); halkaya 3 parlak iz eklendi, 45 sn'de bir döner.
