@@ -174,3 +174,4 @@ a rule lint (7, 8, 6) > b edge fringe (5) > c stills by intensity with items 10-
 - 2026-12-12: Kuyaş: mavi artık her yerde birden solmuyor; yıldızdan dışarı dalga gibi yayılıyor, dönüşte geri çekiliyor (effects.wave, layer.frag u_front). Ara karedeki gri yok.
 - 2026-12-12: Kuyaş: nötron yıldızının mavi ışınları hızlandı (tur 2.6 s / -2 s) ve seyreltildi (dönüş gözle izlensin).
 - 2026-12-12: Kuyaş: nötron yıldızının mavi ışınları kaldırıldı (kullanıcının isteği); altın ışınlar yıldız gelince çekilir.
+- 2026-12-12: Kuyaş: nötron yıldızı gelirken altın ışınlar küçülerek yıldıza çekilir, sonra söner; dönüşte geri büyür (effects.shrink).

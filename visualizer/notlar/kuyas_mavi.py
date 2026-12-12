@@ -2,7 +2,8 @@
 
 Her altın katmanın `<ad>-mavi.png` kopyasını yazar ve sahneye ekler (summit show). Katı katmanlarda altın
 altta opak kalır, mavi üstüne gelir; ışık katmanlarında altın çekilir (summit hide). Mavi yıldızdan dışarı
-dalga gibi yayılır (effects.wave), dönüşte yıldıza çekilir. Başlık ve süs altın kalır.
+dalga gibi yayılır (effects.wave), dönüşte yıldıza çekilir. Altın ışınlar küçülerek yıldıza çekilir ve söner
+(effects.shrink). Başlık ve süs altın kalır.
 Çalıştır: python visualizer/notlar/kuyas_mavi.py
 """
 import copy
@@ -61,7 +62,11 @@ def main():
         layers.append(cold)
     for layer in layers:  # everything that changes colour follows the wave; the stars just swap
         if "summit" in layer.get("effects", {}) and layer["name"] not in ("korona", "korona-kizil", "notron"):
-            layer["effects"]["wave"] = STAR
+            if layer["name"] in ("isin-1", "isin-2"):
+                layer["effects"].pop("wave", None)
+                layer["effects"]["shrink"] = {"at": STAR, "to": 0.35}
+            else:
+                layer["effects"]["wave"] = STAR
     scene["layers"] = layers
     SCENE.write_text(json.dumps(scene, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("hazir", len(layers))

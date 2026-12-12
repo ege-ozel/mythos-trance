@@ -376,7 +376,13 @@ class Engine:
                 uniforms["u_opacity"] *= float(np.interp(heard, stops[:, 0], stops[:, 1]))
         if "summit" in effects:
             # "show": only at the song's biggest peak; "hide": gives way to what is shown then.
-            if "wave" in effects:  # spreads from this canvas point instead of fading everywhere
+            if "shrink" in effects:  # draws in towards a canvas point, then goes out
+                shrink = effects["shrink"]
+                size = 1.0 - (1.0 - shrink["to"]) * self._summit
+                x, y = shrink["at"]
+                matrix = _shift(x, y) @ _stretch(size, size) @ _shift(-x, -y) @ matrix
+                uniforms["u_gain"] *= float(np.clip((1.0 - self._summit) / 0.4, 0.0, 1.0))
+            elif "wave" in effects:  # spreads from this canvas point instead of fading everywhere
                 uniforms["u_front"] = self._front(effects["wave"], effects["summit"] == "show")
             else:
                 share = self._summit if effects["summit"] == "show" else 1.0 - self._summit
