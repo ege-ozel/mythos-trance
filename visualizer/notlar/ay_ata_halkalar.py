@@ -12,6 +12,7 @@ import numpy as np
 
 DIR = Path(__file__).resolve().parents[2] / "art" / "katmanlar" / "ay-ata"
 SIZE = (941, 1672)
+PAD = 80  # the ring layers reach this far past the canvas: a ring clipped by the edge turns into a cut one
 SHARP = 3  # drawn this many times larger, then shrunk: smooth thin lines
 CENTRE = (838, 384)  # of the big rings
 BANDS = {"ic": (312, 326), "orta": (352, 367), "dis": (425, 441)}
@@ -50,37 +51,46 @@ def star(art, x, y, size):
 
 
 def finish(art, name, glow=0.7):
-    small = cv2.resize(art, (SIZE[1], SIZE[0]), interpolation=cv2.INTER_AREA).astype("f4")
+    small = cv2.resize(art, (art.shape[1] // SHARP, art.shape[0] // SHARP), interpolation=cv2.INTER_AREA).astype("f4")
     small += glow * cv2.GaussianBlur(small, (0, 0), 3) + 0.4 * glow * cv2.GaussianBlur(small, (0, 0), 9)
     cv2.imwrite(str(DIR / name), np.clip(small, 0, 255).astype(np.uint8))
 
 
-def blank():
-    return np.zeros((SIZE[0] * SHARP, SIZE[1] * SHARP, 3), np.uint8)
+def blank(pad=0):
+    return np.zeros(((SIZE[0] + 2 * pad) * SHARP, (SIZE[1] + 2 * pad) * SHARP, 3), np.uint8)
+
+
+def arc(art, centre, radius, level, width, start, end, bead):
+    """A part circle whose two ends each carry a bright point, so it never looks cut off."""
+    circle(art, centre, radius, level, width, start, end)
+    for angle in (start, end):
+        x, y = polar(centre, radius, np.radians(angle))
+        dot(art, x, y, bead, 1.0)
 
 
 def band(name, inner, outer, seed):
-    rng, art = np.random.default_rng(seed), blank()
-    circle(art, CENTRE, inner, 0.55, 1.1)
-    circle(art, CENTRE, outer, 0.42, 0.9)
+    rng, art = np.random.default_rng(seed), blank(PAD)
+    centre = (CENTRE[0] + PAD, CENTRE[1] + PAD)
+    circle(art, centre, inner, 0.55, 1.1)
+    circle(art, centre, outer, 0.42, 0.9)
     start = 0.0
     while start < 360:  # a broken third line: the gaps show the turning
         length = rng.uniform(12, 46)
-        circle(art, CENTRE, inner + 5, 0.4, 0.8, start, min(start + length, 360))
+        arc(art, centre, inner + 5, 0.4, 0.8, start, min(start + length, 355), 2.0)
         start += length + rng.uniform(5, 22)
     for radius, step in ((inner, 4.5), (outer, 6.5)):
         angle = rng.uniform(0, step)
         while angle < 360:
-            x, y = polar(CENTRE, radius, np.radians(angle))
+            x, y = polar(centre, radius, np.radians(angle))
             if rng.random() < 0.3:
                 dot(art, x, y, rng.uniform(1.4, 2.4), 0.85)
             else:
-                line(art, polar(CENTRE, radius - 3, np.radians(angle)),
-                     polar(CENTRE, radius + 3, np.radians(angle)), 0.4, 0.8)
+                line(art, polar(centre, radius - 3, np.radians(angle)),
+                     polar(centre, radius + 3, np.radians(angle)), 0.4, 0.8)
             angle += step * rng.uniform(0.6, 1.5)
     for k in range(9):
         radius = inner if rng.random() < 0.6 else outer
-        star(art, *polar(CENTRE, radius, np.radians(40 * k + rng.uniform(-12, 12))), rng.uniform(7, 13))
+        star(art, *polar(centre, radius, np.radians(40 * k + rng.uniform(-12, 12))), rng.uniform(7, 13))
     finish(art, f"02-halka-{name}.png")
 
 
@@ -95,8 +105,8 @@ def medallion(number, x, y, radius):
     for k in range(8):  # uneven marks, so the turning can be followed
         angle = np.radians(45 * k + 11 * (k % 3))
         dot(art, *polar(centre, radius * 0.68, angle), 2.0, 0.9)
-    circle(art, centre, radius * 0.77, 0.6, 2.0, 20, 110)
-    circle(art, centre, radius * 0.59, 0.5, 1.6, 200, 275)
+    arc(art, centre, radius * 0.77, 0.6, 2.0, 20, 110, 2.6)
+    arc(art, centre, radius * 0.59, 0.5, 1.6, 200, 275, 2.2)
     for k in range(4):
         angle = np.radians(90 * k)
         line(art, polar(centre, radius * 0.2, angle), polar(centre, radius * 1.12, angle), 0.5, 0.9)
