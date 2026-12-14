@@ -1028,7 +1028,7 @@
     },
     {
       "name": "baslik",
-      "file": "05-baslik.png",
+      "file": "05-baslik-noktali.png",
       "key": "black",
       "tint": 0.0,
       "blend": "screen",
@@ -1165,11 +1165,11 @@
           ],
           "every_bars": 16,
           "draw_bars": 8,
-          "faint": 0.15,
-          "faint_repeat": 0.15,
+          "faint": 0.7,
+          "faint_repeat": 0.7,
           "entry": {
             "bars": 8,
-            "faint": 0.15
+            "faint": 0.7
           },
           "tip_colours": [
             [
@@ -1204,7 +1204,6 @@
           ]
         },
         "power": {
-          "wake": 0.9,
           "gain": [
             0.63,
             1.17

@@ -328,3 +328,12 @@ Eski ayrıntılar: [v1](gecmis/v1-onizleme.md), [v2](gecmis/v2-deneme.md).
 - Halka yavaşça döner (240 sn'de bir tur, bölüm geçişinde 15°). Enerji damarları Tulpar'ın kanatları gibi açılır: başta yok, 2. saniyeden sonra merkezden 4 ölçüde çizilerek gelir; sonra 8 ölçüde bir yeniden çizilir.
 - Figür üç kez alındı: ilk iki denemede uzattığı el altı parmaklı/doğal değildi. Sonunda figürün kendisi GPT'ye verilip yalnız el düzelttirildi (`06-albasti-gpt.png`); saçtaki yeşil zemin lekeleri `notlar/albasti/yesil_temizle.py` ile temizlenir. Eskiler: `06-albasti-ilk.png`, `06-albasti-2.png`.
 - WAV yok: kareler ve önizleme `MYTHOS - 12. ALBASTI - remix.wav` taslağıyla. Bitmiş WAV gelince tam render.
+
+## 2026-12-14: Erlik ve Tengri düzeltmeleri (kullanıcı isteği)
+
+- **Erlik alt süsü:** `ornament-friz` sakin yerlerde kayboluyor, yalnız kara `madalyon-zemin` diski kalıyordu. Neden: `power.wake 0.9` (yalnız güçlüyken çiziliyor). `wake` kaldırıldı, `faint` 0.15 → 0.7. `unveil` duruyor.
+- **ERLİK:** I'ya Tengri'deki gibi halkalı nokta. `05-baslik-noktali.png` (`notlar/erlik/baslik_noktali.py`); `05-baslik.png` duruyor.
+- **Erlik kılıcı:** yeşil çizgiler bıçağın iki keskin kenarının ışığı, ortadaki sütun rün yazısı. Siyah noktalar ve kopukluklar "kapak eksi sönük taht" farkından geliyordu; kenarlar ölçülen merkez çizgisi boyunca yeniden çizildi, rün delikleri ve benekler temizlendi (`notlar/erlik/kilic_temizle.py`, ilk hali `art/kaynak/erlik/15-isik-kilic-noktali.png`).
+- **TENGRİ:** ad kalınlaştı ve parladı (`12-baslik-guclu.png`, `notlar/tengri_baslik_guclu.py`), arkasına `shadow 0.75`. `MYTHOS TRANCE` aynı. Sakin karede patlayan piksel %5,4 → %6,8 (sınır %5; eski hali de üstündeydi).
+- Yeni başlık katmanı `series scene --force` ile sahne yeniden yazılırsa kaybolur; sahne JSON'undaki dosya adlarına bakılmalı.
+- Eski videolar `out/<tanrı>/<tanrı>_full_eski_2026-12-12.mp4`. Önce/sonra kesitleri `out/kontrol/once-sonra_*.png`.

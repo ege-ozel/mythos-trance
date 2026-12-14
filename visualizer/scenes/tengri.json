@@ -815,7 +815,7 @@
     },
     {
       "name": "baslik",
-      "file": "12-baslik.png",
+      "file": "12-baslik-guclu.png",
       "key": "black",
       "blend": "screen",
       "scale": 0.955,
@@ -827,6 +827,7 @@
         838,
         854
       ],
+      "shadow": 0.75,
       "shield": true
     },
     {
