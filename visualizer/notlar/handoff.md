@@ -2,6 +2,10 @@
 
 Yeni oturum buradan başlar. Ayrıntılı geçmiş: [durum.md](durum.md). Süreç: [seri-otomasyonu.md](seri-otomasyonu.md).
 
+## Sıradaki oturum (2026-12-14)
+
+Özel hareket animasyonları: hazır istem [oturum-istemi-hareket.md](oturum-istemi-hareket.md). Aşağıdaki 5 Aralık notları eskidir; güncel durum istemin "Where things stand" kısmında ve [durum.md](durum.md)'de.
+
 ## Nerede kaldık
 
 - Dal `feat/tengri-visualizer`, son commit `9e8bf3b` (Albastı sembolleri kaldırıldı). Push edilmedi.
