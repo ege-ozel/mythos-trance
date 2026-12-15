@@ -129,6 +129,7 @@ The current Poseidon video was made with the old track; a new track means a new 
 | Ay Ata | none yet | "Ay Ata test 1" to listen to |
 | Kızagan, Mergen | none yet | user will check them in Suno first |
 | Umay | the current track, `Turkish Mythology\5.Umay.wav` (user: good) | keep it; "Umay test 1" not needed |
+| Erlik | the current track (ticked by the user 2026-12-14) | keep it |
 | Zeus | "Zeus' Wrath" (user: good) | |
 | Hera | "Hera test 1", second take (user: good, "I guess") | |
 | Apollon | "Apollon test 1", second take (user: good) | |

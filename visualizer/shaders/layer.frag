@@ -57,6 +57,10 @@ uniform sampler2D u_surface; // flat map of a whole planet (longitude across, la
 uniform float u_hue;         // radians the hue turns
 uniform bool u_halo;         // a drawn symbol: red is its line, alpha its halo
 uniform vec3 u_halo_colour;
+uniform vec3 u_halo_colour2;  // the rim colour of a two-colour symbol
+uniform bool u_halo_two;
+uniform float u_flare;    // 0..1: a symbol's wide glow while it swells
+uniform float u_backing;  // how much a sprite darkens what is behind its strokes, 0..1
 uniform vec4 u_eyes;         // two centres: x, y, x, y
 uniform vec2 u_eye_size;     // radius x, y
 uniform vec3 u_eye_tone;     // flare colour relative to the default gold (1 = gold)
@@ -308,6 +312,15 @@ void main() {
         // The line is mostly the colour itself, a little brighter than the halo.
         light = colour.r * mix(vec3(1.0), u_halo_colour, 0.8) * 1.15
                 + colour.a * u_halo_colour * 1.2;
+        if (u_halo_two) {
+            vec3 line = mix(u_halo_colour, u_halo_colour2, clamp(colour.g / max(colour.r, 1e-4), 0.0, 1.0));
+            light = colour.r * mix(vec3(1.0), line, 0.94) * 1.0
+                    + colour.a * mix(u_halo_colour, u_halo_colour2, 0.65) * 0.8;
+        }
+    }
+    if (u_flare > 0.0) {
+        float wide = textureLod(u_image, v_pixel / u_size, 3.5).a;
+        light += u_flare * 2.2 * wide * mix(u_halo_colour, u_halo_colour2, 0.5);
     }
     if (u_twinkle > 0.0) {
         vec2 star = texture(u_stars, at / u_size).rg;
@@ -437,7 +450,12 @@ void main() {
         shown = mix(shown, hued, clamp((1.0 - u_gain) * 4.0, 0.0, 1.0));
         shown = min(shown * u_gain, ceiling);
     }
-    out_colour = vec4(shown, colour.a) * undrawn * u_opacity;
+    float cover = colour.a;
+    if (u_backing > 0.0) {
+        // only along the strokes: their own halo, spread wider
+        cover = u_backing * clamp(textureLod(u_image, v_pixel / u_size, 2.5).a * 2.6, 0.0, 1.0);
+    }
+    out_colour = vec4(shown, cover) * undrawn * u_opacity;
     if (u_front.w != 0.0) {
         float soft = abs(u_front.w);
         float inside = 1.0 - smoothstep(u_front.z - soft, u_front.z, distance(v_screen, u_front.xy));

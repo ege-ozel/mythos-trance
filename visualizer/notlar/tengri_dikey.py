@@ -27,7 +27,11 @@ HERE.mkdir(parents=True, exist_ok=True)
 W, H, G = 941, 1672, 1.6  # canvas, and how much the ground is enlarged
 MID = 470
 
-config = json.loads((ROOT / "visualizer/scenes/tengri.json").read_text(encoding="utf-8"))
+NAME = next((f"tengri_{t}" for t in ("derin",) if f"--{t}" in sys.argv), "tengri")  # trial scenes
+SUFFIX = NAME.removeprefix("tengri")
+config = json.loads((ROOT / f"visualizer/scenes/{NAME}.json").read_text(encoding="utf-8"))
+if "camera" in config:
+    config["camera"]["centre"] = [MID, 800]
 Image.new("RGB", (W, H)).save(HERE / "bos.png")
 config.update(canvas=[W, H], cover=str(HERE / "bos.png"),
               layers_dir=str(ROOT / "art/katmanlar/tengri"), bead=[MID, 1400],
@@ -53,7 +57,7 @@ layers["dag-orta"]["effects"]["shimmer"]["below_y"] = low(740)
 layers["sis-uzak"]["band"] = [low(640), low(720)]
 layers["sis-yakin"]["band"] = [low(760), low(860)]
 layers["tepe"].update(scale=0.92, target=[MID + 18, 1420])
-layers["saman"].update(scale=0.30, target=[MID + 3, 1045])
+layers["saman"].update(scale=0.30, target=[MID + 3, 1072 if SUFFIX else 1045])
 for item in layers["semboller"]["items"]:
     x, y = item["at"]
     item["at"] = [round(MID + (x - 836) * 0.54), round(270 + (y - 147) * 1.55)]
@@ -87,10 +91,10 @@ with Engine(load_scene(scene_path), size=(1080, 1920)) as engine:
         bar = 4 * float(np.median(np.diff(features.kick_times)))
         first = round(float(features.kick_times[features.kick_times >= 183][0]) * features.fps)
         count = round(round(20 / bar) * bar * features.fps)
-        out = OUT / "tengri_short.mp4"
+        out = OUT / f"tengri_short{SUFFIX}.mp4"
         encode(iter_frames(engine, features, first, count), out, audio, first / features.fps,
                count / features.fps, size=(1080, 1920), fps=features.fps)
     else:
-        out = OUT / "tengri_dikey_still.png"
+        out = OUT / f"tengri_dikey_still{SUFFIX}.png"
         Image.fromarray(next(iter_frames(engine, features, round(200 * features.fps), 1))).save(out)
 print(out)

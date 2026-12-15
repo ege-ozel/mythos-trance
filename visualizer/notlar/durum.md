@@ -337,3 +337,16 @@ Eski ayrıntılar: [v1](gecmis/v1-onizleme.md), [v2](gecmis/v2-deneme.md).
 - **TENGRİ:** ad kalınlaştı ve parladı (`12-baslik-guclu.png`, `notlar/tengri_baslik_guclu.py`), arkasına `shadow 0.75`. `MYTHOS TRANCE` aynı. Sakin karede patlayan piksel %5,4 → %6,8 (sınır %5; eski hali de üstündeydi).
 - Yeni başlık katmanı `series scene --force` ile sahne yeniden yazılırsa kaybolur; sahne JSON'undaki dosya adlarına bakılmalı.
 - Eski videolar `out/<tanrı>/<tanrı>_full_eski_2026-12-12.mp4`. Önce/sonra kesitleri `out/kontrol/once-sonra_*.png`.
+
+## 2026-12-14: Tengri 2.5D denemesi (kullanıcı: derinlik, ince/kalın çizgi, zengin renk)
+
+- Ayrı sahne `scenes/tengri_derin.json`; `tengri.json` ve tam videolar aynı. Kullanıcı bu yolu seçti.
+- Semboller: `style: fine` (yayvan uçlu kalem, 2–8 sprite px), `palette` (merkez→kenar iki renk), `depth` (perspektifle dönen, yaklaşıp uzaklaşan diskler).
+- Kamera: sahnede `camera` (centre, sway, dolly, period 28 sn = 16 bar), katmanda `effects.depth` (0 ekrana sabit). Düz katmanlar bükülmez, yalnız kayar/büyür.
+- Önizlemeler: `out/tengri/tengri_derin_preview.mp4` (176–196 sn), `tengri_short_derin.mp4` (`tengri_dikey.py --derin --video`; şaman tepeye oturtuldu, eski Short'ta havada).
+- Boyalı çizgiler (nebula, göz, süsler) değişmedi.
+- Karar (kullanıcı): **2.5D sürümüyle devam**. Boyalı çizgi/renk denemesi seçilmedi, dosyaları Geri Dönüşüm Kutusu'nda. Tam 2.5D video henüz alınmadı.
+- Z halkası denemesi `scenes/tengri_halka.json` (semboller gözün çevresinde eğik halkada, `ring` ayarı; yakın yarı gözün önünden geçer). Yalnız kare alındı, onay bekliyor.
+- Sembol cisimleri `scenes/tengri_cisim.json` (`visualizer/solids.py`): semboller düz → küre → çokyüzlü (küp, sekizyüzlü, yirmiyüzlü, onikiyüzlü) 21 sn'de dönüşür. Halka formasyonu istenmedi; ileride yalnız bazı anlarda sembollerin böyle dizilmesi istenebilir. Çizim yavaş (~3 kare/sn, tam video ~1 saat). Önizleme `out/tengri/tengri_cisim_preview.mp4`, onay bekliyor.
+- Cisimler sabit, kendine ait yerde döner: parça boyunca (1,5 sn aralıkla) birbirine değme yok, başlık/süs/göz/şaman örtmüyor, nebulanın beyaz yerinden uzak (yalnız 16. sembol kısmen). Kamera hepsinde aynı derinlik (0,42). Çizgilerin arkasında dar gölge (`backing`). Kural (kullanıcı): şekiller hareket ederken birbiriyle kesişmez, bir şeyin arkasında kalmaz. Okunurluk sorusu açık.
+- Özel anlar (`events`, tengri_cisim.json): 4 madalyon büyüyüp parlar ve söner, diğerleri önce söner; bölüm biterken hepsi 7 sn'de geri gelir. Alçak: 105,3–112,3 · 168–182,4 · 238–294,5. Yüksek: 322,6–336,6 · 364,6–378,6 (kullanıcı onayladı). Önizleme `out/tengri/tengri_cisim_an.mp4` (162–192 sn).

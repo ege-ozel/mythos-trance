@@ -11,7 +11,8 @@ from visualizer.assets import add_shadow, clear_mask, extract_symbols, extract_t
     inbetweens, load_looks, split_islands, split_sprites
 from visualizer.colours import STATES
 from visualizer.motif import MOST_MOTIFS, MOTIFS
-from visualizer.symbols import SUPERSAMPLE, draw_symbol
+from visualizer.solids import SOLIDS, Solid
+from visualizer.symbols import SUPERSAMPLE, draw_symbol, ring_path
 
 _TOP_KEYS = ("canvas", "layers_dir", "cover", "layers", "titles", "anchors", "iris_radius",
              "bead", "spectrum", "accents")
@@ -58,6 +59,7 @@ class Scene:
     title_keep: np.ndarray | None = None  # (H, W) 0..1: where that shadow may fall
     band_mask: np.ndarray | None = None  # (H, W) uint8: where the band must not draw
     bead_radius: float | None = None  # radius of the bead's circle in the titles, if any
+    camera: dict | None = None  # 2.5D drift: centre, sway (px), dolly, period; layers give "depth"
 
 
 def load_scene(config_path: Path, layers_dir: Path | None = None) -> Scene:
@@ -113,7 +115,7 @@ def load_scene(config_path: Path, layers_dir: Path | None = None) -> Scene:
     circles = [box["circle"][2] for box in config["titles"]["boxes"]
                if isinstance(box, dict) and "circle" in box]
     return Scene(canvas=canvas, layers=layers, titles=titles, band_mask=_band_mask(titles, layers),
-                 bead_radius=float(circles[0]) if circles else None,
+                 bead_radius=float(circles[0]) if circles else None, camera=config.get("camera"),
                  anchors=anchors, iris_radius=float(config["iris_radius"]),
                  bead=tuple(config["bead"]), spectrum=config["spectrum"],
                  accents=config["accents"], colours=colours,
@@ -153,6 +155,18 @@ def _dimmed(entry: dict) -> dict:
     return {"loudness": {"gain": [[0.0, gain], [1.0, gain]]}}
 
 
+def _moment(entry: dict, number: int) -> dict:
+    """What one symbol does at the scene's special moments. The medallion nearest each "spot"
+    swells on the way there; the others only fade out."""
+    events, taken = entry["events"], {}
+    for spot in events["spots"]:
+        free = [n for n, item in enumerate(entry["items"], 1)
+                if len(item["shape"]) > 1 and n not in taken]
+        taken[min(free, key=lambda n: np.hypot(*np.subtract(entry["items"][n - 1]["at"], spot)))] = spot
+    size = events["radius"] / (entry["items"][number - 1]["radius"] * float(entry.get("scale", 1.0)) * 1.1)
+    return {"parts": events["parts"], "number": number, "spot": taken.get(number), "size": size}
+
+
 def _layers(entry: dict, folder: Path, cover: np.ndarray, config_name: str) -> list:
     """The layer (or, for the symbol group, layers) one JSON entry stands for."""
     name = entry.get("name", "?")
@@ -165,9 +179,19 @@ def _layers(entry: dict, folder: Path, cover: np.ndarray, config_name: str) -> l
     if entry.get("draw") == "symbols":
         scale = float(entry.get("scale", 1.0)) / SUPERSAMPLE
         out = []
+        if "path" in entry.get("ring", {}):  # the ring itself, as two halves
+            ring = entry["ring"]
+            for near in (False, True):
+                sprite = ring_path(ring["radius"], ring["depth"], near)
+                half = (sprite.shape[1] // 2, sprite.shape[0] // 2)
+                out.append(Layer(f"{name}-path-{'near' if near else 'far'}", "image", [sprite],
+                                 origin=half, pivot=half, target=tuple(ring["centre"]), blend="add",
+                                 scale=0.5, motions=[],
+                                 effects={"halo": True, "palette": ring["path"], "half": ring["round"],
+                                          "near": near, "depth": ring.get("camera", 0.0)}))
         for number, item in enumerate(need("items"), 1):
             try:
-                sprite = draw_symbol(item["shape"], item["radius"])
+                sprite = draw_symbol(item["shape"], item["radius"], entry.get("style") == "fine")
             except ValueError as error:
                 raise ValueError(f"{config_name}: layer '{name}': {error}") from None
             half = (sprite.shape[1] // 2, sprite.shape[0] // 2)
@@ -179,8 +203,29 @@ def _layers(entry: dict, folder: Path, cover: np.ndarray, config_name: str) -> l
             if "travel" in item:  # leaves its place for a point on another layer
                 effects["travel"] = item["travel"]
             effects.update(_dimmed(entry))
+            if "palette" in entry:  # [centre, rim] colours, one pair after another round the symbols
+                effects["palette"] = entry["palette"][(number - 1) % len(entry["palette"])]
+            if "depth" in entry:  # its own place in depth, spread evenly and never in order
+                near = (number * 0.618034) % 1.0
+                effects["depth"] = 0.2 + 0.7 * near
+                effects["float"] = {"near": near, "seed": (number * 0.381966) % 1.0, **entry["depth"]}
+                if "camera" in entry["depth"]:  # one plane for the camera, so none slides into another
+                    effects["depth"] = entry["depth"]["camera"]
+            if "solid" in entry:  # a line object in space, its form changing as it turns
+                solid = Solid(item["shape"], item["radius"], SOLIDS[(number - 1) % len(SOLIDS)],
+                              entry["solid"]["period"], (number * 0.618034) % 1.0)
+                effects["solid"] = solid
+                sprite = solid.draw(0.0)
+                effects["backing"] = entry["solid"].get("backing", 0.0)
+            if "ring" in entry:  # evenly round one tilted ring in depth, in place of its own spot
+                count = len(entry["items"])  # in steps of five, so like kinds do not bunch
+                effects["ring"] = {**entry["ring"], "at": ((number - 1) * 5 % count) / count}
+                effects["depth"] = entry["ring"].get("camera", 0.0)
+            if "events" in entry:  # special moments: a few swell and glow, all go, all come back
+                effects["events"] = _moment(entry, number)
             out.append(Layer(f"{name}-{number}", "image", [sprite], origin=half, pivot=half,
-                             target=tuple(item["at"]), blend="add", scale=scale,
+                             target=tuple(item["at"]), blend="backed" if effects.get("backing") else "add",
+                             scale=scale,
                              opacity=float(entry.get("opacity", 1.0)),
                              motions=item.get("motions", []), effects=effects))
         return out

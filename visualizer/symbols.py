@@ -14,6 +14,7 @@ from visualizer.motif import MOTIFS
 
 SUPERSAMPLE = 3  # sprite pixels per canvas pixel
 _LINE = 6  # sprite pixels: over two pixels of a 1080p frame
+_HAIR, _BOLD = 2, 8  # the fine pen's thinnest and boldest
 _MARGIN = 1.5  # sprite half side, in symbol radii, so that the halo fades out
 
 # Strokes of Old Turkic letters in a -1..1 box, after the Unicode shapes.
@@ -34,8 +35,8 @@ LETTERS = "".join(_STROKES)
 class _Pen:
     """Draws lines and rings into a square grey picture."""
 
-    def __init__(self, image: np.ndarray, reach: float):
-        self._image, self._reach = image, reach
+    def __init__(self, image: np.ndarray, reach: float, fine: bool = False):
+        self._image, self._reach, self._fine = image, reach, fine
         self._centre = image.shape[0] / 2
 
     def _point(self, x: float, y: float) -> tuple:
@@ -43,11 +44,34 @@ class _Pen:
         return (int(round((self._centre + x * self._reach) * 16)),
                 int(round((self._centre + y * self._reach) * 16)))
 
+    def _nib(self, points, closed: bool, weight: float = 1.0) -> None:
+        """A broad nib held at 45 degrees: a stroke swells and thins as it changes direction."""
+        points = [np.array(p, float) for p in points]
+        if closed:
+            points.append(points[0])
+        for a, b in zip(points, points[1:]):
+            steps = max(int(np.hypot(*(b - a)) / 0.08), 1)
+            across = abs(np.sin(np.arctan2(*(b - a)[::-1]) - np.pi / 4))
+            width = max(int(round(weight * (_HAIR + (_BOLD - _HAIR) * across ** 2))), 2)
+            for k in range(steps):
+                ends = [self._point(*(a + (b - a) * (k + j) / steps)) for j in (0, 1)]
+                cv2.line(self._image, ends[0], ends[1], 255, width, cv2.LINE_AA, 4)
+
     def line(self, points, closed: bool = False, width: int = _LINE) -> None:
+        if self._fine:
+            return self._nib(points, closed)
         pixels = np.array([self._point(x, y) for x, y in points], np.int32)
         cv2.polylines(self._image, [pixels], closed, 255, width, cv2.LINE_AA, 4)
 
     def ring(self, radius: float, x: float = 0.0, y: float = 0.0, filled: bool = False) -> None:
+        if self._fine and not filled:
+            circle = [(x + radius * np.cos(a), y + radius * np.sin(a))
+                      for a in np.linspace(0, 2 * np.pi, 73)[:-1]]
+            self._nib(circle, True)
+            if radius > 0.9:  # a hairline echo outside the rim
+                cv2.circle(self._image, self._point(x, y), int(round(1.11 * radius * self._reach * 16)),
+                           255, 2, cv2.LINE_AA, 4)
+            return
         cv2.circle(self._image, self._point(x, y), int(round(radius * self._reach * 16)), 255,
                    -1 if filled else _LINE, cv2.LINE_AA, 4)
 
@@ -163,14 +187,14 @@ MEDALLIONS = {"ram_horn": _ram_horn, "swirl": _swirl, "star": _star, "eye": _eye
               "spiral": _spiral, "hooks": _hooks}
 
 
-def draw_symbol(shape: str, radius: int) -> np.ndarray:
+def draw_symbol(shape: str, radius: int, fine: bool = False) -> np.ndarray:
     """The sprite of `shape`, `radius` canvas pixels from its centre to its edge."""
     if shape not in MEDALLIONS and shape not in _STROKES:
         raise ValueError(f"unknown symbol shape '{shape}'")
     reach = radius * SUPERSAMPLE
     half = int(np.ceil(_MARGIN * reach))
     core = np.zeros((2 * half, 2 * half), np.uint8)
-    pen = _Pen(core, reach)
+    pen = _Pen(core, reach, fine)
     if shape in MEDALLIONS:
         MEDALLIONS[shape](pen)
     else:
@@ -184,4 +208,29 @@ def draw_symbol(shape: str, radius: int) -> np.ndarray:
     # Nothing may reach the sprite's edge, or a square would show.
     rows, columns = np.mgrid[0:2 * half, 0:2 * half] + 0.5 - half
     halo *= np.clip((half - np.hypot(columns, rows)) / (0.25 * half), 0, 1)
-    return np.dstack([core, core, core, np.round(halo)]).astype(np.uint8)
+    green = core
+    if fine:  # green over red says how far along the two-colour gradient a pixel is: centre 0, rim 1
+        green = np.round(core * np.clip(np.hypot(columns, rows) / reach, 0, 1)).astype(np.uint8)
+        halo *= 0.7  # less bloom, so thin stays thin
+    return np.dstack([core, green, core, np.round(halo)]).astype(np.uint8)
+
+
+def ring_path(radius: tuple, depth: float, near: bool) -> np.ndarray:
+    """One half of a tilted ring seen in perspective, its centre at the sprite's centre, 2 sprite
+    pixels a canvas pixel: a line bolder and brighter the nearer it comes."""
+    scale, margin = 2, 24
+    reach = 1.0 / (1.0 - depth)
+    half_w = int(np.ceil(radius[0] * reach * 0.85 + margin)) * scale
+    half_h = int(np.ceil(radius[1] * reach + margin)) * scale
+    core = np.zeros((2 * half_h, 2 * half_w), np.uint8)
+    angles = np.linspace(0, np.pi, 181) + (0 if near else np.pi)
+    seen = 1.0 / (1.0 - depth * np.sin(angles))
+    x = half_w + radius[0] * scale * np.cos(angles) * seen
+    y = half_h + radius[1] * scale * np.sin(angles) * seen
+    for k in range(180):
+        closeness = (np.sin(angles[k]) + 1) / 2
+        cv2.line(core, (int(x[k] * 16), int(y[k] * 16)), (int(x[k + 1] * 16), int(y[k + 1] * 16)),
+                 int(90 + 140 * closeness), int(round(1 + 5 * closeness)), cv2.LINE_AA, 4)
+    halo = np.clip(1.2 * cv2.GaussianBlur(core.astype(np.float32), (0, 0), 6), 0, 255)
+    return np.dstack([core, np.zeros_like(core), core, np.round(halo)]).astype(np.uint8)
+

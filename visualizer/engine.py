@@ -1,4 +1,5 @@
 """Composites a layered scene into video frames on an offscreen GPU context."""
+from dataclasses import replace
 from pathlib import Path
 
 import moderngl
@@ -19,7 +20,7 @@ _MOST_PLANETS = 4  # as many as layer.frag holds
 _PLAIN = dict(u_mist=False, u_light=False, u_twinkle=0.0, u_iris=(0, 0, 0, 1), u_galaxy=(0, 0, 0, 1),
               u_galaxy_shape=(1, 0), u_blink=0.0,
               u_blink_shape=(0, 0, 1, 1), u_cloth=(0, 0, 0, 1), u_cloth_speed=0.0,
-              u_shimmer=(0, 0), u_shimmer_pale=False, u_hollow=False, u_twist_a=(0, 0, 0, 0), u_twist_b=(0, 0, 0, 0), u_twist_c=0.0, u_windows=0.0, u_wave=(0, 0, 0), u_ripple=0.0, u_hue=0.0, u_halo=False,
+              u_shimmer=(0, 0), u_shimmer_pale=False, u_hollow=False, u_twist_a=(0, 0, 0, 0), u_twist_b=(0, 0, 0, 0), u_twist_c=0.0, u_windows=0.0, u_wave=(0, 0, 0), u_ripple=0.0, u_hue=0.0, u_halo=False, u_backing=0.0, u_flare=0.0,
               u_mix=0.0, u_flow=(0, 0, 0), u_planet_count=0,
               u_water=1.0, u_gain=1.0, u_glow=0.0, u_flow_colour=(0.5, 0.75, 1.0),
               u_stream=(0, 0, 0, 0), u_stream_shape=(1, 1, 0, 1), u_stream_colour=(1.0, 1.0, 1.0), u_spray=(0, 0, 0, 0),
@@ -30,6 +31,7 @@ _BLEND = {
     "normal": (moderngl.ONE, moderngl.ONE_MINUS_SRC_ALPHA),
     "screen": (moderngl.ONE, moderngl.ONE_MINUS_SRC_COLOR),
     "add": (moderngl.ONE, moderngl.ONE),
+    "backed": (moderngl.ONE, moderngl.ONE_MINUS_SRC_ALPHA),  # light that first dims what is under it
 }
 
 
@@ -50,6 +52,73 @@ def _turn(degrees: float) -> np.ndarray:
 def _placement(layer: Layer) -> np.ndarray:
     return _shift(*layer.target) @ _stretch(layer.scale, layer.scale) @ _shift(
         -layer.origin[0], -layer.origin[1])
+
+
+def _tilted(x: float, y: float, pitch: float, yaw: float, focal: float) -> np.ndarray:
+    """A flat picture at (x, y) turned out of the screen's plane, seen in perspective."""
+    a, b = np.radians(pitch), np.radians(yaw)
+    r = (np.array([[np.cos(b), 0, np.sin(b)], [0, 1, 0], [-np.sin(b), 0, np.cos(b)]])
+         @ np.array([[1, 0, 0], [0, np.cos(a), -np.sin(a)], [0, np.sin(a), np.cos(a)]]))
+    plane = np.array([[r[0, 0], r[0, 1], 0], [r[1, 0], r[1, 1], 0],
+                      [r[2, 0] / focal, r[2, 1] / focal, 1.0]])
+    return _shift(x, y) @ plane @ _shift(-x, -y)
+
+
+def _floated(layer: Layer, matrix: np.ndarray, time: float) -> tuple:
+    """A symbol adrift in depth: tumbling, coming nearer and going back. Matrix and brightness."""
+    float_ = layer.effects["float"]
+    seed = float_["seed"]
+    turn = 2 * np.pi * (time / (19.0 + 14.0 * seed) + seed)
+    near = float(np.clip(float_["near"] + float_.get("drift", 0.2) * np.sin(turn), 0.0, 1.0))
+    small, large = float_.get("size", (0.55, 1.3))
+    size = small + (large - small) * near
+    x, y, _ = matrix @ (*layer.origin, 1.0)
+    pitch = float_.get("tilt", 40.0) * np.sin(2 * np.pi * (time / (13.0 + 9.0 * seed) + 2 * seed))
+    yaw = float_.get("tilt", 40.0) * np.sin(2 * np.pi * (time / (17.0 + 11.0 * seed) + 3 * seed))
+    grown = _shift(x, y) @ _stretch(size, size) @ _shift(-x, -y) @ matrix
+    return _tilted(x, y, pitch, yaw, 160.0) @ grown, 0.55 + 0.6 * near
+
+
+def _ringed(layer: Layer, matrix: np.ndarray, time: float) -> tuple:
+    """A symbol riding a tilted ring that has real depth. Matrix, brightness, and whether it is
+    on the near side."""
+    ring = layer.effects["ring"]
+    angle = 2 * np.pi * (ring["at"] + time / ring["turn"])
+    z = float(np.sin(angle))  # -1 the far side, 1 the near side
+    seen = 1.0 / (1.0 - ring["depth"] * z)  # perspective: what is near is larger and wider apart
+    x = ring["centre"][0] + ring["radius"][0] * np.cos(angle) * seen
+    y = ring["centre"][1] + ring["radius"][1] * z * seen
+    size = ring.get("size", 1.0) * seen
+    here = matrix @ (*layer.origin, 1.0)
+    placed = _shift(x, y) @ _stretch(size, size) @ _shift(-here[0], -here[1]) @ matrix
+    yaw = ring.get("yaw", 50.0) * np.cos(angle)  # each disc turns with the ring
+    low, high = ring.get("light", (0.3, 1.15))
+    return _tilted(x, y, 0.0, yaw, 160.0) @ placed, low + (high - low) * (z + 1) / 2, z > 0
+
+
+def _ease(x: float) -> float:
+    x = min(max(x, 0.0), 1.0)
+    return x * x * (3.0 - 2.0 * x)
+
+
+def _at_moment(events: dict, time: float) -> tuple:
+    """(how much of the symbol shows, how far it has swelled), each 0..1.
+
+    At a part's start the unchosen fade in 2 s; a chosen one swells for 4 s and fades as it
+    peaks. Near the part's end they all come back, one after another, over 7 s. A short part
+    runs the leaving faster, never quicker than a second or two.
+    """
+    for start, end in events["parts"]:
+        back = end - 2.0 + 0.12 * events["number"]
+        if not start <= time < back + 7.0:
+            continue
+        if time >= back:
+            return _ease((time - back) / 7.0), 0.0
+        since = (time - start) / min(max((end - start - 2.0) / 7.0, 0.6), 1.0)
+        if events["spot"] is None:
+            return 1.0 - _ease(since / 2.0), 0.0
+        return 1.0 - _ease((since - 4.0) / 3.0), _ease(since / 4.5)
+    return 1.0, 0.0
 
 
 def _motion(layer: Layer, move: Pose) -> np.ndarray:
@@ -193,7 +262,7 @@ class Engine:
 
     def _symbol_places(self) -> dict:
         """How far out each drawn symbol sits: 0 the nearest to the eye, 1 the farthest."""
-        symbols = [layer for layer in self._scene.layers if "halo" in layer.effects]
+        symbols = [layer for layer in self._scene.layers if "halo" in layer.effects and "half" not in layer.effects]
         if not symbols:
             return {}
         name, point = self._scene.anchors["eye"]
@@ -216,6 +285,8 @@ class Engine:
         """Per layer: layer pixels -> canvas, and the pose that got it there."""
         poses = {layer.name: pose(layer.motions, time, features) for layer in self._scene.layers}
         matrices = {}
+        self._moments = {}  # symbols at a special moment: (share shown, share swelled)
+        self._near = set()  # ring symbols on the near side: painted after what they pass before
         for layer in self._scene.layers:
             matrix = _motion(layer, poses[layer.name]) @ _placement(layer)
             if layer.follow:
@@ -229,8 +300,64 @@ class Engine:
                 size = 1.0 + grown * (layer.effects["swell"]["size"] - 1.0)
                 x, y, _ = matrix @ (*layer.origin, 1.0)
                 matrix = _shift(x, y) @ _stretch(size, size) @ _shift(-x, -y) @ matrix
+            if "ring" in layer.effects:
+                matrix, lit, near = _ringed(layer, matrix, time)
+                poses[layer.name] = replace(poses[layer.name],
+                                            brightness=poses[layer.name].brightness * lit)
+                if near:
+                    self._near.add(layer.name)
+            if layer.effects.get("near"):
+                self._near.add(layer.name)
+            if "float" in layer.effects:
+                matrix, poses_brightness = _floated(layer, matrix, time)
+                poses[layer.name] = replace(poses[layer.name],
+                                            brightness=poses[layer.name].brightness * poses_brightness)
+            if "events" in layer.effects:
+                events = layer.effects["events"]
+                shown, swell_ = _at_moment(events, time)
+                self._moments[layer.name] = (shown, swell_)
+                if swell_ > 0.0:  # grows about its centre while it glides to open sky
+                    x, y, w = matrix @ (*layer.origin, 1.0)
+                    x, y = x / w, y / w
+                    size = 1.0 + swell_ * (events["size"] - 1.0)
+                    to = events["spot"]
+                    matrix = (_shift(x + swell_ * (to[0] - x), y + swell_ * (to[1] - y))
+                              @ _stretch(size, size) @ _shift(-x, -y) @ matrix)
+                    poses[layer.name] = replace(poses[layer.name],
+                                                brightness=poses[layer.name].brightness * (1 + 0.6 * swell_))
+            if self._scene.camera:
+                leader = self._by_name[layer.follow] if layer.follow else layer
+                matrix = self._seen(leader.effects.get("depth", 0.0), time) @ matrix
             matrices[layer.name] = matrix
         return matrices, poses
+
+    def _in_order(self) -> list:
+        """Back to front: a near ring symbol moves up to just after the layer its ring goes round."""
+        layers = [layer for layer in self._scene.layers if layer.name not in self._near]
+        near = [layer for layer in self._scene.layers if layer.name in self._near]
+        if near:
+            names = [layer.name for layer in layers]
+            def closeness(one):  # the ring's own line first, then the far symbols before the near
+                ring = one.effects.get("ring")
+                return -2.0 if ring is None else np.sin(2 * np.pi * (ring["at"] + self._clock / ring["turn"]))
+
+            round_ = near[0].effects.get("half") or near[0].effects["ring"]["round"]
+            at = names.index(round_) + 1
+            layers[at:at] = sorted(near, key=closeness)
+        return layers
+
+    def _seen(self, depth: float, time: float) -> np.ndarray:
+        """2.5D: what the drifting camera does to a flat plane `depth` near (0 = fixed to the screen)."""
+        if not depth:
+            return np.eye(3)
+        camera = self._scene.camera
+        turn = 2 * np.pi * time / camera["period"]
+        dx = camera["sway"][0] * np.sin(turn) * depth
+        dy = camera["sway"][1] * np.sin(2 * turn) * depth
+        # never below 1, so the drifting plane's own edges stay outside the frame
+        size = 1.0 + camera["dolly"] * depth * (0.5 - 0.5 * np.cos(turn))
+        x, y = camera["centre"]
+        return _shift(x + dx, y + dy) @ _stretch(size, size) @ _shift(-x, -y)
 
     def _travelled(self, layer: Layer, matrix: np.ndarray, matrices: dict,
                    share: float) -> np.ndarray:
@@ -254,14 +381,28 @@ class Engine:
             image, other, mix, shown = look
             opacity *= shown
             self._textures[layer.name][other].use(location=1)
+        if self._moments.get(layer.name, (1.0, 0.0))[0] <= 0.0:
+            return
         texture = self._textures[layer.name][image]
+        if "solid" in layer.effects:  # redrawn every frame: it turns and changes form
+            texture.write(np.ascontiguousarray(layer.effects["solid"].draw(self._clock)).tobytes())
+            texture.build_mipmaps()
         uniforms = dict(_PLAIN, u_size=texture.size, u_brightness=brightness,
                         u_opacity=opacity, u_mix=mix,
                         u_hue=float(np.radians(layer.tint * hue)), u_gate=self._loud)
         effects = layer.effects
         uniforms["u_halo"] = "halo" in effects
+        uniforms["u_halo_two"] = "palette" in effects
+        shown, swell_ = self._moments.get(layer.name, (1.0, 0.0))
+        uniforms["u_backing"] = effects.get("backing", 0.0) * (1.0 - swell_)
+        uniforms["u_flare"] = swell_
+        uniforms["u_opacity"] *= shown  # opacity only for leaving and coming back
+        if "palette" in effects:
+            centre, rim = (tuple(part / 255 for part in tone) for tone in effects["palette"])
+            uniforms["u_halo_colour2"] = rim
         if "halo" in effects:
-            uniforms["u_halo_colour"] = self._tone(layer.name, self._colours)
+            uniforms["u_halo_colour"] = (centre if "palette" in effects
+                                         else self._tone(layer.name, self._colours))
         if "eyes" in effects:
             first, second = effects["eyes"]["at"]
             uniforms.update(u_eyes=(*first, *second), u_eye_size=tuple(effects["eyes"]["radius"]),
@@ -494,7 +635,7 @@ class Engine:
             heard = sorted((features.kick_age, *features.earlier_kicks, *pulses))[:PULSES]
             ages[:len(heard)] = heard
             self._layer_program["u_kick_ages"].write(ages.tobytes())
-            for layer in self._scene.layers:
+            for layer in self._in_order():
                 brightness = poses[layer.name].brightness
                 brightness *= 1.0 + layer.effects.get("bass_glow", 0.0) * features.bass * loud
                 brightness *= 1.0 + (travel or {}).get(layer.name, (0.0, 0.0))[1]  # its flash
